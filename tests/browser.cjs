@@ -52,7 +52,7 @@ async function tool(page, id) {
     args: ["--no-sandbox"],
   });
   const createContext=browser.newContext.bind(browser);
-  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.1.0','seen'));return c;};
+  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.1.1','seen'));return c;};
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     acceptDownloads: true,
@@ -405,7 +405,7 @@ async function tool(page, id) {
       await page.evaluate(async () => {
         Istiqamah.adhkarLibrary.entries.splice(0,Infinity,...window.savedCounterEntries);
         SOURCE_DATA.adhkar = await (
-          await fetch("data/adhkar.json?v=2.1.0")
+          await fetch("data/adhkar.json?v=2.1.1")
         ).json();
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.storage.save();
@@ -492,7 +492,15 @@ async function tool(page, id) {
     async () => {
       await nav(page, "progress");
       assert.equal(await page.locator("canvas").count(), 3);
-      assert.equal(await page.locator(".heatmap thead th").count(), 31);
+      // One label column plus one column per day of the current month.
+      const daysInMonth = await page.evaluate(() => {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      });
+      assert.equal(
+        await page.locator(".heatmap thead th").count(),
+        daysInMonth + 1,
+      );
       await page.locator('[data-review="wins"]').fill("Consistent small steps");
       await page.evaluate(() => {
         window.print = () => {

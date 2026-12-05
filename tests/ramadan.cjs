@@ -34,7 +34,7 @@ module.exports = async ({ browser, base, check, seed }) => {
   async function setDate(page, date) {
     await page.clock.setFixedTime(new Date(date + "T08:00:00+04:00"));
     await page.evaluate(async () => {
-      const { session } = await import("./js/session.js?v=2.1.0");
+      const { session } = await import("./js/session.js?v=2.1.1");
       session.selectedDate = Istiqamah.today();
       Istiqamah.render();
     });
@@ -348,7 +348,7 @@ module.exports = async ({ browser, base, check, seed }) => {
     async () => {
       const { context, page } = await open("2026-11-08");
       const result = await page.evaluate(async () => {
-        const { migrate } = await import("./js/storage.js?v=2.1.0");
+        const { migrate } = await import("./js/storage.js?v=2.1.1");
         return {
           state: Istiqamah.state,
           original: localStorage.getItem("istiqamah.migration.v3"),
@@ -359,9 +359,20 @@ module.exports = async ({ browser, base, check, seed }) => {
       });
       assert.equal(result.original, JSON.stringify(legacy));
       assert.equal(result.state.schemaVersion, 3);
-      for (const key of Object.keys(legacy))
-        if (key !== "schemaVersion")
-          assert.deepEqual(result.state[key], legacy[key]);
+      for (const key of Object.keys(legacy)) {
+        if (key === "schemaVersion") continue;
+        if (key === "days") {
+          // Every existing day record is unchanged. Opening the app on the
+          // mocked date may add that day's new, empty record; that is not a
+          // change to old data.
+          for (const day of Object.keys(legacy.days))
+            assert.deepEqual(result.state.days[day], legacy.days[day]);
+          for (const day of Object.keys(result.state.days))
+            assert(day in legacy.days || day === "2026-11-08", day);
+          continue;
+        }
+        assert.deepEqual(result.state[key], legacy[key]);
+      }
       assert(result.idempotent);
       await context.close();
     },
