@@ -359,9 +359,20 @@ module.exports = async ({ browser, base, check, seed }) => {
       });
       assert.equal(result.original, JSON.stringify(legacy));
       assert.equal(result.state.schemaVersion, 3);
-      for (const key of Object.keys(legacy))
-        if (key !== "schemaVersion")
-          assert.deepEqual(result.state[key], legacy[key]);
+      for (const key of Object.keys(legacy)) {
+        if (key === "schemaVersion") continue;
+        if (key === "days") {
+          // Every existing day record is unchanged. Opening the app on the
+          // mocked date may add that day's new, empty record; that is not a
+          // change to old data.
+          for (const day of Object.keys(legacy.days))
+            assert.deepEqual(result.state.days[day], legacy.days[day]);
+          for (const day of Object.keys(result.state.days))
+            assert(day in legacy.days || day === "2026-11-08", day);
+          continue;
+        }
+        assert.deepEqual(result.state[key], legacy[key]);
+      }
       assert(result.idempotent);
       await context.close();
     },

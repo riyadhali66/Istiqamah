@@ -492,7 +492,15 @@ async function tool(page, id) {
     async () => {
       await nav(page, "progress");
       assert.equal(await page.locator("canvas").count(), 3);
-      assert.equal(await page.locator(".heatmap thead th").count(), 31);
+      // One label column plus one column per day of the current month.
+      const daysInMonth = await page.evaluate(() => {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      });
+      assert.equal(
+        await page.locator(".heatmap thead th").count(),
+        daysInMonth + 1,
+      );
       await page.locator('[data-review="wins"]').fill("Consistent small steps");
       await page.evaluate(() => {
         window.print = () => {
