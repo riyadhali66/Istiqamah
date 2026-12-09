@@ -1,4 +1,4 @@
-# Sources, attribution and redistribution — 2.12.0
+# Sources, attribution and redistribution — 2.13.0
 
 No religious text, translation, reference, grade, or prescribed repetition count is generated. **Exception, decided by the project owner for 2.4.0:** the optional online library shows text fetched live from SunnahSource, whose sources are not named (see below). Nothing from SunnahSource is bundled in this repository. The following register lists each provider once. `ASSET-SHA256.txt` covers distributed derivatives and license files. `npm run test:sources` compares the religious source fields and permission files against pinned upstream bytes.
 

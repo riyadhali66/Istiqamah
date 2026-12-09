@@ -2496,3 +2496,47 @@ dialog[open] { animation-duration: var(--t-mid); }
 .dd-full-ar { font-family: Amiri, Georgia, serif; font-size: 22px; line-height: 2.05; white-space: pre-line; }
 @media (min-width: 720px) { .dd-bento { grid-template-columns: 1fr 1fr; } .dd-bento article:first-child { grid-column: 1 / -1; } }
 .dd-more .dd-opened, .dd-more[open] .dd-closed { display: none; } .dd-more[open] .dd-opened { display: inline; }
+
+/* ---- Choose dhikr sheet (2.13.0) ---- */
+dialog.pick-sheet { width: min(640px, 100%); max-width: 100%; max-height: 88dvh; height: 88dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: var(--canvas, #FAF7F2); color: var(--ink); display: none; flex-direction: column; overflow: hidden; box-shadow: 0 -10px 40px rgba(9, 42, 29, 0.18); }
+dialog.pick-sheet[open] { display: flex; animation: pick-up var(--t-spring) var(--spring) backwards; transform-origin: 50% 100%; }
+@keyframes pick-up { from { transform: translateY(100%); } to { transform: none; } }
+dialog.pick-sheet::backdrop { background: rgba(9, 42, 29, 0.42); backdrop-filter: blur(4px); }
+.pick-head { padding: 8px 16px 10px; border-bottom: 1px solid #E8E3D9; touch-action: none; }
+.pick-handle { display: block; width: 40px; height: 5px; border-radius: 9999px; background: rgba(0, 0, 0, 0.16); margin: 2px auto 6px; }
+.pick-head h2 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+.pick-head .iconbtn { min-width: 44px; min-height: 44px; font-size: 22px; }
+.pick-head input[type="search"] { width: 100%; min-height: 44px; margin: 8px 0 10px; padding: 0 16px; border-radius: 9999px; border: 1px solid #E8E3D9; background: var(--card); font: inherit; font-size: 15px; }
+.pick-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; touch-action: pan-x; }
+.pick-chips::-webkit-scrollbar { display: none; }
+.pick-chip { flex: none; min-height: 40px; padding: 0 14px; border-radius: 9999px; border: 1px solid #E8E3D9; background: var(--card); color: var(--ink); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.pick-chip[aria-pressed="true"] { background: #124E37; border-color: #124E37; color: #FFFFFF; }
+.pick-list { list-style: none; margin: 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 12px; align-content: start; flex: 1; }
+.pick-card { display: grid; gap: 6px; width: 100%; min-height: 44px; text-align: start; padding: 14px 16px; border-radius: 16px; border: 1px solid #E8E3D9; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; transition: border-color var(--t-mid) var(--ease), transform var(--t-fast) var(--ease); }
+.pick-card:active { transform: scale(0.985); }
+.pick-card.current { border: 2px solid #124E37; padding: 13px 15px; }
+.pick-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pick-occasion { font-size: 13px; font-weight: 500; color: #124E37; }
+.pick-fav { color: #8A5A12; }
+.pick-meta { display: flex; align-items: center; gap: 6px; flex: none; }
+.pick-count { padding: 3px 10px; border-radius: 9999px; background: rgba(217, 164, 59, 0.18); color: #8A5A12; font-size: 12px; font-weight: 600; }
+.pick-count.open { font-weight: 500; background: rgba(0, 0, 0, 0.05); color: var(--muted); }
+.pick-scene { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
+.pick-scene i { width: 8px; height: 8px; border-radius: 50%; background: #D9A43B; }
+.pick-scene.scene-sleep i { background: #6B6FB5; } .pick-scene.scene-morning i { background: #E9A23B; } .pick-scene.scene-forgiveness i { background: #4E8FB0; } .pick-scene.scene-rizq i { background: #2F8A5B; }
+.pick-ar { font-family: Amiri, Georgia, serif; font-size: 19px; line-height: 1.9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pick-tr { font-size: 13px; line-height: 1.45; color: #6B7280; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hide-tr .pick-tr { display: none; }
+.pick-empty { text-align: center; color: var(--muted); padding: 24px; }
+.badge-btn { border: 0; cursor: pointer; font: inherit; min-height: 32px; }
+[data-theme="dark"] dialog.pick-sheet { background: #0E1612; }
+[data-theme="dark"] .pick-head, [data-theme="dark"] .pick-card, [data-theme="dark"] .pick-chip, [data-theme="dark"] .pick-head input[type="search"] { border-color: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .pick-chip[aria-pressed="true"] { background: rgba(143, 211, 176, 0.16); border-color: #8FD3B0; color: #8FD3B0; }
+[data-theme="dark"] .pick-card.current { border-color: #8FD3B0; }
+[data-theme="dark"] .pick-occasion { color: #8FD3B0; }
+[data-theme="dark"] .pick-count { color: #E9C27A; }
+[data-theme="dark"] .pick-tr { color: #9CA3AF; }
+[data-theme="dark"] .pick-handle { background: rgba(255, 255, 255, 0.2); }
+@media (prefers-reduced-motion: reduce) { dialog.pick-sheet[open] { animation: dhikr-fade 150ms linear both !important; } }
+@media (min-width: 720px) { dialog.pick-sheet { margin: auto; height: min(760px, 86dvh); border-radius: 24px; } }
+.pick-tr.none { font-style: italic; }

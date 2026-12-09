@@ -1073,5 +1073,11 @@
   "Arabic": "अरबी",
   "Cancel": "रद्द करें",
   "What's new in 2.12.0": "2.12.0 में नया क्या है",
-  "Tasbih now has Dhikr and Free modes, beads that light up as you reach your target, Undo, a check before Reset and a Screen on button. A Daily dhikr card on Today and Duas opens the counter in one tap.": "तस्बीह में अब ज़िक्र और मुक्त मोड हैं, लक्ष्य के क़रीब पहुँचते ही मनके जगमगाते हैं, पूर्ववत करें, रीसेट से पहले पुष्टि और स्क्रीन चालू बटन। आज और दुआओं में «आज का ज़िक्र» कार्ड एक टैप में काउंटर खोलता है।"
+  "Tasbih now has Dhikr and Free modes, beads that light up as you reach your target, Undo, a check before Reset and a Screen on button. A Daily dhikr card on Today and Duas opens the counter in one tap.": "तस्बीह में अब ज़िक्र और मुक्त मोड हैं, लक्ष्य के क़रीब पहुँचते ही मनके जगमगाते हैं, पूर्ववत करें, रीसेट से पहले पुष्टि और स्क्रीन चालू बटन। आज और दुआओं में «आज का ज़िक्र» कार्ड एक टैप में काउंटर खोलता है।",
+  "Choose dhikr": "ज़िक्र चुनें",
+  "Forgiveness": "क्षमा",
+  "Rizq": "रिज़्क़",
+  "Arabic only in the source": "स्रोत में केवल अरबी",
+  "What's new in 2.13.0": "2.13.0 में नया क्या है",
+  "Choosing a dhikr is clearer: one sheet with search, category chips and a card for each dhikr showing when it is said, how many times, a clean Arabic preview and the start of its translation.": "ज़िक्र चुनना अब साफ़ है: एक शीट में खोज, श्रेणी बटन और हर ज़िक्र का कार्ड, जो बताता है कि कब और कितनी बार पढ़ें, साफ़ अरबी झलक और अनुवाद की शुरुआत।"
 }

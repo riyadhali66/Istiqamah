@@ -5,16 +5,16 @@
 // a soft pop and a light vibration; reaching the target celebrates.
 // The app re-renders the view after each count, so this module keeps the scene's state and
 // re-attaches to the new canvas before the next paint.
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.12.0";
-import { session } from "../session.js?v=2.12.0";
-import { t } from "../i18n.js?v=2.12.0";
-import { esc } from "../utils.js?v=2.12.0";
-import { drawScene } from "./dhikr-scenes.js?v=2.12.0";
-import { themeFor, tierFor, ambientFor, progressFor } from "../dhikr-model.js?v=2.12.0";
-import { soundOn, setSound, pop, haptic } from "../dhikr-feedback.js?v=2.12.0";
-import { celebrate, reducedMotion, render } from "./core.js?v=2.12.0";
-import { storage } from "../storage.js?v=2.12.0";
-import { toast } from "../utils.js?v=2.12.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.13.0";
+import { session } from "../session.js?v=2.13.0";
+import { t } from "../i18n.js?v=2.13.0";
+import { esc } from "../utils.js?v=2.13.0";
+import { drawScene } from "./dhikr-scenes.js?v=2.13.0";
+import { themeFor, tierFor, ambientFor, progressFor } from "../dhikr-model.js?v=2.13.0";
+import { soundOn, setSound, pop, haptic } from "../dhikr-feedback.js?v=2.13.0";
+import { celebrate, reducedMotion, render } from "./core.js?v=2.13.0";
+import { storage } from "../storage.js?v=2.13.0";
+import { toast } from "../utils.js?v=2.13.0";
 
 const R = 104, RING = 2 * Math.PI * R;
 const S = { n: null, key: null, shown: 0, target: 0, ring: 0, ripples: [], raf: 0, ctx: null, canvas: null, w: 0, h: 0, theme: "simple", palette: null, before: null };
@@ -146,7 +146,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden && wak
 
 // ---- Mode, reading card, reset confirmation ----
 document.addEventListener("click", (e) => {
-  const el = e.target.closest?.("[data-tasbih-mode],[data-tasbih-change],[data-tasbih-expand],[data-tasbih-askreset],[data-tasbih-cancel],[data-tasbih-wake],[data-action='tasbih-reset'],[data-action='tasbih-undo']");
+  const el = e.target.closest?.("[data-tasbih-mode],[data-tasbih-expand],[data-tasbih-askreset],[data-tasbih-cancel],[data-tasbih-wake],[data-action='tasbih-reset'],[data-action='tasbih-undo']");
   if (!el) return;
   const p = session.state.adhkarPrefs;
   if (el.dataset.tasbihMode) {
@@ -156,9 +156,6 @@ document.addEventListener("click", (e) => {
     p.selected = id; session.tasbihConfirmReset = false;
     if (storage.save() === false) return;
     render(); document.querySelector(`[data-tasbih-mode="${el.dataset.tasbihMode}"]`)?.focus({ preventScroll: true });
-  } else if (el.hasAttribute("data-tasbih-change")) {
-    const pick = document.querySelector("#tasbih-picker"), sel = document.querySelector("#tasbih-adhkar");
-    pick?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" }); sel?.focus({ preventScroll: true });
   } else if (el.hasAttribute("data-tasbih-expand")) {
     session.tasbihOpen = !session.tasbihOpen; // no re-render: count and reading position stay put
     document.querySelector("#reading-more").hidden = !session.tasbihOpen;

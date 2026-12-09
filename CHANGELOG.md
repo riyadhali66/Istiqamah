@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.13.0 — A clearer "Choose dhikr"
+
+- **One bottom sheet replaces the two native dropdowns** (category + dhikr). It opens from **Change** or the category badge on the reading card, or from **Choose dhikr** in Free mode. It slides up with the app's spring motion, closes with a downward swipe, ×, Escape or a tap outside, and returns focus to where you were (`js/ui/dhikr-picker.js`).
+- **Search** covers the Arabic with or without harakat, the source's translation and the category. **Category chips** (All, Favorites, Morning, Evening, Upon waking, After prayer, Before sleep, …) filter instantly in one tap.
+- **Each dhikr card** shows:
+  - when it is said (the source's category, translated) and a ★ when it's a favourite;
+  - a gold count pill (1×, 3×, 33×, 100×), or "Your goal" for entries without a prescribed count;
+  - a coloured dot naming its animated scene (Sleep, Morning, Forgiveness, Rizq);
+  - a clean Arabic preview: the book's display brackets `(( ))` and `{ }` are dropped and the preview is shortened at a word. This is the list only; the full text is unchanged everywhere else;
+  - the start of the licensed translation, clamped to two lines. Entries whose source has no translation say "Arabic only in the source". There is no meaning line in Arabic.
+- **Free counter is no longer a list item**; it lives only on the Dhikr | Free switch.
+- The full-screen counter moved to a ⤢ button on the reading card.
+- Light and dark styles (emerald #124E37 / mint #8FD3B0 active chip, gold count pill), RTL for Arabic and Urdu, and a 150 ms fade with reduced motion.
+- **Tests:**
+  - New sheet check in `tests/tasbih.cjs` (15 checks): no native dropdowns, chips, search without harakat, card contents, the bracket-free preview, swipe to close, and an Arabic layout with no overflow.
+  - Existing suites now pick dhikr through the sheet (`pickDhikr` in `tests/nav-helper.cjs`).
+  - Upgrade test Q starts from 2.12.0.
+
 ## 2.12.0 — Tasbih & Daily Dhikr
 
 - **Tasbih modes:** a frosted **Dhikr | Free** pill with a spring indicator. Guided and free counts are kept separately and both survive a reload. Dhikr mode returns to the last dhikr you counted.

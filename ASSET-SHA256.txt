@@ -1,4 +1,4 @@
-# Distributed assets — 2.12.0; native package integrity pins are in package-lock.json.
+# Distributed assets — 2.13.0; native package integrity pins are in package-lock.json.
 # Optional unlicensed audio/font files remain excluded.
 02e1b128676a57a2a87f941400b7df83a1a56d926fcc384c425d1e75a9355c54  vendor/LICENSE-arabic-core.txt
 0a07109d99c37177665d09315ca043aa941906a5b6c9d58d9b2bbe7a76debe8d  media/dhikr/forgiveness.mp4

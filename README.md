@@ -1,8 +1,10 @@
-# Istiqamah 2.12.0
+# Istiqamah 2.13.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.13.0:** a clearer "Choose dhikr" sheet with search, category chips and a card for each dhikr showing when it is said, how many times, a clean Arabic preview and the start of its translation.
 
 **New in 2.12.0:** Tasbih has Dhikr and Free modes, 12 beads that light up toward your target, Undo, a check before Reset and a Screen on button. A Daily dhikr card on Today and Duas opens the counter in one tap.
 

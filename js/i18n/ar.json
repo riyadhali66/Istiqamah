@@ -1073,5 +1073,11 @@
   "Arabic": "العربية",
   "Cancel": "إلغاء",
   "What's new in 2.12.0": "ما الجديد في 2.12.0",
-  "Tasbih now has Dhikr and Free modes, beads that light up as you reach your target, Undo, a check before Reset and a Screen on button. A Daily dhikr card on Today and Duas opens the counter in one tap.": "أصبح للمسبحة وضعان: ذكر وحرّ، وخرزات تضيء كلما اقتربت من هدفك، وزر تراجع، وتأكيد قبل إعادة الضبط، وزر لإبقاء الشاشة مضاءة. وبطاقة «ذكر اليوم» في صفحة اليوم والأدعية تفتح العدّاد بلمسة واحدة."
+  "Tasbih now has Dhikr and Free modes, beads that light up as you reach your target, Undo, a check before Reset and a Screen on button. A Daily dhikr card on Today and Duas opens the counter in one tap.": "أصبح للمسبحة وضعان: ذكر وحرّ، وخرزات تضيء كلما اقتربت من هدفك، وزر تراجع، وتأكيد قبل إعادة الضبط، وزر لإبقاء الشاشة مضاءة. وبطاقة «ذكر اليوم» في صفحة اليوم والأدعية تفتح العدّاد بلمسة واحدة.",
+  "Choose dhikr": "اختر الذكر",
+  "Forgiveness": "الاستغفار",
+  "Rizq": "الرزق",
+  "Arabic only in the source": "بالعربية فقط في المصدر",
+  "What's new in 2.13.0": "ما الجديد في 2.13.0",
+  "Choosing a dhikr is clearer: one sheet with search, category chips and a card for each dhikr showing when it is said, how many times, a clean Arabic preview and the start of its translation.": "أصبح اختيار الذكر أوضح: نافذة واحدة فيها بحث وفئات وبطاقة لكل ذكر تبيّن متى يُقال وكم مرة، مع معاينة عربية واضحة وبداية ترجمته."
 }
