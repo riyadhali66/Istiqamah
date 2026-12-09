@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-1-1-android";
+const CACHE = "istiqamah-v2-2-0";
 const SHELL = [
   "./",
   "./index.html",
@@ -12,12 +12,15 @@ const SHELL = [
   "./js/native-model.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.1.1.js",
+  "./js/boot-2.2.0.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
   "./js/adhkar-library.js",
   "./js/adhkar.js",
+  "./js/faith-model.js",
+  "./js/faith.js",
+  "./js/faith-events.js",
   "./js/app.js",
   "./js/backup-crypto.js",
   "./js/config.js",
@@ -48,6 +51,7 @@ const SHELL = [
   "./js/ui/charts.js",
   "./js/ui/core.js",
   "./js/ui/downloads.js",
+  "./js/ui/faith.js",
   "./js/ui/fasting.js",
   "./js/ui/footer.js",
   "./js/ui/heading.js",
@@ -72,6 +76,7 @@ const SHELL = [
   "./data/hadith.json",
   "./data/names.json",
   "./data/quran.json",
+  "./data/quran-meta.json",
   "./data/ramadan-dua.json",
   "./vendor/adhan.js",
   "./vendor/amiri.woff2",

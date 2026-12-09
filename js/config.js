@@ -1,4 +1,5 @@
-import { ramadanDefaults } from "./ramadan-model.js?v=2.1.1";
+import { ramadanDefaults } from "./ramadan-model.js?v=2.2.0";
+import { faithDefaults } from "./faith-model.js?v=2.2.0";
 const CATEGORIES = [
   "Faith",
   "Health & Fitness",
@@ -121,8 +122,9 @@ const defaults = () => ({
 });
 const fresh = () => ({
   version: 1,
-  schemaVersion: 3,
+  schemaVersion: 4,
   ramadanConfig: ramadanDefaults(),
+  faith: faithDefaults(),
   adhkarPrefs: {selected:"",favorites:[],category:"all",search:"",personalTargets:{}},
   onboarded: false,
   profile: defaults(),

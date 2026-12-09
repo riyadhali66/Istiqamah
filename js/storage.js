@@ -1,19 +1,20 @@
-import { validNativePrefs } from "./native-model.js?v=2.1.1";
-import { upgradeRecords } from "./migrations.js?v=2.1.1";
-import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.1.1";
-import { session } from "./session.js?v=2.1.1";
+import { validNativePrefs } from "./native-model.js?v=2.2.0";
+import { faithDefaults, validFaith, validFaithDay } from "./faith-model.js?v=2.2.0";
+import { upgradeRecords } from "./migrations.js?v=2.2.0";
+import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.2.0";
+import { session } from "./session.js?v=2.2.0";
 import {
   fresh,
   defaults,
   CATEGORIES,
   STRUGGLES,
   METHODS,
-} from "./config.js?v=2.1.1";
-import { toast, download } from "./utils.js?v=2.1.1";
-import { today } from "./dates.js?v=2.1.1";
-import { snapshots } from "./snapshots.js?v=2.1.1";
+} from "./config.js?v=2.2.0";
+import { toast, download } from "./utils.js?v=2.2.0";
+import { today } from "./dates.js?v=2.2.0";
+import { snapshots } from "./snapshots.js?v=2.2.0";
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 export function hasUnsafeKeys(value) {
   if (!value || typeof value !== "object") return false;
   return Object.keys(value).some(
@@ -30,6 +31,7 @@ export function migrate(value) {
     schemaVersion: SCHEMA_VERSION,
   };
   upgraded.ramadanConfig = { ...ramadanDefaults(), ...upgraded.ramadanConfig };
+  upgraded.faith = { ...faithDefaults(), ...upgraded.faith };
   upgraded.profile = { ...defaults(), ...upgraded.profile };
   upgraded.settings = { ...fresh().settings, ...upgraded.settings };
   if (!validate(upgraded)) throw new Error("Invalid upgraded format");
@@ -39,7 +41,7 @@ let lastSaved = null,
   snapshotQueue = Promise.resolve();
 export const storage = {
   key: "istiqamah.v1",
-  migrationKey: "istiqamah.migration.v3",
+  migrationKey: "istiqamah.migration.v4",
   async load() {
     try {
       const raw = localStorage.getItem(this.key);
@@ -52,7 +54,7 @@ export const storage = {
       } else if (localStorage.getItem(this.migrationKey) !== raw) {
         const parsed = JSON.parse(raw);
         if ((parsed.schemaVersion || 0) < SCHEMA_VERSION) {
-          await snapshots.checkpoint(raw, "migration-v3");
+          await snapshots.checkpoint(raw, "migration-v4");
           if (!(await snapshots.checkpoints()).some(c => c.data === raw)) throw Error("Backup verification failed");
         }
       }
@@ -177,7 +179,7 @@ function validate(s) {
   if (
     !obj(s) ||
     s.version !== 1 ||
-    (s.schemaVersion != null && ![1, 2, 3].includes(s.schemaVersion)) ||
+    (s.schemaVersion != null && ![1, 2, 3, 4].includes(s.schemaVersion)) ||
     typeof s.onboarded !== "boolean" ||
     !obj(s.profile) ||
     !list(s.habits, 100, habit) ||
@@ -302,7 +304,7 @@ function validate(s) {
       ))
   )
     return false;
-  if (s.schemaVersion === 3 && (!validRamadan(s.ramadanConfig) ||
+  if (s.schemaVersion >= 3 && (!validRamadan(s.ramadanConfig) ||
       !obj(s.adhkarPrefs) || !list(s.adhkarPrefs.favorites, 500, id) ||
       !text(s.adhkarPrefs.selected,80) || !text(s.adhkarPrefs.search,1000) ||
       !text(s.adhkarPrefs.category,80) ||
@@ -311,6 +313,8 @@ function validate(s) {
         !record(d.adhkarCounts || {},500,v=>num(v,0,1e4)) ||
         !record(d.earlierAdhkar || {},500,v=>num(v,0,1e4)) ||
         d.ramadanV3 != null && !validRamadan(d.ramadanV3,true)))) return false;
+  if (s.schemaVersion === 4 && (!validFaith(s.faith) ||
+      Object.values(s.days).some(d => !validFaithDay(d)))) return false;
   return true;
 }
 
