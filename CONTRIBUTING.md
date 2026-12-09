@@ -87,7 +87,7 @@ Be kind, patient and respectful, as our deen teaches us. Give advice sincerely a
 - Update the current app module graph and SW cache together (2.1.1). Keep historical release fixtures pinned; tests import the current module graph and archive actual previous Git commits for upgrade validation.
 - Use pull requests only. Signing/release instructions and phone checks are in `docs/ANDROID.md`; Play Store materials are drafts and do not authorize publishing.
 
-- A prior cache-first worker can ignore version query strings even for the bootstrap. Use a new bootstrap pathname for a new release (`js/boot-2.10.0.js` here), and retain real upgrade tests from every merged release so stale startup code cannot run before the waiting-worker update.
+- A prior cache-first worker can ignore version query strings even for the bootstrap. Use a new bootstrap pathname for a new release (`js/boot-2.11.0.js` here), and retain real upgrade tests from every merged release so stale startup code cannot run before the waiting-worker update.
 
 ## Phase 3 features (2.2.0)
 

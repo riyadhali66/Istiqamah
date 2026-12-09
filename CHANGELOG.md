@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.11.0 — Fixes from the app pages audit
+
+- **One date rule for Today and Progress** (`js/tracking.js`).
+  - Setup now saves its local date (`settings.startedOn`). Older profiles use their earliest record instead.
+  - The setup day counts as partial, so setting up at 23:58 in Dubai no longer lists yesterday's prayers as missed five minutes later.
+  - Recovery only judges full tracked days.
+- **Progress consistency map:** four distinct states, each with its own style, a legend, and an accessible label that names the habit, the full date and the state.
+  - Upcoming.
+  - Before you started.
+  - No record.
+  - A recorded value, where a recorded zero shows as 0%.
+  - "Days with check-ins" now counts only eligible days. Past months keep their real percentages.
+- **Reflections:**
+  - A "Your writing" card for the selected day, with **Write a reflection / Edit your reflection**. It opens the same three prompts as Today and saves to the same day record.
+  - Adhkar has its own "Adhkar" heading.
+- **Settings:**
+  - Friendly, translated names for prayer calculation methods (Muslim World League, Umm al-Qura, Makkah…) and for the Asr madhab. Saved values are unchanged.
+  - Each habit's Move up, Move down, Remove, name and target controls now include the habit in their accessible name.
+- **Qibla:** explains that coordinates are used only on the device to calculate the direction to the Kaaba. After "Set your location", Settings shows **Back to Qibla** once a location is saved, and it returns to the Qibla bearing.
+- **Other fixes:**
+  - The Toolkit heading is "Your toolkit", and the selected tool is marked for screen readers.
+  - The Tasbih card is titled with the selected dhikr's category, or "Free counter".
+  - The Fasting month picker is labelled.
+  - The Prayer log shows "Nothing owed" instead of 0% when no make-up prayers are recorded.
+  - The online library opt-in marks its content as third party, outside the licensed texts.
+- **Release:** update bridge `js/boot-2.11.0.js`, cache `istiqamah-v2-11-0`, What's new for 2.11.0, real upgrade test O from 2.10.0, and `npm run test:audit` (8 checks).
+
 ## 2.10.0 — Animated Tasbih
 
 - **Tasbih uses the same scenes as the full-screen counter.** The Tasbih tool's counter now sits on a living scene: the Forgiveness rain-to-rainbow scene for istighfar, the morning sunrise, the night sky for sleep, the desert sunrise for the dua for debt, and a breathing ambient glow for everything else and the free counter. The scene moves forward with the count.

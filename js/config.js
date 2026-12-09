@@ -1,5 +1,5 @@
-import { ramadanDefaults } from "./ramadan-model.js?v=2.10.0";
-import { faithDefaults } from "./faith-model.js?v=2.10.0";
+import { ramadanDefaults } from "./ramadan-model.js?v=2.11.0";
+import { faithDefaults } from "./faith-model.js?v=2.11.0";
 const CATEGORIES = [
   "Faith",
   "Health & Fitness",
@@ -142,4 +142,17 @@ const fresh = () => ({
   created: /* @__PURE__ */ new Date().toISOString(),
 });
 
-export { CATEGORIES, STRUGGLES, METHODS, CITY, timezone, defaults, fresh };
+// Friendly names for the prayer calculation methods (the stored values stay the same).
+const METHOD_LABELS = {
+  MuslimWorldLeague: "Muslim World League",
+  UmmAlQura: "Umm al-Qura, Makkah",
+  NorthAmerica: "North America (ISNA)",
+  Egyptian: "Egyptian General Authority",
+  Karachi: "University of Islamic Sciences, Karachi",
+  Dubai: "Dubai (UAE)",
+  MoonsightingCommittee: "Moonsighting Committee",
+  Singapore: "Singapore (MUIS)",
+  Turkey: "Turkey (Diyanet)",
+  Tehran: "Institute of Geophysics, Tehran",
+};
+export { CATEGORIES, STRUGGLES, METHODS, METHOD_LABELS, CITY, timezone, defaults, fresh };

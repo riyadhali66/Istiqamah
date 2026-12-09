@@ -1,22 +1,22 @@
-import { validFeeling } from "./feeling-model.js?v=2.10.0";
-import { validNativePrefs } from "./native-model.js?v=2.10.0";
-import { faithDefaults, validFaith, validFaithDay } from "./faith-model.js?v=2.10.0";
-import { validGrowth } from "./growth-model.js?v=2.10.0";
-import { validSkills } from "./skills-model.js?v=2.10.0";
-import { validRecovery } from "./recovery-model.js?v=2.10.0";
-import { upgradeRecords } from "./migrations.js?v=2.10.0";
-import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.10.0";
-import { session } from "./session.js?v=2.10.0";
+import { validFeeling } from "./feeling-model.js?v=2.11.0";
+import { validNativePrefs } from "./native-model.js?v=2.11.0";
+import { faithDefaults, validFaith, validFaithDay } from "./faith-model.js?v=2.11.0";
+import { validGrowth } from "./growth-model.js?v=2.11.0";
+import { validSkills } from "./skills-model.js?v=2.11.0";
+import { validRecovery } from "./recovery-model.js?v=2.11.0";
+import { upgradeRecords } from "./migrations.js?v=2.11.0";
+import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.11.0";
+import { session } from "./session.js?v=2.11.0";
 import {
   fresh,
   defaults,
   CATEGORIES,
   STRUGGLES,
   METHODS,
-} from "./config.js?v=2.10.0";
-import { toast, download } from "./utils.js?v=2.10.0";
-import { today } from "./dates.js?v=2.10.0";
-import { snapshots } from "./snapshots.js?v=2.10.0";
+} from "./config.js?v=2.11.0";
+import { toast, download } from "./utils.js?v=2.11.0";
+import { today } from "./dates.js?v=2.11.0";
+import { snapshots } from "./snapshots.js?v=2.11.0";
 
 export const SCHEMA_VERSION = 4;
 export function hasUnsafeKeys(value) {
@@ -181,6 +181,7 @@ function validate(s) {
   if (hasUnsafeKeys(s)) return false;
   if(s?.settings?.nativeNotifications!=null&&!validNativePrefs(s.settings.nativeNotifications))return false;
   if (s?.settings?.growth != null && !validGrowth(s.settings.growth)) return false;
+  if (s?.settings?.startedOn != null && !(typeof s.settings.startedOn === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.settings.startedOn))) return false;
   if (s?.skills != null && !validSkills(s.skills)) return false;
   if (s?.settings?.recovery != null && !validRecovery(s.settings.recovery)) return false;
   if (s?.settings?.library != null && (!obj(s.settings.library) || Object.keys(s.settings.library).join() !== "enabled" || typeof s.settings.library.enabled !== "boolean")) return false;

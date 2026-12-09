@@ -1,3 +1,4 @@
+import { trackingStart, missEligible } from "./tracking.js?v=2.11.0";
 // Recovery goal: pure rules. Looks at the last 3 days for what was missed and at
 // the last 7 days for what the person keeps, then proposes one small focus,
 // anchored to a habit they already do well (habit stacking).
@@ -19,8 +20,8 @@ function dayRows(state, k, isPaused) {
 }
 
 export function recoveryPlan(state, todayKey, offsetDay, isPaused) {
-  const start = (state.created || "").slice(0, 10) || Object.keys(state.days).sort()[0] || todayKey;
-  const window = [1, 2, 3].map((i) => offsetDay(todayKey, -i)).filter((k) => k >= start);
+  const start = trackingStart(state, todayKey);
+  const window = [1, 2, 3].map((i) => offsetDay(todayKey, -i)).filter((k) => missEligible(state, k, todayKey));
   if (!window.length) return null;
   const missed = new Map();
   for (const k of window) for (const { h, done } of dayRows(state, k, isPaused)) if (!done) {

@@ -3,27 +3,27 @@
 // → Feeling → contextual cards → Daily prayers chips → habit cards → check-in →
 // inspiration carousel → day plan → personalize chips. The focus timer lives in the
 // quick-tools menu of the ⊞ button.
-import { ramadanHome } from "./ramadan.js?v=2.10.0";
-import { faithHome, prayerLog } from "./faith.js?v=2.10.0";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.10.0";
-import { feelingCard } from "./feeling.js?v=2.10.0";
-import { skillNudgeCard } from "./skills.js?v=2.10.0";
-import { recoveryCard } from "./recovery.js?v=2.10.0";
-import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.10.0";
-import { session } from "../session.js?v=2.10.0";
-import { prayerService } from "../prayer.js?v=2.10.0";
-import { quranService } from "../quran.js?v=2.10.0";
-import { hadithService } from "../hadith.js?v=2.10.0";
-import { contentService } from "../content.js?v=2.10.0";
-import { engine } from "../engine.js?v=2.10.0";
-import { t } from "../i18n.js?v=2.10.0";
-import { esc, icon } from "../utils.js?v=2.10.0";
-import { today } from "../dates.js?v=2.10.0";
-import { hijriService } from "../hijri.js?v=2.10.0";
-import { CATEGORIES } from "../config.js?v=2.10.0";
-import { currentSchedule } from "../schedule.js?v=2.10.0";
-import { rollMarkup } from "./core.js?v=2.10.0";
-import { speakButton } from "../read-aloud.js?v=2.10.0";
+import { ramadanHome } from "./ramadan.js?v=2.11.0";
+import { faithHome, prayerLog } from "./faith.js?v=2.11.0";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.11.0";
+import { feelingCard } from "./feeling.js?v=2.11.0";
+import { skillNudgeCard } from "./skills.js?v=2.11.0";
+import { recoveryCard } from "./recovery.js?v=2.11.0";
+import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.11.0";
+import { session } from "../session.js?v=2.11.0";
+import { prayerService } from "../prayer.js?v=2.11.0";
+import { quranService } from "../quran.js?v=2.11.0";
+import { hadithService } from "../hadith.js?v=2.11.0";
+import { contentService } from "../content.js?v=2.11.0";
+import { engine } from "../engine.js?v=2.11.0";
+import { t } from "../i18n.js?v=2.11.0";
+import { esc, icon } from "../utils.js?v=2.11.0";
+import { today } from "../dates.js?v=2.11.0";
+import { hijriService } from "../hijri.js?v=2.11.0";
+import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.11.0";
+import { currentSchedule } from "../schedule.js?v=2.11.0";
+import { rollMarkup } from "./core.js?v=2.11.0";
+import { speakButton } from "../read-aloud.js?v=2.11.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 const PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
@@ -77,7 +77,7 @@ function prayersCard(d, prayers, next) {
   const doneCount = ids.filter((id) => (d.values[id] || 0) >= 1).length;
   return `<section class="card prayer-card" id="prayers-card"><div class="cardhead"><h2 class="dual"><span>${t("Daily")}</span> <span class="muted">${t("prayers")}</span></h2><span class="badge">${nf(doneCount)}/${nf(ids.length)} ${t("completed")}</span></div>
 <div class="prayer-chips">${chips}</div>
-${prayers.length ? `<small class="subtle">${esc(session.state.profile.city || session.state.profile.country)} · ${esc(session.state.profile.method)} · ${esc(session.state.profile.madhab)}</small>` : `<small class="subtle">${t("Location is used only for local prayer calculations.")}</small>`}
+${prayers.length ? `<small class="subtle">${esc(session.state.profile.city || session.state.profile.country)} · ${esc(t(METHOD_LABELS[session.state.profile.method] || session.state.profile.method))} · ${esc(t(session.state.profile.madhab))}</small>` : `<small class="subtle">${t("Location is used only for local prayer calculations.")}</small>`}
 ${prayerLog()}</section>`;
 }
 

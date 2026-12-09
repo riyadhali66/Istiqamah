@@ -1,18 +1,18 @@
-import { session } from "../session.js?v=2.10.0";
-import { t } from "../i18n.js?v=2.10.0";
-import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.10.0";
-import { linkLabels, locationFields, options, render } from "./core.js?v=2.10.0";
+import { session } from "../session.js?v=2.11.0";
+import { t } from "../i18n.js?v=2.11.0";
+import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.11.0";
+import { linkLabels, locationFields, options, render } from "./core.js?v=2.11.0";
 import {
   CATEGORIES,
   CITY,
   METHODS,
   STRUGGLES,
   timezone,
-} from "../config.js?v=2.10.0";
-import { today } from "../dates.js?v=2.10.0";
-import { engine } from "../engine.js?v=2.10.0";
-import { save, syncTodayHabits } from "../records.js?v=2.10.0";
-import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.10.0";
+} from "../config.js?v=2.11.0";
+import { today } from "../dates.js?v=2.11.0";
+import { engine } from "../engine.js?v=2.11.0";
+import { save, syncTodayHabits } from "../records.js?v=2.11.0";
+import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.11.0";
 
 const wizardTitles = [
   "About you",
@@ -197,6 +197,7 @@ function finishPlan() {
   else if (session.wizardMode === "full") Object.assign(g, { quick: false, personalized: [] });
   session.state.settings.growth = g;
   session.state.onboarded = true;
+  if (!session.state.settings.startedOn) session.state.settings.startedOn = today();
   if (session.state.days[today()])
     session.state.days[today()].snapshot = session.state.habits.map((h) => ({
       ...h,
