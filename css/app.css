@@ -2056,3 +2056,5 @@ dialog.dhikr-modal::backdrop { background: rgba(0,0,0,.6); }
 .dhikr-modal.has-video .dhikr-scene { background: transparent; }
 .dhikr-modal.has-video .dhikr-card { background: rgba(10,14,12,.5); }
 .dhikr-ar, .dhikr-tr, .dhikr-n { text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.skill-current .btn { white-space: nowrap; flex-shrink: 0; padding: 0 18px; }
+.skill-current > div { flex: 1; }
