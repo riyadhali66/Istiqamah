@@ -1,9 +1,9 @@
-import { session } from "./session.js?v=2.1.1";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.1.1";
-import { timezone } from "./config.js?v=2.1.1";
-import { $, toast } from "./utils.js?v=2.1.1";
-import { t } from "./i18n.js?v=2.1.1";
-import { playAdhan } from "./reminders.js?v=2.1.1";
+import { session } from "./session.js?v=2.2.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.2.0";
+import { timezone } from "./config.js?v=2.2.0";
+import { $, toast } from "./utils.js?v=2.2.0";
+import { t } from "./i18n.js?v=2.2.0";
+import { playAdhan } from "./reminders.js?v=2.2.0";
 
 const prayerService = {
   calculate(key) {
@@ -16,6 +16,11 @@ const prayerService = {
       )();
       params.madhab =
         p.madhab === "Hanafi" ? adhan.Madhab.Hanafi : adhan.Madhab.Shafi;
+      // Middle of the night is adhan's default, so existing users keep the
+      // same times unless they choose another high-latitude rule.
+      const rule = session.state.faith?.highLatitude;
+      if (rule && adhan.HighLatitudeRule[rule])
+        params.highLatitudeRule = adhan.HighLatitudeRule[rule];
       const times = new adhan.PrayerTimes(
         new adhan.Coordinates(+p.lat, +p.lon),
         dateObj(key),

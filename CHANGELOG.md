@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.2.0 — Phase 3: deeper faith features
+
+- **Qibla compass:** great-circle bearing and distance to the Kaaba calculated on the device, a live compass from Android absolute orientation or iPhone compass heading (with the iPhone permission prompt), turn hints, low-accuracy warning, calibration tips and a static "° from North" fallback.
+- **Prayer log:** on time / late / missed for each prayer on Today, linked to the existing prayer habits; on-time streaks that skip paused days; a seven-day grid.
+- **Missed prayers (qada):** private per-prayer owed and made-up counts, one-tap make-ups with undo, a transparent years × 365 + days estimate, daily target, and optional automatic adding from missed prayers in the log.
+- **Sunnah prayers:** rawatib, Duha and Witr as optional habits.
+- **High-latitude rule:** middle of the night (unchanged default), seventh of the night or twilight angle; Android reminders use the same rule.
+- **Quran memorization (hifz):** add pages by surah, juz or range; daily new lesson (sabaq), recent revision (sabqi) and old revision (manzil); spaced repetition (solid / shaky / forgot); juz overview. Page and juz boundaries from quran-api metadata (Unlicense), structural data only.
+- **Jumu'ah:** checklist from Thursday Maghrib to Friday Maghrib with Surah Al-Kahf pages and links to verified Sunnah.com references; Android reminders on Thursday evening and Friday after Asr.
+- **Islamic calendar:** month view with Hijri dates, upcoming events (Islamic New Year, Ashura, Ramadan, Eids, Arafah, new months, White Days), ±1 day local moon-sighting setting and an all-day .ics export.
+- **Dhul-Hijjah:** ten-day card with fasting (not on Eid) and takbir tracking, Arafah prompt, udhiyah reminder and Android reminders.
+- **Duas for situations:** distress, debt, sleep, waking, home, eating and travel, from the bundled licensed catalog only; matched to onboarding struggles on Today, hideable, and countable in Tasbih.
+- **Data:** schema 4 adds a `faith` record and optional day fields; exact original bytes are kept in `istiqamah.migration.v4` before migrating, the upgrade is idempotent, and validation is strict. Backups and restore include all new records.
+- **Tests:** new Phase 3 suite (17 checks) and a real upgrade from 2.1.1 (`9555f83`) added to the upgrade suite. Five languages × light/dark at 390px.
+
 ## 2.1.1 — Android app and static hosting
 
 - Add Capacitor Android app `com.riyadhali66.istiqamah`, offline bundled app-only assets, emerald/adaptive branding and Android back navigation. Web remains buildless and keeps its service worker; native never registers one.

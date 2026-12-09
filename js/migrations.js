@@ -1,5 +1,6 @@
-import { ramadanDefaults } from './ramadan-model.js?v=2.1.1';
-import { aliases, byId } from './adhkar-data.js?v=2.1.1';
+import { ramadanDefaults } from './ramadan-model.js?v=2.2.0';
+import { aliases, byId } from './adhkar-data.js?v=2.2.0';
+import { faithDefaults } from './faith-model.js?v=2.2.0';
 // Legacy fields remain archival: no text is matched by an array position.
 export function upgradeRecords(input) {
   const s = structuredClone(input);
@@ -45,6 +46,11 @@ export function upgradeRecords(input) {
       }
     }
     s.schemaVersion = 3;
+  }
+  if (s.schemaVersion === 3) {
+    // 2.2.0 adds Phase 3 settings only. Existing fields are not touched.
+    s.faith ??= faithDefaults();
+    s.schemaVersion = 4;
   }
   return s;
 }

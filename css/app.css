@@ -1692,3 +1692,59 @@ html[lang="en"] .hero h2 {
   }
 }
 [hidden]{display:none!important}.release-banner{position:sticky;top:0;z-index:100;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--cream,#f4f5ef);color:var(--ink,#143b32);padding:16px;border-bottom:2px solid #ad8c48}.adhkar-chooser,.adhkar-selected{max-width:700px;margin:24px auto;text-align:start}.adhkar-selected .quote{white-space:pre-line;overflow-wrap:anywhere;max-height:none;overflow:visible}.adhkar-chooser select{max-width:100%;text-overflow:ellipsis}#release-notes{max-width:min(560px,90vw);padding:28px}#release-notes p{margin:18px 0}#boot-recovery{max-width:680px;margin:24px auto}#boot-wait{padding:24px;text-align:center}
+
+/* ---- 2.2.0: Qibla, prayer log, qada, hifz, Jumu'ah, calendar, duas ---- */
+.prayer-log { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.prayer-log summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.prayer-log-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.seg-btn { border: 0; background: var(--card); color: var(--ink); font-size: 12px; padding: 8px 10px; min-height: 40px; min-width: 44px; }
+.seg-btn + .seg-btn { border-inline-start: 1px solid var(--line); }
+.seg-btn.on { font-weight: 700; }
+.seg-btn.on.on-time, .seg-btn.on.solid { background: var(--green); color: var(--card); }
+.seg-btn.on.late, .seg-btn.on.shaky { background: var(--goldsoft); color: var(--gold); }
+.seg-btn.on.missed, .seg-btn.on.forgot { background: var(--soft); color: var(--muted); text-decoration: underline; }
+.prayer-week td.pl { text-align: center; font-size: 13px; }
+.prayer-week td.on-time, .prayer-week td.prayed { color: var(--green); }
+.prayer-week td.late { color: var(--gold); }
+.prayer-week td.missed { color: var(--muted); }
+.prayer-week td:first-child, .prayer-week th:first-child { min-width: 70px; }
+.qibla-dial { width: min(260px, 70vw); height: auto; margin: 8px auto; display: block; }
+.qibla-dial .dial-ring { fill: var(--soft); stroke: var(--line); stroke-width: 2; }
+.qibla-dial .dial-ticks line { stroke: var(--muted); stroke-width: 2; }
+.qibla-dial .dial-n { fill: var(--muted); font: 700 14px Inter, sans-serif; }
+.qibla-dial .qibla-arrow { stroke: var(--green); stroke-width: 5; stroke-linecap: round; }
+.qibla-dial .qibla-head { fill: var(--green); }
+.qibla-dial .qibla-kaaba { fill: var(--ink); stroke: var(--gold); stroke-width: 1.5; }
+.qibla-dial .dial-hub { fill: var(--gold); }
+#qibla-rose { transition: transform 0.15s linear; }
+.faith-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.faith-ref { font-size: 11px; white-space: nowrap; }
+.faith-kahf { display: grid; gap: 6px; margin-bottom: 10px; }
+.faith-kahf input { max-width: 90px; }
+.juz-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.juz-cell { border: 1px solid var(--line); border-radius: 8px; padding: 6px 2px; text-align: center; background: linear-gradient(to top, var(--soft) var(--pct), var(--card) var(--pct)); }
+.juz-cell b { display: block; font-size: 13px; }
+.juz-cell small { font-size: 10px; color: var(--muted); }
+.hifz-row, .qada-row, .event-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.event-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+.event-row.major strong { color: var(--green); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-head { text-align: center; font-size: 11px; color: var(--muted); padding: 4px 0; }
+.cal-cell { min-height: 52px; border: 1px solid var(--line); border-radius: 8px; padding: 4px; display: flex; flex-direction: column; font-size: 11px; overflow: hidden; }
+.cal-cell.empty { border: 0; }
+.cal-cell b { font-size: 13px; }
+.cal-cell small { color: var(--muted); }
+.cal-cell i { font-style: normal; font-size: 9px; color: var(--green); line-height: 1.2; overflow-wrap: anywhere; }
+.cal-cell.today { outline: 2px solid var(--gold); }
+.cal-cell.major { background: var(--soft); }
+.cal-cell.minor b::after { content: " ·"; color: var(--gold); }
+.dua-row { display: grid; gap: 6px; }
+@media (max-width: 550px) {
+  .juz-grid { grid-template-columns: repeat(5, 1fr); }
+  .cal-cell { min-height: 44px; padding: 3px; }
+  .cal-cell i { display: none; }
+  .seg-btn { padding: 8px 8px; }
+}
+.qada-row { flex-direction: column; align-items: stretch; }
+.qada-head { display: flex; justify-content: space-between; gap: 12px; }

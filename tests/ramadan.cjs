@@ -34,7 +34,7 @@ module.exports = async ({ browser, base, check, seed }) => {
   async function setDate(page, date) {
     await page.clock.setFixedTime(new Date(date + "T08:00:00+04:00"));
     await page.evaluate(async () => {
-      const { session } = await import("./js/session.js?v=2.1.1");
+      const { session } = await import("./js/session.js?v=2.2.0");
       session.selectedDate = Istiqamah.today();
       Istiqamah.render();
     });
@@ -348,17 +348,17 @@ module.exports = async ({ browser, base, check, seed }) => {
     async () => {
       const { context, page } = await open("2026-11-08");
       const result = await page.evaluate(async () => {
-        const { migrate } = await import("./js/storage.js?v=2.1.1");
+        const { migrate } = await import("./js/storage.js?v=2.2.0");
         return {
           state: Istiqamah.state,
-          original: localStorage.getItem("istiqamah.migration.v3"),
+          original: localStorage.getItem("istiqamah.migration.v4"),
           idempotent:
             JSON.stringify(migrate(Istiqamah.state)) ===
             JSON.stringify(migrate(migrate(Istiqamah.state))),
         };
       });
       assert.equal(result.original, JSON.stringify(legacy));
-      assert.equal(result.state.schemaVersion, 3);
+      assert.equal(result.state.schemaVersion, 4);
       for (const key of Object.keys(legacy)) {
         if (key === "schemaVersion") continue;
         if (key === "days") {
