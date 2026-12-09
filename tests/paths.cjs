@@ -11,7 +11,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),headless:true,args:['--no-sandbox']});
  try{for(const prefix of ['/','/Istiqamah/']){
   const c=await browser.newContext(),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.3.0','seen'));
+  await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.4.0','seen'));
   const base=`http://127.0.0.1:${server.address().port}${prefix}`;
   await p.goto(base);await p.waitForFunction(()=>!!window.Istiqamah);await p.evaluate(async()=>{await navigator.serviceWorker.ready;});await p.reload();await p.waitForFunction(()=>!!window.Istiqamah&&!!navigator.serviceWorker.controller&&SOURCE_DATA.adhkar.length===50);
   const scope=await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).scope);assert.equal(scope,base);

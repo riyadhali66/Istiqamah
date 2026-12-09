@@ -1,5 +1,5 @@
-import { session } from "../session.js?v=2.3.0";
-import { t } from "../i18n.js?v=2.3.0";
+import { session } from "../session.js?v=2.4.0";
+import { t } from "../i18n.js?v=2.4.0";
 
 function view_tools() {
   let tabs = [
@@ -10,6 +10,7 @@ function view_tools() {
     ["hifz", "Hifz"],
     ["calendar", "Islamic calendar"],
     ["duas", "Duas"],
+    ["library", "Online library"],
     ["wealth", "Wealth"],
     ["fasting", "Fasting"],
     ["words", "Word log"],
@@ -34,6 +35,7 @@ function view_tools() {
         hifz: () => this.faith("hifz"),
         calendar: () => this.faith("calendar"),
         duas: () => this.faith("duas"),
+        library: () => this.library(),
       }[session.tool] || (() => this.tasbih())
     )()
   );

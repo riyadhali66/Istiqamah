@@ -1,6 +1,6 @@
 /* Independent recovery and update bridge: deliberately has no app-module imports. */
 (() => {
-  const version='2.3.0',key='istiqamah.v1';
+  const version='2.4.0',key='istiqamah.v1';
   const recovery=document.querySelector('#boot-recovery'),banner=document.querySelector('#app-update');
   const messages={en:['A new version of Istiqamah is ready — Update now','Update now'],ar:['إصدار جديد من استقامة جاهز — حدّث الآن','حدّث الآن'],ur:['استقامہ کا نیا ورژن تیار ہے — ابھی اپ ڈیٹ کریں','ابھی اپ ڈیٹ کریں'],ml:['ഇസ്തിഖാമയുടെ പുതിയ പതിപ്പ് തയ്യാറാണ് — ഇപ്പോൾ പുതുക്കുക','ഇപ്പോൾ പുതുക്കുക'],hi:['इस्तिक़ामह का नया संस्करण तैयार है — अभी अपडेट करें','अभी अपडेट करें']};
   let lang='en';try{const saved=JSON.parse(localStorage.getItem(key));lang=saved?.profile?.language||'en';document.documentElement.dataset.theme=saved?.settings?.theme==='dark'?'dark':'light';}catch{}
@@ -28,13 +28,17 @@
   if(navigator.serviceWorker?.controller?.scriptURL.includes('v='+version))sessionStorage.removeItem('istiqamah.updateRequested');
   // Ask the newest waiting worker to activate, and ask again if it has not taken control
   // shortly after (a waiting worker can be swapped by a concurrent update check).
+  // Only this release's worker counts: an old page can leave a copy waiting under its old URL.
+  const ours=w=>w&&w.scriptURL.includes('v='+version)?w:null;
   const skipWaiting=(registration,tries=0)=>{
-    const target=(reg||registration)?.waiting;
+    const target=ours((reg||registration)?.waiting);
     target?.postMessage({type:'SKIP_WAITING'});
-    if(tries<5)setTimeout(()=>{if(!reloaded && (reg||registration)?.waiting)skipWaiting(registration,tries+1);},1500);
+    if(tries<5)setTimeout(()=>{if(!reloaded && ours((reg||registration)?.waiting))skipWaiting(registration,tries+1);},1500);
   };
   const showUpdate=registration=>{
-    if(!registration.waiting || !registration.active || !navigator.serviceWorker.controller)return;
+    if(!ours(registration.waiting) || !registration.active || !navigator.serviceWorker.controller)return;
+    // An update the user already asked for finishes as soon as this release is ready.
+    if(requested||sessionStorage.getItem('istiqamah.updateRequested')===version){requested=true;skipWaiting(registration);}
     banner.hidden=false;
     banner.querySelector('button').onclick=async()=>{
       // Updating is always an explicit choice. Commit a focused journal field first.
@@ -52,7 +56,7 @@
   window.IstiqamahCheckUpdate=async()=>{if(reg){await reg.update();showUpdate(reg);}};
   async function start(){
     const native=!!window.Capacitor?.isNativePlatform?.();
-    if(native){try{await import('./native-plugins.js');window.IstiqamahExportText=async(name,text)=>(await import('./native-platform.js?v=2.3.0')).shareBackup(name,text);}catch(e){recovery.hidden=false;document.querySelector('#boot-error').textContent='Android plugins could not load. Your records are unchanged.';return;}}
+    if(native){try{await import('./native-plugins.js');window.IstiqamahExportText=async(name,text)=>(await import('./native-platform.js?v=2.4.0')).shareBackup(name,text);}catch(e){recovery.hidden=false;document.querySelector('#boot-error').textContent='Android plugins could not load. Your records are unchanged.';return;}}
     let old=false;
     if(!native && 'serviceWorker' in navigator && location.protocol!=='file:'){
       old=!!navigator.serviceWorker.controller&&!navigator.serviceWorker.controller.scriptURL.includes('v='+version);
@@ -60,12 +64,12 @@
         reg=await navigator.serviceWorker.register('./sw.js?v='+version,{updateViaCache:'none'});
         reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')showUpdate(reg);if(w.state==='redundant' && old){recovery.hidden=false;document.querySelector('#boot-error').textContent='The update could not be cached. Reconnect and reload. Your records remain exportable.';}});});
         const pending=sessionStorage.getItem('istiqamah.updateRequested')===version;
-        if(pending && reg.waiting){requested=true;skipWaiting(reg);}
-        showUpdate(reg);if(!reg.waiting)reg.update().catch(()=>{});
+        if(pending && ours(reg.waiting)){requested=true;skipWaiting(reg);}
+        showUpdate(reg);if(!ours(reg.waiting)&&!reg.installing)reg.update().catch(()=>{});
       }catch(e){if(old){recovery.hidden=false;document.querySelector('#boot-error').textContent='Update could not be cached. Reconnect and reload; your data is unchanged.';return;}}
     }
     if(old){document.documentElement.dataset.bootWait='true';document.querySelector('#boot-wait').hidden=false;return;}
-    try{await import('./app.js?v=2.3.0');recovery.hidden=true;}
+    try{await import('./app.js?v=2.4.0');recovery.hidden=true;}
     catch(e){recovery.hidden=false;document.querySelector('#boot-error').textContent='The app could not start. Your saved records remain on this device. '+e.message;}
   }
   start();

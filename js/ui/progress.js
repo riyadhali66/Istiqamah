@@ -7,13 +7,13 @@ import {
   monthlyHabits,
   score,
   streak,
-} from "../records.js?v=2.3.0";
-import { session } from "../session.js?v=2.3.0";
-import { t } from "../i18n.js?v=2.3.0";
-import { today } from "../dates.js?v=2.3.0";
-import { esc, money } from "../utils.js?v=2.3.0";
-import { CATEGORIES } from "../config.js?v=2.3.0";
-import { shareHub } from "./growth.js?v=2.3.0";
+} from "../records.js?v=2.4.0";
+import { session } from "../session.js?v=2.4.0";
+import { t } from "../i18n.js?v=2.4.0";
+import { today } from "../dates.js?v=2.4.0";
+import { esc, money } from "../utils.js?v=2.4.0";
+import { CATEGORIES } from "../config.js?v=2.4.0";
+import { shareHub } from "./growth.js?v=2.4.0";
 
 function view_progress() {
   const keys = monthKeys(),

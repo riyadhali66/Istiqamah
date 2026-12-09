@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.4.0 — Online library (SunnahSource)
+
+- **Online library** in Toolkit, off by default: Quran translation, tafseer, word by word, Quran topics, hadith, duas & adhkar, Prophets, Sahaba, Mothers of the Believers, Seerah, 99 Names of Allah, Six Kalimas and Islamic baby names from [SunnahSource](https://sunnahsource.org). Loading states, friendly errors with retry, search and paging for long lists, Previous/Next for surahs, hadith numbers and Seerah chapters.
+- **Source labels:** SunnahSource does not name its translators or editions, so the intro, the settings toggle and every screen say so. This is an owner-approved exception to the licensed-source rule; see SOURCE-NOTICES.
+- **Key stays secret:** the Cloudflare Worker (`worker/index.js`, `worker/proxy.js`) adds `SUNNAHSOURCE_API_KEY` server-side, validates every parameter, allows only the app's origins and never echoes the key. The browser and the repository never contain it.
+- **Caching:** opened sections are saved on the device (Cache Storage `sunnahsource-v1`, 30 days for static content) and open offline; turning the library off deletes them. The service worker never caches `/api/ss/`.
+- **Languages:** English and Urdu are requested directly; Malayalam and Hindi show English with a note; Arabic shows the Arabic text with English.
+- **Update bridge:** the "Update now" tap now targets only this release's service worker. An old page could leave a copy waiting under its old address, which occasionally caused an extra reload or a stuck update.
+- Tests: `npm run test:sunnahsource` (10 checks: Worker, normalization, UI, errors, offline, languages, privacy); real upgrade H from 2.3.0.
+
 ## 2.3.0 — Phase 4A: growth and sharing
 
 - **Next good deed:** one card at the top of Today with the single next step: the prayer whose time has started, Surah Al-Kahf on Jumu'ah, morning or evening remembrance, then the next habit in the plan. One tap logs it.

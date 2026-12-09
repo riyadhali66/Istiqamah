@@ -83,11 +83,11 @@ Be kind, patient and respectful, as our deen teaches us. Give advice sincerely a
 - Exact alarms and notification permission are optional. Do not open permission/settings screens automatically on launch or resume. Preserve the explicit explanation and inexact fallback. Reboot restoration comes from the official Local Notifications receiver; weekly horizon refresh requires opening the app.
 - Run existing suites plus `npm run test:native`, `npm run test:native-browser`, `npm run test:paths`, `npm run android:sync` and an Android debug build. Test launch, permissions, reboot, battery restrictions, share/file picker and orientation on a physical phone before a public release. Browser mocks are not physical-device certification.
 - Browser tests must honor `process.env.CHROMIUM_PATH` with a system/bundled fallback. Never require one developer's hard-coded browser path.
-- Cloudflare uses static-only `wrangler.jsonc` (no main/Worker source/build command). Keep `.assetsignore` deny-by-default. Verify `/` and `/Istiqamah/`, including worker scope and offline reloads. Native sources/tests/docs/packages/signing material must not be served as Cloudflare assets.
+- Cloudflare serves the static app from assets; since 2.4.0 `wrangler.jsonc` also has `main: worker/index.js`, which runs only for `/api/*` (`run_worker_first`). The entry file may export only the handler; logic lives in `worker/proxy.js`. No build command. Keep `.assetsignore` deny-by-default so `worker/` is never served. Verify `/` and `/Istiqamah/`, including worker scope and offline reloads. Native sources/tests/docs/packages/signing material must not be served as Cloudflare assets.
 - Update the current app module graph and SW cache together (2.1.1). Keep historical release fixtures pinned; tests import the current module graph and archive actual previous Git commits for upgrade validation.
 - Use pull requests only. Signing/release instructions and phone checks are in `docs/ANDROID.md`; Play Store materials are drafts and do not authorize publishing.
 
-- A prior cache-first worker can ignore version query strings even for the bootstrap. Use a new bootstrap pathname for a new release (`js/boot-2.3.0.js` here), and retain real upgrade tests from every merged release so stale startup code cannot run before the waiting-worker update.
+- A prior cache-first worker can ignore version query strings even for the bootstrap. Use a new bootstrap pathname for a new release (`js/boot-2.4.0.js` here), and retain real upgrade tests from every merged release so stale startup code cannot run before the waiting-worker update.
 
 ## Phase 3 features (2.2.0)
 
@@ -103,3 +103,11 @@ Be kind, patient and respectful, as our deen teaches us. Give advice sincerely a
 - Share images must contain only the card content and the app link: never the person's name, missed prayers or private trackers. The Phase 4 tests check this by recording every `fillText` call.
 - Quick setup uses wizard steps 0, 2 and 7. "Personalize more" opens one step in `single` mode: it must only add habits, never regenerate or remove them.
 - Run `npm run test:phase4` for these features.
+
+## Online library (2.4.0)
+
+- `worker/proxy.js` maps 15 SunnahSource endpoints and validates every parameter; it adds the `SUNNAHSOURCE_API_KEY` secret and must never return it. Never commit a key, and never put one in browser code.
+- `js/sunnahsource-model.js` (pure) normalizes responses; `js/sunnahsource.js` fetches through the Worker with caching; `js/ui/library.js` and `js/library-events.js` render the Toolkit tab.
+- The library stays opt-in and every screen keeps the "translators not named" label until SunnahSource names its sources. Do not copy SunnahSource text into the repository or into bundled data.
+- Test fixtures use synthetic placeholder text only. Run `npm run test:sunnahsource`.
+

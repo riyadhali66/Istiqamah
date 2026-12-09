@@ -1,4 +1,4 @@
-# Distributed assets — 2.3.0; native package integrity pins are in package-lock.json.
+# Distributed assets — 2.4.0; native package integrity pins are in package-lock.json.
 # Optional unlicensed audio/font files remain excluded.
 02e1b128676a57a2a87f941400b7df83a1a56d926fcc384c425d1e75a9355c54  vendor/LICENSE-arabic-core.txt
 0d23e3fcdadc995db12650b30c3dcdedafc57e8daf4fbd016b6dae17bc59348d  vendor/amiri.woff2
@@ -22,6 +22,6 @@ a2298b834d18de2245e9b9ca473261e9e2effccb3194faf311047b575118c825  vendor/LICENSE
 a340d678e5e7c933266681707250fa76c72929fe0cc8ecaf9b77d6f305f5886b  data/ramadan-dua.json
 a72f0268608c31d32da8e5a9c934fef80cc8f377eb018b83f0d660a2894b0825  vendor/LICENSE-adhkar-seen.txt
 afa4289b902e6b1b1679bdd4fa619c7b97480d6c801b85b5aa2ab99b7fac8189  data/quran-meta.json
-d517abb6e49d2602e9b3397939ad83d5d92cab9c687f95736eb3599cca8607f2  privacy.html
+89033010ed94d128c5ab6093b55061521a5a77a66240b3e7b144a4fe9554dffb  privacy.html
 dd05e326cf8eac3b55acecf29c842ed73e6e6dd06491cf47f7e8800680ab3e33  vendor/inter.woff2
 e4cf4d144b222634f2e64ff707cd57b953f8de4b65b231cd5ac6bde114648e4d  vendor/chart.js
