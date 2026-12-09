@@ -2411,3 +2411,88 @@ dialog[open] { animation-duration: var(--t-mid); }
 .writing-list dd { margin: 2px 0 0; white-space: pre-line; line-height: 1.6; }
 .section-title { margin: 22px 2px 10px; font-size: 20px; font-weight: 400; letter-spacing: -0.03em; }
 .third-party-note { padding: 10px 12px; border-radius: 14px; background: var(--goldsoft); color: var(--ink); font-size: 13px; }
+
+/* ---- Tasbih 2.12.0: Dhikr | Free, reading card, beads, utilities ---- */
+.tasbih-screen { max-width: 560px; margin-inline: auto; }
+.tasbih-top { display: flex; justify-content: center; margin-bottom: 14px; }
+.tasbih-top .seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border: 1px solid rgba(18, 78, 55, 0.14); border-radius: 9999px; background: rgba(18, 78, 55, 0.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); overflow: visible; }
+.tasbih-top .seg button { position: relative; z-index: 1; border: 0; background: none; min-width: 96px; min-height: 40px; border-radius: 9999px; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.tasbih-top .seg button[aria-selected="true"] { color: #FFFFFF; }
+.tasbih-top .seg-ind { position: absolute; z-index: 0; top: 4px; bottom: 4px; inset-inline-start: 4px; width: calc(50% - 4px); border-radius: 9999px; background: #124E37; box-shadow: 0 2px 10px rgba(18, 78, 55, 0.25); transform: translateX(calc(var(--i) * 100%)); transition: transform var(--t-spring) var(--spring); }
+[dir="rtl"] .tasbih-top .seg-ind { transform: translateX(calc(var(--i) * -100%)); }
+.tasbih-reading { background: var(--card); border: 1px solid #E8E3D9; border-radius: 24px; padding: 16px 18px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+.tasbih-reading .reading-head { align-items: center; gap: 8px; }
+.tasbih-reading .reading-ar { font-family: Amiri, Georgia, serif; font-size: 22px; line-height: 2.05; margin: 10px 0 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tasbih-reading .reading-tr { margin: 0; color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tasbih-reading.open .reading-ar, .tasbih-reading.open .reading-tr { -webkit-line-clamp: unset; display: block; }
+.tasbih-reading .reading-more { margin-top: 10px; padding-top: 10px; border-top: 1px solid #E8E3D9; }
+.tasbih-reading .reading-foot { margin-top: 8px; align-items: center; }
+.tasbih-reading.free p { margin: 6px 0 0; }
+.tasbih-reading .linkbtn { min-height: 44px; }
+.tasbih-ring .beads .bead { fill: rgba(255, 255, 255, 0.28); transition: fill var(--t-mid) var(--ease), r var(--t-spring) var(--spring); }
+.tasbih-ring .beads .bead.lit { fill: #D9A43B; filter: drop-shadow(0 0 4px rgba(217, 164, 59, 0.85)); }
+.tasbih-stage { background: radial-gradient(circle at 50% 46%, rgba(18, 78, 55, 0.0), rgba(9, 42, 29, 0.42) 78%); }
+.tasbih-stage .tasbih-button { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+.count-num { display: inline-block; }
+.count-num.roll-up { animation: count-up var(--t-mid) var(--ease); }
+.count-num.roll-down { animation: count-down var(--t-mid) var(--ease); }
+@keyframes count-up { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes count-down { from { transform: translateY(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
+.tasbih-stage.milestone .tasbih-ring .track { animation: milestone-pulse 0.9s var(--ease); }
+@keyframes milestone-pulse { 0% { stroke: rgba(255, 255, 255, 0.18); } 35% { stroke: #D9A43B; stroke-width: 10; } 100% { stroke: rgba(255, 255, 255, 0.18); } }
+.tap-hint { text-align: center; color: var(--muted); font-size: 13px; margin: 0 0 6px; transition: opacity var(--t-mid) var(--ease); }
+.tasbih-complete { text-align: center; padding: 12px 16px; margin: 4px 0 10px; border-radius: 24px; background: rgba(217, 164, 59, 0.12); border: 1px solid rgba(217, 164, 59, 0.35); color: #8A5A12; }
+.tasbih-complete p { margin: 0 0 8px; }
+.tasbih-utils { display: flex; justify-content: center; gap: 22px; margin: 10px 0; }
+.tasbih-utils .util { display: grid; justify-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--ink); cursor: pointer; font: inherit; min-width: 56px; }
+.tasbih-utils .util > span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 9999px; border: 1px solid #E8E3D9; background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font-size: 20px; transition: transform var(--t-fast) var(--ease), border-color var(--t-mid) var(--ease); }
+.tasbih-utils .util small { font-size: 12px; color: var(--muted); }
+.tasbih-utils .util:active > span { transform: scale(0.94); }
+.tasbih-utils .util.on > span { border: 2px solid #D9A43B; box-shadow: 0 0 0 3px rgba(217, 164, 59, 0.18); }
+.tasbih-utils .util[disabled] { opacity: 0.45; cursor: default; }
+.reset-confirm { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 18px; background: var(--soft); margin-bottom: 10px; }
+.reset-confirm .btn { margin: 0; min-height: 44px; }
+[data-theme="dark"] .tasbih-reading, [data-theme="dark"] .tasbih-utils .util > span { border-color: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .tasbih-utils .util > span { background: rgba(255, 255, 255, 0.08); }
+@media (prefers-reduced-motion: reduce) {
+  .tasbih-top .seg-ind, .tasbih-ring .beads .bead { transition: opacity 150ms linear; }
+  .count-num.roll-up, .count-num.roll-down { animation: dhikr-fade 150ms linear; }
+  .tasbih-stage.milestone .tasbih-ring .track { animation: none; stroke: #D9A43B; }
+}
+@keyframes dhikr-fade { from { opacity: 0.4; } to { opacity: 1; } }
+.tasbih-reading .fav-star { font-size: 20px; color: #8A5A12; min-width: 44px; min-height: 44px; }
+.tasbih-reading .personal-goal { display: grid; gap: 6px; margin-top: 10px; font-size: 13px; }
+.tasbih-ring .beads .bead { stroke: rgba(9, 42, 29, 0.35); stroke-width: 1; }
+
+/* ---- Daily Dhikr card (2.12.0) ---- */
+.daily-dhikr { position: relative; overflow: hidden; isolation: isolate; color: #FFFFFF; border-radius: 24px; padding: 20px; background: linear-gradient(160deg, #124E37, #0D3E29); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); }
+.daily-dhikr .dd-star { position: absolute; z-index: -1; width: 220px; height: 220px; inset-inline-end: -50px; top: -50px; color: #FFFFFF; opacity: 0.07; }
+.dd-head { display: flex; align-items: center; gap: 10px; }
+.dd-title { margin: 0; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.78); }
+.dd-badge { display: inline-block; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; background: rgba(217, 164, 59, 0.22); color: #F2D7A6; }
+.dd-ar { font-family: Amiri, Georgia, serif; font-size: 22px; line-height: 2.05; margin: 12px 0 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dd-tr { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.78); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dd-source { margin: 8px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.6); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.dd-bar { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px 10px 10px 12px; border-radius: 18px; background: rgba(255, 255, 255, 0.09); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.10); }
+.dd-ring { width: 36px; height: 36px; flex: none; transform: rotate(-90deg); }
+.dd-ring circle { fill: none; stroke-width: 3.5; }
+.dd-ring .trk { stroke: rgba(255, 255, 255, 0.18); }
+.dd-ring .val { stroke: #D9A43B; stroke-linecap: round; transition: stroke-dashoffset var(--t-spring) var(--spring); }
+.dd-count { display: grid; flex: 1; min-width: 0; }
+.dd-count strong { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
+.dd-count small { font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+.dd-go { border: 0; min-height: 44px; padding: 0 18px; border-radius: 9999px; background: #FFFFFF; color: #092A1D; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform var(--t-fast) var(--ease); }
+.dd-go:active { transform: scale(0.96); }
+.dd-go:focus-visible, .dd-more summary:focus-visible { outline: 2px solid #D9A43B; outline-offset: 2px; }
+.dd-more { margin-top: 10px; }
+.dd-more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 14px; color: #F2D7A6; list-style: none; }
+.dd-more summary::-webkit-details-marker { display: none; }
+.dd-more[open] summary { color: rgba(255, 255, 255, 0.7); }
+.dd-bento { display: grid; gap: 10px; }
+.dd-bento article { padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.08); }
+.dd-bento p { margin: 4px 0 0; }
+.dd-bento .tr, .dd-bento .subtle { color: rgba(255, 255, 255, 0.78); }
+.dd-label { font-size: 12px; font-weight: 500; color: #F2D7A6; }
+.dd-full-ar { font-family: Amiri, Georgia, serif; font-size: 22px; line-height: 2.05; white-space: pre-line; }
+@media (min-width: 720px) { .dd-bento { grid-template-columns: 1fr 1fr; } .dd-bento article:first-child { grid-column: 1 / -1; } }
+.dd-more .dd-opened, .dd-more[open] .dd-closed { display: none; } .dd-more[open] .dd-opened { display: inline; }

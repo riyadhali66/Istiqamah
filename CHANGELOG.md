@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.12.0 — Tasbih & Daily Dhikr
+
+- **Tasbih modes:** a frosted **Dhikr | Free** pill with a spring indicator. Guided and free counts are kept separately and both survive a reload. Dhikr mode returns to the last dhikr you counted.
+- **Reading card:** the category badge with its prescribed count, a favourite star and **Change** (jumps to the picker). Arabic in Amiri, translation clamped to two lines. **Show all** reveals the full text, the credited source and the translation toggle without touching the count.
+- **Stage and beads:** 12 beads around the ring. Bead k glows gold once count/target reaches k/12, and all 12 at the target. Free mode is open-ended, with a gold pulse at 33, 66 and 100.
+- **Tap feedback:** the count is saved first, then the press, 15 ms vibration, +1, ripple and the number rolls up. "Tap the ring to count" disappears after two taps. Rapid and keyboard taps count exactly once each. If the browser refuses to save, the last saved count stays and "Couldn't save that count. Tap again." appears.
+- **Utilities:** 48 px frosted buttons.
+  - **Undo** subtracts one and rolls the number down; disabled at zero.
+  - **Reset** asks Reset / Cancel inline above 5 taps.
+  - **Screen on** uses the Screen Wake Lock in the browser and the KeepAwake plugin in the Android app (`@capacitor-community/keep-awake`). The gold border shows only while the lock is held; it is released when you leave Tasbih, and the button says "Not available" where it isn't supported.
+- **Completion:** all beads lit, one chime if sound is on, "Alhamdulillah — target complete" and **Next dhikr →**. Restoring or expanding never replays the chime.
+- **Daily dhikr card** (`js/ui/daily-dhikr.js`) on Today (above the verse carousel) and at the top of Duas.
+  - One catalog entry a day, fixed by the date. Only entries with a prescribed count and a translation in the source are eligible, preferring counts of 3 or more.
+  - Emerald card with a star watermark, the situation badge and the source only when the record credits it.
+  - Frosted bar with a mini gold ring, today's count / target and a **Count →** pill that opens the full-screen counter (shared with Tasbih and the adhkar checklist).
+  - **Show all** opens Arabic / Meaning / Source cards. There is no transliteration: no licensed source for it is bundled.
+- **Tests:** `tests/tasbih.cjs` (14 checks) covers the audit's release checks: continuity, bead thresholds for targets 10, 33 and 100, Undo and Reset, save failure, Screen on, completion without replays, the reading card, the Daily dhikr card, Arabic RTL and reduced motion. Upgrade test P starts from 2.11.0.
+
 ## 2.11.0 — Fixes from the app pages audit
 
 - **One date rule for Today and Progress** (`js/tracking.js`).

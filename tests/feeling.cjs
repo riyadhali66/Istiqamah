@@ -3,7 +3,7 @@ const { navClick } = require('./nav-helper.cjs');
 // 2.8.0: Feeling check-in, dua/adhkar search, translation toggle, read aloud.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8775', server = spawn('python3', ['-m', 'http.server', '8775', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.11.0');
+const shots = path.resolve('docs/screenshots/release-2.12.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}: ${name}`); };
 
@@ -65,7 +65,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
   await context.addInitScript(() => {
-    localStorage.setItem('istiqamah.releaseSeen.2.11.0', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.12.0', 'seen');
     window.__tts = [];
     const fake = { getVoices: () => [{ lang: 'ar-SA', name: 'Test Arabic' }], speak(u) { window.__tts.push(['speak', u.text, u.lang]); fake.last = u; }, cancel() { window.__tts.push(['cancel']); }, addEventListener() {} };
     Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
@@ -253,7 +253,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   });
 
   await check('Arabic UI: right-to-left feeling sheet, English translation still shown', async () => {
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.11.0'), { loadTranslations } = await import('./js/i18n.js?v=2.11.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.12.0'), { loadTranslations } = await import('./js/i18n.js?v=2.12.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     await nav('today');
     await page.locator('[data-feeling="open"]').click();
     await page.locator('[data-feeling="emotion"][data-id="hope"]').click();

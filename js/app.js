@@ -1,16 +1,16 @@
-import { releaseNotes } from "./release.js?v=2.11.0";
-import "./faith-events.js?v=2.11.0";
-import "./growth-events.js?v=2.11.0";
-import "./library-events.js?v=2.11.0";
-import "./skills-events.js?v=2.11.0";
-import "./recovery-events.js?v=2.11.0";
-import "./ui/dhikr-modal.js?v=2.11.0";
-import "./read-aloud.js?v=2.11.0";
-import "./translation-pref.js?v=2.11.0";
-import "./ui/feeling.js?v=2.11.0";
-import "./ui/dashboard.js?v=2.11.0";
-import { adhkarLibrary } from "./adhkar-library.js?v=2.11.0";
-import { ramadanService } from "./ramadan.js?v=2.11.0";
+import { releaseNotes } from "./release.js?v=2.12.0";
+import "./faith-events.js?v=2.12.0";
+import "./growth-events.js?v=2.12.0";
+import "./library-events.js?v=2.12.0";
+import "./skills-events.js?v=2.12.0";
+import "./recovery-events.js?v=2.12.0";
+import "./ui/dhikr-modal.js?v=2.12.0";
+import "./read-aloud.js?v=2.12.0";
+import "./translation-pref.js?v=2.12.0";
+import "./ui/feeling.js?v=2.12.0";
+import "./ui/dashboard.js?v=2.12.0";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.12.0";
+import { ramadanService } from "./ramadan.js?v=2.12.0";
 import {
   maybeRamadanSetup,
   skipRamadanSetup,
@@ -19,8 +19,8 @@ import {
   ramadanTick,
   printRamadan,
   shareEid,
-} from "./ui/ramadan.js?v=2.11.0";
-import { session } from "./session.js?v=2.11.0";
+} from "./ui/ramadan.js?v=2.12.0";
+import { session } from "./session.js?v=2.12.0";
 import {
   addWizardDebt,
   finishPlan,
@@ -32,8 +32,8 @@ import {
   wizardFull,
   updateProfile,
   validateDraft,
-} from "./ui/onboarding.js?v=2.11.0";
-import { modal, render, celebrate } from "./ui/core.js?v=2.11.0";
+} from "./ui/onboarding.js?v=2.12.0";
+import { modal, render, celebrate } from "./ui/core.js?v=2.12.0";
 import {
   categoryScore,
   dayHabits,
@@ -45,35 +45,35 @@ import {
   score,
   streak,
   syncTodayHabits,
-} from "./records.js?v=2.11.0";
-import { $, $$, toast, uid } from "./utils.js?v=2.11.0";
-import { adhkarService, tasbihSelection } from "./adhkar.js?v=2.11.0";
-import { offsetDay, today } from "./dates.js?v=2.11.0";
-import { engine } from "./engine.js?v=2.11.0";
+} from "./records.js?v=2.12.0";
+import { $, $$, toast, uid } from "./utils.js?v=2.12.0";
+import { adhkarService, tasbihSelection } from "./adhkar.js?v=2.12.0";
+import { offsetDay, today } from "./dates.js?v=2.12.0";
+import { engine } from "./engine.js?v=2.12.0";
 import {
   currentSchedule,
   exportCalendar,
   printTracker,
   showSchedule,
   zonedDate,
-} from "./schedule.js?v=2.11.0";
-import { storage, validate } from "./storage.js?v=2.11.0";
-import { t, loadTranslations } from "./i18n.js?v=2.11.0";
-import { loadInitialContent, loadHadith } from "./content.js?v=2.11.0";
-import { quranService } from "./quran.js?v=2.11.0";
+} from "./schedule.js?v=2.12.0";
+import { storage, validate } from "./storage.js?v=2.12.0";
+import { t, loadTranslations } from "./i18n.js?v=2.12.0";
+import { loadInitialContent, loadHadith } from "./content.js?v=2.12.0";
+import { quranService } from "./quran.js?v=2.12.0";
 import {
   notifications,
   playAdhan,
   playAudio,
   pomodoro,
   tickTimer,
-} from "./reminders.js?v=2.11.0";
-import { defaults, fresh, timezone } from "./config.js?v=2.11.0";
-import { registerWorker } from "./offline.js?v=2.11.0";
-import { prayerService } from "./prayer.js?v=2.11.0";
-import { hijriService } from "./hijri.js?v=2.11.0";
-import { hadithService } from "./hadith.js?v=2.11.0";
-import { ui } from "./ui/views.js?v=2.11.0";
+} from "./reminders.js?v=2.12.0";
+import { defaults, fresh, timezone } from "./config.js?v=2.12.0";
+import { registerWorker } from "./offline.js?v=2.12.0";
+import { prayerService } from "./prayer.js?v=2.12.0";
+import { hijriService } from "./hijri.js?v=2.12.0";
+import { hadithService } from "./hadith.js?v=2.12.0";
+import { ui } from "./ui/views.js?v=2.12.0";
 
 ("use strict");
 window.addEventListener("beforeinstallprompt", (e) => {
@@ -235,31 +235,38 @@ document.addEventListener("click", async (e) => {
     case "tasbih": {
       if(session.state.adhkarPrefs.selected && !adhkarLibrary.selected())break;
       const selected = tasbihSelection();
+      let undo;
       if (selected) {
         const previous = adhkarLibrary.count(selected.entry);
         if (adhkarLibrary.target(selected.entry) && previous >= adhkarLibrary.target(selected.entry)) break;
         adhkarService.increment(selected.period, selected.index, today());
+        undo = () => adhkarLibrary.set(selected.entry, previous);
         const count = adhkarLibrary.count(selected.entry);
         if ([33, 100].includes(count) || count === selected.entry.count)
           navigator.vibrate?.(150);
       } else {
-        session.state.tasbih.count++;
-        if (
-          [33, 100].includes(session.state.tasbih.count) ||
-          session.state.tasbih.count % session.state.tasbih.goal === 0
-        ) {
+        const t0 = session.state.tasbih, previous = t0.count, link = t0.link && session.state.habits.find((h) => h.id === t0.link);
+        const linked = link ? getDay(today()).values[link.id] : undefined;
+        undo = () => { t0.count = previous; if (link) { const v = getDay(today()).values; if (linked === undefined) delete v[link.id]; else v[link.id] = linked; } };
+        t0.count++;
+        if ([33, 66, 100].includes(t0.count) || t0.count % t0.goal === 0) {
           navigator.vibrate?.(150);
-          if (session.state.tasbih.link) {
-            let h = session.state.habits.find(
-              (h) => h.id === session.state.tasbih.link,
-            );
-            if (h) getDay(today()).values[h.id] = h.target;
-          }
+          if (link) getDay(today()).values[link.id] = link.target;
         }
       }
-      save();
+      // Save first; if the browser refuses, the last saved count stays on screen.
+      if (save() === false) { undo(); render(); toast("Couldn't save that count. Tap again."); break; }
       render();
       break;
+    }
+    case "tasbih-undo": {
+      if(session.state.adhkarPrefs.selected && !adhkarLibrary.selected())break;
+      const entry = adhkarLibrary.selected();
+      const n = entry ? adhkarLibrary.count(entry) : session.state.tasbih.count;
+      if (n <= 0) break;
+      if (entry) adhkarLibrary.set(entry, n - 1); else session.state.tasbih.count = n - 1;
+      if (save() === false) { if (entry) adhkarLibrary.set(entry, n); else session.state.tasbih.count = n; }
+      render(); break;
     }
     case "dhikr-favorite":
       if (adhkarLibrary.selected()) adhkarLibrary.favorite(adhkarLibrary.selected().id);
@@ -386,22 +393,22 @@ document.addEventListener("click", async (e) => {
       printTracker();
       break;
     case "encrypted-backup":
-      (await import("./ui/backups.js?v=2.11.0")).showEncryptedExport();
+      (await import("./ui/backups.js?v=2.12.0")).showEncryptedExport();
       break;
     case "restore-days":
-      await (await import("./ui/backups.js?v=2.11.0")).showRestoreDays();
+      await (await import("./ui/backups.js?v=2.12.0")).showRestoreDays();
       break;
     case "choose-snapshot":
-      (await import("./ui/backups.js?v=2.11.0")).chooseSnapshot(Number(id));
+      (await import("./ui/backups.js?v=2.12.0")).chooseSnapshot(Number(id));
       break;
     case "export-original":
       storage.exportOriginal();
       break;
     case "download-optional":
-      await (await import("./ui/downloads.js?v=2.11.0")).installOptional(id, el);
+      await (await import("./ui/downloads.js?v=2.12.0")).installOptional(id, el);
       break;
     case "remove-optional":
-      await (await import("./ui/downloads.js?v=2.11.0")).deleteOptional();
+      await (await import("./ui/downloads.js?v=2.12.0")).deleteOptional();
       break;
     case "backup":
       storage.export();
@@ -686,7 +693,7 @@ document.addEventListener("change", async (e) => {
       break;
     case "import-file":
       await (
-        await import("./ui/backups.js?v=2.11.0")
+        await import("./ui/backups.js?v=2.12.0")
       ).handleBackupFile(el.files[0]);
       el.value = "";
       break;
@@ -812,7 +819,7 @@ window.addEventListener("storage", (e) => {
 session.lang = "en";
 session.storageError = false;
 session.state = await storage.load();
-import("./optional-content.js?v=2.11.0").then(m=>m.loadOptionalFont()).catch(()=>{});
+import("./optional-content.js?v=2.12.0").then(m=>m.loadOptionalFont()).catch(()=>{});
 session.lang = ["en", "ar", "ur", "ml", "hi"].includes(
   session.state.profile.language,
 )
@@ -859,7 +866,7 @@ loadInitialContent()
   .catch(() => toast("Readings could not be loaded. Your records are safe."));
 setInterval(() => {
   releaseNotes();
-  if(window.Capacitor?.isNativePlatform?.())import("./native.js?v=2.11.0").then(m=>m.rescheduleNative()).catch(()=>{});
+  if(window.Capacitor?.isNativePlatform?.())import("./native.js?v=2.12.0").then(m=>m.rescheduleNative()).catch(()=>{});
   prayerService.tick();
   ramadanTick();
   tickTimer();
@@ -901,4 +908,4 @@ window.Istiqamah = {
   render,
 };
 
-if(window.Capacitor?.isNativePlatform?.())import("./native.js?v=2.11.0").then(m=>m.initializeNative()).catch(()=>toast("Android integration could not start. Your records remain on this device."));
+if(window.Capacitor?.isNativePlatform?.())import("./native.js?v=2.12.0").then(m=>m.initializeNative()).catch(()=>toast("Android integration could not start. Your records remain on this device."));
