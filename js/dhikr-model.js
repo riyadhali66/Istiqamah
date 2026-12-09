@@ -15,10 +15,10 @@ const BY_ID = {
 };
 const BY_CATEGORY = { sleep: "sleep", morning: "morning", forgiveness: "forgiveness" };
 
-// Optional video for a detailed theme, e.g. "media/dhikr/rizq.mp4" (see docs/DHIKR-MEDIA.md).
+// Video for a detailed theme (Higgsfield clips, see docs/DHIKR-MEDIA.md), scrubbed by progress.
 // Empty means the built-in canvas scene is drawn instead. A video that fails to load
 // also falls back to the canvas scene.
-export const MEDIA = { rizq: "", sleep: "", morning: "", forgiveness: "" };
+export const MEDIA = { rizq: "media/dhikr/rizq.mp4", sleep: "media/dhikr/sleep.mp4", morning: "media/dhikr/morning.mp4", forgiveness: "media/dhikr/forgiveness.mp4" };
 
 // Calm palettes for the tier 2 ambient background, by catalog category.
 export const AMBIENT = {

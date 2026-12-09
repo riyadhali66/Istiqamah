@@ -3,7 +3,7 @@
 // with the rest of the app, sound/haptic feedback, scrubbed scenes, RTL and reduced motion.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8774', server = spawn('python3', ['-m', 'http.server', '8774', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.7.0');
+const shots = path.resolve('docs/screenshots/release-2.7.1');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: ${name}`); };
 
@@ -23,16 +23,16 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     for (const id of Object.keys({ 'azkar-5a0feb3546279c367a2f': 1, 'seen-morning-33': 1 })) assert(data.byId.has(id), 'theme ids exist in the catalog');
   });
 
-  await check('model: dhikr text is the catalog text, never generated; media falls back safely', async () => {
+  await check('model: dhikr text is the catalog text, never generated; only bundled clips under media/dhikr are used', async () => {
     for (const entry of data.entries) {
       const item = m.dhikrItem(entry, { lang: 'en' });
       assert.equal(item.arabic, entry.text); assert.equal(item.translation, entry.en || '');
       assert.equal(item.transliteration, ''); assert.equal(m.dhikrItem(entry, { lang: 'ar' }).translation, '');
-      assert(['detailed', 'simple'].includes(item.animationTier)); assert.equal(item.mediaUrl, '');
+      assert(['detailed', 'simple'].includes(item.animationTier)); assert.equal(item.mediaUrl, item.animationTier === 'detailed' ? `media/dhikr/${item.theme}.mp4` : '');
     }
     m.MEDIA.rizq = 'https://example.com/x.mp4'; assert.equal(m.mediaFor(data.byId.get('azkar-5a0feb3546279c367a2f')), '');
     m.MEDIA.rizq = 'media/dhikr/rizq.mp4'; assert.equal(m.mediaFor(data.byId.get('azkar-5a0feb3546279c367a2f')), 'media/dhikr/rizq.mp4');
-    m.MEDIA.rizq = '';
+    for (const t of m.DETAILED) assert(fs.statSync(`media/dhikr/${t}.mp4`).size < 2.5e6, `${t}.mp4 stays small`);
   });
 
   await check('model: progress with a target, and rounds of 33 without one', async () => {
@@ -46,7 +46,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     const files = ['en', 'ar', 'ur', 'ml', 'hi'].map((l) => JSON.parse(fs.readFileSync(`js/i18n/${l}.json`, 'utf8')));
     const keys = JSON.stringify(Object.keys(files[0]).sort());
     for (const f of files) assert.equal(JSON.stringify(Object.keys(f).sort()), keys);
-    for (const k of ['Open counter', 'Tap sound', 'Count', 'Target reached', 'Round complete', "What's new in 2.7.0"]) assert(files.every((f) => f[k]), k);
+    for (const k of ['Open counter', 'Tap sound', 'Count', 'Target reached', 'Round complete', "What's new in 2.7.1"]) assert(files.every((f) => f[k]), k);
   });
 
   // ---------- Browser ----------
@@ -56,7 +56,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
   await context.addInitScript(() => {
-    localStorage.setItem('istiqamah.releaseSeen.2.7.0', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.7.1', 'seen');
     window.__vib = []; navigator.vibrate = (p) => { window.__vib.push(p); return true; };
     window.__tones = 0;
     const Real = window.AudioContext;
@@ -134,7 +134,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
 
   await check('scenes: progress scrubs each detailed scene (start and end frames differ)', async () => {
     const res = await page.evaluate(async () => {
-      const { drawScene } = await import('./js/ui/dhikr-scenes.js?v=2.7.0');
+      const { drawScene } = await import('./js/ui/dhikr-scenes.js?v=2.7.1');
       const c = document.createElement('canvas'); c.width = 120; c.height = 200; const ctx = c.getContext('2d'), out = {};
       for (const theme of ['rizq', 'sleep', 'morning', 'forgiveness', 'simple']) {
         const px = (p) => { drawScene(ctx, 120, 200, { theme, p, time: 1, palette: ['#152A3A', '#2E5A6B', '#9FD6BC'] }); return Array.from(ctx.getImageData(0, 0, 120, 200).data); };
@@ -177,7 +177,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
   });
 
   await check('Arabic: right-to-left layout, translated labels, nothing overflows', async () => {
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.7.0'), { loadTranslations } = await import('./js/i18n.js?v=2.7.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.7.1'), { loadTranslations } = await import('./js/i18n.js?v=2.7.1'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     const id = await page.evaluate(() => Istiqamah.adhkarLibrary.list('sleep')[1].id);
     await page.evaluate((id) => { const b = document.createElement('button'); b.dataset.dhikrOpen = id; b.id = 'probe2'; document.body.append(b); }, id);
     await page.locator('#probe2').click();
@@ -189,7 +189,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     await page.waitForTimeout(1600);
     await page.screenshot({ path: path.join(shots, 'dhikr-sleep-ar.png') });
     await page.locator('[data-dhikr="close"]').click();
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.7.0'), { loadTranslations } = await import('./js/i18n.js?v=2.7.0'); session.lang = 'en'; session.state.profile.language = 'en'; await loadTranslations('en'); document.documentElement.dir = 'ltr'; document.documentElement.lang = 'en'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.7.1'), { loadTranslations } = await import('./js/i18n.js?v=2.7.1'); session.lang = 'en'; session.state.profile.language = 'en'; await loadTranslations('en'); document.documentElement.dir = 'ltr'; document.documentElement.lang = 'en'; Istiqamah.render(); });
   });
 
   await check('reduced motion: counting still works, no floating +1', async () => {
@@ -204,7 +204,38 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     await page.emulateMedia({ reducedMotion: 'no-preference' });
   });
 
+  await check('video: each detailed theme plays its bundled clip, scrubbed forward by taps', async () => {
+    for (const [theme, id] of [['rizq', 'azkar-5a0feb3546279c367a2f'], ['forgiveness', 'seen-morning-33'], ['morning', 'seen-morning-17'], ['sleep', await page.evaluate(() => Istiqamah.adhkarLibrary.list('sleep')[1].id)]]) {
+      await page.evaluate((id) => { document.querySelector('#probe-v')?.remove(); const b = document.createElement('button'); b.dataset.dhikrOpen = id; b.id = 'probe-v'; document.body.append(b); }, id);
+      await page.locator('#probe-v').click();
+      assert.equal(await dlg.getAttribute('data-theme'), theme);
+      await page.waitForFunction(() => document.querySelector('#dhikr').classList.contains('has-video'), null, { timeout: 10000 });
+      const t0 = await page.locator('.dhikr-video').evaluate((v) => v.currentTime);
+      for (let i = 0; i < 3; i++) await page.locator('.dhikr-tap').click({ force: true });
+      await page.waitForTimeout(1500);
+      const v = await page.locator('.dhikr-video').evaluate((v) => ({ t: v.currentTime, d: v.duration, paused: v.paused, w: v.videoWidth }));
+      assert(v.d > 3 && v.w >= 360 && v.paused, JSON.stringify(v));
+      if (theme !== 'morning') assert(v.t > t0, `${theme} advanced ${t0} -> ${v.t}`);
+      if (theme === 'rizq') await page.screenshot({ path: path.join(shots, 'dhikr-video-rizq-en.png') });
+      await page.locator('[data-dhikr="close"]').click(); await page.waitForTimeout(100);
+    }
+  });
+
+  await check('video fallback: a clip that fails to load leaves the drawn scene and counting works', async () => {
+    await context.route('**/media/dhikr/sleep.*', (r) => r.fulfill({ status: 404, body: '' }));
+    await page.evaluate(async () => { for (const k of await caches.keys()) { const c = await caches.open(k); for (const r of await c.keys()) if (r.url.includes('media/dhikr/sleep')) await c.delete(r); } });
+    await page.reload(); await page.waitForFunction(() => !!window.Istiqamah);
+    const id = await page.evaluate(() => Istiqamah.adhkarLibrary.list('sleep')[2].id);
+    await page.evaluate((id) => { const b = document.createElement('button'); b.dataset.dhikrOpen = id; b.id = 'probe-f'; document.body.append(b); }, id);
+    await page.locator('#probe-f').click(); await page.waitForTimeout(800);
+    assert(!(await page.evaluate(() => document.querySelector('#dhikr').classList.contains('has-video'))));
+    assert.equal(await page.locator('.dhikr-video').count(), 0);
+    const b = await count(id); await page.locator('.dhikr-tap').click(); assert.equal(await count(id), b + 1);
+    await page.locator('[data-dhikr="close"]').click(); await context.unroute('**/media/dhikr/sleep.*');
+  });
+
   await check('screenshot: golden morning at the end of a morning dhikr', async () => {
+    await nav('reflections');
     await page.locator('[data-dhikr-open="seen-morning-17"]').click();
     const goal = await page.evaluate(() => Istiqamah.adhkarLibrary.resolve('seen-morning-17').count);
     for (let i = await count('seen-morning-17'); i < goal; i++) await page.locator('.dhikr-tap').click();

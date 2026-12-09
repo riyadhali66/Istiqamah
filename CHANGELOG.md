@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.7.1 — Dhikr counter films
+
+- **The four detailed dhikr scenes are now short films** made with Higgsfield: desert night to golden sunrise over an oasis (Rizq), dusk to a midnight sky with a crescent moon (Sleep), misty pre-dawn hills to a golden morning (Morning), and dry earth through rain to greenery and a rainbow (Forgiveness).
+- **Every tap moves the film forward:** the count, out of its target, picks the frame. The clips are encoded with every frame as a key frame, so seeking is instant on Android.
+- **Small and offline:** 540×960, silent, about 1 MB each. They are cached for offline use and included in the Android app.
+- **Readability:** a soft dark shade at the top and bottom of the screen, a darker glass card while a film plays, and a light shadow under the text keep the Arabic text and counter clear over bright sunrises.
+- **Fallback:** the drawn scenes stay. They show while a film loads and whenever one cannot be played.
+- **Release:** update bridge `js/boot-2.7.1.js`, cache `istiqamah-v2-7-1`, What's new for 2.7.1, and a real upgrade test from 2.7.0 (K).
+
 ## 2.7.0 — Dhikr counter
 
 - **Full-screen dhikr counter.** Tap a dhikr in Reflections, **Open counter** on a dua in Duas, or **Open counter** in Tasbih.

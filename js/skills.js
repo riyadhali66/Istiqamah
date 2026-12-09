@@ -1,9 +1,9 @@
 // Skills coach: state changes, Today integration and the optional AI coach client.
-import { session } from "./session.js?v=2.7.0";
-import { today, offsetDay } from "./dates.js?v=2.7.0";
-import { getDay, save, syncTodayHabits } from "./records.js?v=2.7.0";
-import { PROXY_ORIGIN } from "./online-config.js?v=2.7.0";
-import { skillsDefaults, newSkill, habitId, progress, followUp, cleanLines, MINUTES } from "./skills-model.js?v=2.7.0";
+import { session } from "./session.js?v=2.7.1";
+import { today, offsetDay } from "./dates.js?v=2.7.1";
+import { getDay, save, syncTodayHabits } from "./records.js?v=2.7.1";
+import { PROXY_ORIGIN } from "./online-config.js?v=2.7.1";
+import { skillsDefaults, newSkill, habitId, progress, followUp, cleanLines, MINUTES } from "./skills-model.js?v=2.7.1";
 
 export const skills = () => session.state.skills || skillsDefaults(); // reading never writes
 const forWrite = () => (session.state.skills ??= skillsDefaults());

@@ -1,6 +1,6 @@
-import { session } from "../session.js?v=2.7.0";
-import { $, esc, icon } from "../utils.js?v=2.7.0";
-import { t } from "../i18n.js?v=2.7.0";
+import { session } from "../session.js?v=2.7.1";
+import { $, esc, icon } from "../utils.js?v=2.7.1";
+import { t } from "../i18n.js?v=2.7.1";
 
 // Floating split dock: a pill of four destinations plus a detached Toolkit button.
 // The dock is built once and then only its state changes, so the active

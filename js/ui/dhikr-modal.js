@@ -1,14 +1,14 @@
 // Full-screen dhikr counter (2.7.0). Opens from any control with data-dhikr-open="<catalog id>".
 // Counts are the same daily adhkar counts the rest of the app uses (adhkarLibrary), saved
 // before any sound, vibration or animation runs.
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.7.0";
-import { session } from "../session.js?v=2.7.0";
-import { t } from "../i18n.js?v=2.7.0";
-import { esc } from "../utils.js?v=2.7.0";
-import { today } from "../dates.js?v=2.7.0";
-import { render, celebrate, openDialog, reducedMotion } from "./core.js?v=2.7.0";
-import { dhikrItem, progressFor, ambientFor } from "../dhikr-model.js?v=2.7.0";
-import { drawScene } from "./dhikr-scenes.js?v=2.7.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.7.1";
+import { session } from "../session.js?v=2.7.1";
+import { t } from "../i18n.js?v=2.7.1";
+import { esc } from "../utils.js?v=2.7.1";
+import { today } from "../dates.js?v=2.7.1";
+import { render, celebrate, openDialog, reducedMotion } from "./core.js?v=2.7.1";
+import { dhikrItem, progressFor, ambientFor } from "../dhikr-model.js?v=2.7.1";
+import { drawScene } from "./dhikr-scenes.js?v=2.7.1";
 
 const SOUND_KEY = "istiqamah.dhikrSound";
 const RING = 2 * Math.PI * 52; // circumference of the progress ring (r = 52)
@@ -47,7 +47,7 @@ function goalOf(entry) { return library.target(entry); }
 
 function markup(item, n) {
   const pr = progressFor(n, item.targetCount);
-  return `<canvas class="dhikr-scene" aria-hidden="true"></canvas>${item.mediaUrl ? `<video class="dhikr-video" muted playsinline preload="auto" aria-hidden="true" src="${esc(item.mediaUrl)}"></video>` : ""}
+  return `${item.mediaUrl ? `<video class="dhikr-video" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>` : ""}<canvas class="dhikr-scene" aria-hidden="true"></canvas><div class="dhikr-scrim" aria-hidden="true"></div>
 <div class="dhikr-top"><span class="dhikr-label" id="dhikr-title">${esc(t(item.categoryLabel || "Tasbih"))}</span><div class="row">
 <button class="dhikr-icon" data-dhikr="sound" aria-pressed="${soundOn()}" aria-label="${t("Tap sound")}">${soundOn() ? "♪" : "<s>♪</s>"}</button>
 <button class="dhikr-icon" data-dhikr="close" aria-label="${t("Close")}">×</button></div></div>
@@ -107,8 +107,11 @@ function frame(now, once) {
   const s = state; if (!s || !s.ctx) return;
   const time = reducedMotion() ? 0 : now / 1000;
   s.shown += (s.target - s.shown) * (reducedMotion() ? 1 : 0.06); // ease the scene toward the new count
-  const v = s.video && !s.videoFailed && s.video.readyState >= 1 ? s.video : null;
-  if (v && v.duration && Math.abs(v.currentTime - s.shown * v.duration) > 1 / 30 && !v.seeking) v.currentTime = Math.min(v.duration - 0.05, s.shown * v.duration);
+  const v = s.videoReady ? s.video : null;
+  if (v) {
+    const at = Math.min(v.duration - 0.05, s.shown * v.duration);
+    if (Math.abs(v.currentTime - at) > 0.04 && !v.seeking) v.currentTime = at; // all-intra clips seek to any frame cheaply
+  }
   drawScene(s.ctx, s.w, s.h, { theme: s.item.animationTier === "detailed" ? s.item.theme : "simple", p: s.shown, time, palette: ambientFor(s.entry), ripples: s.ripples, skipBackground: !!v });
   if (!once && !reducedMotion()) s.raf = requestAnimationFrame(frame);
 }
@@ -122,15 +125,36 @@ export function openDhikr(id, key = today()) {
   dialog.innerHTML = markup(item, n);
   dialog.dataset.theme = item.theme; dialog.dataset.tier = item.animationTier;
   state = { entry, item, key, dialog, shown: pr.scene, target: pr.scene, ripples: [], raf: 0, video: dialog.querySelector(".dhikr-video") };
-  if (state.video) {
-    state.video.addEventListener("error", () => { state && (state.videoFailed = true); state?.video?.remove(); }, { once: true });
-    state.video.addEventListener("loadedmetadata", () => state?.video?.pause());
-  }
+  if (state.video) loadVideo(state, item.mediaUrl);
   openDialog(dialog);
   resize();
   if (!reducedMotion()) state.raf = requestAnimationFrame(frame);
   dialog.querySelector(".dhikr-tap").focus({ preventScroll: true });
   return true;
+}
+
+// Videos are read whole into memory (about 1 MB each) and played from a blob: URL, so
+// seeking works the same from the network, the offline cache or the Android app.
+// Until a clip is ready, and if it ever fails, the drawn scene shows instead.
+const blobs = new Map();
+async function loadVideo(s, url) {
+  const v = s.video, fail = () => { if (state === s) { s.videoReady = false; s.dialog.classList.remove("has-video"); } v.remove(); };
+  try {
+    if (!blobs.has(url)) {
+      const r = await fetch(url);
+      if (!r.ok) throw Error("video " + r.status);
+      blobs.set(url, URL.createObjectURL(await r.blob()));
+    }
+    if (state !== s) return;
+    v.addEventListener("error", fail, { once: true });
+    v.addEventListener("loadeddata", () => {
+      if (state !== s || !v.duration) return fail();
+      v.pause(); v.currentTime = Math.min(v.duration - 0.05, s.shown * v.duration);
+      s.videoReady = true; s.dialog.classList.add("has-video");
+      if (reducedMotion()) frame(performance.now(), true);
+    }, { once: true });
+    v.src = blobs.get(url);
+  } catch { fail(); }
 }
 
 function closeDhikr() {
