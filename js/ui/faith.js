@@ -1,11 +1,11 @@
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.11.0";
-import { t } from "../i18n.js?v=2.11.0";
-import { esc } from "../utils.js?v=2.11.0";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.11.0";
-import { getDay } from "../records.js?v=2.11.0";
-import { render } from "./core.js?v=2.11.0";
+import { session } from "../session.js?v=2.12.0";
+import { t } from "../i18n.js?v=2.12.0";
+import { esc } from "../utils.js?v=2.12.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.12.0";
+import { getDay } from "../records.js?v=2.12.0";
+import { render } from "./core.js?v=2.12.0";
 import {
   faith,
   quranMeta,
@@ -25,7 +25,7 @@ import {
   hifzPlan,
   situations,
   todayDua,
-} from "../faith.js?v=2.11.0";
+} from "../faith.js?v=2.12.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -36,10 +36,11 @@ import {
   qiblaDistance,
   juzProgress,
   juzOfPage,
-} from "../faith-model.js?v=2.11.0";
-import { speakButton } from "../read-aloud.js?v=2.11.0";
-import { translationBlock } from "../translation-pref.js?v=2.11.0";
-import { searchBox, registerResults } from "./dua-search-ui.js?v=2.11.0";
+} from "../faith-model.js?v=2.12.0";
+import { speakButton } from "../read-aloud.js?v=2.12.0";
+import { translationBlock } from "../translation-pref.js?v=2.12.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.12.0";
+import { searchBox, registerResults } from "./dua-search-ui.js?v=2.12.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;
@@ -138,7 +139,7 @@ function calendar() {
 
 function duas() {
   const hidden = faith().duas.hidden, chosen = session.state.profile.struggles || [];
-  return `<div class="stack">${searchBox("duas")}<div id="duas-results" hidden></div><div class="stack" id="duas-browse">${situations().map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.map(duaRow).join("")}</section>`).join("")}</div><small class="subtle">${t("Only duas from the bundled, licensed collections are shown. Situations without a licensed source are left out.")}</small></div>`;
+  return `<div class="stack">${dailyDhikrCard("duas")}${searchBox("duas")}<div id="duas-results" hidden></div><div class="stack" id="duas-browse">${situations().map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.map(duaRow).join("")}</section>`).join("")}</div><small class="subtle">${t("Only duas from the bundled, licensed collections are shown. Situations without a licensed source are left out.")}</small></div>`;
 }
 
 export { view_faith };

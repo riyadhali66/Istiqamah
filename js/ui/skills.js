@@ -1,11 +1,11 @@
 // Skills coach screens: Toolkit tab and the Today follow-up card.
-import { session } from "../session.js?v=2.11.0";
-import { t } from "../i18n.js?v=2.11.0";
-import { esc } from "../utils.js?v=2.11.0";
-import { today } from "../dates.js?v=2.11.0";
-import { rollMarkup } from "./core.js?v=2.11.0";
-import { LEVELS, MINUTES, SKILL_TYPES } from "../skills-model.js?v=2.11.0";
-import { skills, skillProgress, skillFollowUp, todayNudge, coachBase } from "../skills.js?v=2.11.0";
+import { session } from "../session.js?v=2.12.0";
+import { t } from "../i18n.js?v=2.12.0";
+import { esc } from "../utils.js?v=2.12.0";
+import { today } from "../dates.js?v=2.12.0";
+import { rollMarkup } from "./core.js?v=2.12.0";
+import { LEVELS, MINUTES, SKILL_TYPES } from "../skills-model.js?v=2.12.0";
+import { skills, skillProgress, skillFollowUp, todayNudge, coachBase } from "../skills.js?v=2.12.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang, { useGrouping: false }).format(n);
 export const stepTitle = (m) => (m.key ? t(m.title) : m.title);

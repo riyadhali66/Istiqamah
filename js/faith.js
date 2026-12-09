@@ -2,16 +2,16 @@
 // events calendar and situation duas. Religious text is never generated here:
 // duas come from the bundled licensed adhkar catalog, and Jumu'ah items only
 // link to their verified Sunnah.com references.
-import { session } from "./session.js?v=2.11.0";
-import { storage } from "./storage.js?v=2.11.0";
-import { getDay, syncTodayHabits } from "./records.js?v=2.11.0";
-import { today, offsetDay, dateObj } from "./dates.js?v=2.11.0";
-import { hijriService } from "./hijri.js?v=2.11.0";
-import { prayerService } from "./prayer.js?v=2.11.0";
-import { adhkarLibrary } from "./adhkar-library.js?v=2.11.0";
-import { icsEscape } from "./schedule.js?v=2.11.0";
-import { download } from "./utils.js?v=2.11.0";
-import { t } from "./i18n.js?v=2.11.0";
+import { session } from "./session.js?v=2.12.0";
+import { storage } from "./storage.js?v=2.12.0";
+import { getDay, syncTodayHabits } from "./records.js?v=2.12.0";
+import { today, offsetDay, dateObj } from "./dates.js?v=2.12.0";
+import { hijriService } from "./hijri.js?v=2.12.0";
+import { prayerService } from "./prayer.js?v=2.12.0";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.12.0";
+import { icsEscape } from "./schedule.js?v=2.12.0";
+import { download } from "./utils.js?v=2.12.0";
+import { t } from "./i18n.js?v=2.12.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -20,7 +20,7 @@ import {
   planDay,
   ratePage,
   nextNewPages,
-} from "./faith-model.js?v=2.11.0";
+} from "./faith-model.js?v=2.12.0";
 
 export const faith = () => (session.state.faith ??= faithDefaults());
 const save = () => storage.save();
@@ -31,7 +31,7 @@ export function quranMeta() {
   return meta;
 }
 export function loadQuranMeta() {
-  metaPromise ??= fetch(new URL("../data/quran-meta.json?v=2.11.0", import.meta.url))
+  metaPromise ??= fetch(new URL("../data/quran-meta.json?v=2.12.0", import.meta.url))
     .then((r) => {
       if (!r.ok) throw Error("Quran metadata unavailable");
       return r.json();

@@ -1,11 +1,11 @@
-import { storage } from "./storage.js?v=2.11.0";
-import { session } from "./session.js?v=2.11.0";
-import { hijriService } from "./hijri.js?v=2.11.0";
-import { offsetDay, today } from "./dates.js?v=2.11.0";
-import { render } from "./ui/core.js?v=2.11.0";
+import { storage } from "./storage.js?v=2.12.0";
+import { session } from "./session.js?v=2.12.0";
+import { hijriService } from "./hijri.js?v=2.12.0";
+import { offsetDay, today } from "./dates.js?v=2.12.0";
+import { render } from "./ui/core.js?v=2.12.0";
 
 function save() {
-  storage.save();
+  return storage.save();
 }
 function getDay(key = session.selectedDate) {
   if (!session.state.days[key])
