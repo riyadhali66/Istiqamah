@@ -1,14 +1,16 @@
 // Full-screen dhikr counter (2.7.0). Opens from any control with data-dhikr-open="<catalog id>".
 // Counts are the same daily adhkar counts the rest of the app uses (adhkarLibrary), saved
 // before any sound, vibration or animation runs.
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.7.1";
-import { session } from "../session.js?v=2.7.1";
-import { t } from "../i18n.js?v=2.7.1";
-import { esc } from "../utils.js?v=2.7.1";
-import { today } from "../dates.js?v=2.7.1";
-import { render, celebrate, openDialog, reducedMotion } from "./core.js?v=2.7.1";
-import { dhikrItem, progressFor, ambientFor } from "../dhikr-model.js?v=2.7.1";
-import { drawScene } from "./dhikr-scenes.js?v=2.7.1";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.8.0";
+import { session } from "../session.js?v=2.8.0";
+import { t } from "../i18n.js?v=2.8.0";
+import { esc } from "../utils.js?v=2.8.0";
+import { today } from "../dates.js?v=2.8.0";
+import { render, celebrate, openDialog, reducedMotion } from "./core.js?v=2.8.0";
+import { dhikrItem, progressFor, ambientFor } from "../dhikr-model.js?v=2.8.0";
+import { drawScene } from "./dhikr-scenes.js?v=2.8.0";
+import { speakButton } from "../read-aloud.js?v=2.8.0";
+import { translationToggle } from "../translation-pref.js?v=2.8.0";
 
 const SOUND_KEY = "istiqamah.dhikrSound";
 const RING = 2 * Math.PI * 52; // circumference of the progress ring (r = 52)
@@ -55,8 +57,8 @@ function markup(item, n) {
 <button class="dhikr-tap" data-dhikr="tap" aria-label="${t("Count")}: ${n} / ${pr.goal}" ${pr.done ? "aria-disabled=\"true\"" : ""}>
 <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="bar" cx="60" cy="60" r="52" stroke-dasharray="${RING.toFixed(2)}" stroke-dashoffset="${ringOffset(pr.ring)}"/></svg>
 <span class="dhikr-n"><bdi dir="ltr"><b>${n}</b><small>/ ${pr.goal}</small></bdi></span></button>
-<div class="dhikr-text"><p class="dhikr-ar" lang="ar" dir="rtl">${esc(item.arabic)}</p>${item.transliteration ? `<p class="dhikr-tl">${esc(item.transliteration)}</p>` : ""}${item.translation ? `<p class="dhikr-tr">${esc(item.translation)}</p>` : `<small class="subtle">${t("Arabic source text")}</small>`}${item.reference ? `<small class="source" lang="ar" dir="rtl">${esc(item.reference)}</small>` : ""}</div>
-<div class="dhikr-foot"><span class="dhikr-status" aria-live="polite">${pr.done ? t("Target reached") : item.targetCount ? "" : t("No prescribed repetition count supplied by source.")}</span><button class="linkbtn" data-dhikr="reset">${t("Reset counter")}</button></div>
+<div class="dhikr-text"><p class="dhikr-ar" lang="ar" dir="rtl">${esc(item.arabic)}</p>${item.transliteration ? `<p class="dhikr-tl">${esc(item.transliteration)}</p>` : ""}${item.translation ? `<p class="dhikr-tr tr" lang="en" dir="ltr">${esc(item.translation)}</p>` : `<small class="subtle tr tr-missing">${t("No English translation in the licensed source for this one.")}</small>`}${item.reference ? `<small class="source" lang="ar" dir="rtl">${esc(item.reference)}</small>` : ""}</div>
+<div class="dhikr-foot"><span class="row dhikr-tools">${speakButton(item.id, "dhikr-play")}${translationToggle()}</span><span class="dhikr-status" aria-live="polite">${pr.done ? t("Target reached") : item.targetCount ? "" : t("No prescribed repetition count supplied by source.")}</span><button class="linkbtn" data-dhikr="reset">${t("Reset counter")}</button></div>
 </div>`;
 }
 
@@ -166,7 +168,7 @@ function closeDhikr() {
 document.addEventListener("click", (e) => {
   const opener = e.target.closest("[data-dhikr-open]");
   if (opener) { e.preventDefault(); openDhikr(opener.dataset.dhikrOpen, opener.dataset.day || today()); return; }
-  if (!state || !e.target.closest("#dhikr")) return;
+  if (!state || !e.target.closest("#dhikr") || e.target.closest("[data-speak],[data-tr-toggle]")) return;
   const el = e.target.closest("[data-dhikr]");
   const what = el?.dataset.dhikr;
   if (what === "close") return closeDhikr();

@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.8.0 — Feeling check-in, dua search, translations and read aloud
+
+- **Feeling check-in on Today.** A Feeling card opens a three-step sheet:
+  1. Pick a feeling (anxious, sad, overwhelmed, angry, grateful, peaceful, seeking hope) and how strongly (0–100%, live readout).
+  2. Pick a reason (finances, work, family, health, spiritual, lonely, general) with an optional note, or Skip.
+  3. Get guidance: a bundled Quran verse (Uthmani Arabic, Abdel Haleem English, surah and verse) and a matching dhikr from the licensed catalog, with Play and **Start dhikr**, which opens it in the full-screen counter.
+  - For heavy feelings, a reason can refine the suggestion (for example finances → At-Talaq 65:3 and the dua for debt).
+  - At 80% or more, a gentle note suggests talking to someone you trust.
+  - The check-in is saved on this device first. The card then shows today's feeling and percentage.
+  - The mapping in `js/feeling-model.js` holds only references; every word of verse and dhikr comes from the bundled data.
+- **Search in Duas and Adhkar.** A live search bar with a clear button and an empty state.
+  - It matches the English translation, situation and category keywords (debt, sleep, anxiety, forgiveness…) and the Arabic, with or without harakat (diacritics, tatweel and letter variants are normalized).
+  - Situation and keyword matches come first.
+- **Translations everywhere.** Every dua and dhikr shows its licensed English translation beside the Arabic, in every UI language: lists, Duas, the Feeling card and the counter.
+  - Entries without a licensed translation say so plainly.
+  - A **Hide/Show translation** toggle is remembered.
+- **Play / Pause.** On every dua and dhikr card, in the counter and on the Feeling guidance.
+  - Duas and dhikr are read by the device's Arabic voice: native Android TTS in the app, `speechSynthesis` on the web, preferring on-device voices.
+  - Quran verses, and adhkar that are wholly Quran passages, only ever play the human Alafasy recitation and need internet.
+  - One player for the app: pausing, switching, or closing a dialog stops it. Play inside the counter never counts.
+- **Android:** adds `@capacitor-community/text-to-speech` and the TTS intent query.
+- **Release:** update bridge `js/boot-2.8.0.js`, cache `istiqamah-v2-8-0`, What's new for 2.8.0, real upgrade test from 2.7.1 (L), `npm run test:feeling` (19 checks).
+
 ## 2.7.1 — Dhikr counter films
 
 - **The four detailed dhikr scenes are now short films** made with Higgsfield: desert night to golden sunrise over an oasis (Rizq), dusk to a midnight sky with a crescent moon (Sleep), misty pre-dawn hills to a golden morning (Morning), and dry earth through rain to greenery and a rainbow (Forgiveness).

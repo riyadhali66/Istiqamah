@@ -2058,3 +2058,50 @@ dialog.dhikr-modal::backdrop { background: rgba(0,0,0,.6); }
 .dhikr-ar, .dhikr-tr, .dhikr-n { text-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .skill-current .btn { white-space: nowrap; flex-shrink: 0; padding: 0 18px; }
 .skill-current > div { flex: 1; }
+
+/* ---- 2.8.0 Feeling check-in, dua search, translations, read aloud ---- */
+.feeling-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.feeling-row > div { flex: 1; min-width: 0; }
+.feeling-row h2 { margin: 0 0 4px; }
+.feeling-now { margin: 0; font-size: 15px; font-weight: 500; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.feeling-now bdi { color: var(--green); font-weight: 400; letter-spacing: -0.02em; }
+.feeling-bar { margin-top: 8px; height: 6px; border-radius: 9999px; background: var(--tint); overflow: hidden; }
+.feeling-bar span { display: block; height: 100%; border-radius: inherit; background: var(--green); transition: width .4s var(--ease); }
+.chips.feeling-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
+.chip { min-height: 44px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--hair); background: var(--soft); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; transition: background .2s, color .2s, transform .15s var(--spring); }
+.chip:active { transform: scale(.96); }
+.chip.selected { background: var(--strong); color: var(--on-strong); border-color: transparent; }
+.feeling-slider { display: flex; justify-content: space-between; align-items: baseline; font-weight: 500; }
+.feeling-slider output { font-size: 28px; font-weight: 300; letter-spacing: -0.03em; color: var(--green); }
+#feeling-intensity { width: 100%; accent-color: var(--green); }
+#feeling-note { width: 100%; }
+.feeling-summary { margin: 0 0 12px; font-weight: 500; color: var(--muted); }
+.guide-verse, .guide-dhikr { padding: 16px; border-radius: 17px; background: var(--soft); border: 1px solid var(--hair); margin-bottom: 12px; }
+.guide-verse { background: var(--goldsoft); }
+.guide-verse .quote, .guide-dhikr .quote { font-family: Amiri, Georgia, serif; font-size: 22px; line-height: 1.9; margin: 8px 0; }
+.feeling-care { padding: 12px 14px; border-radius: 17px; background: var(--tint); font-size: 14px; }
+.tr { font-size: 14px; line-height: 1.6; color: var(--ink); margin: 6px 0; }
+.hide-tr .tr { display: none !important; }
+.playbtn { flex: none; width: 44px; height: 44px; border-radius: 9999px; border: 1px solid var(--hair); background: var(--card); color: var(--ink); display: inline-grid; place-items: center; cursor: pointer; }
+.playbtn svg { width: 18px; height: 18px; }
+.playbtn.playing { background: var(--strong); color: var(--on-strong); animation: play-pulse 1.6s var(--ease) infinite; }
+@keyframes play-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(27,90,73,.35); } 50% { box-shadow: 0 0 0 8px rgba(27,90,73,0); } }
+.adhkar-head, .dua-head { align-items: center; }
+.searchrow { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.searchbar { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 6px 0 16px; border-radius: 9999px; background: var(--card); border: 1px solid var(--hair); }
+.searchbar svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.searchbar input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; color: var(--ink); padding: 10px 0; outline: none; }
+.searchbar input::-webkit-search-cancel-button { display: none; }
+.searchbar:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+.search-clear { width: 36px; height: 36px; border-radius: 9999px; border: 0; background: var(--soft); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.search-empty { text-align: center; padding: 24px 12px; }
+.search-empty p { margin: 0 0 6px; font-weight: 500; }
+.tr-toggle { white-space: nowrap; }
+.dhikr-tools { gap: 6px; align-items: center; }
+.dhikr-modal .playbtn { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.2); }
+.dhikr-modal .playbtn.playing { background: #E9C48F; color: #1a1a1a; }
+.dhikr-modal .tr-toggle { color: #fff; font-size: 13px; }
+.dhikr-modal .dhikr-tr.tr { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .playbtn.playing { animation: none; } .feeling-bar span { transition: none; } }
+@media (max-width: 380px) { .searchrow { flex-wrap: wrap; } }
+.dhikr-foot { flex-wrap: wrap; }

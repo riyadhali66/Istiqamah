@@ -87,7 +87,7 @@ Be kind, patient and respectful, as our deen teaches us. Give advice sincerely a
 - Update the current app module graph and SW cache together (2.1.1). Keep historical release fixtures pinned; tests import the current module graph and archive actual previous Git commits for upgrade validation.
 - Use pull requests only. Signing/release instructions and phone checks are in `docs/ANDROID.md`; Play Store materials are drafts and do not authorize publishing.
 
-- A prior cache-first worker can ignore version query strings even for the bootstrap. Use a new bootstrap pathname for a new release (`js/boot-2.7.1.js` here), and retain real upgrade tests from every merged release so stale startup code cannot run before the waiting-worker update.
+- A prior cache-first worker can ignore version query strings even for the bootstrap. Use a new bootstrap pathname for a new release (`js/boot-2.8.0.js` here), and retain real upgrade tests from every merged release so stale startup code cannot run before the waiting-worker update.
 
 ## Phase 3 features (2.2.0)
 
@@ -116,6 +116,14 @@ Be kind, patient and respectful, as our deen teaches us. Give advice sincerely a
 - Follow `DESIGN.md`: use the CSS variables, nested radii (26 → 17 → pill), dual-tone headings and line icons. Keep one focal point per screen.
 - Motion helpers are in `js/ui/core.js` (`rollMarkup`, `celebrate`, `morphDone`, `shake`, `openDialog`). Save state first, then animate; never block on animation. Respect `prefers-reduced-motion`.
 - Check 390px in all 5 languages, both themes, for horizontal overflow (the suites do this).
+
+## Feeling, search, translations and read aloud (2.8.0)
+
+- **Feeling guidance:** `js/feeling-model.js` maps feelings and reasons to verse references (`"94:5"`) and catalog ids. Add only references that exist in `data/quran.json` and the catalog; the test checks every one. Never write verse or dua text there.
+- **Search:** `js/dua-search.js` holds the pure search: Arabic normalization and English keywords. `js/ui/dua-search-ui.js` filters in place without re-rendering the input.
+- **Translations:** `js/translation-pref.js` decides which licensed translation to show and keeps the show/hide preference (`istiqamah.showTranslation`).
+- **Read aloud:** `js/read-aloud.js` is the single player. Use `speakButton(key)`, where key is a catalog id or `q:<chapter>:<verse>[,…]`. Quran only plays the human recitation: add Quran-only adhkar to `RECITED`.
+- **Tests:** run `npm run test:feeling`.
 
 ## Dhikr counter (2.7.0)
 
