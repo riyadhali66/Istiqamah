@@ -18,7 +18,7 @@ module.exports=async({browser,check})=>{
   await context.route(u=>!u.href.startsWith('http://127.0.0.1'),r=>r.abort());page.on('pageerror',e=>errors.push(e.message));
   try{
    await page.clock.install({time:new Date('2027-02-09T08:00:00+04:00')});
-   await context.addInitScript(()=>{localStorage.setItem('istiqamah.releaseSeen.2.1.0','seen');localStorage.setItem('istiqamah.releaseSeen.2.1.1','seen');localStorage.setItem('istiqamah.releaseSeen.2.2.0','seen');localStorage.setItem('istiqamah.releaseSeen.2.3.0','seen');localStorage.setItem('istiqamah.releaseSeen.2.4.0','seen');});
+   await context.addInitScript(()=>{localStorage.setItem('istiqamah.releaseSeen.2.1.0','seen');localStorage.setItem('istiqamah.releaseSeen.2.1.1','seen');localStorage.setItem('istiqamah.releaseSeen.2.2.0','seen');localStorage.setItem('istiqamah.releaseSeen.2.3.0','seen');localStorage.setItem('istiqamah.releaseSeen.2.4.0','seen');localStorage.setItem('istiqamah.releaseSeen.2.5.0','seen');});
    await page.goto(base);await page.waitForFunction(()=>!!window.Istiqamah);
    await page.locator('[data-draft="name"]').fill('Upgrade '+label);
    await page.locator('[data-draft="city"]').fill('Dubai');await page.locator('[data-draft="city"]').blur();
@@ -52,8 +52,8 @@ module.exports=async({browser,check})=>{
    // Legacy apps cannot learn new UI while already loaded. Their next online navigation loads the independent bridge.
    await page.reload();await page.locator('#app-update:not([hidden])').waitFor({timeout:30000});
    assert.equal(await page.evaluate(()=>localStorage.getItem('istiqamah.v1')),before);
-   fs.mkdirSync(path.resolve(__dirname,'../docs/screenshots/release-2.5.0'),{recursive:true});
-   await page.screenshot({path:path.resolve(__dirname,`../docs/screenshots/release-2.5.0/update-${['C','D'].includes(label)?'ar':'en'}-${['B','D'].includes(label)?'dark':'light'}.png`)});
+   fs.mkdirSync(path.resolve(__dirname,'../docs/screenshots/release-2.6.0'),{recursive:true});
+   await page.screenshot({path:path.resolve(__dirname,`../docs/screenshots/release-2.6.0/update-${['C','D'].includes(label)?'ar':'en'}-${['B','D'].includes(label)?'dark':'light'}.png`)});
    let navigations=0;page.on('framenavigated',frame=>{if(frame===page.mainFrame())navigations++;});
    await page.locator('#app-update button').click();await page.waitForFunction(()=>window.Istiqamah?.state.schemaVersion===4);
    assert.equal(navigations,1);
@@ -63,7 +63,7 @@ module.exports=async({browser,check})=>{
    assert.equal(await page.evaluate(()=>Istiqamah.validate(Istiqamah.state)),true);
    const id=after.adhkarPrefs.selected;
    if(label==='B'){assert(after.adhkarPrefs.favorites.includes(id));assert.equal(after.days[Object.keys(old.days).sort().at(-1)].adhkarCounts[id],7);assert.equal(after.ramadanConfig.completion.pages,100);assert(Object.values(after.days).some(d=>d.ramadanV3?.paused));}
-   await page.waitForFunction(async()=>!(await caches.keys()).some(k=>k!=='istiqamah-v2-5-0'&&k.startsWith('istiqamah-')));
+   await page.waitForFunction(async()=>!(await caches.keys()).some(k=>k!=='istiqamah-v2-6-0'&&k.startsWith('istiqamah-')));
    await context.setOffline(true);await page.reload();await page.waitForFunction(()=>window.Istiqamah?.state.schemaVersion===4&&SOURCE_DATA.adhkar.length===50);
    assert.equal(await page.evaluate(()=>Istiqamah.state.profile.name),'Upgrade '+label);
    assert.deepEqual(errors,[]);

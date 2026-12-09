@@ -1,11 +1,11 @@
 // Phase 4 (2.3.0) cards: next good deed, weekly review, personalize more,
 // share hub and feedback links.
-import { session } from "../session.js?v=2.5.0";
-import { t } from "../i18n.js?v=2.5.0";
-import { esc } from "../utils.js?v=2.5.0";
-import { today } from "../dates.js?v=2.5.0";
-import { modal } from "./core.js?v=2.5.0";
-import { wizardTitles } from "./onboarding.js?v=2.5.0";
+import { session } from "../session.js?v=2.6.0";
+import { t } from "../i18n.js?v=2.6.0";
+import { esc } from "../utils.js?v=2.6.0";
+import { today } from "../dates.js?v=2.6.0";
+import { modal } from "./core.js?v=2.6.0";
+import { wizardTitles } from "./onboarding.js?v=2.6.0";
 import {
   nextDeed,
   reviewDue,
@@ -16,7 +16,7 @@ import {
   feedbackLinks,
   whatsappLink,
   inviteText,
-} from "../growth.js?v=2.5.0";
+} from "../growth.js?v=2.6.0";
 
 export function deedCard() {
   if (session.selectedDate !== today()) return "";

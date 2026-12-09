@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-5-0";
+const CACHE = "istiqamah-v2-6-0";
 const SHELL = [
   "./",
   "./index.html",
@@ -12,7 +12,7 @@ const SHELL = [
   "./js/native-model.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.5.0.js",
+  "./js/boot-2.6.0.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
@@ -25,6 +25,9 @@ const SHELL = [
   "./js/growth.js",
   "./js/growth-events.js",
   "./js/library-events.js",
+  "./js/skills-events.js",
+  "./js/skills-model.js",
+  "./js/skills.js",
   "./js/online-config.js",
   "./js/sunnahsource-model.js",
   "./js/sunnahsource.js",
@@ -65,6 +68,7 @@ const SHELL = [
   "./js/ui/heading.js",
   "./js/ui/kids.js",
   "./js/ui/library.js",
+  "./js/ui/skills.js",
   "./js/ui/onboarding.js",
   "./js/ui/progress.js",
   "./js/ui/ramadan.js",
@@ -123,8 +127,8 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  // Online library requests are handled (and cached) by js/sunnahsource.js.
-  if (url.pathname.includes("/api/ss/")) return;
+  // Online library and coach requests are handled by their own modules, never cached here.
+  if (url.pathname.includes("/api/")) return;
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.open(CACHE).then(async (cache) => {

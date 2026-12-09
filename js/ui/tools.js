@@ -1,10 +1,11 @@
-import { session } from "../session.js?v=2.5.0";
-import { t } from "../i18n.js?v=2.5.0";
+import { session } from "../session.js?v=2.6.0";
+import { t } from "../i18n.js?v=2.6.0";
 
 function view_tools() {
   let tabs = [
     ["ramadan", "Ramadan"],
     ["tasbih", "Tasbih"],
+    ["skills", "Skills"],
     ["qibla", "Qibla"],
     ["prayers", "Prayer log"],
     ["hifz", "Hifz"],
@@ -26,6 +27,7 @@ function view_tools() {
       {
         ramadan: () => this.ramadan(),
         tasbih: () => this.tasbih(),
+        skills: () => this.skills(),
         wealth: () => this.wealth(),
         fasting: () => this.fasting(),
         words: () => this.words(),

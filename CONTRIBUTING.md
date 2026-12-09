@@ -87,7 +87,7 @@ Be kind, patient and respectful, as our deen teaches us. Give advice sincerely a
 - Update the current app module graph and SW cache together (2.1.1). Keep historical release fixtures pinned; tests import the current module graph and archive actual previous Git commits for upgrade validation.
 - Use pull requests only. Signing/release instructions and phone checks are in `docs/ANDROID.md`; Play Store materials are drafts and do not authorize publishing.
 
-- A prior cache-first worker can ignore version query strings even for the bootstrap. Use a new bootstrap pathname for a new release (`js/boot-2.5.0.js` here), and retain real upgrade tests from every merged release so stale startup code cannot run before the waiting-worker update.
+- A prior cache-first worker can ignore version query strings even for the bootstrap. Use a new bootstrap pathname for a new release (`js/boot-2.6.0.js` here), and retain real upgrade tests from every merged release so stale startup code cannot run before the waiting-worker update.
 
 ## Phase 3 features (2.2.0)
 
@@ -116,4 +116,12 @@ Be kind, patient and respectful, as our deen teaches us. Give advice sincerely a
 - Follow `DESIGN.md`: use the CSS variables, nested radii (26 → 17 → pill), dual-tone headings and line icons. Keep one focal point per screen.
 - Motion helpers are in `js/ui/core.js` (`rollMarkup`, `celebrate`, `morphDone`, `shake`, `openDialog`). Save state first, then animate; never block on animation. Respect `prefers-reduced-motion`.
 - Check 390px in all 5 languages, both themes, for horizontal overflow (the suites do this).
+
+## Skills coach (2.6.0)
+
+- `js/skills-model.js` is pure (plans, validation, progress, follow-ups); `js/skills.js` changes state and calls the coach; `js/ui/skills.js` and `js/skills-events.js` draw and wire the screens.
+- Each active skill is an ordinary habit (`skill-<id>`, category Skills, unit minutes). Pausing or removing a skill removes the habit; past days keep their records.
+- Template step titles are UI strings (translated); never add religious text to them. Quran & Arabic steps always point to a qualified teacher.
+- The AI coach is opt-in. `coachPayload()` decides exactly what leaves the device: keep it to the skill, level, minutes and step titles. `worker/coach.js` holds the guardrails; keep them and their tests when changing the prompt.
+- Run `npm run test:skills`.
 

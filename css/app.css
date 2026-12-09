@@ -1945,3 +1945,30 @@ dialog.settle { transition: transform 0.3s var(--spring); }
   .page-enter #main *, .just-done, .shake, .burst-dot, .morph-ghost, dialog[open], .skeleton { animation: none !important; }
   .roll-col > span, .nav-indicator, .btn, .tab, .navbtn { transition: none !important; }
 }
+
+/* ---- 2.6.0 Skills coach ---- */
+.label-like { font-size: 13px; font-weight: 500; margin: 14px 0 6px; }
+.seg-pill { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-create { width: 100%; margin-top: 18px; }
+.bento3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--hair); border-radius: var(--r-tile); }
+.bento3 > div { padding: 12px 14px; min-width: 0; }
+.bento3 > div + div { border-inline-start: 1px solid var(--hair); }
+.bento3 b { display: block; font-size: 24px; font-weight: 300; letter-spacing: -0.03em; }
+.bento3 > div > span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.skill-current { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 12px 12px 16px; border-radius: var(--r-tile); background: var(--soft); }
+.skill-current small { color: var(--muted); font-weight: 500; }
+.skill-current > div { min-width: 0; }
+.skill-plan { margin-top: 14px; }
+.skill-plan summary { cursor: pointer; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+.skill-plan ol { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 6px; }
+.skill-plan li { display: flex; align-items: center; gap: 8px; }
+.skill-plan li.done .step-title { color: var(--muted); text-decoration: line-through; }
+.step-title { flex: 1; min-width: 0; min-height: 40px; padding: 6px 12px; }
+.ask-row { gap: 8px; }
+.ask-row input { flex: 1; min-width: 0; border-radius: var(--pill); padding-inline: 16px; }
+.coach { margin-top: 14px; padding: 14px 16px; border-radius: var(--r-tile); background: var(--tint); }
+.coach-head { font-size: 12px; font-weight: 500; color: var(--green); }
+.coach p { margin-top: 4px; font-size: 14px; }
+.coach-answer ol { margin: 0 0 8px; padding-inline-start: 20px; display: grid; gap: 4px; }
+.skill-nudge h2 { margin: 4px 0 6px; }
+.skill-nudge p { margin-bottom: 12px; }

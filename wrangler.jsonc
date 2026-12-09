@@ -3,6 +3,8 @@
   "name": "istiqamah",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-08",
+  // Optional AI skills coach (/api/coach) uses Workers AI; nothing else is sent to it.
+  "ai": { "binding": "AI" },
   // Static app is served from assets; only /api/* runs the Worker (SunnahSource proxy).
   // Secret SUNNAHSOURCE_API_KEY is set in the Cloudflare dashboard, never in this repo.
   "assets": { "directory": ".", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] }
