@@ -1,5 +1,5 @@
-import { dateObj } from "./dates.js?v=2.3.0";
-import { session } from "./session.js?v=2.3.0";
+import { dateObj } from "./dates.js?v=2.4.0";
+import { session } from "./session.js?v=2.4.0";
 
 const hijriService = {
   get(key) {

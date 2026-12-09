@@ -1,6 +1,6 @@
-import { session } from "../session.js?v=2.3.0";
-import { $, esc, icon } from "../utils.js?v=2.3.0";
-import { t } from "../i18n.js?v=2.3.0";
+import { session } from "../session.js?v=2.4.0";
+import { $, esc, icon } from "../utils.js?v=2.4.0";
+import { t } from "../i18n.js?v=2.4.0";
 
 function view_shell() {
   const p = session.state.profile;

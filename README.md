@@ -1,8 +1,10 @@
-# Istiqamah 2.3.0
+# Istiqamah 2.4.0
 
-A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account, backend, analytics or AI API.
+A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account, analytics or AI API. The only server code is an optional Cloudflare Worker that proxies the online library.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.4.0:** an optional online library from SunnahSource (Toolkit → Online library, off by default): Quran translations, tafseer, word by word, topics, hadith, duas, Prophets, Sahaba, Seerah, 99 Names, Six Kalimas and baby names. Setup: [docs/SUNNAHSOURCE.md](docs/SUNNAHSOURCE.md).
 
 **New in 2.3.0:** a "Next good deed" card, a 3-step quick setup with "Personalize more" later, a weekly review, share images, invite a friend, an accountability summary and feedback buttons.
 
@@ -18,6 +20,7 @@ npm test
 npm run test:phase2
 npm run test:phase3
 npm run test:phase4
+npm run test:sunnahsource
 npm run test:release
 npm run test:sources
 npm run test:optional

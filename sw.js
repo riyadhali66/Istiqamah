@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-3-0";
+const CACHE = "istiqamah-v2-4-0";
 const SHELL = [
   "./",
   "./index.html",
@@ -12,7 +12,7 @@ const SHELL = [
   "./js/native-model.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.3.0.js",
+  "./js/boot-2.4.0.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
@@ -24,6 +24,10 @@ const SHELL = [
   "./js/growth-model.js",
   "./js/growth.js",
   "./js/growth-events.js",
+  "./js/library-events.js",
+  "./js/online-config.js",
+  "./js/sunnahsource-model.js",
+  "./js/sunnahsource.js",
   "./js/app.js",
   "./js/backup-crypto.js",
   "./js/config.js",
@@ -60,6 +64,7 @@ const SHELL = [
   "./js/ui/footer.js",
   "./js/ui/heading.js",
   "./js/ui/kids.js",
+  "./js/ui/library.js",
   "./js/ui/onboarding.js",
   "./js/ui/progress.js",
   "./js/ui/ramadan.js",
@@ -118,6 +123,8 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
+  // Online library requests are handled (and cached) by js/sunnahsource.js.
+  if (url.pathname.includes("/api/ss/")) return;
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.open(CACHE).then(async (cache) => {

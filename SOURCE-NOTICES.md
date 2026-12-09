@@ -1,6 +1,6 @@
-# Sources, attribution and redistribution — 2.3.0
+# Sources, attribution and redistribution — 2.4.0
 
-No religious text, translation, reference, grade, or prescribed repetition count is generated. The following register lists each provider once. `ASSET-SHA256.txt` covers distributed derivatives and license files. `npm run test:sources` compares the religious source fields and permission files against pinned upstream bytes.
+No religious text, translation, reference, grade, or prescribed repetition count is generated. **Exception, decided by the project owner for 2.4.0:** the optional online library shows text fetched live from SunnahSource, whose sources are not named (see below). Nothing from SunnahSource is bundled in this repository. The following register lists each provider once. `ASSET-SHA256.txt` covers distributed derivatives and license files. `npm run test:sources` compares the religious source fields and permission files against pinned upstream bytes.
 
 | Provider | Distributed content and pinned version | License / limitations |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ No religious text, translation, reference, grade, or prescribed repetition count
 | [Quran.com](https://quran.com) | External commentary links; optional King Fahd Quran Complex Uthmani font download from frontend commit `aff1a035b09b66f28047b3216edcae4c5c949a49` | No tafsir copied. Font redistribution rights unresolved; font excluded from repository/install cache. Explicit credited user download only if terms permit use. |
 | [Athan-MP3](https://github.com/abodehq/Athan-MP3) | Optional Makkah / Mishary Alafasi downloads, commit `cf1a9dd4f1e5e10009439099c5af74479ad332c0` | No explicit license. Attribution is not permission. Both MP3s excluded from repository/install cache; explicit credited user download only if terms permit use. |
 | [Sunnah.com](https://sunnah.com) | External hadith reference links; 2.2.0 Jumu'ah checklist links only (verified 2026-12-09): Sahih al-Bukhari 877 (ghusl) and 881 (going early), Sunan Abi Dawud 1047 (salawat) and 1048 (last hour after Asr, graded Sahih by al-Albani), Mishkat al-Masabih 2175 (Surah Al-Kahf on Friday, graded Hasan by al-Albani) | No Sunnah.com text is copied; only the reference and link are shown. API integration is disabled |
+| [SunnahSource](https://sunnahsource.org) (independent provider; site built by Hafiz Developers; not affiliated with sunnah.com) | **Not bundled.** Optional online library (2.4.0), off by default: Quran translations, tafseer, word by word, Quran topics, hadith, duas/adhkar, Prophets, Sahaba, Azwaj, Seerah, 99 Names, Six Kalimas, baby names. Fetched at the user's request through the Istiqamah Cloudflare Worker (`worker/proxy.js`), which holds the API key as the secret `SUNNAHSOURCE_API_KEY` | **Unverified source.** SunnahSource publishes no terms, license or usage-rights page and does not name translators, editions or tafseer sources; its emails state the data is free to use. This does not meet the licensed-source rule used for bundled content; the project owner approved it as an exception on 2026-12-09. Every screen labels the text "Source: SunnahSource · translators not named". Re-check if SunnahSource publishes sources or terms, and switch off on request |
 
 ## Source boundaries and historical counts
 
