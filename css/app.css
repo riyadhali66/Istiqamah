@@ -2367,3 +2367,26 @@ dialog[open] { animation-duration: var(--t-mid); }
 .dot { height: 44px; }
 #main a.linkbtn { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .footer button, .footer a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+
+/* ---- 2.10.0 Tasbih stage: the counter on a living scene ---- */
+.tasbih-stage { position: relative; overflow: hidden; display: grid; place-items: center; min-height: 320px; margin: 18px 0 10px; border-radius: var(--r-card);
+  background: linear-gradient(180deg, #092A1D, #0D3E29); border: 1px solid rgba(217, 164, 59, 0.28); isolation: isolate; }
+.tasbih-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.tasbih-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(6, 10, 20, 0.28), rgba(6, 10, 20, 0) 62%); }
+.tasbih-ring-wrap { position: relative; width: 240px; height: 240px; display: grid; place-items: center; }
+.tasbih-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.tasbih-ring .track { fill: none; stroke: rgba(255, 255, 255, 0.18); stroke-width: 7; }
+.tasbih-ring .bar { fill: none; stroke: #E9C48F; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset var(--t-spring) var(--spring); }
+.tasbih-stage .tasbih-button { margin: 0; width: 184px; height: 184px; box-shadow: none; border: 1px solid rgba(255, 255, 255, 0.28); color: #FFFFFF; font-weight: 300; letter-spacing: -0.03em;
+  background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-mid) var(--ease); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tasbih-stage .tasbih-button:active { transform: scale(0.94); }
+.tasbih-stage .tasbih-button.pressed { animation: dhikr-press var(--t-spring) var(--spring); }
+.tasbih-stage .tasbih-button[disabled] { opacity: 1; background: rgba(233, 196, 143, 0.26); cursor: default; }
+.tasbih-stage.celebrate { box-shadow: 0 0 0 2px #E9C48F, 0 0 50px rgba(233, 196, 143, 0.4); }
+.stage-sound { position: absolute; top: 12px; inset-inline-end: 12px; width: 44px; height: 44px; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(12, 16, 28, 0.28); color: #FFFFFF; font-size: 19px; cursor: pointer; backdrop-filter: blur(12px); }
+.stage-sound s { opacity: 0.6; }
+.tasbih-plus { position: absolute; left: 50%; top: calc(50% - 120px); transform: translateX(-50%); font-size: 22px; font-weight: 500; color: #F2D7A6; pointer-events: none; animation: dhikr-float 0.8s var(--ease) forwards; }
+@media (max-width: 360px) { .tasbih-ring-wrap { width: 210px; height: 210px; } .tasbih-stage .tasbih-button { width: 160px; height: 160px; } }
+@media (prefers-reduced-motion: reduce) { .tasbih-stage .tasbih-button.pressed, .tasbih-plus { animation: none; } .tasbih-ring .bar { transition: none; } }

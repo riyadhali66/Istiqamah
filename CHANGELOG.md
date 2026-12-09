@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.10.0 — Animated Tasbih
+
+- **Tasbih uses the same scenes as the full-screen counter.** The Tasbih tool's counter now sits on a living scene: the Forgiveness rain-to-rainbow scene for istighfar, the morning sunrise, the night sky for sleep, the desert sunrise for the dua for debt, and a breathing ambient glow for everything else and the free counter. The scene moves forward with the count.
+- **Every saved count gets feedback:** a gold progress ring that glides, a press bounce, a floating +1, a ripple across the scene, a soft pop (with a remembered mute button) and a 15 ms vibration. Reaching the target, or a round of 33 or 100 on the free counter, plays a chime and a celebration.
+- **Shared feedback code:** the pop and haptic code now lives in `js/dhikr-feedback.js`, used by both counters.
+- **Reduced motion:** counting, sound and vibration stay; the scene freezes and there is no floating +1.
+- **Release:** update bridge `js/boot-2.10.0.js`, cache `istiqamah-v2-10-0`, What's new for 2.10.0 in 5 languages, and real upgrade test N from 2.9.0.
+
 ## 2.9.0 — Bento dashboard and new logo
 
 - **New logo:** a gold arch with steps and a crescent on emerald, supplied by Riyad. It is used for the PWA icons, the favicon, the header and sidebar brand, onboarding, and the Android launcher (adaptive, round and legacy) and splash.
