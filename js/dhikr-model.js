@@ -62,7 +62,7 @@ export function dhikrItem(entry, { lang = "en", target = null } = {}) {
     id: entry.id,
     arabic: entry.text,
     transliteration: entry.transliteration || "",
-    translation: lang === "en" ? entry.en || "" : "",
+    translation: entry.en || "", // English from the licensed source, shown in every UI language
     reference: entry.reference || "",
     targetCount: target || entry.count || null,
     animationTier: DETAILED.includes(theme) ? "detailed" : "simple",

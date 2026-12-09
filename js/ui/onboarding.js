@@ -1,18 +1,18 @@
-import { session } from "../session.js?v=2.7.1";
-import { t } from "../i18n.js?v=2.7.1";
-import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.7.1";
-import { linkLabels, locationFields, options, render } from "./core.js?v=2.7.1";
+import { session } from "../session.js?v=2.9.0";
+import { t } from "../i18n.js?v=2.9.0";
+import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.9.0";
+import { linkLabels, locationFields, options, render } from "./core.js?v=2.9.0";
 import {
   CATEGORIES,
   CITY,
   METHODS,
   STRUGGLES,
   timezone,
-} from "../config.js?v=2.7.1";
-import { today } from "../dates.js?v=2.7.1";
-import { engine } from "../engine.js?v=2.7.1";
-import { save, syncTodayHabits } from "../records.js?v=2.7.1";
-import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.7.1";
+} from "../config.js?v=2.9.0";
+import { today } from "../dates.js?v=2.9.0";
+import { engine } from "../engine.js?v=2.9.0";
+import { save, syncTodayHabits } from "../records.js?v=2.9.0";
+import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.9.0";
 
 const wizardTitles = [
   "About you",
@@ -138,7 +138,7 @@ function renderWizard() {
       break;
   }
   $("#wizard").innerHTML =
-    `<div class="dialog-inner"><div class="wizard-top"><div class="brand wizard-brand" style="font-size:21px;margin:0"><span class="brandmark">${icon("mosque")}</span>Istiqamah</div><button class="linkbtn" data-action="skip-wizard">${t("Skip for now")}</button></div><div class="wizard-step">${wizardSteps().indexOf(session.wizardStep) + 1} / ${wizardSteps().length} \xB7 ${t("At your own pace")}</div><div class="wizard-progress" style="margin-top:10px">${wizardSteps().map((_, i) => `<i class="${i <= wizardSteps().indexOf(session.wizardStep) ? "filled" : ""}"></i>`).join("")}</div><h1 id="wizard-title" style="font-size:26px">${t(wizardTitles[session.wizardStep])}</h1><p class="wizard-subtitle">${t(session.wizardStep === 3 ? "Nothing to catch up on. Just begin where you are." : "Your journey, at your pace.")}</p><div id="wizard-fields">${body}</div>${session.wizardMode === "quick" && session.wizardStep === 0 ? `<p class="subtle">${t("Quick setup: 3 short steps. You can personalize the rest later.")} <button class="linkbtn" data-action="wizard-full">${t("Use the full 8-step setup")}</button></p>` : ""}<div class="wizard-actions"><button class="btn secondary" data-action="wizard-back" ${wizardSteps().indexOf(session.wizardStep) === 0 ? "disabled" : ""}>${t("Back")}</button><button class="btn" data-action="wizard-next">${t(session.wizardMode === "single" ? "Save" : wizardSteps().at(-1) === session.wizardStep ? "Create my plan" : "Continue")}${icon("arrow")}</button></div><div class="privacy">${t("Your data never leaves your phone.")}<br>${t("No ads. No trackers. No account.")}</div></div>`;
+    `<div class="dialog-inner"><div class="wizard-top"><div class="brand wizard-brand" style="font-size:21px;margin:0"><span class="brandmark logo-mark"><img src="brand-mark.png" alt="" width="40" height="40" decoding="async"></span>Istiqamah</div><button class="linkbtn" data-action="skip-wizard">${t("Skip for now")}</button></div><div class="wizard-step">${wizardSteps().indexOf(session.wizardStep) + 1} / ${wizardSteps().length} \xB7 ${t("At your own pace")}</div><div class="wizard-progress" style="margin-top:10px">${wizardSteps().map((_, i) => `<i class="${i <= wizardSteps().indexOf(session.wizardStep) ? "filled" : ""}"></i>`).join("")}</div><h1 id="wizard-title" style="font-size:26px">${t(wizardTitles[session.wizardStep])}</h1><p class="wizard-subtitle">${t(session.wizardStep === 3 ? "Nothing to catch up on. Just begin where you are." : "Your journey, at your pace.")}</p><div id="wizard-fields">${body}</div>${session.wizardMode === "quick" && session.wizardStep === 0 ? `<p class="subtle">${t("Quick setup: 3 short steps. You can personalize the rest later.")} <button class="linkbtn" data-action="wizard-full">${t("Use the full 8-step setup")}</button></p>` : ""}<div class="wizard-actions"><button class="btn secondary" data-action="wizard-back" ${wizardSteps().indexOf(session.wizardStep) === 0 ? "disabled" : ""}>${t("Back")}</button><button class="btn" data-action="wizard-next">${t(session.wizardMode === "single" ? "Save" : wizardSteps().at(-1) === session.wizardStep ? "Create my plan" : "Continue")}${icon("arrow")}</button></div><div class="privacy">${t("Your data never leaves your phone.")}<br>${t("No ads. No trackers. No account.")}</div></div>`;
   linkLabels($("#wizard"));
 }
 function addWizardDebt() {

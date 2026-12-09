@@ -1,15 +1,15 @@
-import { isNative,shareBackup } from './native-platform.js?v=2.7.1';
-import { nativeDefaults,scheduleNative,validNativePrefs } from './native-model.js?v=2.7.1';
-import { session } from './session.js?v=2.7.1';
-import { prayerService } from './prayer.js?v=2.7.1';
-import { ramadanService } from './ramadan.js?v=2.7.1';
-import { today,offsetDay } from './dates.js?v=2.7.1';
-import { zonedDate } from './schedule.js?v=2.7.1';
-import { faithProviders } from './faith.js?v=2.7.1';
-import { storage } from './storage.js?v=2.7.1';
-import { t } from './i18n.js?v=2.7.1';
-import { render } from './ui/core.js?v=2.7.1';
-import { toast,esc } from './utils.js?v=2.7.1';
+import { isNative,shareBackup } from './native-platform.js?v=2.9.0';
+import { nativeDefaults,scheduleNative,validNativePrefs } from './native-model.js?v=2.9.0';
+import { session } from './session.js?v=2.9.0';
+import { prayerService } from './prayer.js?v=2.9.0';
+import { ramadanService } from './ramadan.js?v=2.9.0';
+import { today,offsetDay } from './dates.js?v=2.9.0';
+import { zonedDate } from './schedule.js?v=2.9.0';
+import { faithProviders } from './faith.js?v=2.9.0';
+import { storage } from './storage.js?v=2.9.0';
+import { t } from './i18n.js?v=2.9.0';
+import { render } from './ui/core.js?v=2.9.0';
+import { toast,esc } from './utils.js?v=2.9.0';
 let initialized=false,signature='',queue=Promise.resolve();
 const navigation=[];
 const prefs=()=>session.state.settings.nativeNotifications || nativeDefaults();
@@ -28,7 +28,7 @@ export async function initializeNative(){
  if(!isNative()||initialized)return;initialized=true;
  const p=window.IstiqamahPlugins;
  window.IstiqamahExportText=shareBackup;
- await p.StatusBar.setBackgroundColor({color:'#184f40'}).catch(()=>{});
+ await p.StatusBar.setBackgroundColor({color:'#092A1D'}).catch(()=>{});
  await p.StatusBar.setStyle({style:'DARK'}).catch(()=>{});
  await p.SplashScreen.hide().catch(()=>{});
  await p.App.addListener('appStateChange',({isActive})=>{if(isActive)rescheduleNative(true);});
@@ -41,7 +41,7 @@ export async function initializeNative(){
   if(window.confirm(t('Exit Istiqamah?')))p.App.exitApp();
  });
  window.addEventListener('istiqamah:saved',()=>rescheduleNative());
- document.querySelector('#modal').addEventListener('close',()=>{if(!session.state.onboarded&&!session.storageError&&!document.querySelector('#modal').open&&!document.querySelector('#wizard').open&&!document.querySelector('#native-welcome'))import('./ui/onboarding.js?v=2.7.1').then(m=>m.showWizard());});
+ document.querySelector('#modal').addEventListener('close',()=>{if(!session.state.onboarded&&!session.storageError&&!document.querySelector('#modal').open&&!document.querySelector('#wizard').open&&!document.querySelector('#native-welcome'))import('./ui/onboarding.js?v=2.9.0').then(m=>m.showWizard());});
  document.addEventListener('click',async e=>{
   const a=e.target.closest('a[href]');
   if(a){const url=new URL(a.href,location.href);if(['https:','http:'].includes(url.protocol)&&url.origin!==location.origin){e.preventDefault();p.Browser.open({url:url.href}).catch(()=>toast('Could not open the browser.'));}}
@@ -59,7 +59,7 @@ export async function initializeNative(){
  });
  document.addEventListener('change',async e=>{
   const el=e.target;
-  if(el.id==='native-import-file'&&el.files?.[0]){await (await import('./ui/backups.js?v=2.7.1')).handleBackupFile(el.files[0]);el.value='';return;}
+  if(el.id==='native-import-file'&&el.files?.[0]){await (await import('./ui/backups.js?v=2.9.0')).handleBackupFile(el.files[0]);el.value='';return;}
   if(!el.matches('[data-native-pref],[data-native-prayer],[data-native-habit],[data-native-time]'))return;
   const value=structuredClone(prefs());
   if(el.dataset.nativePref)value[el.dataset.nativePref]=el.type==='checkbox'?el.checked:Number(el.value);
@@ -77,9 +77,9 @@ function showWelcome(){
  const d=document.createElement('dialog');d.id='native-welcome';d.setAttribute('aria-labelledby','native-welcome-title');
  d.innerHTML=`<h2 id="native-welcome-title">${esc(t('Already using Istiqamah on the website? Import your backup'))}</h2><p>${esc(t('On the website, open Settings and export a backup. Save it to your phone, then select it here. Encrypted backups need your passphrase. Website records do not transfer automatically.'))}</p><button class="btn" id="native-welcome-import">${esc(t('Import backup'))}</button><input type="file" accept="application/json,.json" id="native-welcome-file" hidden><button class="btn secondary" id="native-welcome-new">${esc(t('Start a new plan'))}</button>`;
  document.body.append(d);d.showModal();
- const start=async()=>{d.close();d.remove();(await import('./ui/onboarding.js?v=2.7.1')).showWizard();};
+ const start=async()=>{d.close();d.remove();(await import('./ui/onboarding.js?v=2.9.0')).showWizard();};
  d.oncancel=e=>{e.preventDefault();start();};
  d.querySelector('#native-welcome-new').onclick=start;
  d.querySelector('#native-welcome-import').onclick=()=>d.querySelector('input').click();
- d.querySelector('input').onchange=async e=>{if(e.target.files?.[0]){d.close();await (await import('./ui/backups.js?v=2.7.1')).handleBackupFile(e.target.files[0]);d.remove();if(!document.querySelector('#modal').open&&!session.state.onboarded)(await import('./ui/onboarding.js?v=2.7.1')).showWizard();}};
+ d.querySelector('input').onchange=async e=>{if(e.target.files?.[0]){d.close();await (await import('./ui/backups.js?v=2.9.0')).handleBackupFile(e.target.files[0]);d.remove();if(!document.querySelector('#modal').open&&!session.state.onboarded)(await import('./ui/onboarding.js?v=2.9.0')).showWizard();}};
 }

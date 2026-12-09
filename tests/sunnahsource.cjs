@@ -1,11 +1,12 @@
 'use strict';
+const { navClick } = require('./nav-helper.cjs');
 // 2.4.0: optional SunnahSource online library. Worker proxy (key stays server-side),
 // response normalization, opt-in UI, caching, errors, languages and layout.
 // Fixtures are synthetic placeholders: no Quran, hadith or dua text is reproduced here.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8771', server = spawn('python3', ['-m', 'http.server', '8771', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.7.1');
-const V = '?v=2.7.1';
+const shots = path.resolve('docs/screenshots/release-2.9.0');
+const V = '?v=2.9.0';
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS SunnahSource ${++n}: ${name}`); };
 
@@ -117,7 +118,7 @@ function fixture(endpoint, q) {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.7.1', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.9.0', 'seen'));
   const calls = []; let mode = 'ok';
   await context.route(/\/api\/ss\//, async (route) => {
     const u = new URL(route.request().url()), ep = u.pathname.split('/api/ss/')[1];
@@ -136,7 +137,7 @@ function fixture(endpoint, q) {
   await page.locator('[data-draft="city"]').fill('Dubai'); await page.locator('[data-draft="city"]').blur();
   for (let i = 0; i < 3; i++) await page.locator('[data-action="wizard-next"]').click(); await page.locator('[data-action="finish-wizard"]').click();
   const skipRamadan = async () => { if (await page.locator('[data-action="ramadan-setup-skip"]').isVisible()) await page.locator('[data-action="ramadan-setup-skip"]').click(); };
-  const nav = async (id) => { await skipRamadan(); await page.locator(`[data-action="nav"][data-id="${id}"]`).first().click(); };
+  const nav = async (id) => { await skipRamadan(); await navClick(page, id); };
   const openLibrary = async () => { await nav('tools'); await page.locator('[data-action="tool"][data-id="library"]').click(); };
   const tab = async (id) => { await page.locator('#lib-section').selectOption(id); await page.locator('#library-results .lib-item, #library-results .lib-error').first().waitFor(); };
   const recordsBefore = await page.evaluate(() => localStorage.getItem('istiqamah.v1'));

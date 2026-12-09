@@ -1,9 +1,9 @@
-import { session } from "./session.js?v=2.7.1";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.7.1";
-import { timezone } from "./config.js?v=2.7.1";
-import { $, toast } from "./utils.js?v=2.7.1";
-import { t } from "./i18n.js?v=2.7.1";
-import { playAdhan } from "./reminders.js?v=2.7.1";
+import { session } from "./session.js?v=2.9.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.9.0";
+import { timezone } from "./config.js?v=2.9.0";
+import { $, toast } from "./utils.js?v=2.9.0";
+import { t } from "./i18n.js?v=2.9.0";
+import { playAdhan } from "./reminders.js?v=2.9.0";
 
 const prayerService = {
   calculate(key) {
@@ -66,9 +66,10 @@ const prayerService = {
     const sky = $(".sky"), big = $("#sky-count");
     if (big && p) {
       const sec = Math.max(0, Math.floor((p.date - Date.now()) / 1e3)), nf = (n) => new Intl.NumberFormat(session.lang, { useGrouping: false }).format(n);
-      const html = `${nf(Math.floor(sec / 3600))}<small>${t("h")}</small>${nf(Math.floor((sec % 3600) / 60))}<small>${t("min")}</small>`;
+      const nf2 = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
+      const html = `${nf2(Math.floor(sec / 3600))}<small>${t("h")}</small> ${nf2(Math.floor((sec % 3600) / 60))}<small>${t("min")}</small>`;
       if (big.innerHTML !== html) big.innerHTML = html;
-      const next = $("#sky-next"), label = `${t("Next prayer")}: ${t(p.name)}`;
+      const next = $("#sky-next"), label = `${t("Next")}: ${t(p.name)} ${this.format(p.date)}`;
       if (next && next.textContent !== label) next.textContent = label;
     }
     if (sky && session.selectedDate === today()) {

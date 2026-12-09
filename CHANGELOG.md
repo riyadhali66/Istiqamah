@@ -1,5 +1,61 @@
 # Changelog
 
+## 2.9.0 — Bento dashboard and new logo
+
+- **New logo:** a gold arch with steps and a crescent on emerald, supplied by Riyad. It is used for the PWA icons, the favicon, the header and sidebar brand, onboarding, and the Android launcher (adaptive, round and legacy) and splash.
+- **Fixes:**
+  - **Hijri date:** shown as `29 Jumada al-Thani 1448 AH`, from Umm al-Qura numbers and our own month names. WebViews without Islamic calendar data printed `June 29, 1448 BC`; now they fall back to the bundled converter.
+  - **Header:** the Istiqamah title is white on the emerald header, and the micro-copy is ivory `#F2EFE8` (at least 4.5:1). The theme colour, manifest and Android status bar are `#092A1D`.
+  - **Name of Allah:** the developer string is gone. The card credits the Arabic meaning to Sa'eed al-Qahtani's explanation. No licensed English transliteration or meaning is bundled, so none is shown.
+  - **Reflection textareas:** they no longer resize, and their placeholders are gentle prompts instead of repeating the labels.
+  - **Disclosure arrows:** the raw `▶` markers are replaced with the app's thin chevron.
+  - **Bottom of the page:** 112 px of padding and a soft fade behind the floating dock, so nothing is clipped.
+- **Design tokens:**
+  - Midnight emerald `#092A1D` into moss `#0D3E29` above a warm alabaster canvas `#FAF7F2`.
+  - Primary `#124E37`, gold accent `#D9A43B`.
+  - Cards are white with a `#E8E3D9` border, 24 px radius and a soft ambient shadow.
+  - Completed tints: sky (water), sage (wellbeing), emerald (others). Completed habits have no strikethrough.
+  - Frosted stats card and dock: 16 px blur and a 14% white border.
+- **Today, in order:**
+  1. Hero with one location capsule (`📍 City · Next: Dhuhr 12:14`) and a three-column frosted stats card with a score ring and pinned micro-copy.
+  2. Next good deed in emerald with a gold trim and pill, time badge, white ✓ Mark done and a duration tag.
+  3. Daily prayers as one card with a 0/5 badge and five chips.
+  4. Habit cards: Read Quran (5 px progress bar, page badge); Drink water (droplets, + Tap and − buttons, streak pill); Gratitude (Tap to reflect).
+  5. A swipeable inspiration carousel (verse with Play and Share, hadith, Name of Allah) with snap and dots.
+  6. The day plan, with the current block ringed, past blocks dimmed and future blocks muted.
+  7. Personalize as a two-column chip grid.
+  - The focus timer moved into the ⊞ quick-tools menu, with Tasbih, Duas, Qibla and All tools.
+- **Motion:**
+  - Easing is `cubic-bezier(0.22, 1, 0.36, 1)`. The spring `{stiffness 320, damping 30, mass 0.9}` is sampled as CSS `linear()` (settles in 380 ms).
+  - Taps take 180–260 ms.
+  - Effects: rolling stats with a score-ring pulse; Mark done presses, morphs into an emerald ✓ pill, then the next deed slides in; a 35 ms stagger capped at 210 ms; optimistic prayer fills; droplet pour and an 8/8 sky ripple; the reflection sheet grows from the card and flings down to close; the carousel snaps; spring nav pill; the quick menu opens from the bottom right.
+  - The skeleton is a warm shimmer in the bento layout, and finding your location shows step-by-step status ("Finding coordinates…" → "Calculating prayer times…").
+  - Reduced motion falls back to 150 ms opacity fades.
+- **Tests:** `npm run test:dashboard` (18 checks: the verification checklist, 44×44 targets on Today, no linear timing, nothing clipped behind the dock), plus real upgrade test M from 2.8.0. Test navigation to the Toolkit goes through the quick-tools menu (`tests/nav-helper.cjs`).
+
+## 2.8.0 — Feeling check-in, dua search, translations and read aloud
+
+- **Feeling check-in on Today.** A Feeling card opens a three-step sheet:
+  1. Pick a feeling (anxious, sad, overwhelmed, angry, grateful, peaceful, seeking hope) and how strongly (0–100%, live readout).
+  2. Pick a reason (finances, work, family, health, spiritual, lonely, general) with an optional note, or Skip.
+  3. Get guidance: a bundled Quran verse (Uthmani Arabic, Abdel Haleem English, surah and verse) and a matching dhikr from the licensed catalog, with Play and **Start dhikr**, which opens it in the full-screen counter.
+  - For heavy feelings, a reason can refine the suggestion (for example finances → At-Talaq 65:3 and the dua for debt).
+  - At 80% or more, a gentle note suggests talking to someone you trust.
+  - The check-in is saved on this device first. The card then shows today's feeling and percentage.
+  - The mapping in `js/feeling-model.js` holds only references; every word of verse and dhikr comes from the bundled data.
+- **Search in Duas and Adhkar.** A live search bar with a clear button and an empty state.
+  - It matches the English translation, situation and category keywords (debt, sleep, anxiety, forgiveness…) and the Arabic, with or without harakat (diacritics, tatweel and letter variants are normalized).
+  - Situation and keyword matches come first.
+- **Translations everywhere.** Every dua and dhikr shows its licensed English translation beside the Arabic, in every UI language: lists, Duas, the Feeling card and the counter.
+  - Entries without a licensed translation say so plainly.
+  - A **Hide/Show translation** toggle is remembered.
+- **Play / Pause.** On every dua and dhikr card, in the counter and on the Feeling guidance.
+  - Duas and dhikr are read by the device's Arabic voice: native Android TTS in the app, `speechSynthesis` on the web, preferring on-device voices.
+  - Quran verses, and adhkar that are wholly Quran passages, only ever play the human Alafasy recitation and need internet.
+  - One player for the app: pausing, switching, or closing a dialog stops it. Play inside the counter never counts.
+- **Android:** adds `@capacitor-community/text-to-speech` and the TTS intent query.
+- **Release:** update bridge `js/boot-2.8.0.js`, cache `istiqamah-v2-8-0`, What's new for 2.8.0, real upgrade test from 2.7.1 (L), `npm run test:feeling` (19 checks).
+
 ## 2.7.1 — Dhikr counter films
 
 - **The four detailed dhikr scenes are now short films** made with Higgsfield: desert night to golden sunrise over an oasis (Rizq), dusk to a midnight sky with a crescent moon (Sleep), misty pre-dawn hills to a golden morning (Morning), and dry earth through rain to greenery and a rainbow (Forgiveness).

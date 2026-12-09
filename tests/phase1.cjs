@@ -47,7 +47,7 @@ module.exports = async function ({ browser, base, check, seed }) {
       for (const key of Object.keys(legacy))
         assert.deepEqual(result.state[key], legacy[key]);
       const migrated = await page.evaluate(async () => {
-        const { migrate } = await import("./js/storage.js?v=2.7.1");
+        const { migrate } = await import("./js/storage.js?v=2.9.0");
         const first = migrate(Istiqamah.state);
         return JSON.stringify(first) === JSON.stringify(migrate(first));
       });
@@ -111,8 +111,11 @@ module.exports = async function ({ browser, base, check, seed }) {
   await check(
     "stale tabs cannot overwrite a more recent save, including a cleared record",
     async () => {
-      const { context, page } = await open(legacy),
-        other = await context.newPage();
+      const { context, page } = await open(legacy);
+      // Let the service worker finish installing first (it caches the video clips), so its
+      // activation cannot reload a tab in the middle of this check.
+      await page.waitForFunction(async () => !navigator.serviceWorker || !!(await navigator.serviceWorker.ready).active && !!navigator.serviceWorker.controller, null, { timeout: 30000 }).catch(() => {});
+      const other = await context.newPage();
       await other.goto(base);
       await other.waitForFunction(() => !!window.Istiqamah);
       assert.equal(await other.evaluate(() => {
@@ -159,7 +162,7 @@ module.exports = async function ({ browser, base, check, seed }) {
       assert(!text.includes("profile"));
       const result = await page.evaluate(async (env) => {
         const { decryptBackup, encryptBackup } =
-          await import("./js/backup-crypto.js?v=2.7.1");
+          await import("./js/backup-crypto.js?v=2.9.0");
         let wrong = false,
           tampered = false,
           bounds = false;
@@ -233,7 +236,7 @@ module.exports = async function ({ browser, base, check, seed }) {
     async () => {
       const { context, page } = await open(legacy);
       await page.evaluate(async () => {
-        const { snapshots } = await import("./js/snapshots.js?v=2.7.1");
+        const { snapshots } = await import("./js/snapshots.js?v=2.9.0");
         await Istiqamah.storage.snapshot();
         for (let i = 9; i >= 1; i--) {
           const date = Istiqamah.offsetDay(Istiqamah.today(), -i),
@@ -276,7 +279,7 @@ module.exports = async function ({ browser, base, check, seed }) {
     async () => {
       const { context, page } = await open(legacy);
       const result = await page.evaluate(async () => {
-        const { snapshots } = await import("./js/snapshots.js?v=2.7.1");
+        const { snapshots } = await import("./js/snapshots.js?v=2.9.0");
         const old = snapshots.checkpoint;
         snapshots.checkpoint = async () => {
           throw Error("quota");

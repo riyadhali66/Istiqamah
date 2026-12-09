@@ -1,11 +1,11 @@
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.7.1";
-import { t } from "../i18n.js?v=2.7.1";
-import { esc } from "../utils.js?v=2.7.1";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.7.1";
-import { getDay } from "../records.js?v=2.7.1";
-import { render } from "./core.js?v=2.7.1";
+import { session } from "../session.js?v=2.9.0";
+import { t } from "../i18n.js?v=2.9.0";
+import { esc } from "../utils.js?v=2.9.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.9.0";
+import { getDay } from "../records.js?v=2.9.0";
+import { render } from "./core.js?v=2.9.0";
 import {
   faith,
   quranMeta,
@@ -25,7 +25,7 @@ import {
   hifzPlan,
   situations,
   todayDua,
-} from "../faith.js?v=2.7.1";
+} from "../faith.js?v=2.9.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -36,7 +36,10 @@ import {
   qiblaDistance,
   juzProgress,
   juzOfPage,
-} from "../faith-model.js?v=2.7.1";
+} from "../faith-model.js?v=2.9.0";
+import { speakButton } from "../read-aloud.js?v=2.9.0";
+import { translationBlock } from "../translation-pref.js?v=2.9.0";
+import { searchBox, registerResults } from "./dua-search-ui.js?v=2.9.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;
@@ -75,10 +78,14 @@ export function faithHome() {
 }
 
 function duaBody(e) {
-  const translation = session.lang !== "ar" ? e.translations?.[session.lang] || (session.lang === "en" ? e.en : "") : "";
   const source = e.provenance?.dataset || "Azkar DB";
-  return `<p class="quote" lang="ar" dir="rtl" style="font-size:21px;line-height:1.9;white-space:pre-line">${esc(e.text)}</p>${translation ? `<p style="font-size:13px">${esc(translation)}</p>` : `<small class="subtle">${t("Arabic source text")}</small>`}<span class="source">${esc(t(e.categoryLabel || ""))}${e.count ? ` · ${num(e.count)}×` : ""} · ${esc(source)}${e.provenance?.license ? " · " + esc(e.provenance.license) : ""}</span>${e.reference ? `<details><summary class="subtle">${t("Source reference")}</summary><p lang="ar" dir="rtl" class="subtle" style="white-space:pre-line">${esc(e.reference)}</p></details>` : ""}`;
+  return `<div class="row between dua-head"><span class="badge">${esc(t(e.categoryLabel || ""))}${e.count ? ` · ${num(e.count)}×` : ""}</span>${speakButton(e.id)}</div><p class="quote" lang="ar" dir="rtl" style="font-size:21px;line-height:1.9;white-space:pre-line">${esc(e.text)}</p>${translationBlock(e)}<span class="source">${esc(source)}${e.provenance?.license ? " · " + esc(e.provenance.license) : ""}</span>${e.reference ? `<details><summary class="subtle">${t("Source reference")}</summary><p lang="ar" dir="rtl" class="subtle" style="white-space:pre-line">${esc(e.reference)}</p></details>` : ""}`;
 }
+const duaRow = (e) => `<div class="list-row dua-row">${duaBody(e)}<div class="row wrap"><button class="btn secondary" data-dhikr-open="${esc(e.id)}">${t("Open counter")}</button><button class="linkbtn" data-faith-action="dua-tasbih" data-id="${esc(e.id)}">${t("Count in Tasbih")} →</button></div></div>`;
+registerResults("duas", {
+  render: (entries) => `<section class="card">${entries.map(duaRow).join("")}</section>`,
+  extra: (e) => situations().filter((s) => s.entries.some((x) => x.id === e.id)).map((s) => s.title + " " + (s.struggle || "")).join(" "),
+});
 
 // ---------------------------------------------------------------- Toolkit
 function view_faith(kind) {
@@ -131,7 +138,7 @@ function calendar() {
 
 function duas() {
   const hidden = faith().duas.hidden, chosen = session.state.profile.struggles || [];
-  return `<div class="stack">${situations().map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.map((e) => `<div class="list-row dua-row">${duaBody(e)}<div class="row wrap"><button class="btn secondary" data-dhikr-open="${esc(e.id)}">${t("Open counter")}</button><button class="linkbtn" data-faith-action="dua-tasbih" data-id="${esc(e.id)}">${t("Count in Tasbih")} →</button></div></div>`).join("")}</section>`).join("")}<small class="subtle">${t("Only duas from the bundled, licensed collections are shown. Situations without a licensed source are left out.")}</small></div>`;
+  return `<div class="stack">${searchBox("duas")}<div id="duas-results" hidden></div><div class="stack" id="duas-browse">${situations().map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.map(duaRow).join("")}</section>`).join("")}</div><small class="subtle">${t("Only duas from the bundled, licensed collections are shown. Situations without a licensed source are left out.")}</small></div>`;
 }
 
 export { view_faith };

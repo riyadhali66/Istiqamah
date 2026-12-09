@@ -1,5 +1,15 @@
-import { dateObj } from "./dates.js?v=2.7.1";
-import { session } from "./session.js?v=2.7.1";
+import { dateObj } from "./dates.js?v=2.9.0";
+import { session } from "./session.js?v=2.9.0";
+
+// Hijri month names (calendar labels, not religious text).
+const HIJRI_MONTHS = {
+  en: ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qa'dah", "Dhu al-Hijjah"],
+  ar: ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"],
+  ur: ["محرم", "صفر", "ربیع الاول", "ربیع الثانی", "جمادی الاول", "جمادی الثانی", "رجب", "شعبان", "رمضان", "شوال", "ذوالقعدہ", "ذوالحجہ"],
+  ml: ["മുഹർറം", "സഫർ", "റബീഉൽ അവ്വൽ", "റബീഉൽ ആഖിർ", "ജുമാദൽ ഊലാ", "ജുമാദൽ ആഖിറ", "റജബ്", "ശഅബാൻ", "റമദാൻ", "ശവ്വാൽ", "ദുൽ ഖഅദ", "ദുൽ ഹിജ്ജ"],
+  hi: ["मुहर्रम", "सफ़र", "रबी उल-अव्वल", "रबी उस-सानी", "जुमादा अल-अव्वल", "जुमादा अस-सानी", "रजब", "शाबान", "रमज़ान", "शव्वाल", "ज़ुल-क़ादा", "ज़ुल-हिज्जा"],
+};
+export { HIJRI_MONTHS };
 
 const hijriService = {
   get(key) {
@@ -14,16 +24,27 @@ const hijriService = {
       return null;
     }
   },
-  format(key) {
+  // Day, month and year come from the Umm al-Qura calendar as numbers, and the month name
+  // from our own list. Some Android WebViews ship without Islamic calendar names and printed
+  // Gregorian month names with an era ("June 29, 1448 BC"); numbers avoid that.
+  parts(key) {
     try {
-      return new Intl.DateTimeFormat(session.lang + "-u-ca-islamic-umalqura", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }).format(dateObj(key));
-    } catch {
-      return "";
-    }
+      const f = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric" });
+      if (f.resolvedOptions().calendar === "islamic-umalqura") {
+        const p = Object.fromEntries(f.formatToParts(dateObj(key)).map((x) => [x.type, x.value]));
+        const out = { day: +p.day, month: +p.month, year: parseInt(p.year, 10) };
+        if (out.month >= 1 && out.month <= 12 && out.day >= 1 && out.day <= 30 && out.year > 1300) return out;
+      }
+    } catch {}
+    return this.get(key);
+  },
+  format(key) {
+    const h = this.parts(key);
+    if (!h) return "";
+    const names = HIJRI_MONTHS[session.lang] || HIJRI_MONTHS.en;
+    const nf = new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false });
+    const era = { en: "AH", ar: "هـ", ur: "ھ", ml: "ഹി.", hi: "हि." }[session.lang] || "AH";
+    return `${nf.format(h.day)} ${names[h.month - 1]} ${nf.format(h.year)} ${era}`;
   },
   fasts(key) {
     const d = this.get(key);

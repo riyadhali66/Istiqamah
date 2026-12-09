@@ -1,21 +1,22 @@
-import { validNativePrefs } from "./native-model.js?v=2.7.1";
-import { faithDefaults, validFaith, validFaithDay } from "./faith-model.js?v=2.7.1";
-import { validGrowth } from "./growth-model.js?v=2.7.1";
-import { validSkills } from "./skills-model.js?v=2.7.1";
-import { validRecovery } from "./recovery-model.js?v=2.7.1";
-import { upgradeRecords } from "./migrations.js?v=2.7.1";
-import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.7.1";
-import { session } from "./session.js?v=2.7.1";
+import { validFeeling } from "./feeling-model.js?v=2.9.0";
+import { validNativePrefs } from "./native-model.js?v=2.9.0";
+import { faithDefaults, validFaith, validFaithDay } from "./faith-model.js?v=2.9.0";
+import { validGrowth } from "./growth-model.js?v=2.9.0";
+import { validSkills } from "./skills-model.js?v=2.9.0";
+import { validRecovery } from "./recovery-model.js?v=2.9.0";
+import { upgradeRecords } from "./migrations.js?v=2.9.0";
+import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.9.0";
+import { session } from "./session.js?v=2.9.0";
 import {
   fresh,
   defaults,
   CATEGORIES,
   STRUGGLES,
   METHODS,
-} from "./config.js?v=2.7.1";
-import { toast, download } from "./utils.js?v=2.7.1";
-import { today } from "./dates.js?v=2.7.1";
-import { snapshots } from "./snapshots.js?v=2.7.1";
+} from "./config.js?v=2.9.0";
+import { toast, download } from "./utils.js?v=2.9.0";
+import { today } from "./dates.js?v=2.9.0";
+import { snapshots } from "./snapshots.js?v=2.9.0";
 
 export const SCHEMA_VERSION = 4;
 export function hasUnsafeKeys(value) {
@@ -278,6 +279,7 @@ function validate(s) {
         num(d.stress || 0, 0, 5) &&
         record(d.journal || {}, 3, (v) => text(v, 1e5)) &&
         record(d.adhkar || {}, 200, (v) => num(v, 0, 1e4)) &&
+        (d.feeling == null || validFeeling(d.feeling)) &&
         record(d.kids || {}, 15, (v) =>
           record(v, 5, (x) => typeof x === "boolean"),
         ),

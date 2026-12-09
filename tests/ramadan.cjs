@@ -1,4 +1,5 @@
 "use strict";
+const { navClick } = require('./nav-helper.cjs');
 const assert = require("node:assert/strict"),
   fs = require("node:fs");
 module.exports = async ({ browser, base, check, seed }) => {
@@ -34,7 +35,7 @@ module.exports = async ({ browser, base, check, seed }) => {
   async function setDate(page, date) {
     await page.clock.setFixedTime(new Date(date + "T08:00:00+04:00"));
     await page.evaluate(async () => {
-      const { session } = await import("./js/session.js?v=2.7.1");
+      const { session } = await import("./js/session.js?v=2.9.0");
       session.selectedDate = Istiqamah.today();
       Istiqamah.render();
     });
@@ -195,10 +196,7 @@ module.exports = async ({ browser, base, check, seed }) => {
         1,
       );
       await setDate(page, "2027-03-10");
-      await page
-        .locator('[data-action="nav"][data-id="tools"]')
-        .first()
-        .click();
+      await navClick(page, 'tools');
       await page.locator('[data-action="tool"][data-id="ramadan"]').click();
       await page.locator('[data-action="qada-done"]').click();
       assert.equal(
@@ -348,7 +346,7 @@ module.exports = async ({ browser, base, check, seed }) => {
     async () => {
       const { context, page } = await open("2026-11-08");
       const result = await page.evaluate(async () => {
-        const { migrate } = await import("./js/storage.js?v=2.7.1");
+        const { migrate } = await import("./js/storage.js?v=2.9.0");
         return {
           state: Istiqamah.state,
           original: localStorage.getItem("istiqamah.migration.v4"),
@@ -393,10 +391,7 @@ module.exports = async ({ browser, base, check, seed }) => {
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.storage.save();
       });
-      await page
-        .locator('[data-action="nav"][data-id="tools"]')
-        .first()
-        .click();
+      await navClick(page, 'tools');
       await page.locator('[data-action="tool"][data-id="tasbih"]').click();
       assert(
         (await page.locator("body").innerText()).includes(
