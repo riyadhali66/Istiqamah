@@ -1,18 +1,19 @@
 'use strict';
+const { navClick } = require('./nav-helper.cjs');
 // 2.2.0 Phase 3: Qibla, prayer log and qada, hifz, Jumu'ah, Dhul-Hijjah and
 // events calendar, situation duas, high-latitude rule, schema 4 migration.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8768', server = spawn('python3', ['-m', 'http.server', '8768', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.8.0');
+const shots = path.resolve('docs/screenshots/release-2.9.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Phase 3 ${++n}: ${name}`); };
-const V = '?v=2.8.0';
+const V = '?v=2.9.0';
 (async () => {
   for (let i = 0; i < 50; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise(r => setTimeout(r, 100)); }
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', acceptDownloads: true });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.8.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.9.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Thursday 10 December 2026, morning (Dubai).
@@ -23,7 +24,7 @@ const V = '?v=2.8.0';
   await page.locator('[data-action="skip-wizard"]').click(); await page.locator('[data-action="finish-wizard"]').click();
   const skipRamadan = async () => { if (await page.locator('[data-action="ramadan-setup-skip"]').isVisible()) await page.locator('[data-action="ramadan-setup-skip"]').click(); };
   await skipRamadan();
-  const nav = async id => { await skipRamadan(); await page.locator(`[data-action="nav"][data-id="${id}"]`).first().click(); };
+  const nav = async id => { await skipRamadan(); await navClick(page, id); };
   const openLog = async () => { if (!(await page.locator('.prayer-log').evaluate(d => d.open))) await page.locator('.prayer-log summary').click(); };
   const tool = async id => { await nav('tools'); await page.locator(`[data-action="tool"][data-id="${id}"]`).click(); };
   const f = (code, arg) => page.evaluate(async ({ code, arg, V }) => { const m = await import('./js/faith.js' + V), model = await import('./js/faith-model.js' + V); return new Function('m', 'model', 'a', 'arg', `return (async()=>{${code}})()`)(m, model, window.Istiqamah, arg); }, { code, arg, V });
@@ -289,7 +290,7 @@ const V = '?v=2.8.0';
     // A real stored schema 3 record upgrades on load with its exact bytes kept.
     const c2 = await browser.newContext({ timezoneId: 'Asia/Dubai' }), p2 = await c2.newPage();
     const v3 = await page.evaluate(() => { const s = structuredClone(Istiqamah.state); s.schemaVersion = 3; delete s.faith; for (const d of Object.values(s.days)) { delete d.prayerStatus; delete d.qadaAuto; delete d.qadaMade; delete d.jumuah; delete d.dhulHijjah; delete d.hifz; } return JSON.stringify(s); });
-    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.8.0', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
+    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.9.0', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
     await p2.goto(base); await p2.waitForFunction(() => window.Istiqamah?.state.schemaVersion === 4);
     assert.equal(await p2.evaluate(() => localStorage.getItem('istiqamah.migration.v4')), v3);
     assert.equal(await p2.evaluate(() => JSON.parse(localStorage.getItem('istiqamah.v1')).schemaVersion), 4);

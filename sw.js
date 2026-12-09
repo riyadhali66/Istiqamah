@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-8-0";
+const CACHE = "istiqamah-v2-9-0";
 const SHELL = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const SHELL = [
   "./icon.svg",
   "./icon-192.png",
   "./icon-512.png",
+  "./brand-mark.png",
   "./privacy.html",
   "./media/dhikr/rizq.mp4",
   "./media/dhikr/sleep.mp4",
@@ -16,7 +17,7 @@ const SHELL = [
   "./js/native-model.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.8.0.js",
+  "./js/boot-2.9.0.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
@@ -86,6 +87,7 @@ const SHELL = [
   "./js/ui/dhikr-scenes.js",
   "./js/ui/feeling.js",
   "./js/ui/dua-search-ui.js",
+  "./js/ui/dashboard.js",
   "./js/ui/onboarding.js",
   "./js/ui/progress.js",
   "./js/ui/ramadan.js",

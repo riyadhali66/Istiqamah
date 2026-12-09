@@ -1,4 +1,5 @@
 "use strict";
+const { navClick } = require('./nav-helper.cjs');
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
@@ -22,7 +23,7 @@ async function ready(page) {
   await page.waitForFunction(() => !!window.Istiqamah);
 }
 async function nav(page, id) {
-  await page.locator(`[data-action="nav"][data-id="${id}"]`).first().click();
+  await navClick(page, id);
   await page.waitForFunction(
     (id) => document.querySelector(".navbtn.active")?.dataset.id === id,
     id,
@@ -52,7 +53,7 @@ async function tool(page, id) {
     args: ["--no-sandbox"],
   });
   const createContext=browser.newContext.bind(browser);
-  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.8.0','seen'));return c;};
+  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.9.0','seen'));return c;};
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     acceptDownloads: true,
@@ -411,7 +412,7 @@ async function tool(page, id) {
       await page.evaluate(async () => {
         Istiqamah.adhkarLibrary.entries.splice(0,Infinity,...window.savedCounterEntries);
         SOURCE_DATA.adhkar = await (
-          await fetch("data/adhkar.json?v=2.8.0")
+          await fetch("data/adhkar.json?v=2.9.0")
         ).json();
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.storage.save();

@@ -1,10 +1,11 @@
 'use strict';
+const { navClick } = require('./nav-helper.cjs');
 // 2.3.0 Phase 4A: quick setup and "Personalize more", next good deed, weekly
 // review, share images, invites, accountability summary and feedback links.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8769', server = spawn('python3', ['-m', 'http.server', '8769', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.8.0');
-const V = '?v=2.8.0';
+const shots = path.resolve('docs/screenshots/release-2.9.0');
+const V = '?v=2.9.0';
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Phase 4 ${++n}: ${name}`); };
 const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) });
@@ -14,14 +15,14 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', acceptDownloads: true });
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.8.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.9.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Sunday 13 December 2026, 16:00 Dubai: after Asr.
   await page.clock.install({ time: new Date('2026-12-13T16:00:00+04:00') });
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
   const skipRamadan = async () => { if (await page.locator('[data-action="ramadan-setup-skip"]').isVisible()) await page.locator('[data-action="ramadan-setup-skip"]').click(); };
-  const nav = async id => { await skipRamadan(); await page.locator(`[data-action="nav"][data-id="${id}"]`).first().click(); };
+  const nav = async id => { await skipRamadan(); await navClick(page, id); };
   const refresh = async () => { await nav('progress'); await nav('today'); };
   const at = async iso => { await page.clock.setSystemTime(new Date(iso)); await page.evaluate(async V => { const { session } = await import('./js/session.js' + V); session.selectedDate = Istiqamah.today(); }, V); };
   const g = (code) => page.evaluate(async ({ code, V }) => { const m = await import('./js/growth.js' + V); return new Function('m', 'a', `return (async()=>{${code}})()`)(m, window.Istiqamah); }, { code, V });

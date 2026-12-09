@@ -84,3 +84,13 @@ There is one dark card per screen (Next good deed). Everything secondary is fold
   - The scene moves only with counts, eased towards the new point.
   - The ambient backgrounds breathe slowly.
   - Reduced motion freezes all of this.
+
+## 2.9.0 — Emerald bento (supersedes the colour notes above)
+
+- **Canvas:** midnight emerald `#092A1D` → moss `#0D3E29` hero, fading into alabaster `#FAF7F2`.
+- **Accents:** primary `#124E37`, gold `#D9A43B` for fills. Gold text uses `#8A5A12` for contrast.
+- **Cards:** white with a `1px #E8E3D9` border, 24 px radius and `0 4px 20px rgba(0,0,0,.04)`. Completed tints are sky `#EEF6FC/#D4E7F7`, sage `#EAF3EE/#D2E6DA` and emerald `#EDF5F0/#D5E8DD`.
+- **Glass:** the stats card and dock use `blur(16px)` and `1px rgba(255,255,255,.14)`.
+- **Focal points:** the emerald hero and the Next good deed card are the two deliberate dark surfaces on Today (the hero is the canvas; the deed card is the focal card). Every other card is light.
+- **Motion:** easing `cubic-bezier(0.22, 1, 0.36, 1)`; spring `linear()` sampled from stiffness 320 / damping 30 / mass 0.9; taps take 180–260 ms; nothing reaches 400 ms; there is no `linear` timing. Reduced motion uses 150 ms opacity fades.
+- **Touch targets:** at least 44×44 for everything on Today (tested).

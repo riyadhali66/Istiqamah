@@ -1,11 +1,11 @@
 // Phase 4 (2.3.0) cards: next good deed, weekly review, personalize more,
 // share hub and feedback links.
-import { session } from "../session.js?v=2.8.0";
-import { t } from "../i18n.js?v=2.8.0";
-import { esc } from "../utils.js?v=2.8.0";
-import { today } from "../dates.js?v=2.8.0";
-import { modal } from "./core.js?v=2.8.0";
-import { wizardTitles } from "./onboarding.js?v=2.8.0";
+import { session } from "../session.js?v=2.9.0";
+import { t } from "../i18n.js?v=2.9.0";
+import { esc } from "../utils.js?v=2.9.0";
+import { today } from "../dates.js?v=2.9.0";
+import { modal } from "./core.js?v=2.9.0";
+import { wizardTitles } from "./onboarding.js?v=2.9.0";
 import {
   nextDeed,
   reviewDue,
@@ -16,18 +16,29 @@ import {
   feedbackLinks,
   whatsappLink,
   inviteText,
-} from "../growth.js?v=2.8.0";
+} from "../growth.js?v=2.9.0";
 
+// Rough time a deed takes, shown as a small tag (habits with minutes use their target).
+const DURATION = { "adhkar-am": 10, "adhkar-pm": 10, quran: 10, gratitude: 3, "two-min": 2, "phone-off": 1, connect: 5, expenses: 5, "no-spend": 1, top3: 15, homework: 20, tahajjud: 15 };
+function deedMeta(n) {
+  const h = n.id ? session.state.habits.find((x) => x.id === n.id) : null;
+  const mins = n.kind === "prayer" ? 10 : n.kind === "kahf" ? 20 : h?.unit === "minutes" ? h.target : DURATION[n.id] || null;
+  const time = n.kind === "wait" ? n.time : n.kind === "prayer" || n.kind === "habit" || n.kind === "kahf" ? t("Now") : "";
+  return { mins, time };
+}
 export function deedCard() {
   if (session.selectedDate !== today()) return "";
-  const n = nextDeed();
+  const n = nextDeed(), { mins, time } = deedMeta(n);
+  const tick = `<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>`;
   let action = "";
   if (n.kind === "prayer")
-    action = `<button class="btn" data-growth-action="deed-prayer" data-prayer="${n.prayer}">${t("Prayed on time")}</button><button class="linkbtn" data-growth-action="deed-later">${t("Later")}</button>`;
-  else if (n.kind === "habit") action = `<button class="btn" data-growth-action="deed-done" data-id="${esc(n.id)}">${t("Mark done")}</button>`;
-  else if (n.kind === "kahf") action = `<button class="btn" data-growth-action="deed-kahf">${t("Open Jumu'ah checklist")}</button>`;
-  const title = n.kind === "prayer" ? t("Pray " + n.prayer) : n.kind === "wait" ? `${t(n.label)}: ${t(n.prayer)} · ${esc(n.time)}` : esc(t(n.label));
-  return `<section class="card deed-card" id="next-deed"><span class="eyebrow">${t("Next good deed")}</span><h2>${title}</h2><p class="muted">${t(n.note)}</p>${action ? `<div class="row wrap">${action}</div>` : ""}</section>`;
+    action = `<button class="btn deed-btn" data-growth-action="deed-prayer" data-prayer="${n.prayer}">${tick}${t("Prayed on time")}</button><button class="linkbtn" data-growth-action="deed-later">${t("Later")}</button>`;
+  else if (n.kind === "habit") action = `<button class="btn deed-btn" data-growth-action="deed-done" data-id="${esc(n.id)}">${tick}${t("Mark done")}</button>`;
+  else if (n.kind === "kahf") action = `<button class="btn deed-btn" data-growth-action="deed-kahf">${t("Open Jumu'ah checklist")}</button>`;
+  const title = n.kind === "prayer" ? t("Pray " + n.prayer) : n.kind === "wait" ? `${t(n.label)}: ${t(n.prayer)}` : esc(t(n.label));
+  const enter = session.deedSwap ? " deed-enter" : "";
+  session.deedSwap = false;
+  return `<section class="card deed-card${enter}" id="next-deed"><div class="deed-top"><span class="gold-pill eyebrow">${t("Next good deed")}</span>${time ? `<span class="time-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>${esc(time)}</span>` : ""}</div><h2>${title}</h2><p class="muted">${t(n.note)}</p>${action || mins ? `<div class="deed-actions">${action}${mins ? `<span class="duration-tag"><bdi dir="ltr">${mins}</bdi> ${t("min")}</span>` : ""}</div>` : ""}</section>`;
 }
 
 export function reviewCard() {

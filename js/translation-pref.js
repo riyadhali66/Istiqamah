@@ -1,8 +1,8 @@
 // Show/hide translation (2.8.0). One remembered preference for every dua and dhikr view.
 // Translations are shown only from the licensed catalog fields; nothing is translated here.
-import { session } from "./session.js?v=2.8.0";
-import { t } from "./i18n.js?v=2.8.0";
-import { esc } from "./utils.js?v=2.8.0";
+import { session } from "./session.js?v=2.9.0";
+import { t } from "./i18n.js?v=2.9.0";
+import { esc } from "./utils.js?v=2.9.0";
 
 const KEY = "istiqamah.showTranslation";
 export function showTranslation() { try { return localStorage.getItem(KEY) !== "off"; } catch { return true; } }

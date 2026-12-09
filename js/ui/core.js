@@ -1,13 +1,13 @@
-import { ramadanService } from "../ramadan.js?v=2.8.0";
-import { drawRamadanChart } from "./ramadan.js?v=2.8.0";
-import { $, esc, toast } from "../utils.js?v=2.8.0";
-import { t } from "../i18n.js?v=2.8.0";
-import { CITY } from "../config.js?v=2.8.0";
-import { session } from "../session.js?v=2.8.0";
-import { ui, ensureView } from "./views.js?v=2.8.0";
-import { drawCharts, ensureCharts } from "./charts.js?v=2.8.0";
-import { updateOfflineStatus } from "../offline.js?v=2.8.0";
-import { prayerService } from "../prayer.js?v=2.8.0";
+import { ramadanService } from "../ramadan.js?v=2.9.0";
+import { drawRamadanChart } from "./ramadan.js?v=2.9.0";
+import { $, esc, toast } from "../utils.js?v=2.9.0";
+import { t } from "../i18n.js?v=2.9.0";
+import { CITY } from "../config.js?v=2.9.0";
+import { session } from "../session.js?v=2.9.0";
+import { ui, ensureView } from "./views.js?v=2.9.0";
+import { drawCharts, ensureCharts } from "./charts.js?v=2.9.0";
+import { updateOfflineStatus } from "../offline.js?v=2.9.0";
+import { prayerService } from "../prayer.js?v=2.9.0";
 
 function options(values, selected, labels = values) {
   return values
@@ -132,17 +132,16 @@ function morphDone(el) {
   const r = el.getBoundingClientRect(), ghost = document.createElement("div"), cs = getComputedStyle(el);
   ghost.className = "morph-ghost";
   ghost.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:${cs.backgroundColor};color:${cs.color}`;
-  ghost.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>`;
+  ghost.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tick" d="m5 12 5 5 9-10"/></svg><span>${t("Done")}</span>`;
   document.body.append(ghost);
+  // Anticipation: a quick press, then the pill turns emerald and the tick draws itself.
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    ghost.style.width = `${r.height}px`;
-    ghost.style.left = `${r.left + (r.width - r.height) / 2}px`;
-    ghost.style.background = "#1B5A49"; ghost.style.color = "#fff";
-    ghost.classList.add("on");
+    ghost.classList.add("press");
+    setTimeout(() => { ghost.classList.remove("press"); ghost.classList.add("on"); ghost.style.background = "#124E37"; ghost.style.color = "#fff"; }, 110);
   }));
-  setTimeout(() => celebrate(ghost), 280);
-  setTimeout(() => { ghost.style.opacity = "0"; }, 650);
-  setTimeout(() => ghost.remove(), 900);
+  setTimeout(() => celebrate(ghost), 300);
+  setTimeout(() => { ghost.style.opacity = "0"; }, 700);
+  setTimeout(() => ghost.remove(), 950);
 }
 function shake(el) {
   if (!el || reducedMotion()) return;

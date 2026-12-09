@@ -1,15 +1,16 @@
-import { releaseNotes } from "./release.js?v=2.8.0";
-import "./faith-events.js?v=2.8.0";
-import "./growth-events.js?v=2.8.0";
-import "./library-events.js?v=2.8.0";
-import "./skills-events.js?v=2.8.0";
-import "./recovery-events.js?v=2.8.0";
-import "./ui/dhikr-modal.js?v=2.8.0";
-import "./read-aloud.js?v=2.8.0";
-import "./translation-pref.js?v=2.8.0";
-import "./ui/feeling.js?v=2.8.0";
-import { adhkarLibrary } from "./adhkar-library.js?v=2.8.0";
-import { ramadanService } from "./ramadan.js?v=2.8.0";
+import { releaseNotes } from "./release.js?v=2.9.0";
+import "./faith-events.js?v=2.9.0";
+import "./growth-events.js?v=2.9.0";
+import "./library-events.js?v=2.9.0";
+import "./skills-events.js?v=2.9.0";
+import "./recovery-events.js?v=2.9.0";
+import "./ui/dhikr-modal.js?v=2.9.0";
+import "./read-aloud.js?v=2.9.0";
+import "./translation-pref.js?v=2.9.0";
+import "./ui/feeling.js?v=2.9.0";
+import "./ui/dashboard.js?v=2.9.0";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.9.0";
+import { ramadanService } from "./ramadan.js?v=2.9.0";
 import {
   maybeRamadanSetup,
   skipRamadanSetup,
@@ -18,8 +19,8 @@ import {
   ramadanTick,
   printRamadan,
   shareEid,
-} from "./ui/ramadan.js?v=2.8.0";
-import { session } from "./session.js?v=2.8.0";
+} from "./ui/ramadan.js?v=2.9.0";
+import { session } from "./session.js?v=2.9.0";
 import {
   addWizardDebt,
   finishPlan,
@@ -31,8 +32,8 @@ import {
   wizardFull,
   updateProfile,
   validateDraft,
-} from "./ui/onboarding.js?v=2.8.0";
-import { modal, render, celebrate } from "./ui/core.js?v=2.8.0";
+} from "./ui/onboarding.js?v=2.9.0";
+import { modal, render, celebrate } from "./ui/core.js?v=2.9.0";
 import {
   categoryScore,
   dayHabits,
@@ -44,35 +45,35 @@ import {
   score,
   streak,
   syncTodayHabits,
-} from "./records.js?v=2.8.0";
-import { $, $$, toast, uid } from "./utils.js?v=2.8.0";
-import { adhkarService, tasbihSelection } from "./adhkar.js?v=2.8.0";
-import { offsetDay, today } from "./dates.js?v=2.8.0";
-import { engine } from "./engine.js?v=2.8.0";
+} from "./records.js?v=2.9.0";
+import { $, $$, toast, uid } from "./utils.js?v=2.9.0";
+import { adhkarService, tasbihSelection } from "./adhkar.js?v=2.9.0";
+import { offsetDay, today } from "./dates.js?v=2.9.0";
+import { engine } from "./engine.js?v=2.9.0";
 import {
   currentSchedule,
   exportCalendar,
   printTracker,
   showSchedule,
   zonedDate,
-} from "./schedule.js?v=2.8.0";
-import { storage, validate } from "./storage.js?v=2.8.0";
-import { t, loadTranslations } from "./i18n.js?v=2.8.0";
-import { loadInitialContent, loadHadith } from "./content.js?v=2.8.0";
-import { quranService } from "./quran.js?v=2.8.0";
+} from "./schedule.js?v=2.9.0";
+import { storage, validate } from "./storage.js?v=2.9.0";
+import { t, loadTranslations } from "./i18n.js?v=2.9.0";
+import { loadInitialContent, loadHadith } from "./content.js?v=2.9.0";
+import { quranService } from "./quran.js?v=2.9.0";
 import {
   notifications,
   playAdhan,
   playAudio,
   pomodoro,
   tickTimer,
-} from "./reminders.js?v=2.8.0";
-import { defaults, fresh, timezone } from "./config.js?v=2.8.0";
-import { registerWorker } from "./offline.js?v=2.8.0";
-import { prayerService } from "./prayer.js?v=2.8.0";
-import { hijriService } from "./hijri.js?v=2.8.0";
-import { hadithService } from "./hadith.js?v=2.8.0";
-import { ui } from "./ui/views.js?v=2.8.0";
+} from "./reminders.js?v=2.9.0";
+import { defaults, fresh, timezone } from "./config.js?v=2.9.0";
+import { registerWorker } from "./offline.js?v=2.9.0";
+import { prayerService } from "./prayer.js?v=2.9.0";
+import { hijriService } from "./hijri.js?v=2.9.0";
+import { hadithService } from "./hadith.js?v=2.9.0";
+import { ui } from "./ui/views.js?v=2.9.0";
 
 ("use strict");
 window.addEventListener("beforeinstallprompt", (e) => {
@@ -385,22 +386,22 @@ document.addEventListener("click", async (e) => {
       printTracker();
       break;
     case "encrypted-backup":
-      (await import("./ui/backups.js?v=2.8.0")).showEncryptedExport();
+      (await import("./ui/backups.js?v=2.9.0")).showEncryptedExport();
       break;
     case "restore-days":
-      await (await import("./ui/backups.js?v=2.8.0")).showRestoreDays();
+      await (await import("./ui/backups.js?v=2.9.0")).showRestoreDays();
       break;
     case "choose-snapshot":
-      (await import("./ui/backups.js?v=2.8.0")).chooseSnapshot(Number(id));
+      (await import("./ui/backups.js?v=2.9.0")).chooseSnapshot(Number(id));
       break;
     case "export-original":
       storage.exportOriginal();
       break;
     case "download-optional":
-      await (await import("./ui/downloads.js?v=2.8.0")).installOptional(id, el);
+      await (await import("./ui/downloads.js?v=2.9.0")).installOptional(id, el);
       break;
     case "remove-optional":
-      await (await import("./ui/downloads.js?v=2.8.0")).deleteOptional();
+      await (await import("./ui/downloads.js?v=2.9.0")).deleteOptional();
       break;
     case "backup":
       storage.export();
@@ -685,7 +686,7 @@ document.addEventListener("change", async (e) => {
       break;
     case "import-file":
       await (
-        await import("./ui/backups.js?v=2.8.0")
+        await import("./ui/backups.js?v=2.9.0")
       ).handleBackupFile(el.files[0]);
       el.value = "";
       break;
@@ -811,7 +812,7 @@ window.addEventListener("storage", (e) => {
 session.lang = "en";
 session.storageError = false;
 session.state = await storage.load();
-import("./optional-content.js?v=2.8.0").then(m=>m.loadOptionalFont()).catch(()=>{});
+import("./optional-content.js?v=2.9.0").then(m=>m.loadOptionalFont()).catch(()=>{});
 session.lang = ["en", "ar", "ur", "ml", "hi"].includes(
   session.state.profile.language,
 )
@@ -858,7 +859,7 @@ loadInitialContent()
   .catch(() => toast("Readings could not be loaded. Your records are safe."));
 setInterval(() => {
   releaseNotes();
-  if(window.Capacitor?.isNativePlatform?.())import("./native.js?v=2.8.0").then(m=>m.rescheduleNative()).catch(()=>{});
+  if(window.Capacitor?.isNativePlatform?.())import("./native.js?v=2.9.0").then(m=>m.rescheduleNative()).catch(()=>{});
   prayerService.tick();
   ramadanTick();
   tickTimer();
@@ -900,4 +901,4 @@ window.Istiqamah = {
   render,
 };
 
-if(window.Capacitor?.isNativePlatform?.())import("./native.js?v=2.8.0").then(m=>m.initializeNative()).catch(()=>toast("Android integration could not start. Your records remain on this device."));
+if(window.Capacitor?.isNativePlatform?.())import("./native.js?v=2.9.0").then(m=>m.initializeNative()).catch(()=>toast("Android integration could not start. Your records remain on this device."));
