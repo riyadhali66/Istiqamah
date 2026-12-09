@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.5.0 — Calm Bento redesign
+
+- **New look across the app** (see `DESIGN.md`): soft grey canvas, white cards with hairline borders, light display numbers, dual-tone headlines, pill buttons and tabs, and simple line icons. Light and dark, all 5 languages, right-to-left for Arabic and Urdu.
+- **Prayer sky on Today:** the top of Today takes the colours of the current prayer (dawn, day, Asr amber, dusk, night) and fades into the page. It shows the next prayer as one large countdown, with today's score, streak and intentions below it.
+- **Floating dock:** a pill with Today, Progress, Reflections and Settings, with a sliding highlight, plus a separate round Toolkit button. Wide screens keep a sidebar.
+- **Next good deed** is the one high-contrast card on Today.
+- **Motion:**
+  - numbers roll when they change;
+  - cards arrive in order when you open a page;
+  - buttons press;
+  - checks pop;
+  - "Prayed on time" morphs into a tick with a small burst;
+  - finishing the day's last intention celebrates;
+  - dialogs grow from where you tapped and can be swiped down;
+  - the online library shows skeletons while loading;
+  - invalid input shakes.
+  
+  All motion is off when the phone asks for reduced motion.
+- Tests: real upgrade I from 2.4.0.
+
 ## 2.4.0 — Online library (SunnahSource)
 
 - **Online library** in Toolkit, off by default: Quran translation, tafseer, word by word, Quran topics, hadith, duas & adhkar, Prophets, Sahaba, Mothers of the Believers, Seerah, 99 Names of Allah, Six Kalimas and Islamic baby names from [SunnahSource](https://sunnahsource.org). Loading states, friendly errors with retry, search and paging for long lists, Previous/Next for surahs, hadith numbers and Seerah chapters.

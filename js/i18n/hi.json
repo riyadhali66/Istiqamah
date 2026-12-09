@@ -725,7 +725,7 @@
   "Verse of the day image": "आज की आयत की तस्वीर",
   "Weekly review": "साप्ताहिक समीक्षा",
   "Weekly summary": "साप्ताहिक सारांश",
-  "What's new in 2.4.0": "2.4.0 में नया क्या है",
+  "What's new in 2.5.0": "2.5.0 में नया क्या है",
   "You are up to date. Rest, or read a page.": "आप सब पूरा कर चुके हैं। आराम करें, या एक पन्ना पढ़ें।",
   "Your next small step.": "आपका अगला छोटा क़दम।",
   "Your week": "आपका हफ़्ता",
@@ -782,6 +782,17 @@
   "Chapter": "अध्याय",
   "Online library is on": "ऑनलाइन लाइब्रेरी चालू है",
   "Online library is off; saved copies were removed": "ऑनलाइन लाइब्रेरी बंद है; सहेजी गई प्रतियाँ हटा दी गईं",
-  "An optional online library from SunnahSource in Toolkit: Quran translations, tafseer, hadith, duas, stories of the Prophets and Sahaba, the Seerah, the 99 Names, the Six Kalimas and baby names. It is off until you turn it on, and your records stay on this device.": "टूलकिट में SunnahSource की वैकल्पिक ऑनलाइन लाइब्रेरी: क़ुरआन अनुवाद, तफ़सीर, हदीस, दुआएँ, नबियों और सहाबा की कहानियाँ, सीरत, 99 नाम, छह कलिमे और बच्चों के नाम। यह तब तक बंद रहती है जब तक आप इसे चालू न करें, और आपके रिकॉर्ड इसी डिवाइस पर रहते हैं।",
-  "Section": "भाग"
+  "Section": "भाग",
+  "h": "घं",
+  "min": "मि",
+  "Editing a past day": "पिछले दिन में बदलाव",
+  "Today's score": "आज का स्कोर",
+  "Day streak": "लगातार दिन",
+  "Intentions": "इरादे",
+  "for your day": "आपके दिन के लिए",
+  "in your words": "आपके शब्दों में",
+  "and privacy": "और निजता",
+  "Fetching from SunnahSource…": "SunnahSource से लाया जा रहा है…",
+  "A calmer new look: the top of Today takes the colours of the current prayer's sky, a floating dock at the bottom, and gentle motion when you complete a deed. Your records stay on this device.": "एक शांत नया रूप: आज के पेज का ऊपरी भाग मौजूदा नमाज़ के आसमान के रंग लेता है, नीचे एक तैरता डॉक, और नेक काम पूरा करने पर हल्की हरकत। आपके रिकॉर्ड इसी डिवाइस पर रहते हैं।",
+  "at a glance": "एक नज़र में"
 }

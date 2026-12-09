@@ -725,7 +725,7 @@
   "Verse of the day image": "Verse of the day image",
   "Weekly review": "Weekly review",
   "Weekly summary": "Weekly summary",
-  "What's new in 2.4.0": "What's new in 2.4.0",
+  "What's new in 2.5.0": "What's new in 2.5.0",
   "You are up to date. Rest, or read a page.": "You are up to date. Rest, or read a page.",
   "Your next small step.": "Your next small step.",
   "Your week": "Your week",
@@ -782,6 +782,17 @@
   "Chapter": "Chapter",
   "Online library is on": "Online library is on",
   "Online library is off; saved copies were removed": "Online library is off; saved copies were removed",
-  "An optional online library from SunnahSource in Toolkit: Quran translations, tafseer, hadith, duas, stories of the Prophets and Sahaba, the Seerah, the 99 Names, the Six Kalimas and baby names. It is off until you turn it on, and your records stay on this device.": "An optional online library from SunnahSource in Toolkit: Quran translations, tafseer, hadith, duas, stories of the Prophets and Sahaba, the Seerah, the 99 Names, the Six Kalimas and baby names. It is off until you turn it on, and your records stay on this device.",
-  "Section": "Section"
+  "Section": "Section",
+  "h": "h",
+  "min": "min",
+  "Editing a past day": "Editing a past day",
+  "Today's score": "Today's score",
+  "Day streak": "Day streak",
+  "Intentions": "Intentions",
+  "for your day": "for your day",
+  "in your words": "in your words",
+  "and privacy": "and privacy",
+  "Fetching from SunnahSource…": "Fetching from SunnahSource…",
+  "A calmer new look: the top of Today takes the colours of the current prayer's sky, a floating dock at the bottom, and gentle motion when you complete a deed. Your records stay on this device.": "A calmer new look: the top of Today takes the colours of the current prayer's sky, a floating dock at the bottom, and gentle motion when you complete a deed. Your records stay on this device.",
+  "at a glance": "at a glance"
 }

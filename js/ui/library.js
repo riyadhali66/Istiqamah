@@ -1,13 +1,13 @@
 // Optional online library (SunnahSource). Off by default; nothing is requested
 // until the user turns it on. Text comes from SunnahSource, whose translators
 // are not named; every screen says so.
-import { session } from "../session.js?v=2.4.0";
-import { t } from "../i18n.js?v=2.4.0";
-import { esc } from "../utils.js?v=2.4.0";
-import { render } from "./core.js?v=2.4.0";
-import { SECTIONS, HADITH_BOOKS, DEFAULT_PARAMS, SS_SOURCE, filterItems } from "../sunnahsource-model.js?v=2.4.0";
-import { load, configured } from "../sunnahsource.js?v=2.4.0";
-import { quranMeta, loadQuranMeta } from "../faith.js?v=2.4.0";
+import { session } from "../session.js?v=2.5.0";
+import { t } from "../i18n.js?v=2.5.0";
+import { esc } from "../utils.js?v=2.5.0";
+import { render } from "./core.js?v=2.5.0";
+import { SECTIONS, HADITH_BOOKS, DEFAULT_PARAMS, SS_SOURCE, filterItems } from "../sunnahsource-model.js?v=2.5.0";
+import { load, configured } from "../sunnahsource.js?v=2.5.0";
+import { quranMeta, loadQuranMeta } from "../faith.js?v=2.5.0";
 
 const PAGE = 40;
 export const libraryEnabled = () => session.state.settings.library?.enabled === true;
@@ -78,8 +78,8 @@ function itemHtml(it, section) {
 
 function results(section) {
   const s = st(), key = resultKey(section, s.params, session.lang), r = s.results[key];
-  if (!r) { request(section); return `<p class="muted" aria-live="polite">${t("Loading…")}</p>`; }
-  if (r.status === "loading") return `<div class="lib-loading" aria-live="polite" aria-busy="true"><span class="spinner"></span>${t("Loading…")}</div>`;
+  if (!r) { request(section); return `<div aria-busy="true"><p class="muted">${t("Fetching from SunnahSource…")}</p><div class="skeleton skel-line short"></div><div class="skeleton skel-block"></div></div>`; }
+  if (r.status === "loading") return `<div aria-live="polite" aria-busy="true"><p class="muted">${t("Fetching from SunnahSource…")}</p><div class="skeleton skel-line short"></div><div class="skeleton skel-block"></div><div class="skeleton skel-line"></div><div class="skeleton skel-block"></div></div>`;
   if (r.status === "error") return `<div class="notice lib-error" role="alert">${t(ERRORS[r.code] || ERRORS.server)}</div><button class="btn secondary section-gap" data-library-action="retry">${t("Try again")}</button>`;
   const { data, fallback, stale, savedAt } = r.value;
   const list = filterItems(data.items, s.q), shown = list.slice(0, s.shown);

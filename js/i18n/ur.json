@@ -725,7 +725,7 @@
   "Verse of the day image": "آج کی آیت کی تصویر",
   "Weekly review": "ہفتہ وار جائزہ",
   "Weekly summary": "ہفتہ وار خلاصہ",
-  "What's new in 2.4.0": "2.4.0 میں نیا کیا ہے",
+  "What's new in 2.5.0": "2.5.0 میں نیا کیا ہے",
   "You are up to date. Rest, or read a page.": "آپ سب مکمل کر چکے ہیں۔ آرام کریں، یا ایک صفحہ پڑھیں۔",
   "Your next small step.": "آپ کا اگلا چھوٹا قدم۔",
   "Your week": "آپ کا ہفتہ",
@@ -782,6 +782,17 @@
   "Chapter": "باب",
   "Online library is on": "آن لائن لائبریری آن ہے",
   "Online library is off; saved copies were removed": "آن لائن لائبریری بند ہے؛ محفوظ کاپیاں ہٹا دی گئیں",
-  "An optional online library from SunnahSource in Toolkit: Quran translations, tafseer, hadith, duas, stories of the Prophets and Sahaba, the Seerah, the 99 Names, the Six Kalimas and baby names. It is off until you turn it on, and your records stay on this device.": "ٹول کٹ میں SunnahSource کی اختیاری آن لائن لائبریری: قرآن کے تراجم، تفسیر، حدیث، دعائیں، انبیاء اور صحابہ کے واقعات، سیرت، اسمائے حسنیٰ، چھ کلمے اور بچوں کے نام۔ یہ آپ کے آن کرنے تک بند رہتی ہے، اور آپ کا ریکارڈ اسی ڈیوائس پر رہتا ہے۔",
-  "Section": "حصہ"
+  "Section": "حصہ",
+  "h": "گ",
+  "min": "منٹ",
+  "Editing a past day": "پچھلے دن میں ترمیم",
+  "Today's score": "آج کا اسکور",
+  "Day streak": "مسلسل دن",
+  "Intentions": "نیتیں",
+  "for your day": "آپ کے دن کے لیے",
+  "in your words": "آپ کے الفاظ میں",
+  "and privacy": "اور رازداری",
+  "Fetching from SunnahSource…": "SunnahSource سے لایا جا رہا ہے…",
+  "A calmer new look: the top of Today takes the colours of the current prayer's sky, a floating dock at the bottom, and gentle motion when you complete a deed. Your records stay on this device.": "ایک پرسکون نیا انداز: آج کے صفحے کا اوپری حصہ موجودہ نماز کے آسمان کے رنگ لیتا ہے، نیچے ایک تیرتا ہوا ڈاک، اور نیک عمل مکمل کرنے پر نرم حرکت۔ آپ کا ریکارڈ اسی ڈیوائس پر رہتا ہے۔",
+  "at a glance": "ایک نظر میں"
 }

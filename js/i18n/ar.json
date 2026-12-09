@@ -725,7 +725,7 @@
   "Verse of the day image": "صورة آية اليوم",
   "Weekly review": "المراجعة الأسبوعية",
   "Weekly summary": "الملخص الأسبوعي",
-  "What's new in 2.4.0": "ما الجديد في 2.4.0",
+  "What's new in 2.5.0": "ما الجديد في 2.5.0",
   "You are up to date. Rest, or read a page.": "أنت على اطلاع بكل شيء. استرح، أو اقرأ صفحة.",
   "Your next small step.": "خطوتك الصغيرة التالية.",
   "Your week": "أسبوعك",
@@ -782,6 +782,17 @@
   "Chapter": "الفصل",
   "Online library is on": "المكتبة عبر الإنترنت مفعّلة",
   "Online library is off; saved copies were removed": "المكتبة عبر الإنترنت متوقفة؛ حُذفت النسخ المحفوظة",
-  "An optional online library from SunnahSource in Toolkit: Quran translations, tafseer, hadith, duas, stories of the Prophets and Sahaba, the Seerah, the 99 Names, the Six Kalimas and baby names. It is off until you turn it on, and your records stay on this device.": "مكتبة اختيارية عبر الإنترنت من SunnahSource في الأدوات: ترجمات القرآن والتفسير والحديث والأدعية وقصص الأنبياء والصحابة والسيرة والأسماء الحسنى والكلمات الست وأسماء المواليد. تبقى متوقفة حتى تشغّلها، وتبقى سجلاتك على هذا الجهاز.",
-  "Section": "القسم"
+  "Section": "القسم",
+  "h": "س",
+  "min": "د",
+  "Editing a past day": "تعديل يوم سابق",
+  "Today's score": "نتيجة اليوم",
+  "Day streak": "أيام متتالية",
+  "Intentions": "النوايا",
+  "for your day": "ليومك",
+  "in your words": "بكلماتك",
+  "and privacy": "والخصوصية",
+  "Fetching from SunnahSource…": "جارٍ الجلب من SunnahSource…",
+  "A calmer new look: the top of Today takes the colours of the current prayer's sky, a floating dock at the bottom, and gentle motion when you complete a deed. Your records stay on this device.": "مظهر جديد أهدأ: أعلى صفحة اليوم يأخذ ألوان سماء الصلاة الحالية، وشريط تنقل عائم في الأسفل، وحركة لطيفة عند إتمام عمل صالح. تبقى سجلاتك على هذا الجهاز.",
+  "at a glance": "بلمحة"
 }

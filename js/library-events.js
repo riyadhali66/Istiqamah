@@ -1,22 +1,22 @@
 // Event wiring for the optional online library (SunnahSource).
-import { session } from "./session.js?v=2.4.0";
-import { render } from "./ui/core.js?v=2.4.0";
-import { storage } from "./storage.js?v=2.4.0";
-import { toast } from "./utils.js?v=2.4.0";
-import { t } from "./i18n.js?v=2.4.0";
-import { validParam, DEFAULT_PARAMS } from "./sunnahsource-model.js?v=2.4.0";
+import { session } from "./session.js?v=2.5.0";
+import { render, shake } from "./ui/core.js?v=2.5.0";
+import { storage } from "./storage.js?v=2.5.0";
+import { toast } from "./utils.js?v=2.5.0";
+import { t } from "./i18n.js?v=2.5.0";
+import { validParam, DEFAULT_PARAMS } from "./sunnahsource-model.js?v=2.5.0";
 
 const st = () => (session.library ??= { tab: "quran", params: { ...DEFAULT_PARAMS }, results: {}, q: "", shown: 40 });
 
 export function setLibrary(enabled) {
   session.state.settings.library = { enabled: !!enabled };
   if (!storage.save()) return false;
-  if (!enabled) import("./sunnahsource.js?v=2.4.0").then((m) => m.clearCache()).catch(() => {});
+  if (!enabled) import("./sunnahsource.js?v=2.5.0").then((m) => m.clearCache()).catch(() => {});
   return true;
 }
 
 async function retry(refresh) {
-  const { request } = await import("./ui/library.js?v=2.4.0");
+  const { request } = await import("./ui/library.js?v=2.5.0");
   request(st().tab, { refresh });
   render();
 }
@@ -47,7 +47,7 @@ document.addEventListener("change", (e) => {
   if (el.matches?.("[data-library-section]")) { const s = st(); s.tab = el.value; s.q = ""; s.shown = 40; render(); return; }
   if (!el.matches?.("[data-library-param]")) return;
   const s = st(), p = el.dataset.libraryParam, v = el.value.trim();
-  if (!validParam(p, v)) { toast(t("Check the numbers you entered.")); el.value = s.params[p]; return; }
+  if (!validParam(p, v)) { shake(el); toast(t("Check the numbers you entered.")); el.value = s.params[p]; return; }
   s.params[p] = v; s.shown = 40; render();
 });
 
