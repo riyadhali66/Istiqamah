@@ -52,7 +52,7 @@ async function tool(page, id) {
     args: ["--no-sandbox"],
   });
   const createContext=browser.newContext.bind(browser);
-  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.2.0','seen'));return c;};
+  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.3.0','seen'));return c;};
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     acceptDownloads: true,
@@ -64,6 +64,10 @@ async function tool(page, id) {
   await ready(page);
   await check("eight-step onboarding and ranked goals", async () => {
     assert(await page.locator("#wizard").isVisible());
+    // New users get the 3-step quick setup; this check walks the full setup.
+    assert.match(await page.locator(".wizard-step").innerText(), /1 \/ 3/);
+    await page.locator('[data-action="wizard-full"]').click();
+    assert.match(await page.locator(".wizard-step").innerText(), /1 \/ 8/);
     await page.locator('[data-draft="name"]').fill("Amina");
     await page.locator('[data-draft="gender"]').selectOption("Female");
     await page.locator('[data-draft="city"]').fill("Dubai");
@@ -405,7 +409,7 @@ async function tool(page, id) {
       await page.evaluate(async () => {
         Istiqamah.adhkarLibrary.entries.splice(0,Infinity,...window.savedCounterEntries);
         SOURCE_DATA.adhkar = await (
-          await fetch("data/adhkar.json?v=2.2.0")
+          await fetch("data/adhkar.json?v=2.3.0")
         ).json();
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.storage.save();

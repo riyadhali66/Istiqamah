@@ -7,12 +7,13 @@ import {
   monthlyHabits,
   score,
   streak,
-} from "../records.js?v=2.2.0";
-import { session } from "../session.js?v=2.2.0";
-import { t } from "../i18n.js?v=2.2.0";
-import { today } from "../dates.js?v=2.2.0";
-import { esc, money } from "../utils.js?v=2.2.0";
-import { CATEGORIES } from "../config.js?v=2.2.0";
+} from "../records.js?v=2.3.0";
+import { session } from "../session.js?v=2.3.0";
+import { t } from "../i18n.js?v=2.3.0";
+import { today } from "../dates.js?v=2.3.0";
+import { esc, money } from "../utils.js?v=2.3.0";
+import { CATEGORIES } from "../config.js?v=2.3.0";
+import { shareHub } from "./growth.js?v=2.3.0";
 
 function view_progress() {
   const keys = monthKeys(),
@@ -68,7 +69,7 @@ function view_progress() {
       },
     ).join(
       "",
-    )}</div><div class="grid"><section class="card"><div class="cardhead"><h2>${t("Daily score")}</h2></div><div class="chartbox"><canvas id="score-chart" role="img" aria-label="${t("Daily score")}"></canvas></div></section><section class="card"><div class="cardhead"><h2>${t("Category balance")}</h2></div><div class="chartbox"><canvas id="radar-chart" role="img" aria-label="${t("Category balance")}"></canvas></div></section><section class="card full"><div class="cardhead"><h2>${t("Mood & sleep")}</h2></div><div class="chartbox"><canvas id="mood-chart" role="img" aria-label="${t("Mood & sleep")}"></canvas></div></section></div>${this.review()}`
+    )}</div><div class="grid"><section class="card"><div class="cardhead"><h2>${t("Daily score")}</h2></div><div class="chartbox"><canvas id="score-chart" role="img" aria-label="${t("Daily score")}"></canvas></div></section><section class="card"><div class="cardhead"><h2>${t("Category balance")}</h2></div><div class="chartbox"><canvas id="radar-chart" role="img" aria-label="${t("Category balance")}"></canvas></div></section><section class="card full"><div class="cardhead"><h2>${t("Mood & sleep")}</h2></div><div class="chartbox"><canvas id="mood-chart" role="img" aria-label="${t("Mood & sleep")}"></canvas></div></section></div>${this.review()}${shareHub()}`
   );
 }
 export { view_progress };

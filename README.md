@@ -1,8 +1,10 @@
-# Istiqamah 2.2.0
+# Istiqamah 2.3.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account, backend, analytics or AI API.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.3.0:** a "Next good deed" card, a 3-step quick setup with "Personalize more" later, a weekly review, share images, invite a friend, an accountability summary and feedback buttons.
 
 **New in 2.2.0:** Qibla compass, private prayer log with missed-prayer (qada) tracking, sunnah prayers, high-latitude rule, Quran memorization (hifz) planner, Jumu'ah checklist, Islamic events calendar with Dhul-Hijjah days, and duas for situations. See the [changelog](CHANGELOG.md).
 
@@ -15,6 +17,7 @@ npm ci
 npm test
 npm run test:phase2
 npm run test:phase3
+npm run test:phase4
 npm run test:release
 npm run test:sources
 npm run test:optional

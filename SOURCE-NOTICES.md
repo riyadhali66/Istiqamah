@@ -1,4 +1,4 @@
-# Sources, attribution and redistribution — 2.2.0
+# Sources, attribution and redistribution — 2.3.0
 
 No religious text, translation, reference, grade, or prescribed repetition count is generated. The following register lists each provider once. `ASSET-SHA256.txt` covers distributed derivatives and license files. `npm run test:sources` compares the religious source fields and permission files against pinned upstream bytes.
 
