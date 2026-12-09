@@ -1,8 +1,8 @@
 // Event wiring for the recovery goal card on Today.
-import { session } from "./session.js?v=2.7.0";
-import { render, morphDone, celebrate } from "./ui/core.js?v=2.7.0";
-import { setGoal, dismiss, completeGoal } from "./recovery.js?v=2.7.0";
-import { save } from "./records.js?v=2.7.0";
+import { session } from "./session.js?v=2.7.1";
+import { render, morphDone, celebrate } from "./ui/core.js?v=2.7.1";
+import { setGoal, dismiss, completeGoal } from "./recovery.js?v=2.7.1";
+import { save } from "./records.js?v=2.7.1";
 
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-recovery-action]");

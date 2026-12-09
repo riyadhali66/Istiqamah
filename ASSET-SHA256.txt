@@ -1,10 +1,12 @@
-# Distributed assets — 2.7.0; native package integrity pins are in package-lock.json.
+# Distributed assets — 2.7.1; native package integrity pins are in package-lock.json.
 # Optional unlicensed audio/font files remain excluded.
 02e1b128676a57a2a87f941400b7df83a1a56d926fcc384c425d1e75a9355c54  vendor/LICENSE-arabic-core.txt
+0a07109d99c37177665d09315ca043aa941906a5b6c9d58d9b2bbe7a76debe8d  media/dhikr/forgiveness.mp4
 0d23e3fcdadc995db12650b30c3dcdedafc57e8daf4fbd016b6dae17bc59348d  vendor/amiri.woff2
 18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3  vendor/LICENSE-amiri.txt
 18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3  vendor/LICENSE-inter.txt
 21c8f20c5f565cc323575133dd645d88cb3e8641f8119ae5cce68726f8b9a78a  vendor/LICENSE-capacitor.txt
+2a7e44967ea48e05bacd6a0cf969801195da049913a70b3ecab382038bd4048a  media/dhikr/rizq.mp4
 411a6d51719bc8f3d6cb27c9c8a5f0e1a7839b73909c3f59b7a4ed825a9a83bb  data/quran.json
 41a84aa2caba645f966a18d9c2056b73e6d3a81d80bc0046bc0011a2634d4cce  vendor/LICENSE-chart.txt
 58305843e25ab9658fb1e0905d92673f48144d8147a87a232525c0632344fd5d  data/AZKAR-REUSE.txt
@@ -12,6 +14,8 @@
 60ff1bbadcc093e0d224364b6ed1a439e9b8f8f05a4dd59c45c91d340b728136  vendor/LICENSE-adhan.txt
 6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e  vendor/LICENSE-hadith-api.txt
 6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e  vendor/LICENSE-quran-api.txt
+6bf4727c41c9d292d3483608dd56fbc54ab412e06928b85902dc7d1576748894  media/dhikr/morning.mp4
+6ea9cec0d72ba26c48a8695da58cb75f70a90edc6861bff401aba4caaaa73d07  privacy.html
 8c55ed4eb8a26c6bbf75e88a2329473bcca619b2b44e3650774508cef5c71077  vendor/arabic-core.js
 91143947a2e7979ef35d93d96ab137a08fbace1e95f11d997dab6053f86a7b16  data/hadith.json
 9754f871d6a4da137e3ed4147096e3749f29e99c4746adbf13b162ef0eeaeb4b  data/names.json
@@ -22,6 +26,6 @@ a2298b834d18de2245e9b9ca473261e9e2effccb3194faf311047b575118c825  vendor/LICENSE
 a340d678e5e7c933266681707250fa76c72929fe0cc8ecaf9b77d6f305f5886b  data/ramadan-dua.json
 a72f0268608c31d32da8e5a9c934fef80cc8f377eb018b83f0d660a2894b0825  vendor/LICENSE-adhkar-seen.txt
 afa4289b902e6b1b1679bdd4fa619c7b97480d6c801b85b5aa2ab99b7fac8189  data/quran-meta.json
-6ea9cec0d72ba26c48a8695da58cb75f70a90edc6861bff401aba4caaaa73d07  privacy.html
+d99838596891e1e5f212fbb3fb5525b887eb79941d9d83d7743f7223b0e57ea9  media/dhikr/sleep.mp4
 dd05e326cf8eac3b55acecf29c842ed73e6e6dd06491cf47f7e8800680ab3e33  vendor/inter.woff2
 e4cf4d144b222634f2e64ff707cd57b953f8de4b65b231cd5ac6bde114648e4d  vendor/chart.js

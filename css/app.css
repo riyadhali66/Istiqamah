@@ -2050,3 +2050,9 @@ dialog.dhikr-modal::backdrop { background: rgba(0,0,0,.6); }
 @keyframes dhikr-float { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -56px); } }
 @media (max-width: 380px) { .dhikr-tap { width: 96px; height: 96px; } .dhikr-ar { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { .dhikr-tap, .dhikr-tap .bar, .dhikr-card { transition: none; } .dhikr-tap.pressed, .dhikr-plus { animation: none; } }
+
+/* ---- 2.7.1 Dhikr video backgrounds: scrim keeps the card and pills readable ---- */
+.dhikr-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(6,10,20,.38) 0%, rgba(6,10,20,0) 16%, rgba(6,10,20,0) 46%, rgba(6,10,20,.62) 100%); }
+.dhikr-modal.has-video .dhikr-scene { background: transparent; }
+.dhikr-modal.has-video .dhikr-card { background: rgba(10,14,12,.5); }
+.dhikr-ar, .dhikr-tr, .dhikr-n { text-shadow: 0 1px 3px rgba(0,0,0,.35); }
