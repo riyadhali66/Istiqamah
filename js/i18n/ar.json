@@ -940,5 +940,12 @@
   "of the day": "اليوم",
   "Focus": "تركيز",
   "timer": "المؤقت",
-  "Credits": "الشكر والمصادر"
+  "Credits": "الشكر والمصادر",
+  "Open counter": "افتح العداد",
+  "Tap sound": "صوت النقر",
+  "Count": "العدد",
+  "Target reached": "تم بلوغ الهدف",
+  "Round complete": "اكتملت الدورة",
+  "What's new in 2.7.0": "ما الجديد في 2.7.0",
+  "New full-screen dhikr counter: tap a dhikr or dua to count it over a calm scene that moves forward with every count, with a soft tap sound you can mute and a light vibration. Your counts stay on this device.": "عدّاد ذكر جديد بملء الشاشة: انقر على ذكر أو دعاء لتعدّه فوق مشهد هادئ يتقدّم مع كل عدّة، مع صوت نقر خفيف يمكنك كتمه واهتزاز لطيف. تبقى أعدادك على هذا الجهاز."
 }

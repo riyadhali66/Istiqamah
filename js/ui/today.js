@@ -1,8 +1,8 @@
-import { ramadanHome } from "./ramadan.js?v=2.6.0";
-import { faithHome, prayerLog } from "./faith.js?v=2.6.0";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.6.0";
-import { skillNudgeCard } from "./skills.js?v=2.6.0";
-import { recoveryCard } from "./recovery.js?v=2.6.0";
+import { ramadanHome } from "./ramadan.js?v=2.7.0";
+import { faithHome, prayerLog } from "./faith.js?v=2.7.0";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.7.0";
+import { skillNudgeCard } from "./skills.js?v=2.7.0";
+import { recoveryCard } from "./recovery.js?v=2.7.0";
 import {
   dayHabits,
   getDay,
@@ -10,21 +10,21 @@ import {
   isPaused,
   score,
   streak,
-} from "../records.js?v=2.6.0";
-import { session } from "../session.js?v=2.6.0";
-import { prayerService } from "../prayer.js?v=2.6.0";
-import { quranService } from "../quran.js?v=2.6.0";
-import { hadithService } from "../hadith.js?v=2.6.0";
-import { contentService } from "../content.js?v=2.6.0";
-import { engine } from "../engine.js?v=2.6.0";
-import { t } from "../i18n.js?v=2.6.0";
-import { esc, icon } from "../utils.js?v=2.6.0";
-import { today } from "../dates.js?v=2.6.0";
-import { hijriService } from "../hijri.js?v=2.6.0";
-import { CATEGORIES } from "../config.js?v=2.6.0";
-import { currentSchedule } from "../schedule.js?v=2.6.0";
-import { pomodoro, timerText } from "../reminders.js?v=2.6.0";
-import { rollMarkup } from "./core.js?v=2.6.0";
+} from "../records.js?v=2.7.0";
+import { session } from "../session.js?v=2.7.0";
+import { prayerService } from "../prayer.js?v=2.7.0";
+import { quranService } from "../quran.js?v=2.7.0";
+import { hadithService } from "../hadith.js?v=2.7.0";
+import { contentService } from "../content.js?v=2.7.0";
+import { engine } from "../engine.js?v=2.7.0";
+import { t } from "../i18n.js?v=2.7.0";
+import { esc, icon } from "../utils.js?v=2.7.0";
+import { today } from "../dates.js?v=2.7.0";
+import { hijriService } from "../hijri.js?v=2.7.0";
+import { CATEGORIES } from "../config.js?v=2.7.0";
+import { currentSchedule } from "../schedule.js?v=2.7.0";
+import { pomodoro, timerText } from "../reminders.js?v=2.7.0";
+import { rollMarkup } from "./core.js?v=2.7.0";
 
 // Prayer sky: the hero takes the colours of the current prayer's time of day.
 function skyPeriod(prayers, now = Date.now()) {

@@ -1,8 +1,10 @@
-# Istiqamah 2.6.0
+# Istiqamah 2.7.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.7.0:** a full-screen dhikr counter: tap a dhikr or dua to count it over a calm scene that moves forward with every count (desert sunrise for rizq, night sky for sleep, morning hills, rain to rainbow for forgiveness), with a soft tap sound you can mute and a light vibration.
 
 **New in 2.6.0:** a Skills coach in Toolkit: tell it what you want to learn and it builds a step-by-step plan and a small daily practice, follows up when you miss days, and can ask an optional AI coach that never sees your name or records.
 

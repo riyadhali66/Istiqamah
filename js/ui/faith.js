@@ -1,11 +1,11 @@
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.6.0";
-import { t } from "../i18n.js?v=2.6.0";
-import { esc } from "../utils.js?v=2.6.0";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.6.0";
-import { getDay } from "../records.js?v=2.6.0";
-import { render } from "./core.js?v=2.6.0";
+import { session } from "../session.js?v=2.7.0";
+import { t } from "../i18n.js?v=2.7.0";
+import { esc } from "../utils.js?v=2.7.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.7.0";
+import { getDay } from "../records.js?v=2.7.0";
+import { render } from "./core.js?v=2.7.0";
 import {
   faith,
   quranMeta,
@@ -25,7 +25,7 @@ import {
   hifzPlan,
   situations,
   todayDua,
-} from "../faith.js?v=2.6.0";
+} from "../faith.js?v=2.7.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -36,7 +36,7 @@ import {
   qiblaDistance,
   juzProgress,
   juzOfPage,
-} from "../faith-model.js?v=2.6.0";
+} from "../faith-model.js?v=2.7.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;
@@ -131,7 +131,7 @@ function calendar() {
 
 function duas() {
   const hidden = faith().duas.hidden, chosen = session.state.profile.struggles || [];
-  return `<div class="stack">${situations().map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.map((e) => `<div class="list-row dua-row">${duaBody(e)}<button class="linkbtn" data-faith-action="dua-tasbih" data-id="${esc(e.id)}">${t("Count in Tasbih")} →</button></div>`).join("")}</section>`).join("")}<small class="subtle">${t("Only duas from the bundled, licensed collections are shown. Situations without a licensed source are left out.")}</small></div>`;
+  return `<div class="stack">${situations().map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.map((e) => `<div class="list-row dua-row">${duaBody(e)}<div class="row wrap"><button class="btn secondary" data-dhikr-open="${esc(e.id)}">${t("Open counter")}</button><button class="linkbtn" data-faith-action="dua-tasbih" data-id="${esc(e.id)}">${t("Count in Tasbih")} →</button></div></div>`).join("")}</section>`).join("")}<small class="subtle">${t("Only duas from the bundled, licensed collections are shown. Situations without a licensed source are left out.")}</small></div>`;
 }
 
 export { view_faith };

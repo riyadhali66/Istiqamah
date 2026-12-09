@@ -87,7 +87,7 @@ Be kind, patient and respectful, as our deen teaches us. Give advice sincerely a
 - Update the current app module graph and SW cache together (2.1.1). Keep historical release fixtures pinned; tests import the current module graph and archive actual previous Git commits for upgrade validation.
 - Use pull requests only. Signing/release instructions and phone checks are in `docs/ANDROID.md`; Play Store materials are drafts and do not authorize publishing.
 
-- A prior cache-first worker can ignore version query strings even for the bootstrap. Use a new bootstrap pathname for a new release (`js/boot-2.6.0.js` here), and retain real upgrade tests from every merged release so stale startup code cannot run before the waiting-worker update.
+- A prior cache-first worker can ignore version query strings even for the bootstrap. Use a new bootstrap pathname for a new release (`js/boot-2.7.0.js` here), and retain real upgrade tests from every merged release so stale startup code cannot run before the waiting-worker update.
 
 ## Phase 3 features (2.2.0)
 
@@ -116,6 +116,14 @@ Be kind, patient and respectful, as our deen teaches us. Give advice sincerely a
 - Follow `DESIGN.md`: use the CSS variables, nested radii (26 → 17 → pill), dual-tone headings and line icons. Keep one focal point per screen.
 - Motion helpers are in `js/ui/core.js` (`rollMarkup`, `celebrate`, `morphDone`, `shake`, `openDialog`). Save state first, then animate; never block on animation. Respect `prefers-reduced-motion`.
 - Check 390px in all 5 languages, both themes, for horizontal overflow (the suites do this).
+
+## Dhikr counter (2.7.0)
+
+- `js/dhikr-model.js` is pure: it maps catalog entries to a theme and tier, works out progress, and builds the item the counter shows. Add a detailed theme by id or category there. Never add, translate or paraphrase dhikr text: the counter only shows catalog fields.
+- `js/ui/dhikr-scenes.js` draws the canvas scenes. Each detailed scene takes progress `p` (0 to 1) and must look different at 0 and 1 (the test checks this).
+- `js/ui/dhikr-modal.js` opens from any `data-dhikr-open="<catalog id>"` control (optional `data-day`). It saves the count through `adhkarLibrary` before sound, vibration or motion.
+- Video backgrounds: see `docs/DHIKR-MEDIA.md`.
+- Run `npm run test:dhikr`.
 
 ## Skills coach (2.6.0)
 

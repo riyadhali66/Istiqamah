@@ -74,3 +74,13 @@ In this order, and nothing else:
 
 There is one dark card per screen (Next good deed). Everything secondary is folded rather than removed.
 
+
+## Dhikr counter (2.7.0)
+
+- **Exception to the one-dark-card rule:** the counter is a full-screen scene, not a page. Its single focal point is the glass card in the lower third.
+- **Glass:** a dark tint (`rgba(14,22,18,.38)` with a 16px blur) keeps text readable over both bright and dark scenes. The top pills use the same tint.
+- **Ring:** gold (`#E9C48F`) on a faint track. The number uses light weight with -0.03em tracking.
+- **Motion:**
+  - The scene moves only with counts, eased towards the new point.
+  - The ambient backgrounds breathe slowly.
+  - Reduced motion freezes all of this.
