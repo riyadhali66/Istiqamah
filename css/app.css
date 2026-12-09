@@ -2015,3 +2015,38 @@ dialog.settle { transition: transform 0.3s var(--spring); }
 .credits-fold { margin-top: 14px; }
 .credits-fold > summary { list-style: none; display: inline-flex; }
 .credits-fold[open] > summary { margin-bottom: 10px; }
+
+/* ---- 2.7.0 Dhikr counter: full-screen scene with a glass counter card ---- */
+dialog.dhikr-modal { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #0B1030; color: #fff; overflow: hidden; }
+dialog.dhikr-modal::backdrop { background: rgba(0,0,0,.6); }
+.dhikr-scene, .dhikr-video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.dhikr-video { z-index: 0; } .dhikr-scene { z-index: 1; }
+.dhikr-top { position: absolute; z-index: 2; top: max(14px, env(safe-area-inset-top)); inset-inline: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dhikr-label { padding: 7px 14px; border-radius: 9999px; font-size: 13px; font-weight: 500; background: rgba(12,16,28,.28); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.18); }
+.dhikr-icon { width: 44px; height: 44px; border-radius: 9999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.15); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; background: rgba(12,16,28,.28); }
+.dhikr-icon s { opacity: .6; }
+.dhikr-card { position: absolute; z-index: 2; inset-inline: 16px; bottom: max(18px, env(safe-area-inset-bottom)); max-height: 42dvh; display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 10px 16px; padding: 18px; border-radius: 26px; background: rgba(14,22,18,.38); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); border: 1px solid rgba(255,255,255,.16); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .25s var(--spring), box-shadow .4s var(--ease); }
+.dhikr-card.done { cursor: default; }
+.dhikr-card.celebrate { box-shadow: 0 0 0 2px #E9C48F, 0 0 60px rgba(233,196,143,.45); }
+.dhikr-tap { position: relative; width: 112px; height: 112px; align-self: center; border: 0; border-radius: 9999px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; display: grid; place-items: center; touch-action: manipulation; transition: transform .18s var(--spring), background .2s; }
+.dhikr-tap:active { transform: scale(.92); }
+.dhikr-tap.pressed { animation: dhikr-press .32s var(--spring); }
+.dhikr-tap[aria-disabled="true"] { background: rgba(233,196,143,.22); }
+.dhikr-tap svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.dhikr-tap .track { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 6; }
+.dhikr-tap .bar { fill: none; stroke: #E9C48F; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset .45s var(--ease); }
+.dhikr-n b { font-size: 34px; font-weight: 300; letter-spacing: -0.03em; }
+.dhikr-n small { display: block; text-align: center; font-size: 13px; opacity: .75; }
+.dhikr-text { overflow-y: auto; max-height: calc(42dvh - 90px); overscroll-behavior: contain; padding-inline-end: 4px; }
+.dhikr-ar { margin: 0 0 8px; font-family: Amiri, Georgia, serif; font-size: 22px; line-height: 1.9; }
+.dhikr-tl { margin: 0 0 6px; font-style: italic; opacity: .85; }
+.dhikr-tr { margin: 0 0 6px; font-size: 14px; line-height: 1.55; opacity: .9; }
+.dhikr-text small { display: block; opacity: .7; }
+.dhikr-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+.dhikr-foot .linkbtn { color: #fff; min-height: 44px; }
+.dhikr-status { opacity: .85; }
+.dhikr-plus { position: fixed; z-index: 3; transform: translate(-50%, 0); font-size: 20px; font-weight: 500; color: #F2D7A6; pointer-events: none; animation: dhikr-float .8s var(--ease) forwards; }
+@keyframes dhikr-press { 0% { transform: scale(1); } 35% { transform: scale(.9); } 100% { transform: scale(1); } }
+@keyframes dhikr-float { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -56px); } }
+@media (max-width: 380px) { .dhikr-tap { width: 96px; height: 96px; } .dhikr-ar { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .dhikr-tap, .dhikr-tap .bar, .dhikr-card { transition: none; } .dhikr-tap.pressed, .dhikr-plus { animation: none; } }

@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.7.0 — Dhikr counter
+
+- **Full-screen dhikr counter.** Tap a dhikr in Reflections, **Open counter** on a dua in Duas, or **Open counter** in Tasbih.
+- **The card:** a glass card in the lower third. On the left, a round counter with a progress ring ("3 / 33"). On the right, the Arabic text and the English translation where the source has one. A transliteration line appears only when a licensed source supplies one; the bundled sources do not, so none is shown.
+- **Tapping:** tap the counter or anywhere on the card to add one.
+  - The count is saved first.
+  - Then a soft pop sound plays (a mute button sits at the top and is remembered).
+  - Then a light vibration (15 ms) and a "+1" that floats up.
+  - Reaching the target plays a two-note chime, a longer vibration and a celebration, and the counter stops.
+  - Reset counter is on the card.
+- **Two kinds of background:**
+  - **Detailed scenes** move forward with every count:
+    - **Rizq:** for the before-sleep dua for debt, a desert night turns to a golden sunrise over an oasis, with date palms.
+    - **Sleep:** for the before-sleep adhkar, dusk turns to a midnight sky with a crescent moon, stars and drifting light.
+    - **Morning:** for the morning adhkar, misty hills turn to a golden morning with flowers and birds.
+    - **Forgiveness:** for istighfar and the forgiveness duas, cracked earth turns through rain to a waterfall, greenery and a rainbow.
+  - **Simple ambient backgrounds** for everything else: a slow breathing gradient with drifting light. Every tap sends a ripple across.
+- **Counting rules:**
+  - Counts are the same daily adhkar counts the rest of the app uses. Finishing the morning or evening adhkar in the counter still completes the day's adhkar intention.
+  - Duas without a prescribed count are counted in rounds of 33, unless you set your own goal in Tasbih.
+- **Optional video backgrounds:** a detailed scene can use a video instead of the drawn scene, scrubbed by progress (see [docs/DHIKR-MEDIA.md](docs/DHIKR-MEDIA.md)). None are bundled yet.
+- **Accessibility:** reduced motion keeps counting, sound and vibration but freezes the scenes and the "+1". Right-to-left layout in Arabic and Urdu. 44 px touch targets.
+- **Android:** the app now asks for the vibrate permission so the light vibration works in the installed app.
+- **Release:** update bridge `js/boot-2.7.0.js`, cache `istiqamah-v2-7-0`, What's new for 2.7.0, and a real upgrade test from 2.6.0 (J).
+
 ## 2.6.0 — Skills coach
 
 - **Toolkit → Skills** asks "What do you want to learn?", why it matters, your level and minutes a day.

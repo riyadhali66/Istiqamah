@@ -940,5 +940,12 @@
   "of the day": "आज की",
   "Focus": "ध्यान",
   "timer": "टाइमर",
-  "Credits": "श्रेय"
+  "Credits": "श्रेय",
+  "Open counter": "काउंटर खोलें",
+  "Tap sound": "टैप की आवाज़",
+  "Count": "गिनती",
+  "Target reached": "लक्ष्य पूरा हुआ",
+  "Round complete": "एक चक्र पूरा",
+  "What's new in 2.7.0": "2.7.0 में नया क्या है",
+  "New full-screen dhikr counter: tap a dhikr or dua to count it over a calm scene that moves forward with every count, with a soft tap sound you can mute and a light vibration. Your counts stay on this device.": "नया फ़ुल-स्क्रीन ज़िक्र काउंटर: किसी ज़िक्र या दुआ पर टैप करके एक शांत दृश्य पर गिनें जो हर गिनती के साथ आगे बढ़ता है, हल्की टैप आवाज़ (जिसे बंद किया जा सकता है) और हल्के कंपन के साथ। आपकी गिनती इसी डिवाइस पर रहती है।"
 }
