@@ -1,5 +1,5 @@
-import { dateObj } from "./dates.js?v=2.10.0";
-import { session } from "./session.js?v=2.10.0";
+import { dateObj } from "./dates.js?v=2.11.0";
+import { session } from "./session.js?v=2.11.0";
 
 // Hijri month names (calendar labels, not religious text).
 const HIJRI_MONTHS = {

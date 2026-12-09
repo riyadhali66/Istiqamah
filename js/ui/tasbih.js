@@ -1,10 +1,10 @@
-import { adhkarLibrary as library } from '../adhkar-library.js?v=2.10.0';
-import { getDay } from '../records.js?v=2.10.0';
-import { today } from '../dates.js?v=2.10.0';
-import { session } from '../session.js?v=2.10.0';
-import { t } from '../i18n.js?v=2.10.0';
-import { esc } from '../utils.js?v=2.10.0';
-import { stageInfo, stageMarkup } from './tasbih-stage.js?v=2.10.0';
+import { adhkarLibrary as library } from '../adhkar-library.js?v=2.11.0';
+import { getDay } from '../records.js?v=2.11.0';
+import { today } from '../dates.js?v=2.11.0';
+import { session } from '../session.js?v=2.11.0';
+import { t } from '../i18n.js?v=2.11.0';
+import { esc } from '../utils.js?v=2.11.0';
+import { stageInfo, stageMarkup } from './tasbih-stage.js?v=2.11.0';
 export function earlierProgress(key=today()) {
  const old=getDay(key).earlierAdhkar || {};
  return Object.entries(old).some(([,n])=>n>0)?`<details class="card"><summary>${t('Earlier counter progress')}</summary><p>${t('Earlier entries are kept unchanged; some source entries differ.')}</p>${Object.entries(old).filter(([,n])=>n>0).map(([id,n])=>{const e=library.archive[id];return `<article><strong>${esc(id)}: ${n}${(session.state.adhkarPrefs.earlierFavorites || []).includes(id)?" ★":""}</strong>${e?`<p class="quote" lang="ar" dir="rtl">${esc(e.text)}</p><p>${esc(e.reference)} · Azkar DB</p>`:''}</article>`;}).join('')}</details>`:'';
@@ -12,7 +12,7 @@ export function earlierProgress(key=today()) {
 function view_tasbih() {
  const p=session.state.adhkarPrefs,e=library.selected(),unmatched=!!p.selected&&!e,old=unmatched?library.archive[p.selected]:null,list=library.filtered(),n=e?library.count(e):unmatched?(getDay(today()).earlierAdhkar[p.selected] || 0):session.state.tasbih.count,goal=e?library.target(e):unmatched?null:session.state.tasbih.goal;
  const categories=[...new Map(library.entries.map(a=>[a.category,a.categoryLabel])).entries()];
- return `<section class="card center"><span class="eyebrow">${t('Tasbih')}</span><h2>${t('One small step, a little closer.')}</h2><div class="adhkar-chooser">
+ return `<section class="card center" aria-labelledby="tasbih-title"><span class="eyebrow">${t('Tasbih')}</span><h2 id="tasbih-title">${e?esc(t(e.categoryLabel||'Tasbih')):t(unmatched?'Earlier counter progress':'Free counter')}</h2><div class="adhkar-chooser">
  <label for="adhkar-search">${t('Search adhkar')}</label><input id="adhkar-search" maxlength="1000" type="search" value="${esc(p.search)}">
  <label for="adhkar-category">${t('Category')}</label><select id="adhkar-category">${[['all','All adhkar'],['favorites','Favorites'],...categories].map(([id,label])=>`<option value="${id}" ${p.category===id?'selected':''}>${t(label)}</option>`).join('')}</select>
  <label for="tasbih-adhkar">${t('Choose adhkar')}</label><select id="tasbih-adhkar"><option value="">${t('Free counter')}</option>${unmatched?`<option value="${esc(p.selected)}" selected>${t("Earlier counter progress")}: ${n}</option>`:""}${e&&!list.includes(e)?`<option value="${e.id}" selected>${esc(e.text.slice(0,85))}</option>`:''}${list.map(a=>`<option value="${a.id}" ${e?.id===a.id?'selected':''}>${esc(a.text.slice(0,85))}</option>`).join('')}</select>${!list.length?`<p role="status">${t("No matching adhkar")}</p>`:""}

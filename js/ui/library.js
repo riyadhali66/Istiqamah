@@ -1,13 +1,13 @@
 // Optional online library (SunnahSource). Off by default; nothing is requested
 // until the user turns it on. Text comes from SunnahSource, whose translators
 // are not named; every screen says so.
-import { session } from "../session.js?v=2.10.0";
-import { t } from "../i18n.js?v=2.10.0";
-import { esc } from "../utils.js?v=2.10.0";
-import { render } from "./core.js?v=2.10.0";
-import { SECTIONS, HADITH_BOOKS, DEFAULT_PARAMS, SS_SOURCE, filterItems } from "../sunnahsource-model.js?v=2.10.0";
-import { load, configured } from "../sunnahsource.js?v=2.10.0";
-import { quranMeta, loadQuranMeta } from "../faith.js?v=2.10.0";
+import { session } from "../session.js?v=2.11.0";
+import { t } from "../i18n.js?v=2.11.0";
+import { esc } from "../utils.js?v=2.11.0";
+import { render } from "./core.js?v=2.11.0";
+import { SECTIONS, HADITH_BOOKS, DEFAULT_PARAMS, SS_SOURCE, filterItems } from "../sunnahsource-model.js?v=2.11.0";
+import { load, configured } from "../sunnahsource.js?v=2.11.0";
+import { quranMeta, loadQuranMeta } from "../faith.js?v=2.11.0";
 
 const PAGE = 40;
 export const libraryEnabled = () => session.state.settings.library?.enabled === true;
@@ -44,7 +44,7 @@ const ERRORS = {
 };
 
 function intro() {
-  return `<section class="card" id="library-intro"><span class="eyebrow">${t("Optional · online")}</span><h2>${t("Online library")}</h2><p>${t("Read Quran translations, tafseer, hadith, duas, stories of the Prophets and Sahaba, the Seerah, the 99 Names, the Six Kalimas and baby names from SunnahSource.")}</p><div class="notice">${t("SunnahSource does not name the translators or editions of its texts. Check anything important with a scholar or a named translation.")}</div><p class="subtle section-gap">${t("Requests go to SunnahSource through Istiqamah's server. Your personal records are never sent. SunnahSource and Cloudflare can see your network address.")}</p><button class="btn section-gap" data-library-action="enable">${t("Turn on online library")}</button></section>`;
+  return `<section class="card" id="library-intro"><span class="eyebrow">${t("Optional · online")}</span><h2>${t("Online library")}</h2><p class="third-party-note"><strong>${t("Third-party content")}</strong> · ${t("This library is outside Istiqamah's bundled, licensed texts. SunnahSource does not name its translators or editions, so check important wording with a scholar or a printed source.")}</p><p>${t("Read Quran translations, tafseer, hadith, duas, stories of the Prophets and Sahaba, the Seerah, the 99 Names, the Six Kalimas and baby names from SunnahSource.")}</p><div class="notice">${t("SunnahSource does not name the translators or editions of its texts. Check anything important with a scholar or a named translation.")}</div><p class="subtle section-gap">${t("Requests go to SunnahSource through Istiqamah's server. Your personal records are never sent. SunnahSource and Cloudflare can see your network address.")}</p><button class="btn section-gap" data-library-action="enable">${t("Turn on online library")}</button></section>`;
 }
 
 function paramsForm(section) {

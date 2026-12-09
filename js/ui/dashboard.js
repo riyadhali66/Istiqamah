@@ -2,12 +2,12 @@
 // sheet, the inspiration carousel, optimistic prayer chips, water pours and the quick-tools
 // menu. Everything that changes data still goes through the app's own handlers and saves
 // before any motion runs.
-import { session } from "../session.js?v=2.10.0";
-import { t } from "../i18n.js?v=2.10.0";
-import { $, esc, toast } from "../utils.js?v=2.10.0";
-import { getDay, logHabit, dayHabits } from "../records.js?v=2.10.0";
-import { storage } from "../storage.js?v=2.10.0";
-import { render, modal, reducedMotion } from "./core.js?v=2.10.0";
+import { session } from "../session.js?v=2.11.0";
+import { t } from "../i18n.js?v=2.11.0";
+import { $, esc, toast } from "../utils.js?v=2.11.0";
+import { getDay, logHabit, dayHabits } from "../records.js?v=2.11.0";
+import { storage } from "../storage.js?v=2.11.0";
+import { render, modal, reducedMotion } from "./core.js?v=2.11.0";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? 0 : ms));
 

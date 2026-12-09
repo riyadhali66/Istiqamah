@@ -4,7 +4,7 @@ const { navClick } = require('./nav-helper.cjs');
 // optional AI coach (Worker guardrails, minimal payload, opt-in UI).
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8773', server = spawn('python3', ['-m', 'http.server', '8773', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.10.0');
+const shots = path.resolve('docs/screenshots/release-2.11.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}: ${name}`); };
 
@@ -86,7 +86,8 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     assert.equal(p.focus.id, 'gym'); assert.equal(p.focus.small, 23, 'half the target');
     assert.equal(p.anchor.id, 'prayer-Fajr');
     assert.equal(r.recoveryPlan({ ...state, days: Object.fromEntries(Object.entries(days).map(([k, d]) => [k, { ...d, values: { 'prayer-Fajr': 1, 'prayer-Asr': 1, gym: 45, read: 2 } }])) }, '2026-12-09', off, () => false), null, 'a good yesterday needs no recovery');
-    assert.equal(r.recoveryPlan({ ...state, created: '2026-12-09T08:00:00Z' }, '2026-12-09', off, () => false), null, 'new users are not judged');
+    assert.equal(r.recoveryPlan({ ...state, settings: { startedOn: '2026-12-09' } }, '2026-12-09', off, () => false), null, 'new users are not judged');
+    assert.equal(r.recoveryPlan({ ...state, settings: { startedOn: '2026-12-08' } }, '2026-12-09', off, () => false), null, 'the setup day is partial, so it is not judged either');
     assert(r.validRecovery({ date: '2026-12-09', habit: 'gym', target: 23 }));
     assert(r.validRecovery({ date: '2026-12-09', dismissed: true }));
     assert(!r.validRecovery({ date: '2026-12-09', habit: 'gym' }));
@@ -98,7 +99,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.10.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.11.0', 'seen'));
   const bodies = []; let aiMode = 'ok';
   await context.route(/\/api\/coach/, async (route) => {
     const b = JSON.parse(route.request().postData() || '{}'); bodies.push(b);
