@@ -9,3 +9,22 @@ module.exports.navClick = async (page, id) => {
   await item.waitFor({ state: 'visible' });
   await item.click();
 };
+
+// 2.13.0: dhikr are chosen from the "Choose dhikr" sheet (no native dropdowns).
+// '' picks the free counter through the Dhikr | Free switch.
+module.exports.pickDhikr = async (page, id) => {
+  if (!id) return page.locator('[data-tasbih-mode="free"]').click();
+  if (!(await page.locator('#dhikr-picker[open]').count())) await page.locator('#main [data-picker-open]').first().click();
+  await page.locator('#dhikr-picker[open]').waitFor();
+  const card = page.locator(`#dhikr-picker [data-pick="${id}"]`);
+  if (!(await card.count())) {
+    if (await page.locator('#dhikr-search').inputValue()) await page.locator('#dhikr-search').fill('');
+    await page.locator('#dhikr-picker [data-pick-cat="all"]').click();
+  }
+  await card.click();
+  await page.waitForFunction(() => !document.querySelector('#dhikr-picker[open]'));
+};
+module.exports.openPicker = async (page) => {
+  if (!(await page.locator('#dhikr-picker[open]').count())) await page.locator('#main [data-picker-open]').first().click();
+  await page.locator('#dhikr-picker[open]').waitFor();
+};

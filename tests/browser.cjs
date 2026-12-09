@@ -1,5 +1,5 @@
 "use strict";
-const { navClick } = require('./nav-helper.cjs');
+const { navClick, pickDhikr, openPicker } = require('./nav-helper.cjs');
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
@@ -53,7 +53,7 @@ async function tool(page, id) {
     args: ["--no-sandbox"],
   });
   const createContext=browser.newContext.bind(browser);
-  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.12.0','seen'));return c;};
+  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.13.0','seen'));return c;};
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     acceptDownloads: true,
@@ -360,7 +360,7 @@ async function tool(page, id) {
     async () => {
       await tool(page, "tasbih");
       await page.waitForFunction(() => SOURCE_DATA.adhkar.length === 50);
-      assert((await page.locator("#tasbih-adhkar option").count()) > 51);
+      await page.locator('[data-tasbih-mode="dhikr"]').click(); await openPicker(page); await page.locator('#dhikr-picker [data-pick-cat="all"]').click(); assert((await page.locator("#dhikr-picker [data-pick]").count()) > 50); await page.locator("[data-pick-close]").click();
       await page.evaluate(() => {
         Istiqamah.state.adhkarPrefs.selected = "seen-morning-4";
         Istiqamah.getDay().adhkarCounts["seen-morning-4"] = 2;
@@ -371,7 +371,7 @@ async function tool(page, id) {
       await page.waitForFunction(() => SOURCE_DATA.adhkar.length === 50);
       await tool(page, "tasbih");
       assert.equal(
-        await page.locator("#tasbih-adhkar").inputValue(),
+        await page.evaluate(() => Istiqamah.state.adhkarPrefs.selected),
         "seen-morning-4",
       );
       assert.equal(await page.locator(".tasbih-button").innerText(), "2");
@@ -395,7 +395,7 @@ async function tool(page, id) {
         Istiqamah.render();
       });
       await tool(page, "tasbih");
-      await page.locator("#tasbih-adhkar").selectOption("seen-morning-2");
+      await pickDhikr(page, "seen-morning-2");
       for (let i = 0; i < 3; i++)
         await page.locator('[data-action="tasbih"]').click();
       assert(await page.locator('[data-action="tasbih"]').isDisabled(), JSON.stringify(await page.evaluate(()=>({prefs:Istiqamah.state.adhkarPrefs,day:Istiqamah.getDay(),e:Istiqamah.adhkarLibrary.selected()}))));
@@ -412,7 +412,7 @@ async function tool(page, id) {
       await page.evaluate(async () => {
         Istiqamah.adhkarLibrary.entries.splice(0,Infinity,...window.savedCounterEntries);
         SOURCE_DATA.adhkar = await (
-          await fetch("data/adhkar.json?v=2.12.0")
+          await fetch("data/adhkar.json?v=2.13.0")
         ).json();
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.storage.save();
@@ -621,7 +621,7 @@ async function tool(page, id) {
       await page.reload();
       await ready(page);
       await tool(page, "tasbih");
-      assert(await page.locator("#tasbih-adhkar").isVisible());
+      assert(await page.locator("[data-tasbih-mode]").first().isVisible());
       assert.equal(
         await page.evaluate(() => Istiqamah.state.profile.name),
         "Amina",
