@@ -1,11 +1,11 @@
 // Event wiring for the Phase 4 cards.
-import { session } from "./session.js?v=2.4.0";
-import { render } from "./ui/core.js?v=2.4.0";
-import { logHabit, dayHabits } from "./records.js?v=2.4.0";
-import { setPrayerStatus } from "./faith.js?v=2.4.0";
-import { finishReview, hidePersonalize, shareImage, shareText, inviteText, whatsappLink } from "./growth.js?v=2.4.0";
-import { showPartner } from "./ui/growth.js?v=2.4.0";
-import { showWizard } from "./ui/onboarding.js?v=2.4.0";
+import { session } from "./session.js?v=2.5.0";
+import { render, morphDone } from "./ui/core.js?v=2.5.0";
+import { logHabit, dayHabits } from "./records.js?v=2.5.0";
+import { setPrayerStatus } from "./faith.js?v=2.5.0";
+import { finishReview, hidePersonalize, shareImage, shareText, inviteText, whatsappLink } from "./growth.js?v=2.5.0";
+import { showPartner } from "./ui/growth.js?v=2.5.0";
+import { showWizard } from "./ui/onboarding.js?v=2.5.0";
 
 let busy = false;
 document.addEventListener("click", async (e) => {
@@ -15,10 +15,12 @@ document.addEventListener("click", async (e) => {
   switch (action) {
     case "deed-done": {
       const h = dayHabits(session.selectedDate).find((x) => x.id === id);
+      morphDone(el);
       if (h) logHabit(id, h.target);
       return;
     }
     case "deed-prayer":
+      morphDone(el);
       setPrayerStatus(session.selectedDate, prayer, "on-time");
       return render();
     case "deed-later":

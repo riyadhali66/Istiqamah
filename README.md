@@ -1,8 +1,10 @@
-# Istiqamah 2.4.0
+# Istiqamah 2.5.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account, analytics or AI API. The only server code is an optional Cloudflare Worker that proxies the online library.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.5.0:** a calmer redesign (see [DESIGN.md](DESIGN.md)): the top of Today takes the colours of the current prayer, a floating dock with a Toolkit button, and gentle motion when you complete a deed.
 
 **New in 2.4.0:** an optional online library from SunnahSource (Toolkit → Online library, off by default): Quran translations, tafseer, word by word, topics, hadith, duas, Prophets, Sahaba, Seerah, 99 Names, Six Kalimas and baby names. Setup: [docs/SUNNAHSOURCE.md](docs/SUNNAHSOURCE.md).
 

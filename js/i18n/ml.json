@@ -725,7 +725,7 @@
   "Verse of the day image": "ഇന്നത്തെ ആയത്തിന്റെ ചിത്രം",
   "Weekly review": "പ്രതിവാര അവലോകനം",
   "Weekly summary": "പ്രതിവാര സംഗ്രഹം",
-  "What's new in 2.4.0": "2.4.0-ൽ പുതിയത്",
+  "What's new in 2.5.0": "2.5.0-ൽ പുതിയത്",
   "You are up to date. Rest, or read a page.": "എല്ലാം കൃത്യസമയത്താണ്. വിശ്രമിക്കുക, അല്ലെങ്കിൽ ഒരു പേജ് വായിക്കുക.",
   "Your next small step.": "നിങ്ങളുടെ അടുത്ത ചെറിയ ചുവട്.",
   "Your week": "നിങ്ങളുടെ ആഴ്ച",
@@ -782,6 +782,17 @@
   "Chapter": "അധ്യായം",
   "Online library is on": "ഓൺലൈൻ ലൈബ്രറി ഓണാണ്",
   "Online library is off; saved copies were removed": "ഓൺലൈൻ ലൈബ്രറി ഓഫാണ്; സേവ് ചെയ്ത പകർപ്പുകൾ നീക്കി",
-  "An optional online library from SunnahSource in Toolkit: Quran translations, tafseer, hadith, duas, stories of the Prophets and Sahaba, the Seerah, the 99 Names, the Six Kalimas and baby names. It is off until you turn it on, and your records stay on this device.": "ടൂൾകിറ്റിൽ SunnahSource-ൽ നിന്നുള്ള ഐച്ഛിക ഓൺലൈൻ ലൈബ്രറി: ഖുർആൻ പരിഭാഷകൾ, തഫ്സീർ, ഹദീസ്, ദുആകൾ, പ്രവാചകന്മാരുടെയും സഹാബികളുടെയും ചരിത്രം, സീറ, 99 നാമങ്ങൾ, ആറ് കലിമകൾ, കുഞ്ഞുപേരുകൾ. നിങ്ങൾ ഓണാക്കുന്നതുവരെ ഇത് ഓഫായിരിക്കും; നിങ്ങളുടെ രേഖകൾ ഈ ഉപകരണത്തിൽ തന്നെ തുടരും.",
-  "Section": "വിഭാഗം"
+  "Section": "വിഭാഗം",
+  "h": "മ",
+  "min": "മി",
+  "Editing a past day": "കഴിഞ്ഞ ദിവസം തിരുത്തുന്നു",
+  "Today's score": "ഇന്നത്തെ സ്കോർ",
+  "Day streak": "തുടർച്ചയായ ദിവസങ്ങൾ",
+  "Intentions": "ഉദ്ദേശ്യങ്ങൾ",
+  "for your day": "നിങ്ങളുടെ ദിവസത്തിന്",
+  "in your words": "നിങ്ങളുടെ വാക്കുകളിൽ",
+  "and privacy": "സ്വകാര്യതയും",
+  "Fetching from SunnahSource…": "SunnahSource-ൽ നിന്ന് എടുക്കുന്നു…",
+  "A calmer new look: the top of Today takes the colours of the current prayer's sky, a floating dock at the bottom, and gentle motion when you complete a deed. Your records stay on this device.": "കൂടുതൽ ശാന്തമായ പുതിയ രൂപം: ഇന്ന് പേജിന്റെ മുകൾഭാഗം നിലവിലെ നമസ്കാര സമയത്തെ ആകാശത്തിന്റെ നിറങ്ങൾ എടുക്കുന്നു, താഴെ ഒഴുകുന്ന ഡോക്ക്, ഒരു നന്മ പൂർത്തിയാക്കുമ്പോൾ മൃദുവായ ചലനം. നിങ്ങളുടെ രേഖകൾ ഈ ഉപകരണത്തിൽ തന്നെ.",
+  "at a glance": "ഒറ്റനോട്ടത്തിൽ"
 }

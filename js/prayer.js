@@ -1,9 +1,9 @@
-import { session } from "./session.js?v=2.4.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.4.0";
-import { timezone } from "./config.js?v=2.4.0";
-import { $, toast } from "./utils.js?v=2.4.0";
-import { t } from "./i18n.js?v=2.4.0";
-import { playAdhan } from "./reminders.js?v=2.4.0";
+import { session } from "./session.js?v=2.5.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.5.0";
+import { timezone } from "./config.js?v=2.5.0";
+import { $, toast } from "./utils.js?v=2.5.0";
+import { t } from "./i18n.js?v=2.5.0";
+import { playAdhan } from "./reminders.js?v=2.5.0";
 
 const prayerService = {
   calculate(key) {
@@ -61,6 +61,20 @@ const prayerService = {
             .map((n) => String(n).padStart(2, "0"))
             .join(":");
       } else el.textContent = t("Set your location");
+    }
+    // Prayer sky: keep the big countdown and the sky colour current.
+    const sky = $(".sky"), big = $("#sky-count");
+    if (big && p) {
+      const sec = Math.max(0, Math.floor((p.date - Date.now()) / 1e3)), nf = (n) => new Intl.NumberFormat(session.lang, { useGrouping: false }).format(n);
+      const html = `${nf(Math.floor(sec / 3600))}<small>${t("h")}</small>${nf(Math.floor((sec % 3600) / 60))}<small>${t("min")}</small>`;
+      if (big.innerHTML !== html) big.innerHTML = html;
+      const next = $("#sky-next"), label = `${t("Next prayer")}: ${t(p.name)}`;
+      if (next && next.textContent !== label) next.textContent = label;
+    }
+    if (sky && session.selectedDate === today()) {
+      const past = this.calculate(today()).filter((a) => a.date.getTime() <= Date.now());
+      const period = "sky-" + (past.at(-1)?.name || "Isha").toLowerCase();
+      if (!sky.classList.contains(period)) { sky.classList.remove("sky-fajr", "sky-dhuhr", "sky-asr", "sky-maghrib", "sky-isha"); sky.classList.add(period); }
     }
     if (p && session.state.settings.reminders) {
       const previous = this.calculate(today()).find(

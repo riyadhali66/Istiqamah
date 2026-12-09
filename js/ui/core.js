@@ -1,13 +1,13 @@
-import { ramadanService } from "../ramadan.js?v=2.4.0";
-import { drawRamadanChart } from "./ramadan.js?v=2.4.0";
-import { $, esc, toast } from "../utils.js?v=2.4.0";
-import { t } from "../i18n.js?v=2.4.0";
-import { CITY } from "../config.js?v=2.4.0";
-import { session } from "../session.js?v=2.4.0";
-import { ui, ensureView } from "./views.js?v=2.4.0";
-import { drawCharts, ensureCharts } from "./charts.js?v=2.4.0";
-import { updateOfflineStatus } from "../offline.js?v=2.4.0";
-import { prayerService } from "../prayer.js?v=2.4.0";
+import { ramadanService } from "../ramadan.js?v=2.5.0";
+import { drawRamadanChart } from "./ramadan.js?v=2.5.0";
+import { $, esc, toast } from "../utils.js?v=2.5.0";
+import { t } from "../i18n.js?v=2.5.0";
+import { CITY } from "../config.js?v=2.5.0";
+import { session } from "../session.js?v=2.5.0";
+import { ui, ensureView } from "./views.js?v=2.5.0";
+import { drawCharts, ensureCharts } from "./charts.js?v=2.5.0";
+import { updateOfflineStatus } from "../offline.js?v=2.5.0";
+import { prayerService } from "../prayer.js?v=2.5.0";
 
 function options(values, selected, labels = values) {
   return values
@@ -51,6 +51,10 @@ function render() {
     ? "rtl"
     : "ltr";
   document.documentElement.dataset.theme = session.state.settings.theme;
+  // Stagger cards in only when the page changes, never on every re-render.
+  const entering = render.lastPage !== session.page;
+  render.lastPage = session.page;
+  document.documentElement.dataset.page = session.page;
   document.documentElement.dataset.ramadan = String(
     ramadanService.context().active,
   );
@@ -63,6 +67,12 @@ function render() {
     ui[session.page]() +
     ui.footer();
   linkLabels($("#main"));
+  if (entering && !reducedMotion()) {
+    document.body.classList.add("page-enter");
+    clearTimeout(render.enterTimer);
+    render.enterTimer = setTimeout(() => document.body.classList.remove("page-enter"), 700);
+  }
+  rollNumbers($("#main"));
   if (session.page === "progress")
     ensureCharts()
       .then(() => {
@@ -79,11 +89,116 @@ function render() {
   if (session.page === "settings") updateOfflineStatus();
   prayerService.tick();
 }
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Rolling numbers: markup from rollMarkup() starts at the previous value and
+// slides each digit column to the new one, so the direction of change is visible.
+const rolled = new Map();
+function rollMarkup(key, text) {
+  const value = String(text), from = rolled.get(key) ?? value;
+  const cols = [...value].map((ch, i) => {
+    if (!/[0-9]/.test(ch)) return `<span class="roll-static">${ch}</span>`;
+    const start = /[0-9]/.test(from[i] ?? "") ? from[i] : ch;
+    return `<span class="roll-col" data-to="${ch}"><span style="transform:translateY(-${start * 10}%)">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>`;
+  }).join("");
+  return `<span class="roll" data-roll="${key}" aria-label="${value}"><span aria-hidden="true" style="display:inline-flex">${cols}</span></span>`;
+}
+function rollNumbers(root) {
+  root.querySelectorAll("[data-roll]").forEach((el) => {
+    rolled.set(el.dataset.roll, el.getAttribute("aria-label"));
+    requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll(".roll-col").forEach((c) => {
+      c.firstElementChild.style.transform = `translateY(-${c.dataset.to * 10}%)`;
+    })));
+  });
+}
+
+// Celebration burst for finished deeds (peak-end), drawn from the tapped element.
+function celebrate(el) {
+  if (!el || reducedMotion()) return;
+  const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const colors = ["#E9C48F", "#9FD6BC", "#1B5A49", "#F2D7A6"];
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2, dot = document.createElement("span");
+    dot.className = "burst-dot";
+    dot.style.cssText = `left:${x - 4}px;top:${y - 4}px;background:${colors[i % 4]};--dx:${Math.round(Math.cos(a) * 56)}px;--dy:${Math.round(Math.sin(a) * 44)}px`;
+    document.body.append(dot);
+    setTimeout(() => dot.remove(), 800);
+  }
+}
+// Morph: a copy of the tapped button shrinks into a round tick over the page while
+// the real state has already been saved underneath (no waiting on animation).
+function morphDone(el) {
+  if (!el || reducedMotion()) return;
+  const r = el.getBoundingClientRect(), ghost = document.createElement("div"), cs = getComputedStyle(el);
+  ghost.className = "morph-ghost";
+  ghost.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:${cs.backgroundColor};color:${cs.color}`;
+  ghost.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>`;
+  document.body.append(ghost);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    ghost.style.width = `${r.height}px`;
+    ghost.style.left = `${r.left + (r.width - r.height) / 2}px`;
+    ghost.style.background = "#1B5A49"; ghost.style.color = "#fff";
+    ghost.classList.add("on");
+  }));
+  setTimeout(() => celebrate(ghost), 280);
+  setTimeout(() => { ghost.style.opacity = "0"; }, 650);
+  setTimeout(() => ghost.remove(), 900);
+}
+function shake(el) {
+  if (!el || reducedMotion()) return;
+  el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+  setTimeout(() => el.classList.remove("shake"), 450);
+}
+
+// Dialogs grow from the control that opened them, and can be swiped down to close.
+let lastPointer = null;
+document.addEventListener("pointerdown", (e) => { lastPointer = { x: e.clientX, y: e.clientY }; }, true);
+function originFor(dialog) {
+  if (!lastPointer) return;
+  requestAnimationFrame(() => {
+    const r = dialog.getBoundingClientRect();
+    dialog.style.setProperty("--ox", `${Math.round(lastPointer.x - r.left)}px`);
+    dialog.style.setProperty("--oy", `${Math.round(lastPointer.y - r.top)}px`);
+  });
+}
+function swipeToClose(dialog) {
+  if (dialog.dataset.swipe) return;
+  dialog.dataset.swipe = "1";
+  let start = null;
+  dialog.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || e.target.closest("input,textarea,select,button,a") || dialog.scrollTop > 0) return;
+    start = { y: e.clientY, t: performance.now() };
+    dialog.classList.add("dragging");
+  });
+  dialog.addEventListener("pointermove", (e) => {
+    if (!start) return;
+    const dy = e.clientY - start.y;
+    dialog.style.transform = dy > 0 ? `translateY(${dy}px)` : `translateY(${dy / 6}px)`; // rubber band upward
+  });
+  const end = (e) => {
+    if (!start) return;
+    const dy = e.clientY - start.y, v = dy / Math.max(1, performance.now() - start.t); // px per ms
+    start = null;
+    dialog.classList.remove("dragging");
+    dialog.classList.add("settle");
+    if (dy > 120 || (dy > 24 && v > 0.5)) { dialog.style.transform = ""; dialog.close(); }
+    else dialog.style.transform = "";
+    setTimeout(() => dialog.classList.remove("settle"), 320);
+  };
+  dialog.addEventListener("pointerup", end);
+  dialog.addEventListener("pointercancel", end);
+}
+function openDialog(dialog) {
+  originFor(dialog);
+  swipeToClose(dialog);
+  dialog.showModal();
+}
+
 function modal(title, body) {
   $("#modal").innerHTML =
     `<div class="dialog-inner"><div class="cardhead"><h2 id="modal-title">${t(title)}</h2><button class="iconbtn" data-action="close-modal" aria-label="${t("Close")}">\xD7</button></div>${body}</div>`;
   linkLabels($("#modal"));
-  $("#modal").showModal();
+  openDialog($("#modal"));
 }
 
-export { options, locationFields, linkLabels, render, modal };
+export { options, locationFields, linkLabels, render, modal, rollMarkup, celebrate, morphDone, shake, openDialog, reducedMotion };
