@@ -2,6 +2,7 @@ import { validNativePrefs } from "./native-model.js?v=2.6.0";
 import { faithDefaults, validFaith, validFaithDay } from "./faith-model.js?v=2.6.0";
 import { validGrowth } from "./growth-model.js?v=2.6.0";
 import { validSkills } from "./skills-model.js?v=2.6.0";
+import { validRecovery } from "./recovery-model.js?v=2.6.0";
 import { upgradeRecords } from "./migrations.js?v=2.6.0";
 import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.6.0";
 import { session } from "./session.js?v=2.6.0";
@@ -180,6 +181,7 @@ function validate(s) {
   if(s?.settings?.nativeNotifications!=null&&!validNativePrefs(s.settings.nativeNotifications))return false;
   if (s?.settings?.growth != null && !validGrowth(s.settings.growth)) return false;
   if (s?.skills != null && !validSkills(s.skills)) return false;
+  if (s?.settings?.recovery != null && !validRecovery(s.settings.recovery)) return false;
   if (s?.settings?.library != null && (!obj(s.settings.library) || Object.keys(s.settings.library).join() !== "enabled" || typeof s.settings.library.enabled !== "boolean")) return false;
   if (
     !obj(s) ||

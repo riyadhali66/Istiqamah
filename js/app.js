@@ -3,6 +3,7 @@ import "./faith-events.js?v=2.6.0";
 import "./growth-events.js?v=2.6.0";
 import "./library-events.js?v=2.6.0";
 import "./skills-events.js?v=2.6.0";
+import "./recovery-events.js?v=2.6.0";
 import { adhkarLibrary } from "./adhkar-library.js?v=2.6.0";
 import { ramadanService } from "./ramadan.js?v=2.6.0";
 import {

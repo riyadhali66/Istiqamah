@@ -60,3 +60,17 @@ Toolkit button. Wide screens: the same items as a sidebar.
 
 Every view handles loading, empty (with a next step), error (with recovery),
 success and offline. Errors say what happened and what to do.
+
+## Today: what belongs on it (2.6.0)
+
+In this order, and nothing else:
+
+1. Prayer sky (next prayer, score, streak, tasks).
+2. Next good deed: the single action to take now.
+3. Recovery goal, only after a weak day or a missed prayer: what was missed, what is kept, and one small focus anchored to a kept habit.
+4. Seasonal or contextual cards, only when they apply: Skills nudge, weekly review, Ramadan, Jumu'ah or Dhul-Hijjah.
+5. Intentions for today (the task list), Prayers, Check in, Your day plan (folded), Verse of the day, folded Hadith and Name of Allah, Focus timer.
+6. Personalize more, last.
+
+There is one dark card per screen (Next good deed). Everything secondary is folded rather than removed.
+

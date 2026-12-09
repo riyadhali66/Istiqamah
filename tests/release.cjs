@@ -31,7 +31,7 @@ const base='http://127.0.0.1:8767',server=spawn('python3',['-m','http.server','8
  console.log('PASS: 5 languages × 2 themes at 390px, full readable text, once-only localized release sheet; 16 screenshots');
  // A release sheet must never take focus from an unsaved journal.
  await p.locator('[data-action="nav"][data-id="today"]').first().click();
- const journal=p.locator('textarea[data-journal]').first();await journal.fill('Unsaved text must remain');
+ if(!(await p.locator('.journal-fold').evaluate(d=>d.open)))await p.locator('.journal-fold > summary').click();const journal=p.locator('textarea[data-journal]').first();await journal.fill('Unsaved text must remain');
  await p.evaluate(async()=>{localStorage.removeItem('istiqamah.releaseSeen.2.6.0');(await import('./js/release.js?v=2.6.0&focus-check=1')).releaseNotes();});assert.equal(await p.locator('#release-notes').isVisible(),false);assert.equal(await journal.inputValue(),'Unsaved text must remain');await journal.blur();
  await p.evaluate(()=>localStorage.setItem('istiqamah.releaseSeen.2.6.0','seen'));
  // Corrupt only the app bundle; independent recovery still exports exact raw values.

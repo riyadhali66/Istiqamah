@@ -73,6 +73,25 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     assert.equal((await entry.default.fetch(new Request('https://w.dev/api/other'), env)).status, 404);
   });
 
+  await check('recovery model: misses from the last 3 days, strengths from 7, focus on a non-prayer habit, anchored', async () => {
+    const r = await import(path.resolve('js/recovery-model.js'));
+    const hs = [{ id: 'prayer-Fajr', label: 'Pray Fajr', category: 'Faith', target: 1, unit: '', weight: 1 }, { id: 'prayer-Asr', label: 'Pray Asr', category: 'Faith', target: 1, unit: '', weight: 1 }, { id: 'gym', label: 'Gym session', category: 'Health & Fitness', target: 45, unit: 'minutes', weight: 1 }, { id: 'read', label: 'Read Quran', category: 'Faith', target: 2, unit: 'pages', weight: 1 }, { id: 'skill-abcd1234', label: 'MQL5', category: 'Skills', target: 20, unit: 'minutes', weight: 1 }];
+    const days = {};
+    for (let i = 1; i <= 7; i++) { const k = off('2026-12-09', -i); days[k] = { snapshot: hs, values: { 'prayer-Fajr': 1, ...(i > 3 ? { gym: 45, read: 2, 'prayer-Asr': 1 } : i === 3 ? { read: 2 } : {}) } }; }
+    const state = { created: '2026-12-01T08:00:00Z', habits: hs, days };
+    const p = r.recoveryPlan(state, '2026-12-09', off, () => false);
+    assert.equal(p.yesterdayRate, 25); assert(p.prayerMissed);
+    assert.deepEqual(p.missed.map((m) => m.id), ['prayer-Asr', 'gym', 'read'], 'prayers first, skills excluded');
+    assert.equal(p.focus.id, 'gym'); assert.equal(p.focus.small, 23, 'half the target');
+    assert.equal(p.anchor.id, 'prayer-Fajr');
+    assert.equal(r.recoveryPlan({ ...state, days: Object.fromEntries(Object.entries(days).map(([k, d]) => [k, { ...d, values: { 'prayer-Fajr': 1, 'prayer-Asr': 1, gym: 45, read: 2 } }])) }, '2026-12-09', off, () => false), null, 'a good yesterday needs no recovery');
+    assert.equal(r.recoveryPlan({ ...state, created: '2026-12-09T08:00:00Z' }, '2026-12-09', off, () => false), null, 'new users are not judged');
+    assert(r.validRecovery({ date: '2026-12-09', habit: 'gym', target: 23 }));
+    assert(r.validRecovery({ date: '2026-12-09', dismissed: true }));
+    assert(!r.validRecovery({ date: '2026-12-09', habit: 'gym' }));
+    assert(!r.validRecovery({ date: '2026-12-09', dismissed: true, habit: 'gym', target: 1 }));
+  });
+
   // ---------- Browser ----------
   for (let i = 0; i < 50; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 100)); }
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
@@ -206,8 +225,35 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     for (const k of Object.keys(before)) for (const f of Object.keys(before[k])) if (f !== 'values' && f !== 'snapshot') assert.deepEqual(await page.evaluate(([k, f]) => Istiqamah.state.days[k][f], [k, f]), before[k][f]);
   });
 
+  await check('Today: recovery card after a weak day; goal set, done, celebrated; "Not today" hides it; credits fold', async () => {
+    await page.evaluate(() => { const s = Istiqamah.state; s.profile.language = 'en'; s.settings.theme = 'light'; const hs = s.habits.map((h) => ({ ...h })); for (let i = 1; i <= 7; i++) { const k = Istiqamah.offsetDay(Istiqamah.today(), -i); const v = {}; hs.forEach((h, j) => { if (h.id === 'prayer-Fajr' || i > 3 || j % 4 === 0) v[h.id] = h.target; }); s.days[k] = { ...(s.days[k] || { journal: {}, adhkar: {}, kids: {} }), values: v, snapshot: hs }; } s.created = '2026-11-20T08:00:00.000Z'; Istiqamah.storage.save(); });
+    await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await skip();
+    await page.locator('#recovery').waitFor();
+    const txt = await page.locator('#recovery').innerText();
+    assert.match(txt, /What you missed/); assert.match(txt, /What you kept/); assert.match(txt, /Pray Fajr/); assert.match(txt, /Focus next/);
+    assert.equal(await page.locator('.score-card').count(), 0, 'duplicate score card removed');
+    assert.equal(await page.locator('.habits-card').count(), 1);
+    await page.waitForTimeout(900); await page.screenshot({ path: path.join(shots, 'recovery-en-light.png') });
+    const target = await page.locator('[data-recovery-action="set"]').getAttribute('data-target'), habit = await page.locator('[data-recovery-action="set"]').getAttribute('data-habit');
+    assert(!habit.startsWith('prayer-') && !habit.startsWith('skill-'));
+    await page.locator('[data-recovery-action="set"]').click();
+    assert.deepEqual(await page.evaluate(() => Istiqamah.state.settings.recovery), { date: '2026-12-13', habit, target: +target });
+    assert.equal(await page.evaluate(() => Istiqamah.validate(Istiqamah.state)), true);
+    await page.locator('[data-recovery-action="done"]').click();
+    await page.locator('#recovery.done').waitFor();
+    assert(await page.evaluate(([h, tg]) => (Istiqamah.getDay().values[h] || 0) >= tg, [habit, +target]));
+    await page.evaluate(() => { delete Istiqamah.state.settings.recovery; Istiqamah.storage.save(); });
+    await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await skip();
+    await page.locator('[data-recovery-action="dismiss"]').click();
+    assert.equal(await page.locator('#recovery').count(), 0);
+    await nav('settings');
+    assert.equal(await page.locator('.credits-body a').first().isVisible(), false, 'credits hidden by default');
+    await page.locator('.credits-fold > summary').click();
+    assert.equal(await page.locator('.credits-body a').first().isVisible(), true);
+  });
+
   await check('Skills fits 390px in all five languages, both themes; no runtime errors', async () => {
-    await page.locator('#skill-name').fill('Spoken Arabic'); await page.locator('[data-skill-action="create"]').click();
+    await openSkills(); await page.locator('#skill-name').fill('Spoken Arabic'); await page.locator('[data-skill-action="create"]').click();
     for (const [lang, theme] of [['en', 'dark'], ['ar', 'light'], ['ur', 'dark'], ['ml', 'light'], ['hi', 'light']]) {
       await page.evaluate(([l, th]) => { Istiqamah.state.profile.language = l; Istiqamah.state.settings.theme = th; Istiqamah.storage.save(); }, [lang, theme]);
       await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await openSkills();

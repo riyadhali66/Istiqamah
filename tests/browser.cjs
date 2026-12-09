@@ -197,6 +197,8 @@ async function tool(page, id) {
     },
   );
   await check("journal, mood, and stress persist after reload", async () => {
+    // 2.6.0: the reflection is folded inside the Check in card until opened.
+    if (!(await page.locator(".journal-fold").evaluate((d) => d.open))) await page.locator(".journal-fold > summary").click();
     await page
       .locator('[data-journal="well"]')
       .fill("A peaceful walk with my children");
