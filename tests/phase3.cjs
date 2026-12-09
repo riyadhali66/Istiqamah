@@ -3,16 +3,16 @@
 // events calendar, situation duas, high-latitude rule, schema 4 migration.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8768', server = spawn('python3', ['-m', 'http.server', '8768', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.2.0');
+const shots = path.resolve('docs/screenshots/release-2.3.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Phase 3 ${++n}: ${name}`); };
-const V = '?v=2.2.0';
+const V = '?v=2.3.0';
 (async () => {
   for (let i = 0; i < 50; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise(r => setTimeout(r, 100)); }
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', acceptDownloads: true });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.2.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.3.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Thursday 10 December 2026, morning (Dubai).
@@ -280,16 +280,16 @@ const V = '?v=2.2.0';
       const old = structuredClone(Istiqamah.state); old.schemaVersion = 3; delete old.faith;
       for (const d of Object.values(old.days)) { delete d.prayerStatus; delete d.qadaAuto; delete d.qadaMade; delete d.jumuah; delete d.dhulHijjah; delete d.hifz; }
       const up = migrate(old), again = migrate(up);
-      const bad = [s => { s.faith.highLatitude = 'Nowhere'; }, s => { s.faith.hifz.pages['605'] = { s: 0, last: '', added: '', due: '2026-12-10' }; }, s => { s.days[Object.keys(s.days)[0]].prayerStatus = { Fajr: 'early' }; }, s => { s.faith.qada.made.Fajr = s.faith.qada.owed.Fajr + 1; }, s => { s.days[Object.keys(s.days)[0]].jumuah = { kahfPages: 13 }; }, s => { s.faith.duas.hidden = ['x'.repeat(81)]; }];
+      const bad = [s => { s.faith.highLatitude = 'Nowhere'; }, s => { s.faith.hifz.pages['605'] = { s: 0, last: '', added: '', due: '2026-12-10' }; }, s => { s.days[Object.keys(s.days)[0]].prayerStatus = { Fajr: 'early' }; }, s => { s.faith.qada.made.Fajr = s.faith.qada.owed.Fajr + 1; }, s => { s.days[Object.keys(s.days)[0]].jumuah = { kahfPages: 13 }; }, s => { s.faith.duas.hidden = ['x'.repeat(81)]; }, s => { s.faith.hifz.pages['5'] = { s: 0, last: '', added: '', due: '2026-13-01' }; }];
       return { schema: up.schemaVersion, faith: JSON.stringify(up.faith.qada), unchanged: Object.keys(old).filter(k => k !== 'schemaVersion').every(k => JSON.stringify(old[k]) === JSON.stringify(up[k])), idem: JSON.stringify(up) === JSON.stringify(again), rejected: bad.map(fn => { const s = structuredClone(up); fn(s); return validate(s); }) };
     }, V);
     assert.equal(r.schema, 4); assert(r.unchanged); assert(r.idem);
     assert.equal(r.faith, JSON.stringify({ owed: { Fajr: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 }, made: { Fajr: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 }, target: 0, auto: false }));
-    assert.deepEqual(r.rejected, [false, false, false, false, false, false]);
+    assert.deepEqual(r.rejected, [false, false, false, false, false, false, false], 'impossible dates are rejected without throwing');
     // A real stored schema 3 record upgrades on load with its exact bytes kept.
     const c2 = await browser.newContext({ timezoneId: 'Asia/Dubai' }), p2 = await c2.newPage();
     const v3 = await page.evaluate(() => { const s = structuredClone(Istiqamah.state); s.schemaVersion = 3; delete s.faith; for (const d of Object.values(s.days)) { delete d.prayerStatus; delete d.qadaAuto; delete d.qadaMade; delete d.jumuah; delete d.dhulHijjah; delete d.hifz; } return JSON.stringify(s); });
-    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.2.0', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
+    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.3.0', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
     await p2.goto(base); await p2.waitForFunction(() => window.Istiqamah?.state.schemaVersion === 4);
     assert.equal(await p2.evaluate(() => localStorage.getItem('istiqamah.migration.v4')), v3);
     assert.equal(await p2.evaluate(() => JSON.parse(localStorage.getItem('istiqamah.v1')).schemaVersion), 4);

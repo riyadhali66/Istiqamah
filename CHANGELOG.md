@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.3.0 — Phase 4A: growth and sharing
+
+- **Next good deed:** one card at the top of Today with the single next step: the prayer whose time has started, Surah Al-Kahf on Jumu'ah, morning or evening remembrance, then the next habit in the plan. One tap logs it.
+- **Quick setup:** new users answer 3 steps (About you, Goals, Pace). The full 8-step setup is one tap away, and "Redo onboarding" always uses it.
+- **Personalize more:** the other sections come back later on Today, one at a time. Saving a section updates the profile and only adds new habits; nothing the person set up is removed, and Skip never regenerates the plan.
+- **Weekly review:** on Sunday and Monday, after at least 3 active days: average score, active days, change from last week, strongest habit and one that needs care, with a gentle suggestion and a "Start a fresh week" button.
+- **Share images:** 1080×1350 PNG cards for the streak, the verse of the day and Ramadan progress. They contain only the card content and the app link, never the person's name. Android uses the share sheet.
+- **Invite a friend:** Web Share, clipboard fallback and a WhatsApp link.
+- **Accountability partner:** an editable weekly summary for a brother, sister or family member. Missed prayers and private trackers are never included.
+- **Feedback:** links to the GitHub issue forms (idea, content mistake, bug) in Settings and Progress.
+- **Data:** no schema change. Optional `settings.growth` is validated strictly; records without it remain valid. Date checks now return false instead of throwing on impossible dates (also fixed in the Phase 3 model).
+- **Tests:** new Phase 4 suite (12 checks); the upgrade suite now also starts from 2.2.0 (`b7bc84c`).
+
 ## 2.2.0 — Phase 3: deeper faith features
 
 - **Qibla compass:** great-circle bearing and distance to the Kaaba calculated on the device, a live compass from Android absolute orientation or iPhone compass heading (with the iPhone permission prompt), turn hints, low-accuracy warning, calibration tips and a static "° from North" fallback.

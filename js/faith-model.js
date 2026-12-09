@@ -34,6 +34,7 @@ const int = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 const dateKey = (x) =>
   typeof x === "string" &&
   /^\d{4}-\d{2}-\d{2}$/.test(x) &&
+  Number.isFinite(Date.parse(x + "T12:00:00Z")) &&
   new Date(x + "T12:00:00Z").toISOString().slice(0, 10) === x;
 const safeKeys = (x) =>
   Object.keys(x).every((k) => !["__proto__", "constructor", "prototype"].includes(k));

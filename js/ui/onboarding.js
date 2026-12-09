@@ -1,17 +1,18 @@
-import { session } from "../session.js?v=2.2.0";
-import { t } from "../i18n.js?v=2.2.0";
-import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.2.0";
-import { linkLabels, locationFields, options, render } from "./core.js?v=2.2.0";
+import { session } from "../session.js?v=2.3.0";
+import { t } from "../i18n.js?v=2.3.0";
+import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.3.0";
+import { linkLabels, locationFields, options, render } from "./core.js?v=2.3.0";
 import {
   CATEGORIES,
   CITY,
   METHODS,
   STRUGGLES,
   timezone,
-} from "../config.js?v=2.2.0";
-import { today } from "../dates.js?v=2.2.0";
-import { engine } from "../engine.js?v=2.2.0";
-import { save } from "../records.js?v=2.2.0";
+} from "../config.js?v=2.3.0";
+import { today } from "../dates.js?v=2.3.0";
+import { engine } from "../engine.js?v=2.3.0";
+import { save, syncTodayHabits } from "../records.js?v=2.3.0";
+import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.3.0";
 
 const wizardTitles = [
   "About you",
@@ -32,7 +33,62 @@ function selectField(key, label, values, labels = values) {
 function checkList(key, values) {
   return `<div class="chipset">${values.map((v) => `<label class="check-label"><input type="checkbox" data-multi="${key}" value="${esc(v)}" ${session.draft[key].includes(v) ? "checked" : ""}>${t(v)}</label>`).join("")}</div>`;
 }
-function showWizard(step = 0) {
+// Quick setup (new users): About you, Goals, Pace. "single" edits one
+// section later from the "Personalize more" card.
+function wizardSteps() {
+  if (session.wizardMode === "quick") return QUICK_STEPS;
+  if (session.wizardMode === "single") return [session.wizardStep];
+  return [0, 1, 2, 3, 4, 5, 6, 7];
+}
+function wizardNext() {
+  const steps = wizardSteps(), i = steps.indexOf(session.wizardStep);
+  if (i >= steps.length - 1) return session.wizardMode === "single" ? applyPersonalize() : finishPlan();
+  session.wizardStep = steps[i + 1];
+  renderWizard();
+  $("#wizard").scrollTop = 0;
+}
+function wizardBack() {
+  const steps = wizardSteps(), i = steps.indexOf(session.wizardStep);
+  session.wizardStep = steps[Math.max(0, i - 1)];
+  renderWizard();
+}
+function wizardFull() {
+  session.wizardMode = "full";
+  renderWizard();
+}
+// Save one "Personalize more" section: update the profile, then add any new
+// habits the plan suggests. Existing habits and records are never removed.
+function applyPersonalize() {
+  const step = session.wizardStep;
+  if (step === 6) {
+    if (session.draft.hasDebts && session.draftDebt.name && !addWizardDebt()) return;
+    session.state.debts = session.draftDebts;
+  }
+  session.state.profile = {
+    ...session.draft,
+    kids: Math.min(15, Math.max(0, +session.draft.kids || 0)),
+    savings: Math.max(0, +session.draft.savings || 0),
+  };
+  if (step === 1) session.state.children = childrenFromDraft();
+  for (const h of engine.generate(session.state.profile).habits)
+    if (!session.state.habits.some((x) => x.id === h.id)) session.state.habits.push(h);
+  const g = (session.state.settings.growth ??= growthDefaults());
+  if (PERSONALIZE_STEPS.includes(step) && !g.personalized.includes(step)) g.personalized.push(step);
+  syncTodayHabits();
+  $("#wizard").close();
+  toast("Saved");
+  render();
+}
+function childrenFromDraft() {
+  const names = session.draft.childNames.split(",").map((x) => x.trim()).filter(Boolean);
+  return Array.from({ length: Math.min(15, Math.max(0, +session.draft.kids || 0)) }, (_, i) => {
+    const [name, age] = String(names[i] || "").split(":");
+    const old = session.state.children[i];
+    return { ...old, id: old?.id || uid(), name: name || `${t("Family")} ${i + 1}`, age: age || "", reward: old?.reward || "" };
+  });
+}
+function showWizard(step = 0, mode) {
+  session.wizardMode = mode || (session.state.onboarded ? "full" : "quick");
   session.draft = structuredClone(session.state.profile);
   session.draftDebts = structuredClone(session.state.debts);
   session.draftDebt = { name: "", total: "", paid: 0 };
@@ -82,7 +138,7 @@ function renderWizard() {
       break;
   }
   $("#wizard").innerHTML =
-    `<div class="dialog-inner"><div class="wizard-top"><div class="brand wizard-brand" style="font-size:21px;margin:0"><span class="brandmark">${icon("mosque")}</span>Istiqamah</div><button class="linkbtn" data-action="skip-wizard">${t("Skip for now")}</button></div><div class="wizard-step">${session.wizardStep + 1} / 8 \xB7 ${t("At your own pace")}</div><div class="wizard-progress" style="margin-top:10px">${Array.from({ length: 8 }, (_, i) => `<i class="${i <= session.wizardStep ? "filled" : ""}"></i>`).join("")}</div><h1 id="wizard-title" style="font-size:26px">${t(wizardTitles[session.wizardStep])}</h1><p class="wizard-subtitle">${t(session.wizardStep === 3 ? "Nothing to catch up on. Just begin where you are." : "Your journey, at your pace.")}</p><div id="wizard-fields">${body}</div><div class="wizard-actions"><button class="btn secondary" data-action="wizard-back" ${session.wizardStep === 0 ? "disabled" : ""}>${t("Back")}</button><button class="btn" data-action="wizard-next">${t(session.wizardStep === 7 ? "Create my plan" : "Continue")}${icon("arrow")}</button></div><div class="privacy">${t("Your data never leaves your phone.")}<br>${t("No ads. No trackers. No account.")}</div></div>`;
+    `<div class="dialog-inner"><div class="wizard-top"><div class="brand wizard-brand" style="font-size:21px;margin:0"><span class="brandmark">${icon("mosque")}</span>Istiqamah</div><button class="linkbtn" data-action="skip-wizard">${t("Skip for now")}</button></div><div class="wizard-step">${wizardSteps().indexOf(session.wizardStep) + 1} / ${wizardSteps().length} \xB7 ${t("At your own pace")}</div><div class="wizard-progress" style="margin-top:10px">${wizardSteps().map((_, i) => `<i class="${i <= wizardSteps().indexOf(session.wizardStep) ? "filled" : ""}"></i>`).join("")}</div><h1 id="wizard-title" style="font-size:26px">${t(wizardTitles[session.wizardStep])}</h1><p class="wizard-subtitle">${t(session.wizardStep === 3 ? "Nothing to catch up on. Just begin where you are." : "Your journey, at your pace.")}</p><div id="wizard-fields">${body}</div>${session.wizardMode === "quick" && session.wizardStep === 0 ? `<p class="subtle">${t("Quick setup: 3 short steps. You can personalize the rest later.")} <button class="linkbtn" data-action="wizard-full">${t("Use the full 8-step setup")}</button></p>` : ""}<div class="wizard-actions"><button class="btn secondary" data-action="wizard-back" ${wizardSteps().indexOf(session.wizardStep) === 0 ? "disabled" : ""}>${t("Back")}</button><button class="btn" data-action="wizard-next">${t(session.wizardMode === "single" ? "Save" : wizardSteps().at(-1) === session.wizardStep ? "Create my plan" : "Continue")}${icon("arrow")}</button></div><div class="privacy">${t("Your data never leaves your phone.")}<br>${t("No ads. No trackers. No account.")}</div></div>`;
   linkLabels($("#wizard"));
 }
 function addWizardDebt() {
@@ -135,24 +191,11 @@ function finishPlan() {
   };
   session.lang = session.state.profile.language;
   session.state.habits = engine.generate(session.state.profile).habits;
-  let names = session.draft.childNames
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-  session.state.children = Array.from(
-    { length: session.state.profile.kids },
-    (_, i) => {
-      let [name, age] = String(names[i] || "").split(":");
-      let old = session.state.children[i];
-      return {
-        ...old,
-        id: old?.id || uid(),
-        name: name || `${t("Family")} ${i + 1}`,
-        age: age || "",
-        reward: old?.reward || "",
-      };
-    },
-  );
+  session.state.children = childrenFromDraft();
+  const g = { ...growthDefaults(), ...(session.state.settings.growth || {}) };
+  if (session.wizardMode === "quick") Object.assign(g, { quick: true, personalized: [], personalizeHidden: false });
+  else if (session.wizardMode === "full") Object.assign(g, { quick: false, personalized: [] });
+  session.state.settings.growth = g;
   session.state.onboarded = true;
   if (session.state.days[today()])
     session.state.days[today()].snapshot = session.state.habits.map((h) => ({
@@ -248,6 +291,11 @@ export {
   addWizardDebt,
   validateDraft,
   finishPlan,
+  wizardSteps,
+  wizardNext,
+  wizardBack,
+  wizardFull,
+  applyPersonalize,
   geolocate,
   updateProfile,
 };

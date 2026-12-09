@@ -47,7 +47,7 @@ module.exports = async function ({ browser, base, check, seed }) {
       for (const key of Object.keys(legacy))
         assert.deepEqual(result.state[key], legacy[key]);
       const migrated = await page.evaluate(async () => {
-        const { migrate } = await import("./js/storage.js?v=2.2.0");
+        const { migrate } = await import("./js/storage.js?v=2.3.0");
         const first = migrate(Istiqamah.state);
         return JSON.stringify(first) === JSON.stringify(migrate(first));
       });
@@ -159,7 +159,7 @@ module.exports = async function ({ browser, base, check, seed }) {
       assert(!text.includes("profile"));
       const result = await page.evaluate(async (env) => {
         const { decryptBackup, encryptBackup } =
-          await import("./js/backup-crypto.js?v=2.2.0");
+          await import("./js/backup-crypto.js?v=2.3.0");
         let wrong = false,
           tampered = false,
           bounds = false;
@@ -233,7 +233,7 @@ module.exports = async function ({ browser, base, check, seed }) {
     async () => {
       const { context, page } = await open(legacy);
       await page.evaluate(async () => {
-        const { snapshots } = await import("./js/snapshots.js?v=2.2.0");
+        const { snapshots } = await import("./js/snapshots.js?v=2.3.0");
         await Istiqamah.storage.snapshot();
         for (let i = 9; i >= 1; i--) {
           const date = Istiqamah.offsetDay(Istiqamah.today(), -i),
@@ -276,7 +276,7 @@ module.exports = async function ({ browser, base, check, seed }) {
     async () => {
       const { context, page } = await open(legacy);
       const result = await page.evaluate(async () => {
-        const { snapshots } = await import("./js/snapshots.js?v=2.2.0");
+        const { snapshots } = await import("./js/snapshots.js?v=2.3.0");
         const old = snapshots.checkpoint;
         snapshots.checkpoint = async () => {
           throw Error("quota");

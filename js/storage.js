@@ -1,18 +1,19 @@
-import { validNativePrefs } from "./native-model.js?v=2.2.0";
-import { faithDefaults, validFaith, validFaithDay } from "./faith-model.js?v=2.2.0";
-import { upgradeRecords } from "./migrations.js?v=2.2.0";
-import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.2.0";
-import { session } from "./session.js?v=2.2.0";
+import { validNativePrefs } from "./native-model.js?v=2.3.0";
+import { faithDefaults, validFaith, validFaithDay } from "./faith-model.js?v=2.3.0";
+import { validGrowth } from "./growth-model.js?v=2.3.0";
+import { upgradeRecords } from "./migrations.js?v=2.3.0";
+import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.3.0";
+import { session } from "./session.js?v=2.3.0";
 import {
   fresh,
   defaults,
   CATEGORIES,
   STRUGGLES,
   METHODS,
-} from "./config.js?v=2.2.0";
-import { toast, download } from "./utils.js?v=2.2.0";
-import { today } from "./dates.js?v=2.2.0";
-import { snapshots } from "./snapshots.js?v=2.2.0";
+} from "./config.js?v=2.3.0";
+import { toast, download } from "./utils.js?v=2.3.0";
+import { today } from "./dates.js?v=2.3.0";
+import { snapshots } from "./snapshots.js?v=2.3.0";
 
 export const SCHEMA_VERSION = 4;
 export function hasUnsafeKeys(value) {
@@ -176,6 +177,7 @@ function validate(s) {
     text(h.unit, 30);
   if (hasUnsafeKeys(s)) return false;
   if(s?.settings?.nativeNotifications!=null&&!validNativePrefs(s.settings.nativeNotifications))return false;
+  if (s?.settings?.growth != null && !validGrowth(s.settings.growth)) return false;
   if (
     !obj(s) ||
     s.version !== 1 ||

@@ -1748,3 +1748,14 @@ html[lang="en"] .hero h2 {
 }
 .qada-row { flex-direction: column; align-items: stretch; }
 .qada-head { display: flex; justify-content: space-between; gap: 12px; }
+
+/* ---- 2.3.0: next good deed, weekly review, share hub ---- */
+.deed-card { border-inline-start: 5px solid var(--gold); }
+.deed-card h2 { margin: 4px 0 2px; }
+.deed-card .row { gap: 10px; margin-top: 8px; }
+.review-card .review-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.review-card .review-stats div { background: var(--soft); border-radius: 10px; padding: 10px; text-align: center; }
+.review-card .review-stats strong { display: block; font-size: 20px; color: var(--green); }
+.review-card .review-stats small { color: var(--muted); font-size: 11px; }
+.feedback-links { display: grid; gap: 6px; justify-items: start; }
+#share-hub .row { gap: 8px; }
