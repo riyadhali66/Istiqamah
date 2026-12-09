@@ -1,8 +1,10 @@
-# Istiqamah 2.5.0
+# Istiqamah 2.6.0
 
-A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account, analytics or AI API. The only server code is an optional Cloudflare Worker that proxies the online library.
+A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.6.0:** a Skills coach in Toolkit: tell it what you want to learn and it builds a step-by-step plan and a small daily practice, follows up when you miss days, and can ask an optional AI coach that never sees your name or records.
 
 **New in 2.5.0:** a calmer redesign (see [DESIGN.md](DESIGN.md)): the top of Today takes the colours of the current prayer, a floating dock with a Toolkit button, and gentle motion when you complete a deed.
 
@@ -23,6 +25,7 @@ npm run test:phase2
 npm run test:phase3
 npm run test:phase4
 npm run test:sunnahsource
+npm run test:skills
 npm run test:release
 npm run test:sources
 npm run test:optional

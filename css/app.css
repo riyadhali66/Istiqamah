@@ -1945,3 +1945,73 @@ dialog.settle { transition: transform 0.3s var(--spring); }
   .page-enter #main *, .just-done, .shake, .burst-dot, .morph-ghost, dialog[open], .skeleton { animation: none !important; }
   .roll-col > span, .nav-indicator, .btn, .tab, .navbtn { transition: none !important; }
 }
+
+/* ---- 2.6.0 Skills coach ---- */
+.label-like { font-size: 13px; font-weight: 500; margin: 14px 0 6px; }
+.seg-pill { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-create { width: 100%; margin-top: 18px; }
+.bento3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--hair); border-radius: var(--r-tile); }
+.bento3 > div { padding: 12px 14px; min-width: 0; }
+.bento3 > div + div { border-inline-start: 1px solid var(--hair); }
+.bento3 b { display: block; font-size: 24px; font-weight: 300; letter-spacing: -0.03em; }
+.bento3 > div > span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.skill-current { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 12px 12px 16px; border-radius: var(--r-tile); background: var(--soft); }
+.skill-current small { color: var(--muted); font-weight: 500; }
+.skill-current > div { min-width: 0; }
+.skill-plan { margin-top: 14px; }
+.skill-plan summary { cursor: pointer; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+.skill-plan ol { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 6px; }
+.skill-plan li { display: flex; align-items: center; gap: 8px; }
+.skill-plan li.done .step-title { color: var(--muted); text-decoration: line-through; }
+.step-title { flex: 1; min-width: 0; min-height: 40px; padding: 6px 12px; }
+.ask-row { gap: 8px; }
+.ask-row input { flex: 1; min-width: 0; border-radius: var(--pill); padding-inline: 16px; }
+.coach { margin-top: 14px; padding: 14px 16px; border-radius: var(--r-tile); background: var(--tint); }
+.coach-head { font-size: 12px; font-weight: 500; color: var(--green); }
+.coach p { margin-top: 4px; font-size: 14px; }
+.coach-answer ol { margin: 0 0 8px; padding-inline-start: 20px; display: grid; gap: 4px; }
+.skill-nudge h2 { margin: 4px 0 6px; }
+.skill-nudge p { margin-bottom: 12px; }
+
+/* ---- 2.6.0 Today layout: essentials first, folds for the rest ---- */
+.daily-grid > .stack:first-child { display: flex; flex-direction: column; }
+.daily-grid > .stack:first-child > .habits-card { order: -1; }
+@media (max-width: 850px) {
+  .daily-grid > .stack > .card { order: 7; }
+  .daily-grid > .stack > .habits-card { order: 1; }
+  .daily-grid > .stack > .prayer-card { order: 2; }
+  .daily-grid > .stack > .checkin-card { order: 3; }
+  .daily-grid > .stack > .rhythm-card { order: 4; }
+  .daily-grid > .stack > .inspiration { order: 5; }
+  .daily-grid > .stack > .fold-card { order: 6; }
+}
+.intent-progress { margin: -4px 0 14px; }
+.progress-track { height: 6px; border-radius: var(--pill); background: var(--soft); overflow: hidden; }
+.progress-track > div { height: 100%; border-radius: var(--pill); background: var(--green); transition: width 0.5s var(--ease); }
+.category-title { font-size: 12px; font-weight: 500; color: var(--muted); margin: 14px 0 4px; text-transform: none; letter-spacing: 0; }
+.habit { border-radius: var(--r-tile); }
+.fold-card { padding: 0; }
+.fold-card > summary { list-style: none; cursor: pointer; padding: 18px 20px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; }
+.fold-card > summary::-webkit-details-marker, .fold-inline > summary::-webkit-details-marker, .credits-fold > summary::-webkit-details-marker { display: none; }
+.fold-card > summary::after, .fold-inline > summary::after { content: ""; width: 9px; height: 9px; border-inline-end: 1.5px solid var(--muted); border-block-end: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform 0.25s var(--ease); margin-inline-start: 12px; }
+.fold-card[open] > summary::after, .fold-inline[open] > summary::after { transform: rotate(225deg); }
+.fold-card > :not(summary) { margin: 0 20px 20px; }
+.fold-card h2 { margin: 0; }
+.fold-inline { margin: 10px 0; }
+.fold-inline > summary { list-style: none; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; font-size: 14px; color: var(--green); }
+.checkin-card .mood-buttons { margin-bottom: 6px; }
+.recovery-card { border-color: color-mix(in srgb, var(--gold) 30%, transparent); background: linear-gradient(180deg, var(--goldsoft), var(--card) 70%); }
+.recovery-card.done { background: linear-gradient(180deg, var(--tint), var(--card) 70%); border-color: var(--hair); }
+.recovery-card h2 { margin: 4px 0 6px; }
+.recovery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
+.missed { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.missed li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--r-tile); background: var(--card); border: 1px solid var(--hair); font-size: 14px; }
+.missed li small { color: var(--muted); white-space: nowrap; }
+.kept .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.focus { margin-top: 14px; padding: 14px 16px; border-radius: var(--r-tile); background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); }
+.focus small { color: var(--gold); font-weight: 500; }
+.focus-title { font-size: 22px; font-weight: 300; letter-spacing: -0.02em; }
+.focus p { margin-top: 2px; font-size: 14px; color: var(--muted); }
+.credits-fold { margin-top: 14px; }
+.credits-fold > summary { list-style: none; display: inline-flex; }
+.credits-fold[open] > summary { margin-bottom: 10px; }

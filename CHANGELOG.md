@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.6.0 — Skills coach
+
+- **Toolkit → Skills** asks "What do you want to learn?", why it matters, your level and minutes a day.
+- **Offline guide (everyone):**
+  - **Plan:** builds a 6-step plan for the kind of skill: language, coding & tech, trading & money, design & creative, Quran & Arabic (always with a qualified teacher), or anything else. It skips steps you already know.
+  - **Estimate:** shows roughly how many weeks it will take at your pace.
+  - **Editing:** rename, add or remove steps.
+- **Daily practice is a normal intention on Today**, so it counts in your score, streak, Next good deed and weekly review.
+- **Tracking:** quick "+10 min" and "+your minutes" buttons, steps done, minutes this week, a progress bar, and Done with a celebration on the last step.
+- **Follow-up:**
+  - **Missed days:** after 3 missed days, Today offers "Log 10 minutes", "Make it smaller" or "Pause".
+  - **Step ready:** once enough practice is logged for a step, it asks if you're ready to tick it off.
+- **Optional AI coach** (off by default), using Cloudflare Workers AI through the Istiqamah Worker (`/api/coach`):
+  - **Requests:** "Suggest today's steps", "Tailor my plan" (keeps finished steps) and free questions.
+  - **What is sent:** only the skill name, kind, level, minutes and step titles; never your name, records or reasons.
+  - **Guardrails:** the server refuses religious rulings and quoting religious text, and gives no trading signals.
+  - **Safety:** answers are cleaned and shown as plain text.
+- **Today, rearranged to essentials:**
+  - **Order:** prayer sky, Next good deed, the recovery goal (only when needed), seasonal cards only when they apply, then Intentions (now first, with a progress bar), Prayers, Check in, Your day plan, and Verse of the day.
+  - **Merged:** mood, stress and reflection are one Check in card, and the reflection is folded until opened.
+  - **Folded:** the day plan, the Hadith of the day and the Name of Allah.
+  - **Removed:** the separate score card, which the sky already shows.
+  - **Moved:** "Personalize more" is now at the end.
+- **Recovery goal:** after a weak day (under 60% done) or a missed prayer, Today shows:
+  - what was missed in the last 3 days;
+  - what you kept in the last 7 days;
+  - one focus for today: the most-missed non-prayer habit at half its target, done right after a habit you already keep (habit stacking).
+  
+  You can set it as today's goal, mark it done (with a celebration), choose "Not today", or log make-up prayers. New users are never judged, and Skills keep their own nudge.
+- **Credits:** Settings → About shows a Credits button, and the full list opens when you tap it. SunnahSource and Workers AI are added to the list.
+- Tests: `npm run test:skills` (13 checks, including recovery and credits).
+
 ## 2.5.0 — Calm Bento redesign
 
 - **New look across the app** (see `DESIGN.md`): soft grey canvas, white cards with hairline borders, light display numbers, dual-tone headlines, pill buttons and tabs, and simple line icons. Light and dark, all 5 languages, right-to-left for Arabic and Urdu.

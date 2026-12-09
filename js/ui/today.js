@@ -1,6 +1,8 @@
-import { ramadanHome } from "./ramadan.js?v=2.5.0";
-import { faithHome, prayerLog } from "./faith.js?v=2.5.0";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.5.0";
+import { ramadanHome } from "./ramadan.js?v=2.6.0";
+import { faithHome, prayerLog } from "./faith.js?v=2.6.0";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.6.0";
+import { skillNudgeCard } from "./skills.js?v=2.6.0";
+import { recoveryCard } from "./recovery.js?v=2.6.0";
 import {
   dayHabits,
   getDay,
@@ -8,21 +10,21 @@ import {
   isPaused,
   score,
   streak,
-} from "../records.js?v=2.5.0";
-import { session } from "../session.js?v=2.5.0";
-import { prayerService } from "../prayer.js?v=2.5.0";
-import { quranService } from "../quran.js?v=2.5.0";
-import { hadithService } from "../hadith.js?v=2.5.0";
-import { contentService } from "../content.js?v=2.5.0";
-import { engine } from "../engine.js?v=2.5.0";
-import { t } from "../i18n.js?v=2.5.0";
-import { esc, icon } from "../utils.js?v=2.5.0";
-import { today } from "../dates.js?v=2.5.0";
-import { hijriService } from "../hijri.js?v=2.5.0";
-import { CATEGORIES } from "../config.js?v=2.5.0";
-import { currentSchedule } from "../schedule.js?v=2.5.0";
-import { pomodoro, timerText } from "../reminders.js?v=2.5.0";
-import { rollMarkup } from "./core.js?v=2.5.0";
+} from "../records.js?v=2.6.0";
+import { session } from "../session.js?v=2.6.0";
+import { prayerService } from "../prayer.js?v=2.6.0";
+import { quranService } from "../quran.js?v=2.6.0";
+import { hadithService } from "../hadith.js?v=2.6.0";
+import { contentService } from "../content.js?v=2.6.0";
+import { engine } from "../engine.js?v=2.6.0";
+import { t } from "../i18n.js?v=2.6.0";
+import { esc, icon } from "../utils.js?v=2.6.0";
+import { today } from "../dates.js?v=2.6.0";
+import { hijriService } from "../hijri.js?v=2.6.0";
+import { CATEGORIES } from "../config.js?v=2.6.0";
+import { currentSchedule } from "../schedule.js?v=2.6.0";
+import { pomodoro, timerText } from "../reminders.js?v=2.6.0";
+import { rollMarkup } from "./core.js?v=2.6.0";
 
 // Prayer sky: the hero takes the colours of the current prayer's time of day.
 function skyPeriod(prayers, now = Date.now()) {
@@ -75,11 +77,12 @@ function view_today() {
   return (
     skyHero({ s, p, prayers, next, total: hs.filter((h) => !isPaused(h, d)).length, completed, encouragement }) +
     deedCard() +
+    recoveryCard() +
+    skillNudgeCard() +
     reviewCard() +
     ramadanHome() +
     faithHome() +
-    personalizeCard() +
-    `<div class="grid daily-grid"><div class="stack"><section class="card prayer-card"><div class="cardhead"><h2>${t("Prayer times")}</h2><span class="countdown" id="prayer-countdown"></span></div>${prayers.length ? `<div class="prayer-strip">${prayers.map((a) => `<div class="prayer-slot ${next?.name === a.name && session.selectedDate === today() ? "next" : ""}">${icon(a.name === "Fajr" ? "sun" : a.name === "Isha" ? "moon" : "mosque")}<div>${t(a.name)}</div><strong>${prayerService.format(a.date)}</strong></div>`).join("")}</div><small>${esc(p.city || p.country)} \xB7 ${esc(p.method)} \xB7 ${esc(p.madhab)} \xB7 ${esc(p.tz)}</small>` : `<p class="muted" style="font-size:12px">${t("Location is used only for local prayer calculations.")}</p><button class="linkbtn" data-action="location">${t("Set your location")} \u2192</button>`}${prayerLog()}</section><section class="card habits-card"><div class="cardhead"><h2>${t("Daily intentions")}</h2><span class="badge">${completed} / ${hs.filter((h) => !isPaused(h, d)).length} ${t("completed")}</span></div>${p.gender === "Female" ? `<label class="inline-check"><input type="checkbox" id="pause-faith" ${d.pauseFaith ? "checked" : ""}>${t("Pause prayer & fasting today")}</label>` : ""}${CATEGORIES.map(
+    `<div class="grid daily-grid"><div class="stack"><section class="card prayer-card"><div class="cardhead"><h2 class="dual"><span>${t("Prayers")}</span> <span class="muted">${t("today")}</span></h2><span class="countdown" id="prayer-countdown"></span></div>${prayers.length ? `<div class="prayer-strip">${prayers.map((a) => `<div class="prayer-slot ${next?.name === a.name && session.selectedDate === today() ? "next" : ""}">${icon(a.name === "Fajr" ? "sun" : a.name === "Isha" ? "moon" : "mosque")}<div>${t(a.name)}</div><strong>${prayerService.format(a.date)}</strong></div>`).join("")}</div><small>${esc(p.city || p.country)} \xB7 ${esc(p.method)} \xB7 ${esc(p.madhab)} \xB7 ${esc(p.tz)}</small>` : `<p class="muted" style="font-size:12px">${t("Location is used only for local prayer calculations.")}</p><button class="linkbtn" data-action="location">${t("Set your location")} \u2192</button>`}${prayerLog()}</section><section class="card habits-card"><div class="cardhead"><h2 class="dual"><span>${t("Intentions")}</span> <span class="muted">${t("for today")}</span></h2><span class="badge">${completed} / ${hs.filter((h) => !isPaused(h, d)).length} ${t("completed")}</span></div><div class="progress-track intent-progress" aria-hidden="true"><div style="width:${Math.round((completed / Math.max(1, hs.filter((h) => !isPaused(h, d)).length)) * 100)}%"></div></div>${p.gender === "Female" ? `<label class="inline-check"><input type="checkbox" id="pause-faith" ${d.pauseFaith ? "checked" : ""}>${t("Pause prayer & fasting today")}</label>` : ""}${CATEGORIES.map(
       (cat) => {
         const habits = hs.filter((h) => h.category === cat);
         if (!habits.length) return "";
@@ -94,7 +97,7 @@ function view_today() {
       },
     ).join(
       "",
-    )}${!hs.length ? `<div class="empty">${t("Add habit")}</div>` : ""}<div class="row between section-gap"><small>${t("No need to be perfect. Begin again.")}</small><button class="linkbtn" data-action="nav" data-id="settings">${t("Edit plan")}</button></div>${nextHabit ? `<div class="next-habit"><h3>\u2727 ${t("A little progress, every day.")}</h3><p class="muted">${esc(t(nextHabit.label))}</p><button class="linkbtn" data-action="unlock">${t("Add habit")} \u2192</button></div>` : ""}</section><section class="card"><div class="cardhead"><h2>${t("How are you feeling?")}</h2>${icon("heart")}</div><div class="mood-buttons">${["\u{1F614}", "\u{1F615}", "\u{1F610}", "\u{1F642}", "\u{1F60A}"].map((m, i) => `<button data-action="mood" data-value="${i + 1}" class="${d.mood === i + 1 ? "selected" : ""}" aria-label="${t("How are you feeling?")} ${i + 1}/5" aria-pressed="${d.mood === i + 1}">${m}</button>`).join("")}</div><label for="stress">${t("Stress level")} <span id="stress-value">${d.stress || "\u2014"}</span> / 5</label><input type="range" min="1" max="5" id="stress" value="${d.stress || 3}"></section><section class="card"><div class="cardhead"><h2>${t("Your quiet reflection")}</h2>${icon("book")}</div><div class="journal-grid">${[
+    )}${!hs.length ? `<div class="empty">${t("Add habit")}</div>` : ""}<div class="row between section-gap"><small>${t("No need to be perfect. Begin again.")}</small><button class="linkbtn" data-action="nav" data-id="settings">${t("Edit plan")}</button></div>${nextHabit ? `<div class="next-habit"><h3>\u2727 ${t("A little progress, every day.")}</h3><p class="muted">${esc(t(nextHabit.label))}</p><button class="linkbtn" data-action="unlock">${t("Add habit")} \u2192</button></div>` : ""}</section><section class="card checkin-card"><div class="cardhead"><h2 class="dual"><span>${t("Check in")}</span> <span class="muted">${t("with yourself")}</span></h2></div><div class="label-like">${t("How are you feeling?")}</div><div class="mood-buttons">${["\u{1F614}", "\u{1F615}", "\u{1F610}", "\u{1F642}", "\u{1F60A}"].map((m, i) => `<button data-action="mood" data-value="${i + 1}" class="${d.mood === i + 1 ? "selected" : ""}" aria-label="${t("How are you feeling?")} ${i + 1}/5" aria-pressed="${d.mood === i + 1}">${m}</button>`).join("")}</div><label for="stress">${t("Stress level")} <span id="stress-value">${d.stress || "\u2014"}</span> / 5</label><input type="range" min="1" max="5" id="stress" value="${d.stress || 3}"><details class="fold-inline journal-fold" ${Object.values(d.journal || {}).some(Boolean) ? "open" : ""}><summary>${t("Your quiet reflection")}</summary><div class="journal-grid">${[
       ["well", "What went well?"],
       ["improve", "What to fix tomorrow?"],
       ["grateful", "3 things I am grateful for"],
@@ -105,7 +108,7 @@ function view_today() {
       )
       .join(
         "",
-      )}</div><small>${t("Saved on this device")}</small></section></div><aside class="stack right-column"><section class="card score-card"><div class="cardhead"><h2>${t("Your daily score")}</h2>${icon("leaf")}</div><div class="score-body"><div class="score-ring" style="--pct:${s}%"><div><b>${s}<span style="font-size:13px">%</span></b><small>${t("Daily score")}</small></div></div><div><p>${t(encouragement)}</p><div class="goldtext">\u{1F525} ${streak()} ${t("days")} \xB7 ${t("Consistency streak")}</div></div></div></section><section class="card rhythm-card"><div class="cardhead"><h2>${t("Your daily rhythm")}</h2>${icon("clock")}</div><div class="timeline">${currentSchedule(
+      )}</div></details><small>${t("Saved on this device")}</small></section></div><aside class="stack right-column"><section class="card rhythm-card"><div class="cardhead"><h2 class="dual"><span>${t("Your day")}</span> <span class="muted">${t("plan")}</span></h2></div><details class="fold-inline"><summary>${t("Show the day")}</summary><div class="timeline">${currentSchedule(
       session.selectedDate,
     )
       .map(
@@ -114,7 +117,8 @@ function view_today() {
       )
       .join(
         "",
-      )}</div><div class="row between"><button class="linkbtn" data-action="export-day">${t("Export calendar")}</button><button class="linkbtn" data-action="schedule">${t("Edit plan")}</button></div></section><section class="card inspiration"><div class="cardhead"><span class="eyebrow">${t("Verse of the day")}</span>${icon("book")}</div>${verse ? `<div class="quran" lang="ar">${esc(verse.ar)}</div>${verse[session.lang] && session.lang !== "ar" ? `<p style="font-size:12px;margin-top:15px">${esc(verse[session.lang] || verse.ar)}</p>` : ""}<span class="source">${verse.chapter}:${verse.verse} \xB7 Quran API \xB7 ${session.lang === "ur" ? "Fateh Muhammad Jalandhry" : session.lang === "en" ? "Abdel Haleem" : "Uthmani Hafs · " + t("Arabic source text")}</span><div class="row between wrap" style="margin-top:8px"><a class="linkbtn" href="https://quran.com/${verse.chapter}:${verse.verse}/tafsirs/en-tafisr-ibn-kathir" target="_blank" rel="noopener noreferrer">${t("Read explanation")} \u2197</a><button class="linkbtn" data-action="verse-audio">${t("Play verse")}</button><button class="linkbtn" data-growth-action="share" data-kind="verse">${t("Share")}</button></div>` : `<p>${t("No check-ins yet. Your first step can be today.")}</p>`}</section>${hadith ? `<section class="card"><div class="cardhead"><span class="eyebrow">${t("Hadith of the day")}</span>${icon("book")}</div><p lang="${hadith[session.lang] ? session.lang : "ar"}" dir="${!hadith[session.lang] || ["ar", "ur"].includes(session.lang) ? "rtl" : "ltr"}" class="hadith-text ${session.lang === "ar" || !hadith[session.lang] ? "quote" : ""}" style="font-size:${session.lang === "ar" || !hadith[session.lang] ? 22 : session.lang === "ur" ? 18 : 14}px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere">${esc(hadith[session.lang] || hadith.ar)}</p>${!hadith[session.lang] ? `<small>${t("Arabic source text")}</small>` : ""}<span class="source">Sunan Abi Dawud ${hadith.number} \xB7 ${t("Grade")}: ${esc(hadith.grades[0].grade)}<br>${t("Graded by")}: ${esc(hadith.grades[0].name)}</span><a class="linkbtn" href="${hadith.url}" target="_blank" rel="noopener noreferrer">${t("Learn more")} \u2197</a></section>` : ""}${name ? `<section class="card center"><span class="eyebrow">${t("Name of Allah")}</span><p class="quote goldtext" lang="ar" dir="rtl" style="font-size:32px;margin:12px 0">${esc(name.name)}</p><p dir="rtl" lang="ar" style="font-family:Amiri;font-size:18px">${esc(name.meaning)}</p><small>${t("Arabic source text")} \xB7 Names of Allah JSON</small></section>` : ""}<section class="card"><div class="cardhead"><h2>${t("Focus timer")}</h2>${icon("clock")}</div><div class="row between"><span id="pomodoro-time" class="timer">${timerText()}</span><div class="row"><button class="btn secondary" data-action="timer">${t(pomodoro.running ? "Pause" : "Start")}</button><button class="iconbtn" data-action="timer-reset" aria-label="${t("Reset")}">\u21BA</button></div></div><small>25 min \xB7 ${t("Deep work")}</small></section></aside></div>`
+      )}</div></details><div class="row between"><button class="linkbtn" data-action="export-day">${t("Export calendar")}</button><button class="linkbtn" data-action="schedule">${t("Edit plan")}</button></div></section><section class="card inspiration"><div class="cardhead"><h2 class="dual"><span>${t("Verse")}</span> <span class="muted">${t("of the day")}</span></h2></div>${verse ? `<div class="quran" lang="ar">${esc(verse.ar)}</div>${verse[session.lang] && session.lang !== "ar" ? `<p style="font-size:12px;margin-top:15px">${esc(verse[session.lang] || verse.ar)}</p>` : ""}<span class="source">${verse.chapter}:${verse.verse} \xB7 Quran API \xB7 ${session.lang === "ur" ? "Fateh Muhammad Jalandhry" : session.lang === "en" ? "Abdel Haleem" : "Uthmani Hafs · " + t("Arabic source text")}</span><div class="row between wrap" style="margin-top:8px"><a class="linkbtn" href="https://quran.com/${verse.chapter}:${verse.verse}/tafsirs/en-tafisr-ibn-kathir" target="_blank" rel="noopener noreferrer">${t("Read explanation")} \u2197</a><button class="linkbtn" data-action="verse-audio">${t("Play verse")}</button><button class="linkbtn" data-growth-action="share" data-kind="verse">${t("Share")}</button></div>` : `<p>${t("No check-ins yet. Your first step can be today.")}</p>`}</section>${hadith ? `<details class="card fold-card"><summary><h2>${t("Hadith of the day")}</h2></summary><p lang="${hadith[session.lang] ? session.lang : "ar"}" dir="${!hadith[session.lang] || ["ar", "ur"].includes(session.lang) ? "rtl" : "ltr"}" class="hadith-text ${session.lang === "ar" || !hadith[session.lang] ? "quote" : ""}" style="font-size:${session.lang === "ar" || !hadith[session.lang] ? 22 : session.lang === "ur" ? 18 : 14}px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere">${esc(hadith[session.lang] || hadith.ar)}</p>${!hadith[session.lang] ? `<small>${t("Arabic source text")}</small>` : ""}<span class="source">Sunan Abi Dawud ${hadith.number} \xB7 ${t("Grade")}: ${esc(hadith.grades[0].grade)}<br>${t("Graded by")}: ${esc(hadith.grades[0].name)}</span><a class="linkbtn" href="${hadith.url}" target="_blank" rel="noopener noreferrer">${t("Learn more")} \u2197</a></details>` : ""}${name ? `<details class="card fold-card"><summary><h2>${t("Name of Allah")}</h2></summary><div class="center"><p class="quote goldtext" lang="ar" dir="rtl" style="font-size:32px;margin:12px 0">${esc(name.name)}</p><p dir="rtl" lang="ar" style="font-family:Amiri;font-size:18px">${esc(name.meaning)}</p><small>${t("Arabic source text")} \xB7 Names of Allah JSON</small></div></details>` : ""}<section class="card"><div class="cardhead"><h2 class="dual"><span>${t("Focus")}</span> <span class="muted">${t("timer")}</span></h2></div><div class="row between"><span id="pomodoro-time" class="timer">${timerText()}</span><div class="row"><button class="btn secondary" data-action="timer">${t(pomodoro.running ? "Pause" : "Start")}</button><button class="iconbtn" data-action="timer-reset" aria-label="${t("Reset")}">\u21BA</button></div></div><small>25 min \xB7 ${t("Deep work")}</small></section></aside></div>` +
+    personalizeCard()
   );
 }
 export { view_today };

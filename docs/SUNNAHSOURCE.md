@@ -53,3 +53,13 @@ publishes no license. The owner approved showing it anyway (2026-12-09), so
 every screen is labelled "Source: SunnahSource · translators not named". If
 SunnahSource later publishes its sources, update `SOURCE-NOTICES.md` and the
 labels.
+
+## AI skills coach (2.6.0)
+
+The coach uses Cloudflare Workers AI through the binding `AI` in
+`wrangler.jsonc`, so there is no key to add. Workers AI is included in
+Cloudflare's free plan with a daily allowance. To check, switch the AI coach on
+in Toolkit → Skills and tap "Suggest today's steps".
+`{"error":"not_configured"}` from `/api/coach` means Workers AI is not
+available on the account.
+
