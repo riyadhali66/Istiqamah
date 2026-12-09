@@ -65,6 +65,19 @@ function fixture(endpoint, q) {
     assert.equal(Object.keys(worker.ENDPOINTS).length, 15);
   });
 
+  await check('worker: one key per section (JSON secret) with a shared fallback; unknown sections are not configured', async () => {
+    let called = null;
+    const ok = async (url) => { called = new URL(url); return new Response(JSON.stringify({ items: [{ id: 1, note: 'k-quran k-hadith' }] }), { status: 200 }); };
+    const multi = { SUNNAHSOURCE_API_KEYS: JSON.stringify({ quran: 'k-quran', 'hadith.php': 'k-hadith' }) };
+    await worker.proxy(req('/api/ss/quran?surah=1'), multi, ok); assert.equal(called.searchParams.get('api_key'), 'k-quran');
+    const r = await worker.proxy(req('/api/ss/hadith?book=bukhari&number=1'), multi, ok); assert.equal(called.searchParams.get('api_key'), 'k-hadith');
+    assert(!(await r.text()).includes('k-hadith'));
+    assert.equal((await body(await worker.proxy(req('/api/ss/topics'), multi, ok))).error, 'not_configured');
+    await worker.proxy(req('/api/ss/topics'), { ...multi, SUNNAHSOURCE_API_KEY: 'k-shared' }, ok); assert.equal(called.searchParams.get('api_key'), 'k-shared');
+    await worker.proxy(req('/api/ss/topics'), { SUNNAHSOURCE_API_KEYS: '{"default":"k-def"}' }, ok); assert.equal(called.searchParams.get('api_key'), 'k-def');
+    assert.equal((await body(await worker.proxy(req('/api/ss/topics'), { SUNNAHSOURCE_API_KEYS: 'not json' }, ok))).error, 'not_configured');
+  });
+
   await check('worker: upstream failures map to safe errors; other paths are served as static assets', async () => {
     const e = async (f) => (await body(await worker.proxy(req('/api/ss/topics'), env, f))).error;
     assert.equal(await e(async () => new Response('<html>', { status: 200 })), 'invalid_json');

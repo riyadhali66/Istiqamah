@@ -42,9 +42,22 @@ export function cors(request) {
   return { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Max-Age": "86400", Vary: "Origin" };
 }
 
+export const endpointName = (url) => url.pathname.replace(/^.*\/api\/ss\//, "").replace(/\/$/, "");
+
+// SunnahSource may issue one key per section. Keys come from Worker secrets:
+// - SUNNAHSOURCE_API_KEYS: one JSON object, e.g. {"quran":"…","hadith":"…"}
+//   (names as in ENDPOINTS; "default" is used for any section not listed)
+// - SUNNAHSOURCE_API_KEY: a single key for every section (fallback)
+export function keyFor(env, name) {
+  let map = {};
+  try { const m = JSON.parse(env.SUNNAHSOURCE_API_KEYS || "{}"); if (m && typeof m === "object" && !Array.isArray(m)) map = m; } catch {}
+  const k = map[name] ?? map[ENDPOINTS[name]?.[0]] ?? map.default ?? env.SUNNAHSOURCE_API_KEY;
+  return typeof k === "string" && k.trim() ? k.trim() : "";
+}
+
 // Builds the upstream URL from a request path like /api/ss/quran?surah=1&lang=en.
 export function upstreamFor(url, key) {
-  const name = url.pathname.replace(/^.*\/api\/ss\//, "").replace(/\/$/, "");
+  const name = endpointName(url);
   const spec = ENDPOINTS[name];
   if (!spec) return { error: "unknown_endpoint", status: 404 };
   const [file, params, ttl] = spec;
@@ -68,7 +81,7 @@ export async function proxy(request, env, fetcher = fetch) {
   if (headers === null) return json({ error: "origin_not_allowed" }, 403);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, headers);
-  const key = env.SUNNAHSOURCE_API_KEY;
+  const key = keyFor(env, endpointName(new URL(request.url)));
   if (!key) return json({ error: "not_configured" }, 503, headers);
   const plan = upstreamFor(new URL(request.url), key);
   if (plan.error) return json({ error: plan.error, param: plan.param }, plan.status, headers);

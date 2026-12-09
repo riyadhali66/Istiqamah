@@ -8,8 +8,18 @@ stored in this repository or in the app.
 
 1. Open the Cloudflare dashboard → **Workers & Pages** → **istiqamah**.
 2. **Settings** → **Variables and Secrets** → **Add**.
-3. Type: **Secret**. Name: `SUNNAHSOURCE_API_KEY`. Value: your key from
-   sunnahsource.org (Sign in → API key). Save and deploy.
+3. Type: **Secret**, then either:
+   - **One key for everything:** Name `SUNNAHSOURCE_API_KEY`, Value = the key.
+   - **A key per section** (SunnahSource may show 13): Name
+     `SUNNAHSOURCE_API_KEYS`, Value = one JSON object. Fill it in Notepad first,
+     then paste it:
+
+     ```json
+     {"quran":"KEY","tafseer":"KEY","wbw":"KEY","topics":"KEY","hadith":"KEY","duas":"KEY","anbiya":"KEY","sahaba":"KEY","azwaj":"KEY","seerat":"KEY","allah-names":"KEY","kalimas":"KEY","baby-names":"KEY"}
+     ```
+
+     A section missing from the list uses `"default"` if present, then
+     `SUNNAHSOURCE_API_KEY`. Save and deploy.
 
 Check: open `https://<your-worker-address>/api/ss/kalimas?lang=en`.
 JSON means it works; `{"error":"not_configured"}` means the secret is missing;
