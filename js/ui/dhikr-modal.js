@@ -1,48 +1,20 @@
 // Full-screen dhikr counter (2.7.0). Opens from any control with data-dhikr-open="<catalog id>".
 // Counts are the same daily adhkar counts the rest of the app uses (adhkarLibrary), saved
 // before any sound, vibration or animation runs.
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.9.0";
-import { session } from "../session.js?v=2.9.0";
-import { t } from "../i18n.js?v=2.9.0";
-import { esc } from "../utils.js?v=2.9.0";
-import { today } from "../dates.js?v=2.9.0";
-import { render, celebrate, openDialog, reducedMotion } from "./core.js?v=2.9.0";
-import { dhikrItem, progressFor, ambientFor } from "../dhikr-model.js?v=2.9.0";
-import { drawScene } from "./dhikr-scenes.js?v=2.9.0";
-import { speakButton } from "../read-aloud.js?v=2.9.0";
-import { translationToggle } from "../translation-pref.js?v=2.9.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.10.0";
+import { session } from "../session.js?v=2.10.0";
+import { t } from "../i18n.js?v=2.10.0";
+import { esc } from "../utils.js?v=2.10.0";
+import { today } from "../dates.js?v=2.10.0";
+import { render, celebrate, openDialog, reducedMotion } from "./core.js?v=2.10.0";
+import { dhikrItem, progressFor, ambientFor } from "../dhikr-model.js?v=2.10.0";
+import { drawScene } from "./dhikr-scenes.js?v=2.10.0";
+import { soundOn, setSound, pop, haptic } from "../dhikr-feedback.js?v=2.10.0";
+import { speakButton } from "../read-aloud.js?v=2.10.0";
+import { translationToggle } from "../translation-pref.js?v=2.10.0";
 
-const SOUND_KEY = "istiqamah.dhikrSound";
 const RING = 2 * Math.PI * 52; // circumference of the progress ring (r = 52)
 let state = null; // { entry, item, key, shown, raf, ripples, video, ctx, w, h }
-let audio = null;
-
-const soundOn = () => { try { return localStorage.getItem(SOUND_KEY) !== "off"; } catch { return true; } };
-function setSound(on) { try { localStorage.setItem(SOUND_KEY, on ? "on" : "off"); } catch {} }
-
-// A short soft "pop", made with Web Audio so no sound file is needed.
-function pop(final = false) {
-  if (!soundOn()) return;
-  try {
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === "suspended") audio.resume();
-    const now = audio.currentTime, notes = final ? [660, 880] : [520];
-    notes.forEach((f, i) => {
-      const o = audio.createOscillator(), g = audio.createGain(), at = now + i * 0.12;
-      o.type = "sine"; o.frequency.setValueAtTime(f, at); o.frequency.exponentialRampToValueAtTime(f * 0.55, at + 0.09);
-      g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(final ? 0.16 : 0.12, at + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, at + (final ? 0.35 : 0.1));
-      o.connect(g).connect(audio.destination); o.start(at); o.stop(at + 0.4);
-    });
-  } catch {}
-}
-// Light haptic: the native Haptics plugin when the app has it, otherwise the web vibration API.
-function haptic(final = false) {
-  try {
-    const h = globalThis.Capacitor?.Plugins?.Haptics;
-    if (h?.impact) return final ? h.notification?.({ type: "SUCCESS" }) ?? h.impact({ style: "MEDIUM" }) : h.impact({ style: "LIGHT" });
-  } catch {}
-  navigator.vibrate?.(final ? [20, 40, 20] : 15);
-}
 
 const ringOffset = (v) => (RING * (1 - v)).toFixed(2);
 function goalOf(entry) { return library.target(entry); }

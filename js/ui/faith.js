@@ -1,11 +1,11 @@
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.9.0";
-import { t } from "../i18n.js?v=2.9.0";
-import { esc } from "../utils.js?v=2.9.0";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.9.0";
-import { getDay } from "../records.js?v=2.9.0";
-import { render } from "./core.js?v=2.9.0";
+import { session } from "../session.js?v=2.10.0";
+import { t } from "../i18n.js?v=2.10.0";
+import { esc } from "../utils.js?v=2.10.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.10.0";
+import { getDay } from "../records.js?v=2.10.0";
+import { render } from "./core.js?v=2.10.0";
 import {
   faith,
   quranMeta,
@@ -25,7 +25,7 @@ import {
   hifzPlan,
   situations,
   todayDua,
-} from "../faith.js?v=2.9.0";
+} from "../faith.js?v=2.10.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -36,10 +36,10 @@ import {
   qiblaDistance,
   juzProgress,
   juzOfPage,
-} from "../faith-model.js?v=2.9.0";
-import { speakButton } from "../read-aloud.js?v=2.9.0";
-import { translationBlock } from "../translation-pref.js?v=2.9.0";
-import { searchBox, registerResults } from "./dua-search-ui.js?v=2.9.0";
+} from "../faith-model.js?v=2.10.0";
+import { speakButton } from "../read-aloud.js?v=2.10.0";
+import { translationBlock } from "../translation-pref.js?v=2.10.0";
+import { searchBox, registerResults } from "./dua-search-ui.js?v=2.10.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;

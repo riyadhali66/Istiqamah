@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-9-0";
+const CACHE = "istiqamah-v2-10-0";
 const SHELL = [
   "./",
   "./index.html",
@@ -17,7 +17,7 @@ const SHELL = [
   "./js/native-model.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.9.0.js",
+  "./js/boot-2.10.0.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
@@ -88,6 +88,8 @@ const SHELL = [
   "./js/ui/feeling.js",
   "./js/ui/dua-search-ui.js",
   "./js/ui/dashboard.js",
+  "./js/ui/tasbih-stage.js",
+  "./js/dhikr-feedback.js",
   "./js/ui/onboarding.js",
   "./js/ui/progress.js",
   "./js/ui/ramadan.js",

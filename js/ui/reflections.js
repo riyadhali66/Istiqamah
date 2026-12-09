@@ -1,12 +1,12 @@
-import { earlierProgress } from "./tasbih.js?v=2.9.0";
-import { t } from "../i18n.js?v=2.9.0";
-import { session } from "../session.js?v=2.9.0";
-import { adhkarService } from "../adhkar.js?v=2.9.0";
-import { getDay } from "../records.js?v=2.9.0";
-import { esc, icon } from "../utils.js?v=2.9.0";
-import { speakButton } from "../read-aloud.js?v=2.9.0";
-import { translationBlock } from "../translation-pref.js?v=2.9.0";
-import { searchBox, searchEmpty } from "./dua-search-ui.js?v=2.9.0";
+import { earlierProgress } from "./tasbih.js?v=2.10.0";
+import { t } from "../i18n.js?v=2.10.0";
+import { session } from "../session.js?v=2.10.0";
+import { adhkarService } from "../adhkar.js?v=2.10.0";
+import { getDay } from "../records.js?v=2.10.0";
+import { esc, icon } from "../utils.js?v=2.10.0";
+import { speakButton } from "../read-aloud.js?v=2.10.0";
+import { translationBlock } from "../translation-pref.js?v=2.10.0";
+import { searchBox, searchEmpty } from "./dua-search-ui.js?v=2.10.0";
 
 function view_reflections() {
   const earlier = earlierProgress(session.selectedDate);

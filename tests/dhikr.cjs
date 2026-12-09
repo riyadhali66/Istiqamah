@@ -4,7 +4,7 @@ const { navClick } = require('./nav-helper.cjs');
 // with the rest of the app, sound/haptic feedback, scrubbed scenes, RTL and reduced motion.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8774', server = spawn('python3', ['-m', 'http.server', '8774', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.9.0');
+const shots = path.resolve('docs/screenshots/release-2.10.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: ${name}`); };
 
@@ -47,7 +47,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     const files = ['en', 'ar', 'ur', 'ml', 'hi'].map((l) => JSON.parse(fs.readFileSync(`js/i18n/${l}.json`, 'utf8')));
     const keys = JSON.stringify(Object.keys(files[0]).sort());
     for (const f of files) assert.equal(JSON.stringify(Object.keys(f).sort()), keys);
-    for (const k of ['Open counter', 'Tap sound', 'Count', 'Target reached', 'Round complete', "What's new in 2.9.0"]) assert(files.every((f) => f[k]), k);
+    for (const k of ['Open counter', 'Tap sound', 'Count', 'Target reached', 'Round complete', "What's new in 2.10.0"]) assert(files.every((f) => f[k]), k);
   });
 
   // ---------- Browser ----------
@@ -57,7 +57,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
   await context.addInitScript(() => {
-    localStorage.setItem('istiqamah.releaseSeen.2.9.0', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.10.0', 'seen');
     window.__vib = []; navigator.vibrate = (p) => { window.__vib.push(p); return true; };
     window.__tones = 0;
     const Real = window.AudioContext;
@@ -135,7 +135,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
 
   await check('scenes: progress scrubs each detailed scene (start and end frames differ)', async () => {
     const res = await page.evaluate(async () => {
-      const { drawScene } = await import('./js/ui/dhikr-scenes.js?v=2.9.0');
+      const { drawScene } = await import('./js/ui/dhikr-scenes.js?v=2.10.0');
       const c = document.createElement('canvas'); c.width = 120; c.height = 200; const ctx = c.getContext('2d'), out = {};
       for (const theme of ['rizq', 'sleep', 'morning', 'forgiveness', 'simple']) {
         const px = (p) => { drawScene(ctx, 120, 200, { theme, p, time: 1, palette: ['#152A3A', '#2E5A6B', '#9FD6BC'] }); return Array.from(ctx.getImageData(0, 0, 120, 200).data); };
@@ -177,8 +177,38 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     await page.waitForFunction(() => document.querySelector('.tasbih-button')?.innerText.trim() === '60');
   });
 
+  await check('tasbih tool: counter sits on an animated scene; each count rings, pops, vibrates and floats +1', async () => {
+    const stage = page.locator('#main .tasbih-stage');
+    assert.equal(await stage.getAttribute('data-theme'), 'forgiveness', 'istighfar uses the Forgiveness scene');
+    const painted = await page.locator('.tasbih-scene').evaluate((c) => { const d = c.getContext('2d').getImageData(c.width / 2, 8, 1, 1).data; return d[3] > 0; });
+    assert(painted, 'the scene is drawn behind the counter');
+    const ring = () => page.locator('.tasbih-ring .bar').evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset));
+    const before = await ring(), vib = (await page.evaluate(() => window.__vib)).length, tones = await page.evaluate(() => window.__tones);
+    await page.locator('.tasbih-button').click();
+    assert.equal((await page.locator('.tasbih-button').innerText()).trim(), '61');
+    assert.equal(await page.evaluate(() => Istiqamah.getDay().adhkarCounts['seen-morning-33']), 61, 'saved first');
+    assert.equal(await page.locator('.tasbih-plus').count(), 1);
+    assert.match(await page.locator('.tasbih-button').getAttribute('class'), /pressed/);
+    assert.deepEqual((await page.evaluate(() => window.__vib)).slice(vib), [15]);
+    assert(await page.evaluate(() => window.__tones) > tones);
+    await page.waitForTimeout(500);
+    assert(await ring() < before, 'ring moves forward');
+    await page.locator('[data-tasbih-sound]').click();
+    assert.equal(await page.evaluate(() => localStorage.getItem('istiqamah.dhikrSound')), 'off');
+    const t2 = await page.evaluate(() => window.__tones);
+    await page.locator('.tasbih-button').click();
+    assert.equal(await page.evaluate(() => window.__tones), t2, 'muted');
+    await page.locator('[data-tasbih-sound]').click();
+    await page.locator('#tasbih-adhkar').selectOption('');
+    assert.equal(await page.locator('#main .tasbih-stage').getAttribute('data-theme'), 'simple', 'free counter uses the ambient scene');
+    await page.locator('#main .tasbih-stage').screenshot({ path: path.join(shots, 'tasbih-stage-free-en.png') });
+    await page.locator('#tasbih-adhkar').selectOption('seen-morning-33');
+    await page.waitForTimeout(1200);
+    await page.locator('#main .tasbih-stage').screenshot({ path: path.join(shots, 'tasbih-stage-forgiveness-en.png') });
+  });
+
   await check('Arabic: right-to-left layout, translated labels, nothing overflows', async () => {
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.9.0'), { loadTranslations } = await import('./js/i18n.js?v=2.9.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.10.0'), { loadTranslations } = await import('./js/i18n.js?v=2.10.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     const id = await page.evaluate(() => Istiqamah.adhkarLibrary.list('sleep')[1].id);
     await page.evaluate((id) => { const b = document.createElement('button'); b.dataset.dhikrOpen = id; b.id = 'probe2'; document.body.append(b); }, id);
     await page.locator('#probe2').click();
@@ -190,7 +220,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     await page.waitForTimeout(1600);
     await page.screenshot({ path: path.join(shots, 'dhikr-sleep-ar.png') });
     await page.locator('[data-dhikr="close"]').click();
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.9.0'), { loadTranslations } = await import('./js/i18n.js?v=2.9.0'); session.lang = 'en'; session.state.profile.language = 'en'; await loadTranslations('en'); document.documentElement.dir = 'ltr'; document.documentElement.lang = 'en'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.10.0'), { loadTranslations } = await import('./js/i18n.js?v=2.10.0'); session.lang = 'en'; session.state.profile.language = 'en'; await loadTranslations('en'); document.documentElement.dir = 'ltr'; document.documentElement.lang = 'en'; Istiqamah.render(); });
   });
 
   await check('reduced motion: counting still works, no floating +1', async () => {
@@ -202,6 +232,10 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     assert.equal(await count('seen-morning-17'), b + 1);
     assert.equal(await page.locator('.dhikr-plus').count(), 0);
     await page.locator('[data-dhikr="close"]').click();
+    await nav('tools'); await page.locator('#main [data-action="tool"][data-id="tasbih"]').click();
+    await page.locator('.tasbih-button').click();
+    assert.equal(await page.locator('.tasbih-plus').count(), 0, 'no floating +1 with reduced motion');
+    await nav('reflections');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
   });
 

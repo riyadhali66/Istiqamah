@@ -1,8 +1,10 @@
-# Istiqamah 2.9.0
+# Istiqamah 2.10.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.10.0:** the Tasbih counter sits on the same calm animated scenes as the full-screen dhikr counter, with a ring, a soft tap sound and a light vibration.
 
 **New in 2.9.0:** a new logo and a calmer bento Today: emerald header, prayers as chips, habit cards, a swipeable verse, hadith and Name of Allah, and a quick-tools menu with the focus timer.
 
