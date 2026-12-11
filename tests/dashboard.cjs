@@ -2,7 +2,7 @@
 // 2.9.0 bento dashboard: bug fixes, tokens, layout, motion rules and the verification checklist.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8776', server = spawn('python3', ['-m', 'http.server', '8776', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.18.0');
+const shots = path.resolve('docs/screenshots/release-2.19.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Dashboard ${++n}: ${name}`); };
 const lum = (hex) => { const c = hex.match(/\d+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -14,7 +14,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', permissions: ['geolocation'], geolocation: { latitude: 24.2075, longitude: 55.7447 } });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.18.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.19.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-09T09:30:00+04:00') });
@@ -44,12 +44,12 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   });
 
   await check('header: white brand and ivory micro-copy with at least 4.5:1 contrast, emerald status bar', async () => {
-    assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#092A1D');
+    assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#0F3A2E');
     assert.equal(await page.locator('.topbar .mobile-brand').evaluate((el) => getComputedStyle(el).color), 'rgb(255, 255, 255)');
     const note = await page.locator('.sky-note').evaluate((el) => getComputedStyle(el).color);
     assert.equal(note, 'rgb(242, 239, 232)');
     assert(contrast(note, 'rgb(13, 62, 41)') >= 4.5, 'ivory on moss emerald');
-    assert(contrast('rgb(255, 255, 255)', 'rgb(9, 42, 29)') >= 4.5);
+    assert(contrast('rgb(255, 255, 255)', 'rgb(15, 58, 46)') >= 4.5);
     assert.equal(await page.locator('.topbar .logo-mark img').getAttribute('src'), 'brand-mark.png');
   });
 
@@ -188,8 +188,8 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     assert(await menu.isHidden(), await menu.evaluate((el) => el.hidden + ' ' + el.className + ' ' + document.activeElement.outerHTML.slice(0, 80)));
   });
 
-  await check('bottom: 112px padding and a fade, nothing clipped behind the floating dock', async () => {
-    assert(parseFloat(await page.locator('main').evaluate((el) => getComputedStyle(el).paddingBottom)) >= 112);
+  await check('bottom: 96px padding (2.19.0 tab bar) and a fade, nothing clipped behind the dock', async () => {
+    assert(parseFloat(await page.locator('main').evaluate((el) => getComputedStyle(el).paddingBottom)) >= 96);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(200);
     const dockTop = (await page.locator('.dock').boundingBox()).y;
@@ -219,10 +219,10 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
 
   await check('dark mode and Arabic: hero stays emerald and readable; RTL layout holds', async () => {
     await page.locator('[data-action="theme"]').click();
-    assert.match(await page.locator('.dash-hero').evaluate((el) => getComputedStyle(el).backgroundImage), /rgb\(9, 42, 29\)/);
+    assert.match(await page.locator('.dash-hero').evaluate((el) => getComputedStyle(el).backgroundImage), /rgb\(16, 41, 31\)/);
     await page.screenshot({ path: path.join(shots, 'today-dark-en.png') });
     await page.locator('[data-action="theme"]').click();
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.18.0'), { loadTranslations } = await import('./js/i18n.js?v=2.18.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.19.0'), { loadTranslations } = await import('./js/i18n.js?v=2.19.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     assert.match(await page.locator('.date-card .date-text b').innerText(), /جمادى الآخرة .* هـ/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); assert(!overflow, 'no sideways scroll');
     await page.screenshot({ path: path.join(shots, 'today-ar.png'), fullPage: false });

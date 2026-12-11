@@ -3,7 +3,7 @@
 const { navClick } = require('./nav-helper.cjs');
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8785', server = spawn('python3', ['-m', 'http.server', '8785', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.18.0');
+const shots = path.resolve('docs/screenshots/release-2.19.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: ${name}`); };
 
@@ -15,7 +15,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
   await context.grantPermissions(['notifications', 'clipboard-read', 'clipboard-write'], { origin: base });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
   await context.addInitScript(() => {
-    localStorage.setItem('istiqamah.releaseSeen.2.18.0', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.19.0', 'seen');
     // A fake speech recogniser: no audio leaves the test.
     window.__spoke = 0;
     window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__spoke++; setTimeout(() => { this.onresult?.({ results: [[{ transcript: 'travel' }]] }); this.onend?.(); }, 20); } };
@@ -27,12 +27,14 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
   await page.locator('[data-draft="name"]').fill('Riyad');
   await page.locator('[data-draft="city"]').fill('Dubai'); await page.locator('[data-draft="city"]').blur();
   await page.locator('[data-action="skip-wizard"]').click(); await page.locator('[data-action="finish-wizard"]').click();
+  // Wait for a sheet's slide-up (and any other running animations on it) to finish before tapping inside.
+  const settled = (loc) => loc.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {})))).then(() => page.waitForTimeout(60));
   const skip = async () => { if (await page.locator('[data-action="ramadan-setup-skip"]').isVisible()) await page.locator('[data-action="ramadan-setup-skip"]').click(); };
   await skip();
 
   await check('bell: "Choose your reminders" with five groups; Quran is on automatically with a Quran goal; Save stores every choice', async () => {
     await page.locator('.topbar [data-reminders-open]').click();
-    const d = page.locator('#reminder-sheet[open]'); await d.waitFor();
+    const d = page.locator('#reminder-sheet[open]'); await d.waitFor(); await settled(d);
     assert.match(await d.innerText(), /Choose your reminders[\s\S]*Turn on the reminders you want\. You can change your choices anytime\./);
     assert.equal(await d.locator('[data-rem-group]').count(), 5);
     assert.equal(await d.locator('[data-rem-group="quran"]').isChecked(), true, 'auto-on: today has a Read Quran habit');
@@ -44,6 +46,8 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
     await page.waitForTimeout(400); await page.screenshot({ path: path.join(shots, 'reminders-sheet.png') });
     await d.locator('[data-rem="save"]').click();
     await page.waitForFunction(() => !document.querySelector('#reminder-sheet[open]'));
+    // The browser permission prompt resolves after the sheet closes; give it a moment.
+    await page.waitForFunction(() => Istiqamah.state.settings.reminders === true, null, { timeout: 5000 }).catch(() => {});
     const s = await page.evaluate(() => ({ n: Istiqamah.state.settings.nativeNotifications, f: Istiqamah.state.faith.reminders, web: Istiqamah.state.settings.reminders }));
     assert.equal(s.n.enabled, true); assert(Object.values(s.n.prayers).every(Boolean));
     assert.deepEqual([s.n.habits.morning, s.n.habits.evening, s.n.habits.bedtime, s.n.habits.quran, s.n.habits.suhoor], [true, true, true, true, true]);
@@ -59,9 +63,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
 
   await check('fasting reminders: evening before Monday/Thursday (slot 35) and before the White Days (slot 36)', async () => {
     const r = await page.evaluate(async () => {
-      const { faithProviders, hijri } = await import('./js/faith.js?v=2.18.0');
-      const { zonedDate } = await import('./js/schedule.js?v=2.18.0');
-      const { offsetDay } = await import('./js/dates.js?v=2.18.0');
+      const { faithProviders, hijri } = await import('./js/faith.js?v=2.19.0');
+      const { zonedDate } = await import('./js/schedule.js?v=2.19.0');
+      const { offsetDay } = await import('./js/dates.js?v=2.19.0');
       const p = faithProviders({ timeOnDate: zonedDate });
       const slots = (k) => p.flatMap((f) => f(k)).map((x) => x.slot);
       let k12 = '2026-12-01'; while (hijri(k12).day !== 12) k12 = offsetDay(k12, 1);
@@ -72,7 +76,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
 
   await check('toolkit organiser: Edit or long-press; 2×2 / 3×3 / pills; pin, hide and reorder (drag or keys); remembered', async () => {
     await page.locator('#daily-toolkit [data-toolkit="edit"]').click();
-    const d = page.locator('#organise-sheet[open]'); await d.waitFor(); await page.waitForTimeout(450); // let the sheet finish sliding up
+    const d = page.locator('#organise-sheet[open]'); await d.waitFor(); await settled(d); // let the sheet finish sliding up
     assert.equal(await d.locator('.org-row').count(), 12);
     await d.locator('[data-org="qibla"] [data-org-hide]').click();
     await d.locator('[data-org="duas"] [data-org-pin]').click();
@@ -85,6 +89,8 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
     await d.locator('[data-org-density="2x2"]').click();
     await page.waitForTimeout(400); await page.screenshot({ path: path.join(shots, 'organise-menu.png') });
     await d.locator('[data-org-save]').click();
+    // Today re-renders after the save; read the grid once the new layout is in.
+    await page.waitForFunction(() => !document.querySelector('#organise-sheet[open]') && !!document.querySelector('#daily-toolkit .tool-grid.density-2x2'));
     const ids = await page.$$eval('#daily-toolkit .tool-tile', (els) => els.map((e) => e.dataset.id));
     assert.equal(ids[0], 'duas', 'pinned first (after the Manzil feature card)');
     assert(!ids.includes('qibla'), 'hidden from Today');

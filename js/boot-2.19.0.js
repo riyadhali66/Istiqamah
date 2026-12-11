@@ -1,6 +1,6 @@
 /* Independent recovery and update bridge: deliberately has no app-module imports. */
 (() => {
-  const version='2.18.0',key='istiqamah.v1';
+  const version='2.19.0',key='istiqamah.v1';
   const recovery=document.querySelector('#boot-recovery'),banner=document.querySelector('#app-update');
   const messages={en:['A new version of Istiqamah is ready — Update now','Update now'],ar:['إصدار جديد من استقامة جاهز — حدّث الآن','حدّث الآن'],ur:['استقامہ کا نیا ورژن تیار ہے — ابھی اپ ڈیٹ کریں','ابھی اپ ڈیٹ کریں'],ml:['ഇസ്തിഖാമയുടെ പുതിയ പതിപ്പ് തയ്യാറാണ് — ഇപ്പോൾ പുതുക്കുക','ഇപ്പോൾ പുതുക്കുക'],hi:['इस्तिक़ामह का नया संस्करण तैयार है — अभी अपडेट करें','अभी अपडेट करें']};
   let lang='en';try{const saved=JSON.parse(localStorage.getItem(key));lang=saved?.profile?.language||'en';document.documentElement.dataset.theme=saved?.settings?.theme==='dark'?'dark':'light';}catch{}
@@ -56,7 +56,7 @@
   window.IstiqamahCheckUpdate=async()=>{if(reg){await reg.update();showUpdate(reg);}};
   async function start(){
     const native=!!window.Capacitor?.isNativePlatform?.();
-    if(native){try{await import('./native-plugins.js');window.IstiqamahExportText=async(name,text)=>(await import('./native-platform.js?v=2.18.0')).shareBackup(name,text);}catch(e){recovery.hidden=false;document.querySelector('#boot-error').textContent='Android plugins could not load. Your records are unchanged.';return;}}
+    if(native){try{await import('./native-plugins.js');window.IstiqamahExportText=async(name,text)=>(await import('./native-platform.js?v=2.19.0')).shareBackup(name,text);}catch(e){recovery.hidden=false;document.querySelector('#boot-error').textContent='Android plugins could not load. Your records are unchanged.';return;}}
     let old=false;
     if(!native && 'serviceWorker' in navigator && location.protocol!=='file:'){
       old=!!navigator.serviceWorker.controller&&!navigator.serviceWorker.controller.scriptURL.includes('v='+version);
@@ -69,8 +69,23 @@
       }catch(e){if(old){recovery.hidden=false;document.querySelector('#boot-error').textContent='Update could not be cached. Reconnect and reload; your data is unchanged.';return;}}
     }
     if(old){document.documentElement.dataset.bootWait='true';document.querySelector('#boot-wait').hidden=false;return;}
-    try{await import('./app.js?v=2.18.0');recovery.hidden=true;}
+    try{await import('./app.js?v=2.19.0');recovery.hidden=true;}
     catch(e){recovery.hidden=false;document.querySelector('#boot-error').textContent='The app could not start. Your saved records remain on this device. '+e.message;}
   }
   start();
+})();
+
+/* 2.19.0 phone chrome: the header frosts once the page scrolls, and the browser/status-bar
+   colour follows the theme's --chrome token. */
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const frost = () => document.querySelector('.topbar')?.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', frost, { passive: true });
+  const sync = () => { if (!meta) return; const cs = getComputedStyle(root); const c = (cs.getPropertyValue('--chrome') || cs.getPropertyValue('--bg')).trim(); if (c && meta.content !== c) meta.content = c; };
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  // The app re-renders the header inside <main>; keep the frosted state on the new one.
+  const watchMain = () => { const m = document.querySelector('main'); if (m) new MutationObserver(frost).observe(m, { childList: true }); };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', watchMain, { once: true }); else watchMain();
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', sync, { once: true }); else sync();
 })();
