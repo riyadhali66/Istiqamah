@@ -1,5 +1,38 @@
 # Changelog
 
+## 2.17.0 — Reminders, toolkit, search and share
+
+- **Choose your reminders** (bell; `js/ui/reminder-sheet.js`): one bottom sheet with five grouped switches. Each group uses the existing settings, so the sheet and Settings always agree.
+  - **Prayer adhan & iqama:** includes the optional iqama check-in and sunrise warning.
+  - **Adhkar:** morning, evening and before sleep.
+  - **Fasting:**
+    - Mondays and Thursdays, reminded the evening before.
+    - The White Days, the evening before the 13th; this is new Android slot 36.
+    - Ramadan suhoor and iftar.
+    - The Monday/Thursday reminder is also new, as slot 35.
+  - **Hifz & Quran:** on automatically when you have a Quran or Hifz goal.
+  - **Jumu'ah:** Al-Kahf and the salawat reminder.
+  - **Save & continue** asks for notification permission (Android, or the browser while the app is open). **Open reminder settings** jumps to the detailed settings.
+- **Organise your menu** (Edit, or long-press the Daily Toolkit):
+  - Layouts: **2 × 2** large cards, **3 × 3** (default), or **Compact pills**.
+  - Drag tools by the ⋮⋮ handle, or focus it and press ↑/↓.
+  - **Pin** puts tools first; pinned Manzil keeps its feature card.
+  - **Hide** removes a tool from Today only; the Toolkit page still lists everything.
+  - Ramadan still shows by itself in season. Your arrangement is kept on the device.
+- **Universal search** (`js/ui/search.js`; search pill in the header, or press "/"):
+  - It searches adhkar and duas (Arabic with or without harakat, translation, and occasions such as "anxiety", "travel" or "sleep"), Manzil surahs and verses, and your habits and skills.
+  - Tapping a result opens it.
+  - **Voice search** uses the browser's own speech recognition. It asks once, in the app, before anything is heard, because that service may send audio to its provider.
+  - The logo in the header returns to Today.
+- **Daily inspiration reader** (`js/ui/inspiration.js`): tap the Verse, Hadith or Name of Allah card.
+  - Arrows and dots browse the last 7 days. The translation follows your language where a licensed one exists, otherwise English with a note.
+  - **Share** draws a clean emerald/gold card with no logo or watermark, only the reference, and opens the share sheet.
+  - **More** offers Copy text, Save image and the source link.
+  - Open-tanween marks that Amiri can't draw are shown as ordinary tanween on the image only.
+- **Tests:**
+  - New `tests/smart.cjs` (7 checks).
+  - Upgrade test V starts from 2.16.1.
+
 ## 2.16.1 — Manzil order
 
 - Manzil now follows the standard sequence and ends at An-Nas, 79 verses:

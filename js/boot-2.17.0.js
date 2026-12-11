@@ -1,6 +1,6 @@
 /* Independent recovery and update bridge: deliberately has no app-module imports. */
 (() => {
-  const version='2.16.1',key='istiqamah.v1';
+  const version='2.17.0',key='istiqamah.v1';
   const recovery=document.querySelector('#boot-recovery'),banner=document.querySelector('#app-update');
   const messages={en:['A new version of Istiqamah is ready — Update now','Update now'],ar:['إصدار جديد من استقامة جاهز — حدّث الآن','حدّث الآن'],ur:['استقامہ کا نیا ورژن تیار ہے — ابھی اپ ڈیٹ کریں','ابھی اپ ڈیٹ کریں'],ml:['ഇസ്തിഖാമയുടെ പുതിയ പതിപ്പ് തയ്യാറാണ് — ഇപ്പോൾ പുതുക്കുക','ഇപ്പോൾ പുതുക്കുക'],hi:['इस्तिक़ामह का नया संस्करण तैयार है — अभी अपडेट करें','अभी अपडेट करें']};
   let lang='en';try{const saved=JSON.parse(localStorage.getItem(key));lang=saved?.profile?.language||'en';document.documentElement.dataset.theme=saved?.settings?.theme==='dark'?'dark':'light';}catch{}
@@ -56,7 +56,7 @@
   window.IstiqamahCheckUpdate=async()=>{if(reg){await reg.update();showUpdate(reg);}};
   async function start(){
     const native=!!window.Capacitor?.isNativePlatform?.();
-    if(native){try{await import('./native-plugins.js');window.IstiqamahExportText=async(name,text)=>(await import('./native-platform.js?v=2.16.1')).shareBackup(name,text);}catch(e){recovery.hidden=false;document.querySelector('#boot-error').textContent='Android plugins could not load. Your records are unchanged.';return;}}
+    if(native){try{await import('./native-plugins.js');window.IstiqamahExportText=async(name,text)=>(await import('./native-platform.js?v=2.17.0')).shareBackup(name,text);}catch(e){recovery.hidden=false;document.querySelector('#boot-error').textContent='Android plugins could not load. Your records are unchanged.';return;}}
     let old=false;
     if(!native && 'serviceWorker' in navigator && location.protocol!=='file:'){
       old=!!navigator.serviceWorker.controller&&!navigator.serviceWorker.controller.scriptURL.includes('v='+version);
@@ -69,7 +69,7 @@
       }catch(e){if(old){recovery.hidden=false;document.querySelector('#boot-error').textContent='Update could not be cached. Reconnect and reload; your data is unchanged.';return;}}
     }
     if(old){document.documentElement.dataset.bootWait='true';document.querySelector('#boot-wait').hidden=false;return;}
-    try{await import('./app.js?v=2.16.1');recovery.hidden=true;}
+    try{await import('./app.js?v=2.17.0');recovery.hidden=true;}
     catch(e){recovery.hidden=false;document.querySelector('#boot-error').textContent='The app could not start. Your saved records remain on this device. '+e.message;}
   }
   start();

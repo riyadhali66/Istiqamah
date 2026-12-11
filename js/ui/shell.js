@@ -1,7 +1,7 @@
-import { session } from "../session.js?v=2.16.1";
-import { $, esc, icon } from "../utils.js?v=2.16.1";
-import { t } from "../i18n.js?v=2.16.1";
-import { pomodoro, timerText } from "../reminders.js?v=2.16.1";
+import { session } from "../session.js?v=2.17.0";
+import { $, esc, icon } from "../utils.js?v=2.17.0";
+import { t } from "../i18n.js?v=2.17.0";
+import { pomodoro, timerText } from "../reminders.js?v=2.17.0";
 
 // Floating split dock: a pill of four destinations plus a detached Toolkit button.
 // The dock is built once and then only its state changes, so the active
