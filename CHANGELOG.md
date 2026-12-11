@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.16.0 — Manzil
+
+- **Manzil card** at the top of the Daily Toolkit on Today: shield-and-crescent icon, "Verses of protection & ruqyah", a "Done today / Not yet today" badge and a white **Recite →** pill. Manzil is also in Quick tools and first on the Toolkit page.
+- **Reader** (`js/ui/manzil.js`):
+  - 86 verses in your order: Al-Fatihah 1:1–7; Al-Baqarah 2:1–5, 163, 255–257, 284–286; Aal-e-Imran 3:18, 26–27; Al-A'raf 7:54–56; Al-Isra 17:110–111; Al-Mu'minun 23:115–118; As-Saffat 37:1–11; Ar-Rahman 55:33–40; Al-Hashr 59:21–24; Al-Jinn 72:1–4; Al-Kafirun; Al-Ikhlas; Al-Falaq; An-Nas.
+  - The addendum: 9:51, 10:107, 11:6, 11:56, 29:60, 35:2 and 39:38.
+  - Surah headings, and the basmala before passages that start a surah.
+  - **Continuous scroll** or **one by one**, with buttons, arrow keys and swipe (mirrored in Arabic and Urdu).
+  - A progress bar with "Verse X of 86", A− / A+ text size from 20 to 44 px, and the remembered translation pill (English / Arabic only). Mode and size are remembered.
+  - **Mark Manzil completed** adds a "Manzil" Faith intention for today, so it counts in the score, streak and intentions. Tapping it again undoes it.
+- **Text** (`data/manzil.json`, built by `tools/build-manzil.py` from the Quran API at commit `93e6f64`):
+  - Arabic: King Fahd Quran Complex Uthmani Hafs, the same edition as the verse of the day, unmodified.
+  - English: Marmaduke Pickthall (1930, public domain).
+  - No transliteration is bundled, because no licensed one is available; the reader says so.
+- **Tests:**
+  - New `tests/manzil.cjs` (7 checks): exact verse order and count, edition and commit, the Today card, scroll counter, step mode and keys, size and translation memory, completion, and Arabic in dark mode.
+  - Upgrade test T starts from 2.15.0.
+
 ## 2.15.0 — Today, redesigned
 
 - **Onboarding:** "Skills you want to grow" in the goals step. Presets are Quran Recitation, Arabic Language, Coding & Tech, Business and Fitness, plus your own. Each one becomes a real Skill with a daily practice. The Skills placeholder no longer suggests specific skills.

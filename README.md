@@ -1,8 +1,10 @@
-# Istiqamah 2.15.0
+# Istiqamah 2.16.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.16.0:** Manzil, the verses of protection and ruqyah with an addendum, in a quiet reader (scroll or one verse at a time, text size, English on or off) that counts toward today's intentions.
 
 **New in 2.15.0:** a redesigned Today with a clearer header, a prayer-anchored Daily Rhythm, a Daily Toolkit, mood orbs, full-width intentions, stacked daily cards, a time-aware daily dhikr and skills chosen during setup.
 

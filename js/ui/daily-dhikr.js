@@ -3,13 +3,13 @@
 // Only entries with a prescribed count and a translation in the source are eligible; the
 // text, translation and reference are the catalog's own. "Count" opens the full-screen
 // counter, which shares its count with Tasbih and the adhkar checklist.
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.15.0";
-import { session } from "../session.js?v=2.15.0";
-import { t } from "../i18n.js?v=2.15.0";
-import { esc } from "../utils.js?v=2.15.0";
-import { today } from "../dates.js?v=2.15.0";
-import { prayerService } from "../prayer.js?v=2.15.0";
-import { translationBlock, translationOf } from "../translation-pref.js?v=2.15.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.16.0";
+import { session } from "../session.js?v=2.16.0";
+import { t } from "../i18n.js?v=2.16.0";
+import { esc } from "../utils.js?v=2.16.0";
+import { today } from "../dates.js?v=2.16.0";
+import { prayerService } from "../prayer.js?v=2.16.0";
+import { translationBlock, translationOf } from "../translation-pref.js?v=2.16.0";
 
 const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 2166136261);
 // 2.15.0: time-aware. Morning adhkar from Fajr until Asr, evening adhkar from Asr through the

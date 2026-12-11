@@ -1,7 +1,7 @@
-import { session } from "../session.js?v=2.15.0";
-import { $, esc, icon } from "../utils.js?v=2.15.0";
-import { t } from "../i18n.js?v=2.15.0";
-import { pomodoro, timerText } from "../reminders.js?v=2.15.0";
+import { session } from "../session.js?v=2.16.0";
+import { $, esc, icon } from "../utils.js?v=2.16.0";
+import { t } from "../i18n.js?v=2.16.0";
+import { pomodoro, timerText } from "../reminders.js?v=2.16.0";
 
 // Floating split dock: a pill of four destinations plus a detached Toolkit button.
 // The dock is built once and then only its state changes, so the active
@@ -19,7 +19,7 @@ const button = ([id, i, label], extra = "") =>
 // shortcuts; "All tools" opens the full Toolkit.
 function quickMenu() {
   const item = (attrs, ic, label) => `<button class="quick-item" role="menuitem" ${attrs}>${icon(ic)}<span>${t(label)}</span></button>`;
-  return `<div class="quick-menu" id="quick-menu" role="menu" aria-label="${t("Quick tools")}" hidden><div class="quick-timer"><div><span class="eyebrow">${t("Focus timer")}</span><span id="pomodoro-time" class="timer">${timerText()}</span><small>25 min · ${t("Deep work")}</small></div><div class="row"><button class="btn secondary" data-action="timer" id="quick-timer-btn">${t(pomodoro.running ? "Pause" : "Start")}</button><button class="iconbtn" data-action="timer-reset" aria-label="${t("Reset")}">↺</button></div></div>${item('data-dash="tool" data-id="tasbih"', "tasbih", "Tasbih")}${item('data-dash="tool" data-id="duas"', "hands", "Duas")}${item('data-dash="tool" data-id="qibla"', "compass", "Qibla")}${item('data-action="nav" data-id="tools"', "grid", "All tools")}</div>`;
+  return `<div class="quick-menu" id="quick-menu" role="menu" aria-label="${t("Quick tools")}" hidden><div class="quick-timer"><div><span class="eyebrow">${t("Focus timer")}</span><span id="pomodoro-time" class="timer">${timerText()}</span><small>25 min · ${t("Deep work")}</small></div><div class="row"><button class="btn secondary" data-action="timer" id="quick-timer-btn">${t(pomodoro.running ? "Pause" : "Start")}</button><button class="iconbtn" data-action="timer-reset" aria-label="${t("Reset")}">↺</button></div></div>${item('data-dash="tool" data-id="manzil"', "shield", "Manzil")}${item('data-dash="tool" data-id="tasbih"', "tasbih", "Tasbih")}${item('data-dash="tool" data-id="duas"', "hands", "Duas")}${item('data-dash="tool" data-id="qibla"', "compass", "Qibla")}${item('data-action="nav" data-id="tools"', "grid", "All tools")}</div>`;
 }
 
 function view_shell() {

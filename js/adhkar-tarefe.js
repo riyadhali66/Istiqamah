@@ -5,7 +5,7 @@
 // Hisn al-Muslim catalog entry named in `base` (the Seen dataset, MIT), so wording can differ
 // slightly from the PDF. The summary's own transliteration and English are not bundled: it
 // gives no permission to reuse them. Each item keeps its own daily count.
-import { entries as catalog } from "./adhkar-data.js?v=2.15.0";
+import { entries as catalog } from "./adhkar-data.js?v=2.16.0";
 
 const SUMMARY = "A Summary of the Authentic Morning & Evening Adhkar — Shaykh Abdul Aziz At-Tarefe (compiled by Yasser Peerun): order, counts and references";
 

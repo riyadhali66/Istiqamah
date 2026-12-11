@@ -2,12 +2,12 @@
 // sheet, the inspiration carousel, optimistic prayer chips, water pours and the quick-tools
 // menu. Everything that changes data still goes through the app's own handlers and saves
 // before any motion runs.
-import { session } from "../session.js?v=2.15.0";
-import { t } from "../i18n.js?v=2.15.0";
-import { $, esc, toast } from "../utils.js?v=2.15.0";
-import { getDay, logHabit, dayHabits } from "../records.js?v=2.15.0";
-import { storage } from "../storage.js?v=2.15.0";
-import { render, modal, reducedMotion } from "./core.js?v=2.15.0";
+import { session } from "../session.js?v=2.16.0";
+import { t } from "../i18n.js?v=2.16.0";
+import { $, esc, toast } from "../utils.js?v=2.16.0";
+import { getDay, logHabit, dayHabits } from "../records.js?v=2.16.0";
+import { storage } from "../storage.js?v=2.16.0";
+import { render, modal, reducedMotion } from "./core.js?v=2.16.0";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? 0 : ms));
 
@@ -83,7 +83,7 @@ document.addEventListener("click", (e) => {
   if (!el) { if (!inMenu && menuWanted) setMenu(false); return; }
   const what = el.dataset.dash;
   if (what === "quick") return setMenu(!menuWanted);
-  if (what === "tool") { setMenu(false); session.page = "tools"; session.tool = el.dataset.id; window.scrollTo(0, 0); return render(); }
+  if (what === "tool") { setMenu(false); session.page = "tools"; session.tool = el.dataset.id; if (el.dataset.id === "manzil") session.manzilJump = true; window.scrollTo(0, 0); return render(); }
   if (what === "locate") return locate(el);
   if (what === "reflect") return reflect();
   if (what === "reflect-save") return saveReflection();

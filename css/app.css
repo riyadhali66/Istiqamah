@@ -2727,3 +2727,45 @@ dialog.pick-sheet::backdrop { background: rgba(9, 42, 29, 0.42); backdrop-filter
 .skills-pick .row .btn { flex: none; white-space: nowrap; }
 .skills-pick .row input { flex: 1; min-width: 0; }
 .skills-pick { margin-top: 18px; }
+
+/* ==== Manzil (2.16.0) ==== */
+.manzil-feature { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "icon text badge" "icon text go"; align-items: center; gap: 4px 14px; margin-top: 12px; padding: 16px; border-radius: 24px; color: #FFFFFF; background: linear-gradient(160deg, #124E37, #0D3E29); position: relative; overflow: hidden; }
+.manzil-feature::after { content: ""; position: absolute; width: 180px; height: 180px; inset-inline-end: -60px; top: -70px; border-radius: 50%; background: radial-gradient(circle, rgba(217, 164, 59, 0.22), transparent 70%); pointer-events: none; }
+.manzil-icon { grid-area: icon; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: rgba(255, 255, 255, 0.1); color: #F2D7A6; }
+.manzil-icon .icon { width: 26px; height: 26px; }
+.mf-text { grid-area: text; min-width: 0; }
+.mf-text h3 { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.mf-text p { margin: 2px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.78); }
+.mf-badge { grid-area: badge; justify-self: end; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.8); white-space: nowrap; }
+.mf-badge.on { background: rgba(217, 164, 59, 0.25); color: #F2D7A6; }
+.mf-badge .icon { width: 12px; height: 12px; stroke-width: 2.4; }
+.mf-go { grid-area: go; justify-self: end; z-index: 1; min-height: 44px; padding: 0 18px; border: 0; border-radius: 9999px; background: #FFFFFF; color: #092A1D; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform var(--t-fast) var(--spring); white-space: nowrap; }
+.mf-go:active { transform: scale(0.96); }
+.manzil-root { --manzil-size: 28px; display: grid; gap: 14px; }
+.manzil-head .cardhead { align-items: flex-start; }
+.manzil-progress { height: 6px; margin-top: 10px; border-radius: 9999px; background: var(--soft); overflow: hidden; }
+.manzil-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--green), var(--goldfill)); transition: width var(--t-mid) var(--ease); }
+[dir="rtl"] .manzil-progress span { margin-inline-start: auto; }
+.manzil-count { margin: 6px 0 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.manzil-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.manzil-size { display: inline-flex; gap: 6px; }
+.manzil-size .iconbtn { min-width: 44px; min-height: 44px; font-weight: 600; }
+.manzil-note { margin: 10px 0 0; font-size: 12px; }
+.manzil-passage, .manzil-step { padding-top: 18px; }
+.manzil-surah { display: grid; justify-items: center; gap: 2px; margin: 0 0 10px; padding: 10px; border-radius: 16px; background: var(--goldsoft); color: var(--gold); text-align: center; }
+.manzil-surah span { font-family: Amiri, Georgia, serif; font-size: 22px; font-weight: 400; }
+.manzil-surah small { font-size: 12px; font-weight: 500; }
+.manzil-basmala { text-align: center; font-family: Uthmani, Amiri, serif; font-size: calc(var(--manzil-size) * 0.85); line-height: 2; margin: 4px 0 8px; }
+.manzil-verse { padding: 12px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.manzil-verse:last-child { border-bottom: 0; }
+.manzil-ar { margin: 0; font-family: Uthmani, Amiri, serif; font-size: var(--manzil-size); line-height: 2.15; text-align: start; }
+.ayah-no { font-family: Amiri, serif; color: var(--gold); font-size: 0.75em; white-space: nowrap; }
+.manzil-en { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.manzil-en .ref { font-size: 11px; font-weight: 600; color: var(--gold); margin-inline-end: 4px; }
+.manzil-addendum { margin: 10px 4px 0; }
+.manzil-cont { margin: 0 0 4px; text-align: center; }
+.manzil-nav { margin-top: 14px; gap: 10px; }
+.manzil-step:focus-visible { outline: 2px solid var(--goldfill); outline-offset: 2px; }
+.manzil-end { display: grid; }
+.manzil-done { width: 100%; }
+.manzil-done .icon { width: 16px; height: 16px; }
