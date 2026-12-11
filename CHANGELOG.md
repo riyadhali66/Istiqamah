@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.16.1 — Manzil order
+
+- Manzil now follows the standard sequence and ends at An-Nas, 79 verses:
+  - 1:1–7 and 2:1–5, 163, 255–257, 284–286;
+  - 3:18, 26–27; 7:54–56; 17:110–111; 23:115–118;
+  - 37:1–11; 55:33–40; 59:21–24; 72:1–4;
+  - 109, 112, 113 and 114.
+- The addendum verses (9:51, 10:107, 11:6, 11:56, 29:60, 35:2, 39:38) are removed.
+- The Bismillah shows before Al-Baqarah, As-Saffat, Al-Jinn, Al-Kafirun, Al-Ikhlas, Al-Falaq and An-Nas. In Al-Fatihah it is verse 1:1.
+- Upgrade test U starts from 2.16.0.
+
 ## 2.16.0 — Manzil
 
 - **Manzil card** at the top of the Daily Toolkit on Today: shield-and-crescent icon, "Verses of protection & ruqyah", a "Done today / Not yet today" badge and a white **Recite →** pill. Manzil is also in Quick tools and first on the Toolkit page.

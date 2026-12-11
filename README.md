@@ -1,4 +1,4 @@
-# Istiqamah 2.16.0
+# Istiqamah 2.16.1
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
