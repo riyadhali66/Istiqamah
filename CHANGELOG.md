@@ -10,9 +10,10 @@
   - New type, spacing and radius scales are available as tokens.
 - **Phone chrome (850 px and narrower):**
   - The header is sticky and frosts once the page scrolls past 8 px. On Today it frosts in emerald, so the white text stays readable.
-  - The bottom navigation is a full-width frosted tab bar with a hairline and safe-area padding. Every target is at least 44 px.
+  - The bottom navigation is a full-width frosted tab bar (Today, Progress, a centred 52 px Quick tools button, Reflections, Settings) with a hairline and safe-area padding. Every target is at least 44 px. Quick tools opens as a bottom sheet.
   - Windows (wizard, reminders, release notes …) slide up as bottom sheets with a grab handle; the existing swipe-down still closes them. Pick sheets and the full-screen dhikr counter keep their own layout.
   - Habit and location cards press to 0.98. Reduced motion turns this and the sheet animation off.
+- **Today:** one emerald hero card holds the greeting, Hijri and Gregorian dates, location and next-prayer line, the five prayer chips, and the score summary, with no nested glass boxes. Intentions follow on the first screen. Quran, Hadith and Adhkar share one Daily reminder card. A seven-day strip shows this week. Wide screens keep intentions beside the reminder.
 - **Installed-app polish:**
   - `viewport-fit=cover` and the web-app capable / title / status-bar meta tags.
   - The browser and status-bar colour follow the theme (#0F3A2E light, #10291F dark).

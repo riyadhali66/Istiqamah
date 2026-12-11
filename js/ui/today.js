@@ -18,7 +18,7 @@ import { contentService } from "../content.js?v=2.19.0";
 import { engine } from "../engine.js?v=2.19.0";
 import { t } from "../i18n.js?v=2.19.0";
 import { esc, icon } from "../utils.js?v=2.19.0";
-import { today } from "../dates.js?v=2.19.0";
+import { today, offsetDay } from "../dates.js?v=2.19.0";
 import { hijriService } from "../hijri.js?v=2.19.0";
 import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.19.0";
 import { currentSchedule } from "../schedule.js?v=2.19.0";
@@ -47,24 +47,26 @@ function countdown(next, now = Date.now()) {
   return `${nf(Math.floor(sec / 3600))}<small>${t("h")}</small> ${nf(Math.floor((sec % 3600) / 60))}<small>${t("min")}</small>`;
 }
 
-// Location & next prayer (2.15.0): a full-width card. Tapping it opens the prayer times
-// (adhan, iqama, sunrise); without a location it asks for one.
+// Location and next prayer sit on the hero surface itself (not a nested card).
+// Tapping opens prayer times; without a location it asks for one.
 function locationCapsule(p, next, isToday) {
-  const chev = `<svg class="icon loc-chev" aria-hidden="true"><use href="#i-chevron"/></svg>`;
   if (!isToday) return `<p class="loc-capsule loc-card static">${esc(new Intl.DateTimeFormat(session.lang, { weekday: "long", day: "numeric", month: "long" }).format(new Date(session.selectedDate + "T12:00:00")))} · ${t("Editing a past day")}</p>`;
-  if (!next) return `<button class="loc-capsule loc-card" data-dash="locate" id="loc-capsule"><span class="loc-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="loc-text"><span id="loc-status" class="loc-place">${t("Set your location")}</span><small>${t("for prayer times")}</small></span>${chev}</button>`;
-  return `<button class="loc-capsule loc-card" data-action="prayer-times" id="loc-capsule" aria-label="${t("Prayer times")}: ${t("Next")} ${t(next.name)} ${esc(prayerService.format(next.date))}"><span class="loc-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="loc-text"><span class="loc-place"><small>${t("Your location")}</small> ${esc(p.city || p.country || "")}</span><span class="loc-next"><span id="sky-next">${t("Next")}: ${t(next.name)} ${esc(prayerService.format(next.date))}</span><span aria-hidden="true">·</span><small class="sky-count" id="sky-count" aria-live="off">${countdown(next)}</small></span></span>${chev}</button>`;
+  const pin = `<svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>`;
+  if (!next) return `<button class="loc-capsule loc-card" data-dash="locate" id="loc-capsule">${pin}<span class="loc-text"><span id="loc-status" class="loc-place">${t("Set your location")}</span><small>${t("for prayer times")}</small></span></button>`;
+  return `<button class="loc-capsule loc-card" data-action="prayer-times" id="loc-capsule" aria-label="${t("Prayer times")}: ${t("Next")} ${t(next.name)} ${esc(prayerService.format(next.date))}">${pin}<span class="loc-text"><span class="loc-place">${esc(p.city || p.country || "")}</span><span class="loc-next"><span id="sky-next">${t("Next")}: ${t(next.name)} ${esc(prayerService.format(next.date))}</span><span aria-hidden="true">·</span><small class="sky-count" id="sky-count" aria-live="off">${countdown(next)}</small></span></span></button>`;
 }
 
-function hero({ s, p, prayers, next, total, completed, encouragement }) {
+function hero({ s, p, prayers, next, total, completed, encouragement, d }) {
   const isToday = session.selectedDate === today();
   const ring = 2 * Math.PI * 17, prev = session.lastScore;
   const rose = prev != null && s > prev && session.lastScoreDate === session.selectedDate;
   session.lastScore = s; session.lastScoreDate = session.selectedDate;
+  const greg = new Intl.DateTimeFormat(session.lang, { weekday: "long", day: "numeric", month: "long" }).format(new Date(session.selectedDate + "T12:00:00"));
   return `<section class="sky dash-hero sky-${skyPeriod(prayers)}" aria-label="${t("Today")}">
 <h1 class="dual greeting"><span>${t("Assalamu Alaikum")}${p.name ? "," : ""}</span> ${p.name ? `<span class="muted">${esc(p.name)}</span>` : ""}</h1>
-<div class="sky-row date-card"><span class="date-icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span><span class="date-text"><b>${esc(hijriService.format(session.selectedDate))}</b><small>${esc(new Intl.DateTimeFormat(session.lang, { weekday: "long" }).format(new Date(session.selectedDate + "T12:00:00")))}</small></span><label class="glass-pill date-pill"><span class="sr-only">${t("Choose a day")}</span><input aria-label="${t("Choose a day")}" type="date" id="day-picker" value="${session.selectedDate}" max="${today()}"></label></div>
+<div class="sky-row date-card"><span class="date-icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span><span class="date-text"><b class="hijri-display">${esc(hijriService.format(session.selectedDate))}</b><small>${esc(greg)}</small></span><label class="glass-pill date-pill"><span class="sr-only">${t("Choose a day")}</span><input aria-label="${t("Choose a day")}" type="date" id="day-picker" value="${session.selectedDate}" max="${today()}"></label></div>
 ${locationCapsule(p, next, isToday)}
+${prayersCard(d, prayers, next)}
 <div class="sky-stats ${rose ? "rose" : ""}">
 <div class="stat-score"><div class="score-line"><svg class="score-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="bar" cx="20" cy="20" r="17" stroke-dasharray="${ring.toFixed(1)}" stroke-dashoffset="${(ring * (1 - s / 100)).toFixed(1)}"/></svg><b><bdi dir="ltr">${rollMarkup("score", nf(s))}%</bdi></b></div><span>${t("Today's score")}</span></div>
 <div><b><bdi dir="ltr">${rollMarkup("streak", nf(streak()))}</bdi></b><span>${t("Day streak")}</span></div>
@@ -80,11 +82,12 @@ function prayersCard(d, prayers, next) {
     const h = hs.find((x) => x.id === "prayer-" + name);
     if (!h) return "";
     const done = (d.values[h.id] || 0) >= h.target, paused = isPaused(h, d), a = byName[name];
-    return `<button class="prayer-chip ${a ? "prayer-slot" : ""} ${done ? "done" : ""} ${next?.name === name && session.selectedDate === today() ? "next" : ""}" data-action="check" data-id="${esc(h.id)}" aria-pressed="${done}" aria-label="${esc(t(h.label))}" ${paused ? "disabled" : ""}><span class="chip-tick">${icon("check")}</span><span class="chip-name">${t(name)}</span>${a ? `<time>${esc(prayerService.format(a.date))}</time><small class="chip-iqama"><span class="sr-only">${t("Iqama")} </span>${esc(prayerService.format(new Date(+a.date + offs[name] * 60000)))}</small>` : ""}</button>`;
+    const upcoming = next?.name === name && session.selectedDate === today();
+    return `<button class="prayer-chip ${a ? "prayer-slot" : ""} ${done ? "done" : ""} ${upcoming ? "next" : ""}" data-action="check" data-id="${esc(h.id)}" aria-pressed="${done}" aria-label="${esc(t(h.label))}" ${paused ? "disabled" : ""}><span class="chip-tick">${icon("check")}</span><span class="chip-name">${t(name)}</span>${upcoming ? `<span class="chip-next">${t("Next")}</span>` : ""}${a ? `<time>${esc(prayerService.format(a.date))}</time><small class="chip-iqama"><span class="sr-only">${t("Iqama")} </span>${esc(prayerService.format(new Date(+a.date + offs[name] * 60000)))}</small>` : ""}</button>`;
   }).join("");
   const ids = PRAYERS.map((n) => "prayer-" + n).filter((id) => hs.some((h) => h.id === id && !isPaused(h, d)));
   const doneCount = ids.filter((id) => (d.values[id] || 0) >= 1).length;
-  return `<section class="card prayer-card" id="prayers-card"><div class="cardhead"><h2 class="dual"><span>${t("Daily")}</span> <span class="muted">${t("prayers")}</span></h2><span class="badge">${nf(doneCount)}/${nf(ids.length)} ${t("completed")}</span></div>
+  return `<section class="prayer-card" id="prayers-card"><div class="cardhead"><h2 class="sr-only"><span>${t("Daily")}</span> <span class="muted">${t("prayers")}</span></h2><span class="badge">${nf(doneCount)}/${nf(ids.length)} ${t("completed")}</span></div>
 <div class="prayer-chips">${chips}</div>
 ${sunrise ? `<p class="sunrise-line"><span aria-hidden="true">☀</span> ${t("Sunrise")} <time>${esc(prayerService.format(sunrise))}</time> <span class="subtle">· ${t("Fajr time ends")}</span><span class="iqama-key"><i aria-hidden="true"></i>${t("Iqama")}</span></p>` : ""}
 ${prayers.length ? `<small class="subtle">${esc(session.state.profile.city || session.state.profile.country)} · ${esc(t(METHOD_LABELS[session.state.profile.method] || session.state.profile.method))} · ${esc(t(session.state.profile.madhab))}</small>` : `<small class="subtle">${t("Location is used only for local prayer calculations.")}</small>`}
@@ -157,9 +160,32 @@ function inspiration(verse, hadith, name) {
   if (name) {
     slides.push(`<article class="card insp-card name-slide"><div class="cardhead"><h2 class="dual"><span>${t("Name")}</span> <span class="muted">${t("of Allah")}</span></h2><button class="iconbtn insp-open" data-insp-open="name" aria-label="${t("Open")}: ${t("Name of Allah")}"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></div><p class="quote goldtext name-ar" lang="ar" dir="rtl">${esc(name.name)}</p><p class="name-meaning" dir="rtl" lang="ar">${esc(name.meaning)}</p><small class="source">${t("Meaning in Arabic, from Sa'eed al-Qahtani's explanation")}</small></article>`);
   }
-  if (!slides.length) return "";
-  // 2.15.0: three compact cards stacked in the feed (no carousel, nothing bleeds off-screen).
-  return `<section class="insp-stack" aria-label="${t("Daily inspiration")}">${slides.join("")}</section>`;
+  return slides;
+}
+
+// One warm card: Quran, Hadith and Adhkar share a pill switcher. The Name of Allah
+// stays with the verse so nothing that was on Today disappears.
+function dailyReminder(verse, hadith, name) {
+  const slides = inspiration(verse, hadith, name);
+  const tab = session.reminderTab || "quran";
+  const tabs = [["quran", "Quran"], ["hadith", "Hadith"], ["adhkar", "Adhkar"]];
+  const byKind = Object.fromEntries(slides.map((html) => {
+    const kind = html.includes("verse-slide") ? "quran" : html.includes("hadith-slide") ? "hadith" : "name";
+    return [kind, html];
+  }));
+  const panel = (id, html) => `<div class="reminder-panel" role="tabpanel" id="reminder-panel-${id}" data-reminder-panel="${id}" ${tab === id ? "" : "hidden"}>${html}</div>`;
+  return `<section class="card daily-reminder" id="daily-reminder" aria-labelledby="reminder-title"><h2 id="reminder-title">${t("Daily reminder")}</h2><div class="reminder-switch" role="tablist" aria-label="${t("Daily reminder")}">${tabs.map(([id, label]) => `<button type="button" class="reminder-tab" role="tab" id="reminder-tab-${id}" data-dash="reminder" data-id="${id}" aria-selected="${tab === id}" aria-controls="reminder-panel-${id}" tabindex="${tab === id ? "0" : "-1"}">${t(label)}</button>`).join("")}</div><div class="insp-stack">${panel("quran", `${byKind.quran || ""}${byKind.name || ""}`)}${panel("hadith", byKind.hadith || "")}${panel("adhkar", dailyDhikrCard("today"))}</div></section>`;
+}
+
+function weekStrip() {
+  const cells = [];
+  for (let i = 6; i >= 0; i--) {
+    const key = offsetDay(today(), -i);
+    const s = score(key);
+    const wd = new Intl.DateTimeFormat(session.lang, { weekday: "narrow" }).format(new Date(key + "T12:00:00"));
+    cells.push(`<div class="week-day${key === today() ? " is-today" : ""}" title="${s}%"><span class="week-bar" style="--fill:${s}%"></span><span class="week-name">${esc(wd)}</span></div>`);
+  }
+  return `<section class="card week-strip" id="this-week" aria-label="${t("This week")}"><div class="section-head"><h2>${t("This week")}</h2></div><div class="week-days" role="img" aria-label="${t("This week")}">${cells.join("")}</div></section>`;
 }
 
 function view_today() {
@@ -167,16 +193,22 @@ function view_today() {
   const prayers = prayerService.calculate(session.selectedDate), next = prayerService.next();
   const hs = dayHabits(session.selectedDate), active = hs.filter((h) => !isPaused(h, d));
   const completed = active.filter((h) => (d.values[h.id] || 0) >= h.target).length;
+  const intentionsDone = active.filter((h) => !h.id.startsWith("prayer-")).filter((h) => (d.values[h.id] || 0) >= h.target).length;
+  const intentionsTotal = active.filter((h) => !h.id.startsWith("prayer-")).length;
   const encouragement = s === 0 ? "Nothing to catch up on. Just begin where you are." : s < 40 ? "A lovely start. Keep your next step small." : s < 80 ? "You made room for what matters today." : "A day of intention and care.";
   return `<div class="dash">` +
-    hero({ s, p, prayers, next, total: active.length, completed, encouragement }) +
+    hero({ s, p, prayers, next, total: active.length, completed, encouragement, d }) +
+    `<div class="today-columns"><div class="today-main">` +
+    habitsSection(d, hs, intentionsDone, intentionsTotal, p) +
+    `</div><div class="today-side">` +
+    dailyReminder(quranService.daily(), hadithService.get(), contentService.daily("names")) +
+    weekStrip() +
+    `</div></div><div class="today-rest">` +
     deedCard() + feelingCard() + recoveryCard() + skillNudgeCard() + reviewCard() + ramadanHome() + fridaySalawatCard() + faithHome() +
-    prayersCard(d, prayers, next) +
     toolkitGrid() +
-    habitsSection(d, hs, active.filter((h) => !h.id.startsWith("prayer-")).filter((h) => (d.values[h.id] || 0) >= h.target).length, active.filter((h) => !h.id.startsWith("prayer-")).length, p) +
     checkinCard(d) +
-    dailyDhikrCard("today") + inspiration(quranService.daily(), hadithService.get(), contentService.daily("names")) +
     rhythmCard() +
-    personalizeCard() + `</div>`;
+    personalizeCard() +
+    `</div></div>`;
 }
 export { view_today };

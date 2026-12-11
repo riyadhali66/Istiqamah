@@ -120,7 +120,7 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
 
   await check('wide screens keep the 2.18.0 sidebar, now in the new primary', async () => {
     await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(500);
-    const s = await page.locator('#sidebar').boundingBox(); assert.equal(Math.round(s.width), 300);
+    const s = await page.locator('#sidebar').boundingBox(); assert.equal(Math.round(s.width), 248);
     assert.equal(await page.locator('#sidebar .navbtn.active').evaluate((e) => getComputedStyle(e).backgroundColor), rgb('1B5A49'));
     assert.equal(await page.locator('.topbar').evaluate((e) => getComputedStyle(e).position) === 'sticky', false);
     assert.deepEqual(errors, []);

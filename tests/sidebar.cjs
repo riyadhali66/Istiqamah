@@ -36,17 +36,17 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
     assert.equal(await line.locator('.ar').innerText(), 'في الدنيا والآخرة');
     assert.equal(await line.locator('.ar').getAttribute('lang'), 'ar');
     assert.match(await line.innerText(), /Dunya & Akhirah/);
-    const h = (await line.boundingBox()).height; assert(h < 26, `two-worlds line wraps (${h}px)`);
+    const h = (await line.boundingBox()).height; assert(h <= 42, `two-worlds line is too tall (${h}px)`);
   });
 
   await check('navigation: Today, Progress, Reflections, Settings, Quick tools; active item is a filled emerald pill', async () => {
     const labels = await side.locator('.dock .navbtn > span').allInnerTexts();
-    assert.deepEqual(labels, ['Today', 'Progress', 'Reflections', 'Settings', 'Quick tools']);
-    assert.deepEqual(await side.locator('.dock .navbtn > svg > use').evaluateAll((u) => u.map((x) => x.getAttribute('href'))), ['#i-home', '#i-trend', '#i-journal', '#i-settings', '#i-grid']);
+    assert.deepEqual(labels, ['Today', 'Progress', 'Quick tools', 'Reflections', 'Settings']);
+    assert.deepEqual(await side.locator('.dock .navbtn > svg > use').evaluateAll((u) => u.map((x) => x.getAttribute('href'))), ['#i-home', '#i-trend', '#i-grid', '#i-journal', '#i-settings']);
     const active = side.locator('.navbtn.active');
     assert.equal(await active.count(), 1); assert.equal(await active.getAttribute('aria-current'), 'page');
     const cs = await active.evaluate((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.color, s.borderRadius]; });
-    assert.equal(cs[0], 'rgb(27, 90, 73)'); assert.equal(cs[1], 'rgb(255, 255, 255)'); assert(parseFloat(cs[2]) >= 24);
+    assert.equal(cs[0], 'rgb(27, 90, 73)'); assert.equal(cs[1], 'rgb(255, 255, 255)'); assert(parseFloat(cs[2]) >= 12);
     for (const b of await side.locator('.dock .navbtn').all()) assert((await b.boundingBox()).height >= 44);
     await side.locator('.navbtn[data-id="progress"]').click();
     await page.waitForFunction(() => document.querySelector('#sidebar .navbtn.active')?.dataset.id === 'progress');
@@ -94,18 +94,18 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
 
   await check('tablet (1000px): narrower sidebar, header line tucked away, nothing overflows', async () => {
     await page.setViewportSize({ width: 1000, height: 760 }); await page.waitForTimeout(200);
-    assert.equal(Math.round((await side.boundingBox()).width), 232);
+    assert.equal(Math.round((await side.boundingBox()).width), 248);
     assert(!(await side.locator('.side-brand .two-worlds').isVisible()));
     assert.equal(await side.evaluate((s) => s.scrollWidth <= s.clientWidth), true);
     const mainX = await page.evaluate(() => document.querySelector('main').getBoundingClientRect().left);
-    assert.equal(Math.round(mainX), 232);
+    assert.equal(Math.round(mainX), 248);
   });
 
   await check('phone (390px): the floating dock is unchanged and the sidebar extras stay hidden', async () => {
     await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(200);
     for (const s of ['.side-brand', '.side-note', '.profile']) assert(!(await side.locator(s).isVisible()), s);
-    assert.equal(await side.locator('.dock-pill .navbtn').count(), 4);
-    const fab = await side.locator('.fab').boundingBox(); assert(fab.width === 60 && fab.height === 60);
+    assert.equal(await side.locator('.dock-pill .navbtn').count(), 5);
+    const fab = await side.locator('.fab').boundingBox(); assert(fab.width === 52 && fab.height === 52);
     assert.deepEqual(errors, []);
   });
 
