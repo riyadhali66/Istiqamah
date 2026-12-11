@@ -1,5 +1,38 @@
 # Changelog
 
+## 2.15.0 — Today, redesigned
+
+- **Onboarding:** "Skills you want to grow" in the goals step. Presets are Quran Recitation, Arabic Language, Coding & Tech, Business and Fitness, plus your own. Each one becomes a real Skill with a daily practice. The Skills placeholder no longer suggests specific skills.
+- **Header:**
+  - "Assalamu Alaikum, [name]".
+  - A full-width date card with a calendar icon, the Hijri date and weekday, and a pill date picker.
+  - A taller location & next-prayer card (place, next prayer, countdown, chevron) that opens the Prayer times.
+  - The date, location and stats cards share one width.
+- **Feeling right now?** has a slow, low-opacity emerald/gold ambient light behind the text. It is off with reduced motion.
+- **Let's get back on track** is compact:
+  - It shows yesterday's percentage and "No guilt — consistency beats perfection. One small step restarts your streak."
+  - **Focus next** is a full tappable card with a chevron that opens that habit (adhkar → Reflections, prayers → prayer card, skills → Skills, others → their card).
+  - The list of missed items moved off Today.
+- **Intentions:** every habit is a uniform full-width row card (ring, name, progress, streak).
+- **Mood check-in:** five 1.5px line-art orbs (Heavy, Low, Steady, Calm, Grateful) with a spring scale, an emerald/gold glow and the label revealed on selection. No emoji.
+- **Daily dhikr is time-aware:** morning adhkar from Fajr until Asr, evening adhkar from Asr through the night, taken from the At-Tarefe sets.
+- **Verse, Hadith and Name of Allah** are stacked compact full-width cards with "Read more". The carousel is gone, which also fixes the text bleeding in at the right edge.
+- **Your Daily Rhythm** replaces "Your day plan" (`js/ui/rhythm.js`):
+  - The day is grouped into prayer windows: After Fajr, Morning, Between Dhuhr & Asr, After Asr, After Maghrib, After Isha.
+  - Anchored habits are tappable, plan blocks sit in their window, the current window glows, and a window whose habits are all done gets a check.
+  - **＋ Anchor a habit** moves a habit to another window; this is kept on the device.
+  - Export calendar and Edit plan moved into a ⋯ menu.
+- **Daily Toolkit on Today** (`js/ui/toolkit.js`): an icon grid for Tasbih, Qibla, Prayer log, Duas, Islamic calendar, Skills, Hifz, Fasting, Wealth, Online library and Word log.
+  - Ramadan appears only during Ramadan and the 3 days before.
+  - The Toolkit page uses the same icon cards and keeps Ramadan last out of season, for qada and Eid.
+- **Icons:** one 1.5px line family. New icons for home (arch), progress (pulse), reflections (journal with crescent), settings (8-tooth gear) and the quick-tools button (8-point Rub el Hizb star), plus icons for every tool.
+- **Tagline:** "Steadfast habits. Prophetic rhythm. Lasting transformation." with "Transform your daily life through consistent, intentional deeds." in the footer.
+- **Tests:**
+  - New `tests/redesign.cjs` (8 checks).
+  - Dashboard tests cover the stacked cards (nothing off-screen) and the Daily Rhythm.
+  - Skills tests cover the compact recovery card.
+  - Upgrade test S starts from 2.14.0.
+
 ## 2.14.0 — Iqama, sunrise, Friday salawat and the At-Tarefe adhkar
 
 - **Iqama:** each prayer now shows its adhan time with the iqama time in gold below it on Today.

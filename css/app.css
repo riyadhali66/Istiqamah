@@ -152,7 +152,7 @@ small {
   height: 20px;
   stroke: currentColor;
   fill: none;
-  stroke-width: 1.6;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   flex-shrink: 0;
@@ -2578,3 +2578,152 @@ dialog.pick-sheet::backdrop { background: rgba(9, 42, 29, 0.42); backdrop-filter
 .sunrise-line .iqama-key i { width: 8px; height: 8px; border-radius: 50%; background: var(--goldfill); }
 .searchrow:has(.tr-pill) { flex-wrap: wrap; }
 .searchrow:has(.tr-pill) .searchbar { flex: 1 1 100%; }
+
+/* ==== 2.15.0 redesign ==== */
+/* Header: greeting, full-width date card, location & next-prayer card (same width as the stats card) */
+.sky.dash-hero .greeting { margin: 4px 0 14px; }
+.sky.dash-hero .date-card, .sky.dash-hero .loc-card, .sky.dash-hero .sky-stats { width: 100%; max-width: 560px; box-sizing: border-box; }
+.sky.dash-hero .date-card { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: var(--r-card);
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.date-icon, .loc-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); color: var(--goldfill); }
+.date-icon .icon, .loc-icon .icon { width: 20px; height: 20px; }
+.date-text { display: grid; flex: 1; min-width: 0; line-height: 1.3; }
+.date-text b { font-size: 15px; font-weight: 600; color: #FFFFFF; }
+.date-text small { font-size: 12px; color: var(--ivory); opacity: 0.8; }
+.sky.dash-hero .date-pill { flex: none; padding: 0; border: 0; background: none; }
+.sky.dash-hero .date-pill input[type="date"] { min-height: 44px; padding: 0 14px; border-radius: 9999px; font-weight: 600; }
+.loc-capsule.loc-card { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin-top: 12px; min-height: 68px; padding: 12px 14px; border-radius: var(--r-card); transition: transform var(--t-fast) var(--spring), background var(--t-mid) var(--ease); }
+.loc-card:not(.static):active { transform: scale(0.98); }
+.loc-card:not(.static):hover { background: rgba(255, 255, 255, 0.14); }
+.loc-text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.loc-place { font-size: 15px; font-weight: 600; color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.loc-place small { font-weight: 400; opacity: 0.75; margin-inline-end: 4px; }
+.loc-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-size: 13px; color: var(--ivory); }
+.loc-next #sky-next { font-weight: 600; color: #F2D7A6; }
+.loc-chev { flex: none; width: 18px !important; height: 18px !important; color: rgba(255, 255, 255, 0.7) !important; }
+[dir="rtl"] .loc-chev { transform: scaleX(-1); }
+/* Feeling right now?: slow emerald/gold light drifting behind the text (decorative, low opacity) */
+.feeling-card { position: relative; overflow: hidden; isolation: isolate; }
+.feel-aura { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.feel-aura i { position: absolute; width: 220px; height: 220px; border-radius: 50%; filter: blur(36px); opacity: 0.22; }
+.feel-aura i:nth-child(1) { background: #2F8A5B; top: -90px; inset-inline-start: -60px; animation: aura-a 18s ease-in-out infinite alternate; }
+.feel-aura i:nth-child(2) { background: #D9A43B; bottom: -120px; inset-inline-end: -50px; opacity: 0.16; animation: aura-b 22s ease-in-out infinite alternate; }
+.feel-aura i:nth-child(3) { background: #9FD6BC; width: 160px; height: 160px; top: 10px; inset-inline-start: 45%; opacity: 0.14; animation: aura-c 26s ease-in-out infinite alternate; }
+@keyframes aura-a { to { transform: translate(60px, 40px) scale(1.15); } }
+@keyframes aura-b { to { transform: translate(-50px, -30px) scale(1.2); } }
+@keyframes aura-c { 50% { transform: translate(-40px, 30px) scale(0.9); } to { transform: translate(30px, -10px) scale(1.1); } }
+[data-theme="dark"] .feel-aura i { opacity: 0.18; }
+@media (prefers-reduced-motion: reduce) { .feel-aura i { animation: none !important; } }
+
+/* Let's get back on track: compact */
+.recovery-card.compact .recovery-summary { display: flex; align-items: center; gap: 14px; margin: 10px 0 12px; }
+.recovery-summary .yday { flex: none; display: grid; justify-items: center; min-width: 64px; padding: 8px 10px; border-radius: 16px; background: var(--tint); }
+.recovery-summary .yday bdi { font-size: 22px; font-weight: 400; letter-spacing: -0.03em; color: var(--green); }
+.recovery-summary .yday small { font-size: 11px; color: var(--muted); }
+.recovery-summary .muted { font-size: 14px; line-height: 1.45; }
+.focus.focus-go { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 64px; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font: inherit; text-align: start; cursor: pointer; transition: transform var(--t-fast) var(--spring), border-color var(--t-mid) var(--ease); }
+.focus.focus-go:hover { border-color: var(--green); }
+.focus.focus-go:active { transform: scale(0.98); }
+.focus-go > span { display: grid; gap: 2px; min-width: 0; }
+.focus-go small { font-size: 12px; color: var(--muted); }
+.focus-go .focus-title { font-size: 17px; font-weight: 600; }
+.focus-go .focus-how { font-size: 13px; color: var(--muted); }
+.focus-chev { flex: none; width: 20px; height: 20px; color: var(--green); }
+[dir="rtl"] .focus-chev { transform: scaleX(-1); }
+.habit-card.flash { box-shadow: 0 0 0 3px var(--goldfill); transition: box-shadow var(--t-mid) var(--ease); }
+/* Intentions: one column of uniform full-width cards (2.15.0) */
+.bento { grid-template-columns: minmax(0, 1fr); }
+.habit-card.row-card .habit-top { justify-content: flex-start; }
+.habit-card.row-card .habit-name { flex: 1; min-width: 0; }
+.habit-card.row-card .num-field input { width: 76px; }
+.habit-card.row-card .mini-progress { height: 5px; border-radius: 9999px; background: var(--soft); overflow: hidden; }
+.habit-card.row-card .mini-progress span { display: block; height: 100%; border-radius: inherit; background: var(--green); transition: width var(--t-spring) var(--spring); }
+
+/* Mood orbs */
+.mood-orbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 8px 0 12px; }
+.mood-orb { display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; min-height: 44px; }
+.mood-orb .orb { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.9), var(--soft)); color: var(--ink);
+  transition: transform var(--t-spring) var(--spring), box-shadow var(--t-mid) var(--ease), background var(--t-mid) var(--ease), color var(--t-mid) var(--ease); }
+.mood-orb .orb .icon { width: 24px; height: 24px; }
+.mood-orb .orb-label { font-size: 11px; font-weight: 500; opacity: 0; transform: translateY(-3px); transition: opacity var(--t-mid) var(--ease), transform var(--t-mid) var(--ease); }
+.mood-orb:hover .orb { border-color: var(--green); }
+.mood-orb.selected .orb { transform: scale(1.08); color: #FFFFFF; border-color: transparent;
+  background: radial-gradient(circle at 35% 30%, #2F8A5B, #124E37 70%); box-shadow: 0 0 0 4px rgba(217, 164, 59, 0.22), 0 6px 20px rgba(18, 78, 55, 0.35); }
+.mood-orb.selected .orb-label { opacity: 1; transform: none; color: var(--green); font-weight: 600; }
+.mood-orb:focus-visible .orb { outline: 2px solid var(--goldfill); outline-offset: 2px; }
+[data-theme="dark"] .mood-orb .orb { background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.12), var(--soft)); }
+[data-theme="dark"] .mood-orb.selected .orb { background: radial-gradient(circle at 35% 30%, #3E9C6C, #1D5E43 70%); }
+@media (prefers-reduced-motion: reduce) { .mood-orb .orb, .mood-orb .orb-label { transition: opacity 150ms linear; transform: none !important; } }
+/* Daily inspiration: stacked compact cards (2.15.0) */
+.insp-stack { display: grid; gap: 14px; }
+.insp-card { margin: 0; width: auto; min-height: 0; }
+.insp-card .clamp { max-height: 170px; overflow: hidden; position: relative; }
+.insp-card .clamp::after { content: ""; position: absolute; inset: auto 0 0; height: 48px; background: linear-gradient(transparent, var(--card)); pointer-events: none; }
+.insp-card .clamp.open { max-height: none; }
+.insp-card .clamp.open::after { display: none; }
+.insp-card .quran { font-size: 24px; line-height: 2; }
+.verse-slide.insp-card { background: var(--card); }
+.name-slide.insp-card .name-ar { font-size: 32px; margin: 4px 0; }
+/* Your Daily Rhythm: prayer-anchored timeline */
+.daily-rhythm .cardhead { align-items: center; }
+.rhythm-more { position: relative; }
+.rhythm-more summary { list-style: none; display: grid; place-items: center; font-size: 20px; cursor: pointer; }
+.rhythm-more summary::-webkit-details-marker { display: none; }
+.rhythm-menu { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 5; display: grid; min-width: 180px; padding: 6px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); }
+.rhythm-menu button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-size: 14px; text-align: start; cursor: pointer; }
+.rhythm-menu button:hover { background: var(--soft); }
+.rhythm-list { list-style: none; margin: 10px 0 14px; padding: 0; display: grid; gap: 0; position: relative; }
+.rhythm-window { position: relative; padding: 0 0 14px 30px; }
+[dir="rtl"] .rhythm-window { padding: 0 30px 14px 0; }
+.rhythm-window::before { content: ""; position: absolute; inset-inline-start: 10px; top: 22px; bottom: 0; width: 1.5px; background: var(--line); }
+.rhythm-window:last-child::before { display: none; }
+.rw-head { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.rw-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.rw-head time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rw-dot { position: absolute; inset-inline-start: 2px; top: 5px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--card); }
+.rw-dot .icon { width: 11px; height: 11px; stroke-width: 2.4; color: #FFFFFF; }
+.rhythm-window.complete .rw-dot { background: var(--green); border-color: var(--green); }
+.rhythm-window.past { opacity: 0.62; }
+.rhythm-window.now .rw-dot { border-color: var(--goldfill); background: var(--goldfill); box-shadow: 0 0 0 5px rgba(217, 164, 59, 0.22); animation: rw-glow 2.4s ease-in-out infinite; }
+.rhythm-window.now.complete .rw-dot { background: var(--green); border-color: var(--green); }
+@keyframes rw-glow { 50% { box-shadow: 0 0 0 9px rgba(217, 164, 59, 0.08); } }
+.rw-now { padding: 2px 8px; border-radius: 9999px; background: var(--goldsoft); color: var(--gold); font-size: 11px; font-weight: 600; }
+.rw-items { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.rhythm-window.now .rw-items { padding: 8px; border-radius: 16px; background: var(--goldsoft); }
+.rhythm-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; text-align: start; cursor: pointer; transition: transform var(--t-fast) var(--spring); }
+.rhythm-item:active { transform: scale(0.98); }
+.rhythm-item > span:nth-child(2) { flex: 1; }
+.ri-tick { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; }
+.rhythm-item.done .ri-tick { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.ri-tick .icon { width: 13px; height: 13px; stroke-width: 2.4; }
+.ri-chev { width: 16px; height: 16px; color: var(--muted); }
+[dir="rtl"] .ri-chev { transform: scaleX(-1); }
+.rhythm-block { display: flex; gap: 10px; align-items: baseline; padding: 4px 12px; font-size: 13px; color: var(--muted); }
+.rhythm-block time { font-variant-numeric: tabular-nums; min-width: 40px; }
+.rhythm-block small { display: block; font-size: 12px; }
+.rw-empty { margin: 4px 0 0; }
+.anchor-btn { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .rhythm-window.now .rw-dot { animation: none; } }
+/* Daily Toolkit grid (Today) and Toolkit page cards */
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.toolkit-card .tool-grid { margin-top: 12px; }
+.tool-tile { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 92px; padding: 12px 6px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; text-align: center;
+  transition: transform var(--t-fast) var(--spring), border-color var(--t-mid) var(--ease), background var(--t-mid) var(--ease); }
+.tool-tile:hover { border-color: var(--green); }
+.tool-tile:active { transform: scale(0.96); }
+.tool-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--tint); color: var(--green); }
+.tool-icon .icon { width: 22px; height: 22px; }
+.tool-name { font-size: 12px; font-weight: 500; line-height: 1.25; }
+.tool-tile.seasonal .tool-icon { background: var(--goldsoft); color: var(--gold); }
+.tool-tabs { margin-bottom: 18px; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+.tool-tabs .tool-tile.active { background: var(--green); border-color: var(--green); color: var(--on-strong); }
+.tool-tabs .tool-tile.active .tool-icon { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+[data-theme="dark"] .tool-tabs .tool-tile.active { background: rgba(143, 211, 176, 0.14); border-color: #8FD3B0; color: #8FD3B0; }
+[data-theme="dark"] .tool-tabs .tool-tile.active .tool-icon { color: #8FD3B0; }
+.footer .footer-sub { opacity: 0.8; }
+.rhythm-more summary::after, .rhythm-more summary::before { display: none !important; content: none !important; }
+.rhythm-more summary { width: 44px; height: 44px; border-radius: 50%; padding: 0; }
+.skills-pick .row .btn { flex: none; white-space: nowrap; }
+.skills-pick .row input { flex: 1; min-width: 0; }
+.skills-pick { margin-top: 18px; }

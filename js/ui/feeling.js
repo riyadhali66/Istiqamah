@@ -1,18 +1,18 @@
 // Feeling check-in (2.8.0): a card on Today and a three-step sheet.
 // Step 1 feeling + intensity, step 2 reason (optional), step 3 a bundled verse and a
 // bundled dhikr. The check-in is saved on this device before the guidance is shown.
-import { session } from "../session.js?v=2.14.0";
-import { storage } from "../storage.js?v=2.14.0";
-import { getDay } from "../records.js?v=2.14.0";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.14.0";
-import { today } from "../dates.js?v=2.14.0";
-import { t } from "../i18n.js?v=2.14.0";
-import { $, esc } from "../utils.js?v=2.14.0";
-import { render, modal } from "./core.js?v=2.14.0";
-import { quranMeta, loadQuranMeta } from "../faith.js?v=2.14.0";
-import { EMOTIONS, REASONS, emotionById, reasonById, guidanceFor, versesFor, refLabel } from "../feeling-model.js?v=2.14.0";
-import { speakButton, stop } from "../read-aloud.js?v=2.14.0";
-import { translationBlock, translationToggle } from "../translation-pref.js?v=2.14.0";
+import { session } from "../session.js?v=2.15.0";
+import { storage } from "../storage.js?v=2.15.0";
+import { getDay } from "../records.js?v=2.15.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.15.0";
+import { today } from "../dates.js?v=2.15.0";
+import { t } from "../i18n.js?v=2.15.0";
+import { $, esc } from "../utils.js?v=2.15.0";
+import { render, modal } from "./core.js?v=2.15.0";
+import { quranMeta, loadQuranMeta } from "../faith.js?v=2.15.0";
+import { EMOTIONS, REASONS, emotionById, reasonById, guidanceFor, versesFor, refLabel } from "../feeling-model.js?v=2.15.0";
+import { speakButton, stop } from "../read-aloud.js?v=2.15.0";
+import { translationBlock, translationToggle } from "../translation-pref.js?v=2.15.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang).format(n);
 const draft = () => (session.feelingDraft ??= { step: 1, emotion: null, intensity: 50, reason: null, note: "" });
@@ -21,7 +21,7 @@ const draft = () => (session.feelingDraft ??= { step: 1, emotion: null, intensit
 export function feelingCard() {
   const f = getDay(today()).feeling;
   const e = f && emotionById(f.emotion);
-  return `<section class="card feeling-card" id="feeling-card"><div class="feeling-row"><div><h2 class="dual"><span>${t("Feeling")}</span> <span class="muted">${t(e ? "today" : "right now?")}</span></h2>${e ? `<p class="feeling-now"><span>${esc(t(e.label))}</span> <bdi dir="ltr">${nf(f.intensity)}%</bdi></p><div class="feeling-bar" aria-hidden="true"><span style="width:${f.intensity}%"></span></div>` : `<p class="muted">${t("Check in and get a verse and a dhikr for how you feel.")}</p>`}</div><button class="btn ${e ? "secondary" : ""}" data-feeling="open">${t(e ? "Update" : "Check in")}</button></div></section>`;
+  return `<section class="card feeling-card" id="feeling-card"><span class="feel-aura" aria-hidden="true"><i></i><i></i><i></i></span><div class="feeling-row"><div><h2 class="dual"><span>${t("Feeling")}</span> <span class="muted">${t(e ? "today" : "right now?")}</span></h2>${e ? `<p class="feeling-now"><span>${esc(t(e.label))}</span> <bdi dir="ltr">${nf(f.intensity)}%</bdi></p><div class="feeling-bar" aria-hidden="true"><span style="width:${f.intensity}%"></span></div>` : `<p class="muted">${t("Check in and get a verse and a dhikr for how you feel.")}</p>`}</div><button class="btn ${e ? "secondary" : ""}" data-feeling="open">${t(e ? "Update" : "Check in")}</button></div></section>`;
 }
 
 // ---- Sheet ----

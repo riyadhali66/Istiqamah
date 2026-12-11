@@ -1,11 +1,11 @@
 // Skills coach screens: Toolkit tab and the Today follow-up card.
-import { session } from "../session.js?v=2.14.0";
-import { t } from "../i18n.js?v=2.14.0";
-import { esc } from "../utils.js?v=2.14.0";
-import { today } from "../dates.js?v=2.14.0";
-import { rollMarkup } from "./core.js?v=2.14.0";
-import { LEVELS, MINUTES, SKILL_TYPES } from "../skills-model.js?v=2.14.0";
-import { skills, skillProgress, skillFollowUp, todayNudge, coachBase } from "../skills.js?v=2.14.0";
+import { session } from "../session.js?v=2.15.0";
+import { t } from "../i18n.js?v=2.15.0";
+import { esc } from "../utils.js?v=2.15.0";
+import { today } from "../dates.js?v=2.15.0";
+import { rollMarkup } from "./core.js?v=2.15.0";
+import { LEVELS, MINUTES, SKILL_TYPES } from "../skills-model.js?v=2.15.0";
+import { skills, skillProgress, skillFollowUp, todayNudge, coachBase } from "../skills.js?v=2.15.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang, { useGrouping: false }).format(n);
 export const stepTitle = (m) => (m.key ? t(m.title) : m.title);
@@ -24,7 +24,7 @@ const ui = () => (session.skillsUi ??= { adding: false, coach: {} });
 function newForm(first) {
   const u = ui();
   return `<section class="card skill-new" id="skill-new">${first ? `<h2 class="dual"><span>${t("What do you want to learn?")}</span></h2><p class="muted">${t("Tell us the skill. We make a step-by-step plan and a small daily practice.")}</p>` : `<div class="cardhead"><h2>${t("Add a skill")}</h2><button class="iconbtn" data-skill-action="cancel-new" aria-label="${t("Close")}">×</button></div>`}
-<label for="skill-name">${t("Skill")}</label><input id="skill-name" maxlength="60" placeholder="${esc(t("For example: MQL5, Arabic, Photoshop"))}" value="${esc(u.name || "")}" data-skill-draft="name">
+<label for="skill-name">${t("Skill")}</label><input id="skill-name" maxlength="60" placeholder="${esc(t("Name a skill you want to grow"))}" value="${esc(u.name || "")}" data-skill-draft="name">
 <label for="skill-type">${t("Kind of skill")}</label><select id="skill-type" data-skill-draft="type"><option value="">${t("Choose for me")}</option>${SKILL_TYPES.map((k) => `<option value="${k}" ${u.type === k ? "selected" : ""}>${t(TYPE_LABEL[k])}</option>`).join("")}</select>
 <label for="skill-why">${t("Why it matters to you (optional)")}</label><input id="skill-why" maxlength="200" value="${esc(u.why || "")}" data-skill-draft="why">
 <div class="label-like">${t("Your level")}</div><div class="seg-pill" role="group" aria-label="${esc(t("Your level"))}">${LEVELS.map((l) => `<button class="tab ${(u.level || "new") === l ? "active" : ""}" data-skill-action="draft-level" data-value="${l}" aria-pressed="${(u.level || "new") === l}">${t(LEVEL_LABEL[l])}</button>`).join("")}</div>

@@ -2,7 +2,7 @@
 // 2.9.0 bento dashboard: bug fixes, tokens, layout, motion rules and the verification checklist.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8776', server = spawn('python3', ['-m', 'http.server', '8776', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.14.0');
+const shots = path.resolve('docs/screenshots/release-2.15.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Dashboard ${++n}: ${name}`); };
 const lum = (hex) => { const c = hex.match(/\d+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -14,7 +14,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', permissions: ['geolocation'], geolocation: { latitude: 24.2075, longitude: 55.7447 } });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.14.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.15.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-09T09:30:00+04:00') });
@@ -31,7 +31,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   await page.waitForTimeout(500);
 
   await check('Hijri date: real month name with AH, never a Gregorian month or BC', async () => {
-    const text = await page.locator('.glass-pill span').innerText();
+    const text = await page.locator('.date-card .date-text b').innerText();
     assert.match(text, /^\d{1,2} (Muharram|Safar|Rabi al-Awwal|Rabi al-Thani|Jumada al-Awwal|Jumada al-Thani|Rajab|Sha'ban|Ramadan|Shawwal|Dhu al-Qa'dah|Dhu al-Hijjah) 14\d\d AH$/, text);
     assert.doesNotMatch(text, /BC|June|December/);
     // A WebView without Islamic calendar data must still get the right month (fallback path).
@@ -143,23 +143,33 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     assert(markers.every((m) => m.startsWith('none') || !m.includes('list-item')), markers.join(','));
   });
 
-  await check('inspiration: verse, hadith and Name in one snapping carousel with dots; no developer string', async () => {
-    const car = page.locator('#inspiration-carousel');
-    assert.equal(await car.locator('.slide').count(), 3);
-    assert.equal(await car.evaluate((el) => getComputedStyle(el).scrollSnapType), 'x mandatory');
-    assert.equal(await car.locator('.slide').first().evaluate((el) => getComputedStyle(el).scrollSnapAlign), 'center');
-    assert.equal(await page.locator('.dots .dot').count(), 3);
-    assert(parseFloat(await car.locator('.quran').evaluate((el) => getComputedStyle(el).paddingTop)) >= 16);
-    assert(await car.locator('.verse-slide [data-speak]').count()); assert(await car.locator('.verse-slide [data-growth-action="share"]').count());
+  await check('inspiration: verse, hadith and Name as stacked full-width cards (no carousel); no developer string; nothing off-screen', async () => {
+    const stack = page.locator('.insp-stack');
+    assert.equal(await stack.locator('.insp-card').count(), 3);
+    assert.equal(await page.locator('#inspiration-carousel, .dots').count(), 0);
+    const widths = await page.$$eval('.insp-card, #prayers-card', (els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
+    assert(widths.every((w) => w === widths[0]), widths.join(','));
+    assert(await stack.locator('.verse-slide [data-speak]').count()); assert(await stack.locator('.verse-slide [data-growth-action="share"]').count());
     assert.equal(await page.getByText('Names of Allah JSON').count(), 0);
-    await page.locator('.dots .dot').nth(2).click();
-    await page.waitForFunction(() => document.querySelectorAll('.dots .dot')[2].classList.contains('on'));
+    await stack.locator('[aria-controls="verse-clamp"]').click();
+    assert.equal(await stack.locator('[aria-controls="verse-clamp"]').getAttribute('aria-expanded'), 'true');
+    const off = await page.evaluate(() => [...document.querySelectorAll('#main *')].filter((e) => !e.closest('.rhythm-menu, .sr-only, .feel-aura, .dd-star') && getComputedStyle(e).visibility !== 'hidden' && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.className || e.tagName));
+    assert.deepEqual(off, [], 'nothing bleeds off the right edge');
   });
 
-  await check('day plan: the current block is highlighted with a pulsing ring; past dimmed, future muted', async () => {
-    const now = page.locator('.rhythm-card .time-block.now');
-    assert.equal(await now.first().count(), 1);
-    assert.notEqual(await now.first().locator('.time-dot').evaluate((el) => getComputedStyle(el).animationName), 'none');
+  await check('daily rhythm: prayer windows, the current one glows, habits open their screen, "+ Anchor a habit" moves a habit', async () => {
+    const now = page.locator('#daily-rhythm .rhythm-window.now');
+    assert.equal(await now.count(), 1);
+    assert.notEqual(await now.locator('.rw-dot').evaluate((el) => getComputedStyle(el).animationName), 'none');
+    assert.equal(await page.locator('#daily-rhythm .rhythm-window').first().locator('h3').innerText(), 'After Fajr');
+    await page.locator('#daily-rhythm [data-rhythm="anchor"]').click();
+    await page.locator('#anchor-habit').selectOption('water'); await page.locator('#anchor-window').selectOption('isha');
+    await page.locator('[data-rhythm="anchor-save"]').click();
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('istiqamah.anchors')).water), 'isha');
+    assert.equal(await page.locator('#daily-rhythm .rhythm-window', { has: page.locator('h3', { hasText: 'After Isha' }) }).locator('[data-goto-habit="water"]').count(), 1);
+    await page.locator('#daily-rhythm [data-goto-habit="water"]').click();
+    await page.waitForFunction(() => document.querySelector('[data-habit-card="water"]')?.getBoundingClientRect().top < innerHeight);
+    await page.evaluate(() => localStorage.removeItem('istiqamah.anchors'));
   });
 
   await check('quick tools: ⊞ opens from bottom right with the focus timer; Escape closes', async () => {
@@ -183,7 +193,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(200);
     const dockTop = (await page.locator('.dock').boundingBox()).y;
-    for (const sel of ['[data-action="export-day"]', '.rhythm-card [data-action="schedule"]']) {
+    for (const sel of ['#daily-rhythm .anchor-btn', '#daily-rhythm .rhythm-more summary']) {
       const r = await page.locator(sel).boundingBox(); assert(r.y + r.height <= dockTop, `${sel} sits above the dock`);
     }
     assert.notEqual(await page.locator('.sidebar').evaluate((el) => getComputedStyle(el, '::before').backgroundImage), 'none');
@@ -212,8 +222,8 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     assert.match(await page.locator('.dash-hero').evaluate((el) => getComputedStyle(el).backgroundImage), /rgb\(9, 42, 29\)/);
     await page.screenshot({ path: path.join(shots, 'today-dark-en.png') });
     await page.locator('[data-action="theme"]').click();
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.14.0'), { loadTranslations } = await import('./js/i18n.js?v=2.14.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
-    assert.match(await page.locator('.glass-pill span').innerText(), /جمادى الآخرة .* هـ/);
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.15.0'), { loadTranslations } = await import('./js/i18n.js?v=2.15.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    assert.match(await page.locator('.date-card .date-text b').innerText(), /جمادى الآخرة .* هـ/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); assert(!overflow, 'no sideways scroll');
     await page.screenshot({ path: path.join(shots, 'today-ar.png'), fullPage: false });
     assert.deepEqual(errors, []);

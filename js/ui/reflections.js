@@ -1,14 +1,14 @@
-import { earlierProgress } from "./tasbih.js?v=2.14.0";
-import { t } from "../i18n.js?v=2.14.0";
-import { session } from "../session.js?v=2.14.0";
-import { adhkarService, adhkarCategory } from "../adhkar.js?v=2.14.0";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.14.0";
-import { getDay } from "../records.js?v=2.14.0";
-import { $, esc, icon } from "../utils.js?v=2.14.0";
-import { modal, render } from "./core.js?v=2.14.0";
-import { speakButton } from "../read-aloud.js?v=2.14.0";
-import { translationBlock } from "../translation-pref.js?v=2.14.0";
-import { searchBox, searchEmpty } from "./dua-search-ui.js?v=2.14.0";
+import { earlierProgress } from "./tasbih.js?v=2.15.0";
+import { t } from "../i18n.js?v=2.15.0";
+import { session } from "../session.js?v=2.15.0";
+import { adhkarService, adhkarCategory } from "../adhkar.js?v=2.15.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.15.0";
+import { getDay } from "../records.js?v=2.15.0";
+import { $, esc, icon } from "../utils.js?v=2.15.0";
+import { modal, render } from "./core.js?v=2.15.0";
+import { speakButton } from "../read-aloud.js?v=2.15.0";
+import { translationBlock } from "../translation-pref.js?v=2.15.0";
+import { searchBox, searchEmpty } from "./dua-search-ui.js?v=2.15.0";
 
 // Personal writing (2.11.0): the same day record as Today's "Your quiet reflection".
 const PROMPTS = [["well", "What went well?", "Write one small win from today…"], ["improve", "What to fix tomorrow?", "One gentle change for tomorrow…"], ["grateful", "3 things I am grateful for", "A person, a moment, a mercy…"]];

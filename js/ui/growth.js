@@ -1,11 +1,11 @@
 // Phase 4 (2.3.0) cards: next good deed, weekly review, personalize more,
 // share hub and feedback links.
-import { session } from "../session.js?v=2.14.0";
-import { t } from "../i18n.js?v=2.14.0";
-import { esc } from "../utils.js?v=2.14.0";
-import { today } from "../dates.js?v=2.14.0";
-import { modal } from "./core.js?v=2.14.0";
-import { wizardTitles } from "./onboarding.js?v=2.14.0";
+import { session } from "../session.js?v=2.15.0";
+import { t } from "../i18n.js?v=2.15.0";
+import { esc } from "../utils.js?v=2.15.0";
+import { today } from "../dates.js?v=2.15.0";
+import { modal } from "./core.js?v=2.15.0";
+import { wizardTitles } from "./onboarding.js?v=2.15.0";
 import {
   nextDeed,
   reviewDue,
@@ -16,7 +16,7 @@ import {
   feedbackLinks,
   whatsappLink,
   inviteText,
-} from "../growth.js?v=2.14.0";
+} from "../growth.js?v=2.15.0";
 
 // Rough time a deed takes, shown as a small tag (habits with minutes use their target).
 const DURATION = { "adhkar-am": 10, "adhkar-pm": 10, quran: 10, gratitude: 3, "two-min": 2, "phone-off": 1, connect: 5, expenses: 5, "no-spend": 1, top3: 15, homework: 20, tahajjud: 15 };
