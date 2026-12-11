@@ -7,14 +7,14 @@ import {
   monthlyHabits,
   score,
   streak,
-} from "../records.js?v=2.15.0";
-import { session } from "../session.js?v=2.15.0";
-import { t } from "../i18n.js?v=2.15.0";
-import { today } from "../dates.js?v=2.15.0";
-import { esc, money } from "../utils.js?v=2.15.0";
-import { CATEGORIES } from "../config.js?v=2.15.0";
-import { shareHub } from "./growth.js?v=2.15.0";
-import { dayStatus } from "../tracking.js?v=2.15.0";
+} from "../records.js?v=2.16.0";
+import { session } from "../session.js?v=2.16.0";
+import { t } from "../i18n.js?v=2.16.0";
+import { today } from "../dates.js?v=2.16.0";
+import { esc, money } from "../utils.js?v=2.16.0";
+import { CATEGORIES } from "../config.js?v=2.16.0";
+import { shareHub } from "./growth.js?v=2.16.0";
+import { dayStatus } from "../tracking.js?v=2.16.0";
 
 const dateLabel = (k) => new Intl.DateTimeFormat(session.lang === "ar" ? "ar-EG" : session.lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(k + "T12:00:00"));
 
