@@ -1243,5 +1243,7 @@
   "Works offline": "يعمل دون اتصال",
   "Device-only": "على جهازك فقط",
   "What's new in 2.18.0": "ما الجديد في 2.18.0",
-  "A new sidebar on larger screens: a fresh mark, clearer navigation with Quick tools in the list, and the app version at a glance.": "شريط جانبي جديد على الشاشات الكبيرة: شعار جديد، وتنقّل أوضح مع الأدوات السريعة ضمن القائمة، ورقم الإصدار في لمحة."
+  "A new sidebar on larger screens: a fresh mark, clearer navigation with Quick tools in the list, and the app version at a glance.": "شريط جانبي جديد على الشاشات الكبيرة: شعار جديد، وتنقّل أوضح مع الأدوات السريعة ضمن القائمة، ورقم الإصدار في لمحة.",
+  "What's new in 2.19.0": "ما الجديد في 2.19.0",
+  "Refined Emerald: a calmer palette in light and dark, a frosted header and full-width tab bar on phones, and windows that slide up as sheets you can swipe away.": "الزمرد المُحسَّن: ألوان أهدأ في الوضعين الفاتح والداكن، وترويسة شفافة وشريط تبويب بعرض الشاشة على الهواتف، ونوافذ تنزلق للأعلى كألواح يمكنك سحبها لإغلاقها."
 }

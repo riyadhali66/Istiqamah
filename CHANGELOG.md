@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.19.0 — Refined Emerald
+
+- **Palette:** the supplied Refined Emerald tokens for light and dark.
+  - Canvas #F6F4EF, ink #10231C, primary #1B5A49, gold #926B28, hairline #E4DFD4.
+  - Dark: canvas #0B1612, primary #7FCBA8.
+  - Older names (`--green`, `--gold`, `--card` …) now map to the new tokens. Hard-coded emerald gradients on the deed, daily dhikr, salawat and tasbih cards use the new greens.
+  - Cards use a softer two-layer shadow and a 22 px radius.
+  - New type, spacing and radius scales are available as tokens.
+- **Phone chrome (850 px and narrower):**
+  - The header is sticky and frosts once the page scrolls past 8 px. On Today it frosts in emerald, so the white text stays readable.
+  - The bottom navigation is a full-width frosted tab bar with a hairline and safe-area padding. Every target is at least 44 px.
+  - Windows (wizard, reminders, release notes …) slide up as bottom sheets with a grab handle; the existing swipe-down still closes them. Pick sheets and the full-screen dhikr counter keep their own layout.
+  - Habit and location cards press to 0.98. Reduced motion turns this and the sheet animation off.
+- **Installed-app polish:**
+  - `viewport-fit=cover` and the web-app capable / title / status-bar meta tags.
+  - The browser and status-bar colour follow the theme (#0F3A2E light, #10291F dark).
+  - The manifest uses the new colours.
+  - The scroll and theme-colour logic lives in the boot script rather than an inline script.
+- **Tests:** `tests/refined.cjs` (10 checks) and an upgrade test from 2.18.0.
+
 ## 2.18.0 — New sidebar
 
 - **Wide-screen sidebar** (`js/ui/shell.js`, 851 px and wider) restyled to the supplied design:
