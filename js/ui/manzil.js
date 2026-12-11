@@ -1,15 +1,15 @@
-// Manzil (2.16.0): the Manzil passages and the addendum verses in a quiet reader.
+// Manzil (2.16.0; 2.16.1 standard sequence ending at An-Nas): the Manzil passages in a quiet reader.
 // Text: data/manzil.json, built by tools/build-manzil.py from the Quran API at a pinned commit:
 // King Fahd Quran Complex Uthmani Hafs Arabic and Marmaduke Pickthall's English (1930, public
 // domain). Nothing is written, translated or edited here; verses are only shown in order.
 // "Mark Manzil completed" ticks a Manzil intention for today, so it counts in the score and streak.
-import { session } from "../session.js?v=2.16.0";
-import { t } from "../i18n.js?v=2.16.0";
-import { esc, icon, toast } from "../utils.js?v=2.16.0";
-import { today } from "../dates.js?v=2.16.0";
-import { getDay, save, syncTodayHabits } from "../records.js?v=2.16.0";
-import { render, celebrate } from "./core.js?v=2.16.0";
-import { translationToggle, showTranslation } from "../translation-pref.js?v=2.16.0";
+import { session } from "../session.js?v=2.16.1";
+import { t } from "../i18n.js?v=2.16.1";
+import { esc, icon, toast } from "../utils.js?v=2.16.1";
+import { today } from "../dates.js?v=2.16.1";
+import { getDay, save, syncTodayHabits } from "../records.js?v=2.16.1";
+import { render, celebrate } from "./core.js?v=2.16.1";
+import { translationToggle, showTranslation } from "../translation-pref.js?v=2.16.1";
 
 export const HABIT = { id: "manzil", label: "Manzil", category: "Faith", target: 1, unit: "", weight: 1 };
 const SIZE_KEY = "istiqamah.manzilSize", MODE_KEY = "istiqamah.manzilMode";
@@ -21,7 +21,7 @@ const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : sessio
 let data = null, loading = null;
 export function loadManzil() {
   if (data) return Promise.resolve(data);
-  return (loading ??= fetch("data/manzil.json?v=2.16.0").then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then((d) => (data = d)).catch((e) => { loading = null; throw e; }));
+  return (loading ??= fetch("data/manzil.json?v=2.16.1").then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then((d) => (data = d)).catch((e) => { loading = null; throw e; }));
 }
 export const manzilDone = (key = today()) => (getDay(key).values?.manzil || 0) >= 1;
 const ui = () => (session.manzil ??= { i: 0 });
@@ -45,7 +45,7 @@ export function manzilCard() {
 function header(d) {
   const total = d.verses.length, i = Math.min(ui().i, total - 1), done = manzilDone();
   const mode = pref(MODE_KEY, "scroll");
-  return `<section class="card manzil-head"><div class="cardhead"><div><h2 class="dual"><span>${t("Manzil")}</span> <span class="muted">${t("Verses of protection & ruqyah")}</span></h2><p class="subtle">${nf(total)} ${t("verses")} · ${t("14 surahs and an addendum")}</p></div>${done ? `<span class="badge">${icon("check")} ${t("Done today")}</span>` : ""}</div>
+  return `<section class="card manzil-head"><div class="cardhead"><div><h2 class="dual"><span>${t("Manzil")}</span> <span class="muted">${t("Verses of protection & ruqyah")}</span></h2><p class="subtle">${nf(total)} ${t("verses")} · ${t("14 surahs, ending with An-Nas")}</p></div>${done ? `<span class="badge">${icon("check")} ${t("Done today")}</span>` : ""}</div>
 <div class="manzil-progress" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${i + 1}" aria-label="${t("Verse")} ${i + 1} / ${total}"><span style="width:${(((i + 1) / total) * 100).toFixed(2)}%"></span></div><p class="manzil-count" id="manzil-count" aria-live="polite">${t("Verse")} <bdi dir="ltr">${nf(i + 1)}</bdi> ${t("of")} <bdi dir="ltr">${nf(total)}</bdi></p>
 <div class="manzil-controls"><div class="tr-pill" role="radiogroup" aria-label="${t("Reading mode")}">${[["scroll", "Scroll"], ["step", "One by one"]].map(([v, l]) => `<button type="button" role="radio" data-manzil="mode" data-value="${v}" aria-checked="${mode === v}">${t(l)}</button>`).join("")}</div><div class="manzil-size" role="group" aria-label="${t("Text size")}"><button class="iconbtn" data-manzil="size" data-value="-2" aria-label="${t("Smaller text")}">A−</button><button class="iconbtn" data-manzil="size" data-value="2" aria-label="${t("Larger text")}">A+</button></div>${translationToggle()}</div>
 <p class="subtle manzil-note">${t("Transliteration is not shown: no licensed transliteration is bundled.")}</p></section>`;

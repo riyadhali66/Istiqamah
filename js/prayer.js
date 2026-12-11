@@ -1,9 +1,9 @@
-import { session } from "./session.js?v=2.16.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.16.0";
-import { timezone } from "./config.js?v=2.16.0";
-import { $, toast } from "./utils.js?v=2.16.0";
-import { t } from "./i18n.js?v=2.16.0";
-import { playAdhan } from "./reminders.js?v=2.16.0";
+import { session } from "./session.js?v=2.16.1";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.16.1";
+import { timezone } from "./config.js?v=2.16.1";
+import { $, toast } from "./utils.js?v=2.16.1";
+import { t } from "./i18n.js?v=2.16.1";
+import { playAdhan } from "./reminders.js?v=2.16.1";
 
 const prayerService = {
   // One adhan.js PrayerTimes per day: prayers, sunrise and (2.14.0) iqama come from it.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/manzil.json (2.16.0): the Manzil passages plus the addendum.
+"""Build data/manzil.json: the Manzil passages (2.16.1: the standard sequence, ending at An-Nas; no addendum).
 
 Text comes unchanged from the Quran API (fawazahmed0/quran-api, The Unlicense) at a pinned commit:
   Arabic  ara-quranuthmanihaf  King Fahd Quran Complex Uthmani Hafs (same edition as data/quran.json)
@@ -15,8 +15,6 @@ PASSAGES = [
     ("manzil", 7, [(54, 56)]), ("manzil", 17, [(110, 111)]), ("manzil", 23, [(115, 118)]), ("manzil", 37, [(1, 11)]),
     ("manzil", 55, [(33, 40)]), ("manzil", 59, [(21, 24)]), ("manzil", 72, [(1, 4)]), ("manzil", 109, [(1, 6)]),
     ("manzil", 112, [(1, 4)]), ("manzil", 113, [(1, 5)]), ("manzil", 114, [(1, 6)]),
-    ("addendum", 9, [(51, 51)]), ("addendum", 10, [(107, 107)]), ("addendum", 11, [(6, 6), (56, 56)]),
-    ("addendum", 29, [(60, 60)]), ("addendum", 35, [(2, 2)]), ("addendum", 39, [(38, 38)]),
 ]
 def chapter(ed, ch):
     with urllib.request.urlopen(f"{BASE}/{ed}/{ch}.json", timeout=60) as r:

@@ -3,18 +3,19 @@
 const { navClick } = require('./nav-helper.cjs');
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8784', server = spawn('python3', ['-m', 'http.server', '8784', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.16.0');
+const shots = path.resolve('docs/screenshots/release-2.16.1');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}: ${name}`); };
 
 (async () => {
-  await check('data: 79 Manzil verses + 7 addendum verses in the requested order, from the pinned licensed editions', async () => {
+  await check('data: the standard 79-verse sequence from Al-Fatihah to An-Nas, no addendum, from the pinned licensed editions', async () => {
     const d = JSON.parse(fs.readFileSync('data/manzil.json', 'utf8'));
-    const want = [[1, 1, 7], [2, 1, 5], [2, 163, 163], [2, 255, 257], [2, 284, 286], [3, 18, 18], [3, 26, 27], [7, 54, 56], [17, 110, 111], [23, 115, 118], [37, 1, 11], [55, 33, 40], [59, 21, 24], [72, 1, 4], [109, 1, 6], [112, 1, 4], [113, 1, 5], [114, 1, 6], [9, 51, 51], [10, 107, 107], [11, 6, 6], [11, 56, 56], [29, 60, 60], [35, 2, 2], [39, 38, 38]]
+    const want = [[1, 1, 7], [2, 1, 5], [2, 163, 163], [2, 255, 257], [2, 284, 286], [3, 18, 18], [3, 26, 27], [7, 54, 56], [17, 110, 111], [23, 115, 118], [37, 1, 11], [55, 33, 40], [59, 21, 24], [72, 1, 4], [109, 1, 6], [112, 1, 4], [113, 1, 5], [114, 1, 6]]
       .flatMap(([s, a, b]) => Array.from({ length: b - a + 1 }, (_, i) => `${s}:${a + i}`));
     assert.deepEqual(d.verses.map((v) => `${v.s}:${v.a}`), want);
     assert.equal(d.verses.filter((v) => v.part === 'manzil').length, 79);
-    assert.equal(d.verses.filter((v) => v.part === 'addendum').length, 7);
+    assert.equal(d.verses.filter((v) => v.part === 'addendum').length, 0, 'no addendum after An-Nas');
+    assert.deepEqual(d.verses.at(-1), { ...d.verses.at(-1), s: 114, a: 6 }, 'ends at An-Nas 114:6');
     assert(d.verses.every((v) => v.ar && v.en && /[\u064B-\u0653]/.test(v.ar)), 'Arabic with harakat (or madda) and English for every verse');
     assert.equal(d.source.commit, '93e6f64925ae76273520d636fcaaf061129f2316');
     assert.equal(d.source.arabic, 'ara-quranuthmanihaf'); assert.equal(d.source.english, 'eng-mohammedmarmadu');
@@ -28,7 +29,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.16.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.16.1', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-11T09:00:00+04:00') });
@@ -45,16 +46,16 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
     assert.equal(await page.locator('#quick-menu [data-id="manzil"]').count(), 1);
   });
 
-  await check('Recite opens the reader in view; continuous scroll moves the "Verse X of 86" counter', async () => {
+  await check('Recite opens the reader in view; continuous scroll moves the "Verse X of 79" counter', async () => {
     await page.locator('#manzil-card .mf-go').click();
     await page.locator('.manzil-verse').first().waitFor();
     assert(await page.evaluate(() => Math.abs(document.querySelector('#manzil-root').getBoundingClientRect().top) < 120), 'reader scrolled into view');
-    assert.equal(await page.locator('.manzil-verse').count(), 86);
-    assert.match(await page.locator('#manzil-count').innerText(), /Verse 1 of 86/);
+    assert.equal(await page.locator('.manzil-verse').count(), 79);
+    assert.match(await page.locator('#manzil-count').innerText(), /Verse 1 of 79/);
     assert.equal(await page.locator('.manzil-basmala').count(), 7, 'basmala before 2:1, 37:1, 72:1, 109, 112, 113, 114');
     await page.screenshot({ path: path.join(shots, 'manzil-scroll.png') });
     await page.locator('#mv-40').scrollIntoViewIfNeeded(); await page.evaluate(() => document.querySelector('#mv-40').scrollIntoView({ block: 'start' }));
-    await page.waitForFunction(() => /Verse (39|40|41|42) of 86/.test(document.querySelector('#manzil-count').innerText));
+    await page.waitForFunction(() => /Verse (39|40|41|42) of 79/.test(document.querySelector('#manzil-count').innerText));
   });
 
   await check('one-by-one mode: Next/Previous, arrow keys, last verse shows Mark completed; mode and text size are remembered', async () => {
@@ -74,8 +75,8 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
     await navClick(page, 'tools'); await page.locator('[data-action="tool"][data-id="manzil"]').click();
     await page.locator('#manzil-step').waitFor();
     assert.equal(await page.locator('.manzil-ar').evaluate((e) => parseFloat(getComputedStyle(e).fontSize)), before + 4);
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.16.0'); session.manzil.i = 85; Istiqamah.render(); });
-    assert.match(await count(), /Verse 86 of 86/);
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.16.1'); session.manzil.i = 78; Istiqamah.render(); });
+    assert.match(await count(), /Verse 79 of 79/);
     assert.equal(await page.locator('#manzil-step [data-manzil="done"]').count(), 1);
   });
 
@@ -91,7 +92,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
 
   await check('Mark Manzil completed adds a Manzil intention, raises today\'s score, shows "Done today"; tapping again undoes it', async () => {
     const score0 = await page.evaluate(() => Istiqamah.score(Istiqamah.today()));
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.16.0'); session.manzil.i = 85; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.16.1'); session.manzil.i = 78; Istiqamah.render(); });
     await page.locator('[data-manzil="done"]').click();
     await page.waitForFunction(() => Istiqamah.getDay().values.manzil === 1);
     assert(await page.evaluate(() => Istiqamah.state.habits.some((h) => h.id === 'manzil' && h.category === 'Faith')));

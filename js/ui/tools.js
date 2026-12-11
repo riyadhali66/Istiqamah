@@ -1,7 +1,7 @@
-import { session } from "../session.js?v=2.16.0";
-import { t } from "../i18n.js?v=2.16.0";
-import { toolkitTabs } from "./toolkit.js?v=2.16.0";
-import { view_manzil } from "./manzil.js?v=2.16.0";
+import { session } from "../session.js?v=2.16.1";
+import { t } from "../i18n.js?v=2.16.1";
+import { toolkitTabs } from "./toolkit.js?v=2.16.1";
+import { view_manzil } from "./manzil.js?v=2.16.1";
 
 function view_tools() {
   return (

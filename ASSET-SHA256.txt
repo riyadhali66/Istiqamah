@@ -1,4 +1,4 @@
-# Distributed assets — 2.16.0; native package integrity pins are in package-lock.json.
+# Distributed assets — 2.16.1; native package integrity pins are in package-lock.json.
 # Optional unlicensed audio/font files remain excluded.
 02e1b128676a57a2a87f941400b7df83a1a56d926fcc384c425d1e75a9355c54  vendor/LICENSE-arabic-core.txt
 0a07109d99c37177665d09315ca043aa941906a5b6c9d58d9b2bbe7a76debe8d  media/dhikr/forgiveness.mp4
@@ -8,7 +8,7 @@
 4e257e0d8a6f45161e9952c8718c9735e7c02b52c238409454300a6f9064f142  vendor/LICENSE-capacitor.txt
 2a7e44967ea48e05bacd6a0cf969801195da049913a70b3ecab382038bd4048a  media/dhikr/rizq.mp4
 411a6d51719bc8f3d6cb27c9c8a5f0e1a7839b73909c3f59b7a4ed825a9a83bb  data/quran.json
-d2b68ad5ab5ad196ff6bb9e2ddb360d5af976610cbc776abc1a9494c4b4587c5  data/manzil.json
+ede5eea9f85cefcc368e864126b264d2297b3bbb4be97f3f5267378d6b9b8c5a  data/manzil.json
 41a84aa2caba645f966a18d9c2056b73e6d3a81d80bc0046bc0011a2634d4cce  vendor/LICENSE-chart.txt
 58305843e25ab9658fb1e0905d92673f48144d8147a87a232525c0632344fd5d  data/AZKAR-REUSE.txt
 5add9ff5d75c0e027149d07be8ce087abc70f970dbd1fd89d1ce9efe80a8fa61  data/adhkar.json

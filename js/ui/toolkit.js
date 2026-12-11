@@ -1,11 +1,11 @@
 // Toolkit (2.15.0): one list of tools with their line icons, used by the Daily Toolkit grid
 // on Today and the Toolkit page. Ramadan is seasonal on Today: shown during Ramadan and the
 // three days before it (Hijri calendar, with the user's moon-sighting adjustment).
-import { session } from "../session.js?v=2.16.0";
-import { t } from "../i18n.js?v=2.16.0";
-import { today, offsetDay } from "../dates.js?v=2.16.0";
-import { hijri } from "../faith.js?v=2.16.0";
-import { manzilCard } from "./manzil.js?v=2.16.0";
+import { session } from "../session.js?v=2.16.1";
+import { t } from "../i18n.js?v=2.16.1";
+import { today, offsetDay } from "../dates.js?v=2.16.1";
+import { hijri } from "../faith.js?v=2.16.1";
+import { manzilCard } from "./manzil.js?v=2.16.1";
 
 export const TOOLS = [
   ["manzil", "Manzil", "shield"],

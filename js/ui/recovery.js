@@ -1,11 +1,11 @@
 // Today: recovery goal card. Shows what was missed, what the person keeps,
 // and one small focus anchored to a habit they already do.
-import { session } from "../session.js?v=2.16.0";
-import { t } from "../i18n.js?v=2.16.0";
-import { esc } from "../utils.js?v=2.16.0";
-import { today } from "../dates.js?v=2.16.0";
-import { plan, goal, goalDone } from "../recovery.js?v=2.16.0";
-import "./goto.js?v=2.16.0";
+import { session } from "../session.js?v=2.16.1";
+import { t } from "../i18n.js?v=2.16.1";
+import { esc } from "../utils.js?v=2.16.1";
+import { today } from "../dates.js?v=2.16.1";
+import { plan, goal, goalDone } from "../recovery.js?v=2.16.1";
+import "./goto.js?v=2.16.1";
 
 const nf = (n) => new Intl.NumberFormat(session.lang, { useGrouping: false }).format(n);
 const label = (x) => esc(t(x));

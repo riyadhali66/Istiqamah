@@ -5,16 +5,16 @@
 // a soft pop and a light vibration; reaching the target celebrates.
 // The app re-renders the view after each count, so this module keeps the scene's state and
 // re-attaches to the new canvas before the next paint.
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.16.0";
-import { session } from "../session.js?v=2.16.0";
-import { t } from "../i18n.js?v=2.16.0";
-import { esc } from "../utils.js?v=2.16.0";
-import { drawScene } from "./dhikr-scenes.js?v=2.16.0";
-import { themeFor, tierFor, ambientFor, progressFor } from "../dhikr-model.js?v=2.16.0";
-import { soundOn, setSound, pop, haptic } from "../dhikr-feedback.js?v=2.16.0";
-import { celebrate, reducedMotion, render } from "./core.js?v=2.16.0";
-import { storage } from "../storage.js?v=2.16.0";
-import { toast } from "../utils.js?v=2.16.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.16.1";
+import { session } from "../session.js?v=2.16.1";
+import { t } from "../i18n.js?v=2.16.1";
+import { esc } from "../utils.js?v=2.16.1";
+import { drawScene } from "./dhikr-scenes.js?v=2.16.1";
+import { themeFor, tierFor, ambientFor, progressFor } from "../dhikr-model.js?v=2.16.1";
+import { soundOn, setSound, pop, haptic } from "../dhikr-feedback.js?v=2.16.1";
+import { celebrate, reducedMotion, render } from "./core.js?v=2.16.1";
+import { storage } from "../storage.js?v=2.16.1";
+import { toast } from "../utils.js?v=2.16.1";
 
 const R = 104, RING = 2 * Math.PI * R;
 const S = { n: null, key: null, shown: 0, target: 0, ring: 0, ripples: [], raf: 0, ctx: null, canvas: null, w: 0, h: 0, theme: "simple", palette: null, before: null };
