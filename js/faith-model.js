@@ -28,7 +28,7 @@ export const faithDefaults = () => ({
   hifz: { pages: {}, newPerDay: 1, oldPerDay: 5, nextNew: 1, direction: "forward" },
   jumuah: { enabled: true },
   events: { adjustment: 0, dhulHijjah: true },
-  reminders: { jumuah: true, dhulHijjah: true, salawat: true, checkin: false, sunrise: false },
+  reminders: { jumuah: true, dhulHijjah: true, salawat: true, checkin: false, sunrise: false, fasting: false },
   duas: { hidden: [] },
 });
 
@@ -82,7 +82,7 @@ export function validFaith(f) {
     obj(f.reminders) &&
     bool(f.reminders.jumuah) &&
     bool(f.reminders.dhulHijjah) &&
-    ["salawat", "checkin", "sunrise"].every((k) => f.reminders[k] == null || bool(f.reminders[k])) &&
+    ["salawat", "checkin", "sunrise", "fasting"].every((k) => f.reminders[k] == null || bool(f.reminders[k])) &&
     (f.iqama == null || perPrayer(f.iqama, (v) => int(v, 0, 90))) &&
     obj(f.duas) &&
     Array.isArray(f.duas.hidden) &&

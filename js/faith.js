@@ -2,16 +2,16 @@
 // events calendar and situation duas. Religious text is never generated here:
 // duas come from the bundled licensed adhkar catalog, and Jumu'ah items only
 // link to their verified Sunnah.com references.
-import { session } from "./session.js?v=2.16.1";
-import { storage } from "./storage.js?v=2.16.1";
-import { getDay, syncTodayHabits } from "./records.js?v=2.16.1";
-import { today, offsetDay, dateObj } from "./dates.js?v=2.16.1";
-import { hijriService } from "./hijri.js?v=2.16.1";
-import { prayerService } from "./prayer.js?v=2.16.1";
-import { adhkarLibrary } from "./adhkar-library.js?v=2.16.1";
-import { icsEscape } from "./schedule.js?v=2.16.1";
-import { download } from "./utils.js?v=2.16.1";
-import { t } from "./i18n.js?v=2.16.1";
+import { session } from "./session.js?v=2.17.0";
+import { storage } from "./storage.js?v=2.17.0";
+import { getDay, syncTodayHabits } from "./records.js?v=2.17.0";
+import { today, offsetDay, dateObj } from "./dates.js?v=2.17.0";
+import { hijriService } from "./hijri.js?v=2.17.0";
+import { prayerService } from "./prayer.js?v=2.17.0";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.17.0";
+import { icsEscape } from "./schedule.js?v=2.17.0";
+import { download } from "./utils.js?v=2.17.0";
+import { t } from "./i18n.js?v=2.17.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -22,7 +22,7 @@ import {
   planDay,
   ratePage,
   nextNewPages,
-} from "./faith-model.js?v=2.16.1";
+} from "./faith-model.js?v=2.17.0";
 
 export const faith = () => (session.state.faith ??= faithDefaults());
 const save = () => storage.save();
@@ -33,7 +33,7 @@ export function quranMeta() {
   return meta;
 }
 export function loadQuranMeta() {
-  metaPromise ??= fetch(new URL("../data/quran-meta.json?v=2.16.1", import.meta.url))
+  metaPromise ??= fetch(new URL("../data/quran-meta.json?v=2.17.0", import.meta.url))
     .then((r) => {
       if (!r.ok) throw Error("Quran metadata unavailable");
       return r.json();
@@ -361,6 +361,14 @@ export function faithProviders({ timeOnDate }) {
         const sr = prayerService.sunrise(key);
         if (sr) out.push({ slot: 45, title: "Fajr time is ending soon", body: `${t("Sunrise is at")} ${prayerService.format(sr)}`, date: new Date(+sr - 15 * 60000) });
       }
+      if (faithReminder(f, "fasting")) {
+        // Sunnah fasts (2.17.0): the evening before Monday and Thursday, and before the
+        // White Days (13th–15th of each Hijri month), 20 minutes after Maghrib.
+        const m = maghrib(key), at = m ? new Date(+m + 20 * 60000) : timeOnDate(key, "19:30"), dow = dateObj(key).getDay();
+        if (dow === 0 || dow === 3) out.push({ slot: 35, title: dow === 0 ? "Tomorrow is Monday: a sunnah fast" : "Tomorrow is Thursday: a sunnah fast", body: t("Intend tonight and take suhoor before Fajr if you can."), date: at });
+        const h = hijri(key);
+        if (h?.day === 12) out.push({ slot: 36, title: "The White Days begin tomorrow", body: t("Fasting the 13th, 14th and 15th is a sunnah."), date: at });
+      }
       if (f.reminders.jumuah && f.jumuah.enabled && dateObj(key).getDay() === 5) {
         const asr = prayerService.calculate(key).find((p) => p.name === "Asr")?.date;
         if (asr) out.push({ slot: 31, title: "The last hour of Friday: make dua", date: new Date(+asr + 15 * 60000) });
@@ -378,7 +386,7 @@ export function faithProviders({ timeOnDate }) {
   ];
 }
 export function setReminder(field, value) {
-  if (!["jumuah", "dhulHijjah", "salawat", "checkin", "sunrise"].includes(field)) return false;
+  if (!["jumuah", "dhulHijjah", "salawat", "checkin", "sunrise", "fasting"].includes(field)) return false;
   faith().reminders[field] = !!value;
   return save();
 }

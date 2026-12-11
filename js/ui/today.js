@@ -3,31 +3,32 @@
 // → Feeling → contextual cards → Daily prayers chips → habit cards → check-in →
 // inspiration carousel → day plan → personalize chips. The focus timer lives in the
 // quick-tools menu of the ⊞ button.
-import { ramadanHome } from "./ramadan.js?v=2.16.1";
-import { faithHome, prayerLog, fridaySalawatCard } from "./faith.js?v=2.16.1";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.16.1";
-import { feelingCard } from "./feeling.js?v=2.16.1";
-import { skillNudgeCard } from "./skills.js?v=2.16.1";
-import { recoveryCard } from "./recovery.js?v=2.16.1";
-import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.16.1";
-import { session } from "../session.js?v=2.16.1";
-import { prayerService } from "../prayer.js?v=2.16.1";
-import { quranService } from "../quran.js?v=2.16.1";
-import { hadithService } from "../hadith.js?v=2.16.1";
-import { contentService } from "../content.js?v=2.16.1";
-import { engine } from "../engine.js?v=2.16.1";
-import { t } from "../i18n.js?v=2.16.1";
-import { esc, icon } from "../utils.js?v=2.16.1";
-import { today } from "../dates.js?v=2.16.1";
-import { hijriService } from "../hijri.js?v=2.16.1";
-import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.16.1";
-import { currentSchedule } from "../schedule.js?v=2.16.1";
-import { rollMarkup } from "./core.js?v=2.16.1";
-import { speakButton } from "../read-aloud.js?v=2.16.1";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.16.1";
-import { rhythmCard } from "./rhythm.js?v=2.16.1";
-import { toolkitGrid } from "./toolkit.js?v=2.16.1";
-import { iqamaOffsets } from "../faith-model.js?v=2.16.1";
+import { ramadanHome } from "./ramadan.js?v=2.17.0";
+import { faithHome, prayerLog, fridaySalawatCard } from "./faith.js?v=2.17.0";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.17.0";
+import { feelingCard } from "./feeling.js?v=2.17.0";
+import { skillNudgeCard } from "./skills.js?v=2.17.0";
+import { recoveryCard } from "./recovery.js?v=2.17.0";
+import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.17.0";
+import { session } from "../session.js?v=2.17.0";
+import { prayerService } from "../prayer.js?v=2.17.0";
+import { quranService } from "../quran.js?v=2.17.0";
+import { hadithService } from "../hadith.js?v=2.17.0";
+import { contentService } from "../content.js?v=2.17.0";
+import { engine } from "../engine.js?v=2.17.0";
+import { t } from "../i18n.js?v=2.17.0";
+import { esc, icon } from "../utils.js?v=2.17.0";
+import { today } from "../dates.js?v=2.17.0";
+import { hijriService } from "../hijri.js?v=2.17.0";
+import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.17.0";
+import { currentSchedule } from "../schedule.js?v=2.17.0";
+import { rollMarkup } from "./core.js?v=2.17.0";
+import { speakButton } from "../read-aloud.js?v=2.17.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.17.0";
+import { rhythmCard } from "./rhythm.js?v=2.17.0";
+import { toolkitGrid } from "./toolkit.js?v=2.17.0";
+import "./inspiration.js?v=2.17.0";
+import { iqamaOffsets } from "../faith-model.js?v=2.17.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 const PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
@@ -147,14 +148,14 @@ function inspiration(verse, hadith, name) {
   const slides = [];
   if (verse) {
     const tr = verse[session.lang] && session.lang !== "ar" ? verse[session.lang] : "";
-    slides.push(`<article class="card insp-card inspiration verse-slide"><div class="cardhead"><h2 class="dual"><span>${t("Verse")}</span> <span class="muted">${t("of the day")}</span></h2><div class="row slide-actions">${speakButton(`q:${verse.chapter}:${verse.verse}`)}<button class="iconbtn" data-growth-action="share" data-kind="verse" aria-label="${t("Share")}"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button></div></div><div class="clamp" id="verse-clamp"><div class="quran" lang="ar">${esc(verse.ar)}</div>${tr ? `<p class="tr" lang="${session.lang}">${esc(tr)}</p>` : ""}</div><button class="linkbtn clamp-toggle" data-dash="clamp" aria-controls="verse-clamp" aria-expanded="false">${t("Read more")}</button><span class="source">${verse.chapter}:${verse.verse} · ${session.lang === "ur" ? "Fateh Muhammad Jalandhry" : session.lang === "en" ? "Abdel Haleem" : "Uthmani Hafs"}</span><a class="linkbtn" href="https://quran.com/${verse.chapter}:${verse.verse}/tafsirs/en-tafisr-ibn-kathir" target="_blank" rel="noopener noreferrer">${t("Read explanation")} ↗</a></article>`);
+    slides.push(`<article class="card insp-card inspiration verse-slide"><div class="cardhead"><h2 class="dual"><span>${t("Verse")}</span> <span class="muted">${t("of the day")}</span></h2><div class="row slide-actions">${speakButton(`q:${verse.chapter}:${verse.verse}`)}<button class="iconbtn" data-growth-action="share" data-kind="verse" aria-label="${t("Share")}"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button><button class="iconbtn insp-open" data-insp-open="verse" aria-label="${t("Open")}: ${t("Verse of the day")}"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></div></div><div class="clamp" id="verse-clamp"><div class="quran" lang="ar">${esc(verse.ar)}</div>${tr ? `<p class="tr" lang="${session.lang}">${esc(tr)}</p>` : ""}</div><button class="linkbtn clamp-toggle" data-dash="clamp" aria-controls="verse-clamp" aria-expanded="false">${t("Read more")}</button><span class="source">${verse.chapter}:${verse.verse} · ${session.lang === "ur" ? "Fateh Muhammad Jalandhry" : session.lang === "en" ? "Abdel Haleem" : "Uthmani Hafs"}</span><a class="linkbtn" href="https://quran.com/${verse.chapter}:${verse.verse}/tafsirs/en-tafisr-ibn-kathir" target="_blank" rel="noopener noreferrer">${t("Read explanation")} ↗</a></article>`);
   }
   if (hadith) {
     const own = hadith[session.lang];
-    slides.push(`<article class="card insp-card hadith-slide"><div class="cardhead"><h2 class="dual"><span>${t("Hadith")}</span> <span class="muted">${t("of the day")}</span></h2></div><div class="clamp" id="hadith-clamp"><p lang="${own ? session.lang : "ar"}" dir="${!own || ["ar", "ur"].includes(session.lang) ? "rtl" : "ltr"}" class="hadith-text ${!own || session.lang === "ar" ? "quote" : ""}">${esc(own || hadith.ar)}</p></div><button class="linkbtn clamp-toggle" data-dash="clamp" aria-controls="hadith-clamp" aria-expanded="false">${t("Read more")}</button><span class="source">Sunan Abi Dawud ${hadith.number} · ${t("Grade")}: ${esc(hadith.grades[0].grade)} · ${t("Graded by")}: ${esc(hadith.grades[0].name)}</span><a class="linkbtn" href="${hadith.url}" target="_blank" rel="noopener noreferrer">${t("Learn more")} ↗</a></article>`);
+    slides.push(`<article class="card insp-card hadith-slide"><div class="cardhead"><h2 class="dual"><span>${t("Hadith")}</span> <span class="muted">${t("of the day")}</span></h2><button class="iconbtn insp-open" data-insp-open="hadith" aria-label="${t("Open")}: ${t("Hadith of the day")}"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></div><div class="clamp" id="hadith-clamp"><p lang="${own ? session.lang : "ar"}" dir="${!own || ["ar", "ur"].includes(session.lang) ? "rtl" : "ltr"}" class="hadith-text ${!own || session.lang === "ar" ? "quote" : ""}">${esc(own || hadith.ar)}</p></div><button class="linkbtn clamp-toggle" data-dash="clamp" aria-controls="hadith-clamp" aria-expanded="false">${t("Read more")}</button><span class="source">Sunan Abi Dawud ${hadith.number} · ${t("Grade")}: ${esc(hadith.grades[0].grade)} · ${t("Graded by")}: ${esc(hadith.grades[0].name)}</span><a class="linkbtn" href="${hadith.url}" target="_blank" rel="noopener noreferrer">${t("Learn more")} ↗</a></article>`);
   }
   if (name) {
-    slides.push(`<article class="card insp-card name-slide"><div class="cardhead"><h2 class="dual"><span>${t("Name")}</span> <span class="muted">${t("of Allah")}</span></h2></div><p class="quote goldtext name-ar" lang="ar" dir="rtl">${esc(name.name)}</p><p class="name-meaning" dir="rtl" lang="ar">${esc(name.meaning)}</p><small class="source">${t("Meaning in Arabic, from Sa'eed al-Qahtani's explanation")}</small></article>`);
+    slides.push(`<article class="card insp-card name-slide"><div class="cardhead"><h2 class="dual"><span>${t("Name")}</span> <span class="muted">${t("of Allah")}</span></h2><button class="iconbtn insp-open" data-insp-open="name" aria-label="${t("Open")}: ${t("Name of Allah")}"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></div><p class="quote goldtext name-ar" lang="ar" dir="rtl">${esc(name.name)}</p><p class="name-meaning" dir="rtl" lang="ar">${esc(name.meaning)}</p><small class="source">${t("Meaning in Arabic, from Sa'eed al-Qahtani's explanation")}</small></article>`);
   }
   if (!slides.length) return "";
   // 2.15.0: three compact cards stacked in the feed (no carousel, nothing bleeds off-screen).
