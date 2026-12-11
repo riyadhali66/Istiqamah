@@ -8,6 +8,8 @@ import { $, esc, toast } from "../utils.js?v=2.19.0";
 import { getDay, logHabit, dayHabits } from "../records.js?v=2.19.0";
 import { storage } from "../storage.js?v=2.19.0";
 import { render, modal, reducedMotion } from "./core.js?v=2.19.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.19.0";
+import { pop, haptic } from "../dhikr-feedback.js?v=2.19.0";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? 0 : ms));
 
@@ -60,10 +62,22 @@ document.addEventListener("scroll", (e) => { if (e.target.id === "inspiration-ca
 
 // ---- Quick tools menu ----
 let menuWanted = false;
+function veil(show) {
+  let v = document.getElementById("quick-backdrop");
+  if (!v) {
+    v = document.createElement("div");
+    v.id = "quick-backdrop";
+    v.className = "quick-backdrop";
+    v.hidden = true;
+    document.body.append(v);
+  }
+  v.hidden = !show;
+}
 function setMenu(open) {
   const menu = $("#quick-menu"), fab = document.querySelector('[data-dash="quick"]');
   if (!menu || !fab) return;
   menuWanted = open;
+  veil(open && matchMedia("(max-width: 850px)").matches);
   if (open) { menu.hidden = false; requestAnimationFrame(() => { if (menuWanted) menu.classList.add("open"); }); menu.querySelector("button")?.focus({ preventScroll: true }); }
   else { menu.classList.remove("open"); setTimeout(() => { if (!menuWanted) menu.hidden = true; }, reducedMotion() ? 0 : 200); }
   fab.setAttribute("aria-expanded", String(open)); fab.classList.toggle("menu-open", open);
@@ -83,6 +97,26 @@ document.addEventListener("click", (e) => {
   if (!el) { if (!inMenu && menuWanted) setMenu(false); return; }
   const what = el.dataset.dash;
   if (what === "quick") return setMenu(!menuWanted);
+  if (what === "reminder") {
+    session.reminderTab = el.dataset.id;
+    const root = document.getElementById("daily-reminder");
+    if (!root) return;
+    root.querySelectorAll("[data-dash='reminder']").forEach((b) => {
+      const on = b.dataset.id === el.dataset.id;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    root.querySelectorAll("[data-reminder-panel]").forEach((p) => { p.hidden = p.dataset.reminderPanel !== el.dataset.id; });
+    return;
+  }
+  if (what === "dhikr-plus") {
+    const entry = adhkarLibrary.resolve(el.dataset.id);
+    if (!entry) return;
+    const before = adhkarLibrary.count(entry);
+    adhkarLibrary.increment(entry);
+    if (adhkarLibrary.count(entry) !== before) { pop(false); haptic(false); }
+    return render();
+  }
   if (what === "tool") { setMenu(false); session.page = "tools"; session.tool = el.dataset.id; if (el.dataset.id === "manzil") session.manzilJump = true; window.scrollTo(0, 0); return render(); }
   if (what === "locate") return locate(el);
   if (what === "reflect") return reflect();

@@ -4,7 +4,7 @@ A local-first companion for small, consistent steps. English, Arabic, Urdu, Mala
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
 
-**New in 2.19.0:** Refined Emerald, a calmer palette in light and dark. On phones: a frosted sticky header, a full-width tab bar, and windows that slide up as swipeable sheets.
+**New in 2.19.0:** Refined Emerald, a calmer palette in light and dark. Today is one compact hero card (greeting, dates, next prayer, five prayers, and the day’s summary) with intentions starting on the first screen. On phones: a frosted sticky header, a full-width tab bar with Quick tools in the centre, and windows that slide up as swipeable sheets.
 
 **New in 2.18.0:** a new sidebar on larger screens: a pillars mark, "Dunya & Akhirah", clearer navigation with Quick tools in the list, and the app version at a glance.
 

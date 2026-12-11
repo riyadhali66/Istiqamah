@@ -1,5 +1,7 @@
 "use strict";
-const CACHE = "istiqamah-v2-19-0";
+// Layout shell for the Refined Emerald Today card and centred tab bar.
+// New cache name so an update drops the previous shell; the version digits stay 2.19.0.
+const CACHE = "istiqamah-v2-19-0-layout";
 const SHELL = [
   "./",
   "./index.html",

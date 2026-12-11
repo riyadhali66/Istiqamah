@@ -64,6 +64,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Redesign ${++n
   });
 
   await check('daily dhikr follows the time: morning adhkar at 09:46, evening adhkar after Asr', async () => {
+    await page.locator('[data-dash="reminder"][data-id="adhkar"]').click();
     const badge = await page.locator('#daily-dhikr-today .dd-badge').innerText();
     assert.match(badge, /Morning/);
     const r = await page.evaluate(async () => {

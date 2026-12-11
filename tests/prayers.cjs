@@ -95,6 +95,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Prayers ${++n}
     await navClick(page, 'today');
     const card = page.locator('#salawat-card'); await card.waitFor();
     assert.match(await card.innerText(), /Don't forget to send blessings upon Prophet Muhammad ﷺ today\./);
+    await card.scrollIntoViewIfNeeded();
     await card.screenshot({ path: path.join(shots, 'friday-salawat.png') });
     await card.locator('input[data-field="salawat"]').check();
     await page.waitForFunction(() => Istiqamah.getDay('2026-12-11').jumuah?.salawat === true);

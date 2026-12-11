@@ -147,8 +147,9 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     const stack = page.locator('.insp-stack');
     assert.equal(await stack.locator('.insp-card').count(), 3);
     assert.equal(await page.locator('#inspiration-carousel, .dots').count(), 0);
-    const widths = await page.$$eval('.insp-card, #prayers-card', (els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
-    assert(widths.every((w) => w === widths[0]), widths.join(','));
+    assert.equal(await page.locator('.dash-hero #prayers-card').count(), 1);
+    const widths = await page.$$eval('.reminder-panel:not([hidden]) .insp-card, .dash-hero #prayers-card', (els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
+    assert(widths.length >= 2 && widths.every((w) => w > 200), widths.join(','));
     assert(await stack.locator('.verse-slide [data-speak]').count()); assert(await stack.locator('.verse-slide [data-growth-action="share"]').count());
     assert.equal(await page.getByText('Names of Allah JSON').count(), 0);
     await stack.locator('[aria-controls="verse-clamp"]').click();
@@ -172,13 +173,19 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     await page.evaluate(() => localStorage.removeItem('istiqamah.anchors'));
   });
 
-  await check('quick tools: ⊞ opens from bottom right with the focus timer; Escape closes', async () => {
+  await check('quick tools: centre button opens a bottom sheet with the focus timer; Escape closes', async () => {
     assert.equal(await page.locator('#main #pomodoro-time').count(), 0, 'timer moved off the page');
     await page.locator('[data-dash="quick"]').click();
     const menu = page.locator('#quick-menu');
+    await page.locator('#quick-menu.open').waitFor();
+    await page.waitForTimeout(320);
     assert(await menu.isVisible());
-    const [ox, oy, w, h] = await menu.evaluate((el) => [...getComputedStyle(el).transformOrigin.split(' ').map(parseFloat), el.offsetWidth, el.offsetHeight]);
-    assert(Math.abs(ox - w) < 1.5 && Math.abs(oy - h) < 1.5, 'opens from the bottom right');
+    const box = await menu.boundingBox();
+    const dock = await page.locator('.dock').boundingBox();
+    assert(Math.round(box.x) === 0 && Math.abs(box.width - 390) <= 1, JSON.stringify(box));
+    assert(Math.abs(box.y + box.height - dock.y) <= 2, `sheet sits on the tab bar (${box.y + box.height} vs ${dock.y})`);
+    const handle = await menu.evaluate((d) => { const s = getComputedStyle(d, '::before'); return [s.content, s.width, s.height]; });
+    assert.deepEqual(handle, ['""', '40px', '5px']);
     assert(await menu.locator('#pomodoro-time').isVisible());
     await menu.locator('[data-action="timer"]').click();
     assert.equal(await menu.locator('#quick-timer-btn').innerText(), 'Pause');
