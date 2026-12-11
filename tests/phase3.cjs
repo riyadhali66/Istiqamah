@@ -4,16 +4,16 @@ const { navClick } = require('./nav-helper.cjs');
 // events calendar, situation duas, high-latitude rule, schema 4 migration.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8768', server = spawn('python3', ['-m', 'http.server', '8768', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.13.0');
+const shots = path.resolve('docs/screenshots/release-2.14.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Phase 3 ${++n}: ${name}`); };
-const V = '?v=2.13.0';
+const V = '?v=2.14.0';
 (async () => {
   for (let i = 0; i < 50; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise(r => setTimeout(r, 100)); }
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', acceptDownloads: true });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.13.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.14.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Thursday 10 December 2026, morning (Dubai).
@@ -269,9 +269,10 @@ const V = '?v=2.13.0';
       const run=(start,now)=>nm.buildNotifications({prefs:{...nm.nativeDefaults(),enabled:true},start,now,offsetDay:dates.offsetDay,calculate:k=>prayer.prayerService.calculate(k),timeOnDate:sched.zonedDate,preparation:()=>[],t:x=>x,providers:m.faithProviders({timeOnDate:sched.zonedDate})});
       const week=run('2026-12-07',Date.parse('2026-12-07T00:00:00+04:00')),dh=[...run('2027-05-07',Date.parse('2027-05-07T00:00:00+04:00')),...run('2027-05-10',Date.parse('2027-05-10T00:00:00+04:00'))];
       m.faith().reminders.jumuah=false;const off=run('2026-12-07',Date.parse('2026-12-07T00:00:00+04:00'));m.faith().reminders.jumuah=true;
-      const slot=n=>n.id%100;return {week:week.filter(n=>slot(n)>=30).map(n=>[slot(n),n.extra.day]),dh:dh.filter(n=>slot(n)>=30).map(n=>[slot(n),n.extra.day]),off:off.filter(n=>slot(n)>=30).length};`);
-    assert.deepEqual(r.week, [[30, '2026-12-10'], [31, '2026-12-11']]);
-    assert.deepEqual([...new Map(r.dh.filter(x => x[0] >= 32).map(x => [x.join(), x])).values()], [[32, '2027-05-07'], [33, '2027-05-14']]);
+      const slot=n=>n.id%100;return {week:week.filter(n=>slot(n)>=30).map(n=>[slot(n),n.extra.day]),dh:dh.filter(n=>slot(n)>=30).map(n=>[slot(n),n.extra.day]),off:off.filter(n=>slot(n)>=30&&slot(n)!==34).length};`);
+    // 2.14.0: slot 34 is the Friday salawat reminder (its own switch, on by default).
+    assert.deepEqual(r.week, [[30, '2026-12-10'], [34, '2026-12-11'], [31, '2026-12-11']]);
+    assert.deepEqual([...new Map(r.dh.filter(x => x[0] === 32 || x[0] === 33).map(x => [x.join(), x])).values()], [[32, '2027-05-07'], [33, '2027-05-14']]);
     assert.equal(r.off, 0);
   });
 
@@ -290,7 +291,7 @@ const V = '?v=2.13.0';
     // A real stored schema 3 record upgrades on load with its exact bytes kept.
     const c2 = await browser.newContext({ timezoneId: 'Asia/Dubai' }), p2 = await c2.newPage();
     const v3 = await page.evaluate(() => { const s = structuredClone(Istiqamah.state); s.schemaVersion = 3; delete s.faith; for (const d of Object.values(s.days)) { delete d.prayerStatus; delete d.qadaAuto; delete d.qadaMade; delete d.jumuah; delete d.dhulHijjah; delete d.hifz; } return JSON.stringify(s); });
-    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.13.0', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
+    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.14.0', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
     await p2.goto(base); await p2.waitForFunction(() => window.Istiqamah?.state.schemaVersion === 4);
     assert.equal(await p2.evaluate(() => localStorage.getItem('istiqamah.migration.v4')), v3);
     assert.equal(await p2.evaluate(() => JSON.parse(localStorage.getItem('istiqamah.v1')).schemaVersion), 4);

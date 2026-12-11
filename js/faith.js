@@ -2,25 +2,27 @@
 // events calendar and situation duas. Religious text is never generated here:
 // duas come from the bundled licensed adhkar catalog, and Jumu'ah items only
 // link to their verified Sunnah.com references.
-import { session } from "./session.js?v=2.13.0";
-import { storage } from "./storage.js?v=2.13.0";
-import { getDay, syncTodayHabits } from "./records.js?v=2.13.0";
-import { today, offsetDay, dateObj } from "./dates.js?v=2.13.0";
-import { hijriService } from "./hijri.js?v=2.13.0";
-import { prayerService } from "./prayer.js?v=2.13.0";
-import { adhkarLibrary } from "./adhkar-library.js?v=2.13.0";
-import { icsEscape } from "./schedule.js?v=2.13.0";
-import { download } from "./utils.js?v=2.13.0";
-import { t } from "./i18n.js?v=2.13.0";
+import { session } from "./session.js?v=2.14.0";
+import { storage } from "./storage.js?v=2.14.0";
+import { getDay, syncTodayHabits } from "./records.js?v=2.14.0";
+import { today, offsetDay, dateObj } from "./dates.js?v=2.14.0";
+import { hijriService } from "./hijri.js?v=2.14.0";
+import { prayerService } from "./prayer.js?v=2.14.0";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.14.0";
+import { icsEscape } from "./schedule.js?v=2.14.0";
+import { download } from "./utils.js?v=2.14.0";
+import { t } from "./i18n.js?v=2.14.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
   faithDefaults,
+  faithReminder,
+  iqamaOffsets,
   newPageEntry,
   planDay,
   ratePage,
   nextNewPages,
-} from "./faith-model.js?v=2.13.0";
+} from "./faith-model.js?v=2.14.0";
 
 export const faith = () => (session.state.faith ??= faithDefaults());
 const save = () => storage.save();
@@ -31,7 +33,7 @@ export function quranMeta() {
   return meta;
 }
 export function loadQuranMeta() {
-  metaPromise ??= fetch(new URL("../data/quran-meta.json?v=2.13.0", import.meta.url))
+  metaPromise ??= fetch(new URL("../data/quran-meta.json?v=2.14.0", import.meta.url))
     .then((r) => {
       if (!r.ok) throw Error("Quran metadata unavailable");
       return r.json();
@@ -342,6 +344,23 @@ export function faithProviders({ timeOnDate }) {
         const m = maghrib(key);
         out.push({ slot: 30, title: "Jumu'ah begins tonight: Surah Al-Kahf", date: m ? new Date(+m + 20 * 60000) : timeOnDate(key, "19:30") });
       }
+      if (faithReminder(f, "salawat") && dateObj(key).getDay() === 5) {
+        // Friday morning: 30 minutes after sunrise (8:00 without a location).
+        const sr = prayerService.sunrise(key);
+        out.push({ slot: 34, title: "Jumu'ah Mubarak", body: t("Don't forget to send blessings upon Prophet Muhammad ﷺ today."), date: sr ? new Date(+sr + 30 * 60000) : timeOnDate(key, "08:00") });
+      }
+      if (faithReminder(f, "checkin")) {
+        // "Did you pray?" 20 minutes after the iqama, so nobody is asked while still praying.
+        const offs = iqamaOffsets(f);
+        for (const [i, name] of PRAYERS.entries()) {
+          const iq = prayerService.iqama(key, name, offs);
+          if (iq) out.push({ slot: 40 + i, title: `${t("Prayer completed?")} · ${t(name)}`, body: t("Tap to open Istiqamah and mark it."), date: new Date(+iq + 20 * 60000) });
+        }
+      }
+      if (faithReminder(f, "sunrise")) {
+        const sr = prayerService.sunrise(key);
+        if (sr) out.push({ slot: 45, title: "Fajr time is ending soon", body: `${t("Sunrise is at")} ${prayerService.format(sr)}`, date: new Date(+sr - 15 * 60000) });
+      }
       if (f.reminders.jumuah && f.jumuah.enabled && dateObj(key).getDay() === 5) {
         const asr = prayerService.calculate(key).find((p) => p.name === "Asr")?.date;
         if (asr) out.push({ slot: 31, title: "The last hour of Friday: make dua", date: new Date(+asr + 15 * 60000) });
@@ -359,8 +378,15 @@ export function faithProviders({ timeOnDate }) {
   ];
 }
 export function setReminder(field, value) {
-  if (!["jumuah", "dhulHijjah"].includes(field)) return false;
+  if (!["jumuah", "dhulHijjah", "salawat", "checkin", "sunrise"].includes(field)) return false;
   faith().reminders[field] = !!value;
+  return save();
+}
+export function setIqama(prayer, value) {
+  const n = Number(value);
+  if (!PRAYERS.includes(prayer) || !Number.isInteger(n) || n < 0 || n > 90) return false;
+  const f = faith();
+  f.iqama = { ...iqamaOffsets(f), [prayer]: n };
   return save();
 }
 export function setOption(path, value) {

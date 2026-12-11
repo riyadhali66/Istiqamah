@@ -4,14 +4,14 @@
 // one-line Arabic preview and the start of the licensed translation. The preview only drops the
 // book's display brackets (( )) and { } and is shortened at a word boundary; the full text is
 // unchanged everywhere else. Nothing here writes, translates or paraphrases religious text.
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.13.0";
-import { session } from "../session.js?v=2.13.0";
-import { t } from "../i18n.js?v=2.13.0";
-import { esc } from "../utils.js?v=2.13.0";
-import { storage } from "../storage.js?v=2.13.0";
-import { tierFor, themeFor } from "../dhikr-model.js?v=2.13.0";
-import { translationOf } from "../translation-pref.js?v=2.13.0";
-import { openDialog, render } from "./core.js?v=2.13.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.14.0";
+import { session } from "../session.js?v=2.14.0";
+import { t } from "../i18n.js?v=2.14.0";
+import { esc } from "../utils.js?v=2.14.0";
+import { storage } from "../storage.js?v=2.14.0";
+import { tierFor, themeFor } from "../dhikr-model.js?v=2.14.0";
+import { translationOf } from "../translation-pref.js?v=2.14.0";
+import { openDialog, render } from "./core.js?v=2.14.0";
 
 const SCENES = { sleep: "Sleep", morning: "Morning", forgiveness: "Forgiveness", rizq: "Rizq" };
 const num = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
@@ -34,7 +34,7 @@ function card(e, current) {
   const fav = session.state.adhkarPrefs.favorites.includes(e.id);
   return `<li><button type="button" class="pick-card ${e.id === current ? "current" : ""}" data-pick="${esc(e.id)}" ${e.id === current ? 'aria-current="true"' : ""}>
 <span class="pick-top"><span class="pick-occasion">${esc(t(e.categoryLabel || ""))}${fav ? ' <span class="pick-fav" aria-label="' + t("Favorites") + '">★</span>' : ""}</span><span class="pick-meta">${scene ? `<span class="pick-scene scene-${scene}"><i aria-hidden="true"></i>${t(SCENES[scene])}</span>` : ""}${e.count ? `<span class="pick-count"><bdi dir="ltr">${num(e.count)}×</bdi></span>` : `<span class="pick-count open">${library.target(e) ? `${t("Your goal")} · <bdi dir="ltr">${num(library.target(e))}</bdi>` : t("Your goal")}</span>`}</span></span>
-<span class="pick-ar" lang="ar" dir="rtl">${esc(previewArabic(e.text))}</span>
+${e.category === "tarefe-night" ? `<span class="pick-when">☾ ${t("Recited after sunset")}</span>` : ""}<span class="pick-ar" lang="ar" dir="rtl">${esc(previewArabic(e.text))}</span>
 ${tr ? `<span class="pick-tr" lang="${tr.lang}" dir="${tr.lang === "ur" ? "rtl" : "ltr"}">${esc(tr.text)}</span>` : session.lang === "ar" ? "" : `<span class="pick-tr none">${t("Arabic only in the source")}</span>`}</button></li>`;
 }
 

@@ -1,11 +1,11 @@
 // Event wiring for the Phase 3 screens. Kept apart from app.js so each
 // feature can be reviewed on its own.
-import { session } from "./session.js?v=2.13.0";
-import { render } from "./ui/core.js?v=2.13.0";
-import { toast } from "./utils.js?v=2.13.0";
-import { t } from "./i18n.js?v=2.13.0";
-import { storage } from "./storage.js?v=2.13.0";
-import { turnAngle } from "./faith-model.js?v=2.13.0";
+import { session } from "./session.js?v=2.14.0";
+import { render } from "./ui/core.js?v=2.14.0";
+import { toast } from "./utils.js?v=2.14.0";
+import { t } from "./i18n.js?v=2.14.0";
+import { storage } from "./storage.js?v=2.14.0";
+import { turnAngle } from "./faith-model.js?v=2.14.0";
 import {
   faith,
   setPrayerStatus,
@@ -23,9 +23,10 @@ import {
   setDhulHijjah,
   setOption,
   setReminder,
+  setIqama,
   setAdjustment,
   exportEvents,
-} from "./faith.js?v=2.13.0";
+} from "./faith.js?v=2.14.0";
 
 const done = (ok) => {
   if (ok !== false) render();
@@ -107,6 +108,8 @@ document.addEventListener("change", (e) => {
       return done(setOption(field, value));
     case "reminder":
       return done(setReminder(field, value));
+    case "iqama":
+      return done(setIqama(prayer, value));
     case "owed":
       return done(setOwed(prayer, value));
     case "hifz":
