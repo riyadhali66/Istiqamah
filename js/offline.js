@@ -1,7 +1,7 @@
-import { isNative } from "./native-platform.js?v=2.17.0";
-import { t } from "./i18n.js?v=2.17.0";
-import { $, toast } from "./utils.js?v=2.17.0";
-import { session } from "./session.js?v=2.17.0";
+import { isNative } from "./native-platform.js?v=2.18.0";
+import { t } from "./i18n.js?v=2.18.0";
+import { $, toast } from "./utils.js?v=2.18.0";
+import { session } from "./session.js?v=2.18.0";
 
 function updateOfflineStatus() {
   if(isNative()){const el=$("#offline-status");if(el)el.textContent=t("Android app assets are bundled offline.");return;}

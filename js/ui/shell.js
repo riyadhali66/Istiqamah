@@ -1,15 +1,15 @@
-import { session } from "../session.js?v=2.17.0";
-import { $, esc, icon } from "../utils.js?v=2.17.0";
-import { t } from "../i18n.js?v=2.17.0";
-import { pomodoro, timerText } from "../reminders.js?v=2.17.0";
+import { session } from "../session.js?v=2.18.0";
+import { $, esc, icon } from "../utils.js?v=2.18.0";
+import { t } from "../i18n.js?v=2.18.0";
+import { pomodoro, timerText } from "../reminders.js?v=2.18.0";
 
 // Floating split dock: a pill of four destinations plus a detached Toolkit button.
 // The dock is built once and then only its state changes, so the active
 // indicator can slide between tabs instead of being redrawn.
 const PILL = [
   ["today", "home", "Today"],
-  ["progress", "chart", "Progress"],
-  ["reflections", "book", "Reflections"],
+  ["progress", "trend", "Progress"],
+  ["reflections", "journal", "Reflections"],
   ["settings", "settings", "Settings"],
 ];
 const button = ([id, i, label], extra = "") =>
@@ -22,12 +22,20 @@ function quickMenu() {
   return `<div class="quick-menu" id="quick-menu" role="menu" aria-label="${t("Quick tools")}" hidden><div class="quick-timer"><div><span class="eyebrow">${t("Focus timer")}</span><span id="pomodoro-time" class="timer">${timerText()}</span><small>25 min · ${t("Deep work")}</small></div><div class="row"><button class="btn secondary" data-action="timer" id="quick-timer-btn">${t(pomodoro.running ? "Pause" : "Start")}</button><button class="iconbtn" data-action="timer-reset" aria-label="${t("Reset")}">↺</button></div></div>${item('data-dash="tool" data-id="manzil"', "shield", "Manzil")}${item('data-dash="tool" data-id="tasbih"', "tasbih", "Tasbih")}${item('data-dash="tool" data-id="duas"', "hands", "Duas")}${item('data-dash="tool" data-id="qibla"', "compass", "Qibla")}${item('data-action="nav" data-id="tools"', "grid", "All tools")}</div>`;
 }
 
+// The running version comes from the boot script's file name (renamed every release), so the
+// footer never goes stale; a module's own URL can lose its ?v= when served from the offline cache.
+const VERSION = document.querySelector('script[src*="js/boot-"]')?.getAttribute("src").match(/boot-([\d.]+)\.js/)?.[1] || "";
+// Five ascending pillars with a point of light: the sidebar mark (2.18.0).
+const PILLARS = `<svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke-width="1.5" aria-hidden="true">${[[4, 23, 8], [10, 19.5, 11.5], [16, 16, 15], [22, 12.5, 18.5], [28, 9, 22]].map(([x, y, h]) => `<rect x="${x}" y="${y}" width="3.5" height="${h}" rx="1"/>`).join("")}<circle cx="29.75" cy="4.8" r="2"/></svg>`;
+// "في الدنيا والآخرة • Dunya & Akhirah"; Arabic readers see the Arabic once.
+const twoWorlds = (cls) => `<p class="${cls}"><span class="ar" lang="ar" dir="rtl">في الدنيا والآخرة</span>${session.lang === "ar" ? "" : `<span class="tw-dot" aria-hidden="true">•</span><span>${t("Dunya & Akhirah")}</span>`}</p>`;
+
 function view_shell() {
   const p = session.state.profile, side = $("#sidebar");
   const key = [session.lang, p.name].join("|");
   if (side.dataset.key !== key) {
     side.dataset.key = key;
-    side.innerHTML = `<div class="brand"><span class="brandmark logo-mark"><img src="brand-mark.png" alt="" width="40" height="40" decoding="async"></span><div>Istiqamah<small>${t("Your daily companion")}</small></div></div><nav class="dock" aria-label="${t("Your daily companion")}"><div class="dock-pill"><span class="nav-indicator" aria-hidden="true"></span>${PILL.map((x) => button(x)).join("")}</div><button class="navbtn fab" data-dash="quick" data-id="tools" aria-haspopup="menu" aria-expanded="false" aria-controls="quick-menu" title="${t("Quick tools")}">${icon("grid")}<span>${t("Quick tools")}</span></button></nav>${quickMenu()}<div class="side-note">${icon("leaf")}<p>${t("Steadfast habits. Prophetic rhythm. Lasting transformation.")}</p></div><div class="profile"><div class="avatar">${esc((p.name || "I").slice(0, 1).toUpperCase())}</div><div><h3>${esc(p.name || t("Your journey, at your pace."))}</h3><small>${t("At your own pace")}</small></div></div>`;
+    side.innerHTML = `<header class="brand side-brand"><span class="side-logo" aria-hidden="true">${PILLARS}</span><div class="brand-info"><b>Istiqamah</b><small>${t("Your daily companion")}</small>${twoWorlds("two-worlds")}</div></header><nav class="dock" aria-label="${t("Your daily companion")}"><div class="dock-pill"><span class="nav-indicator" aria-hidden="true"></span>${PILL.map((x) => button(x)).join("")}</div><button class="navbtn fab" data-dash="quick" data-id="tools" aria-haspopup="menu" aria-expanded="false" aria-controls="quick-menu" title="${t("Quick tools")}">${icon("grid")}<span>${t("Quick tools")}</span></button>${quickMenu()}</nav><div class="side-note">${icon("sprig")}<p>${t("Steadfast habits. Prophetic rhythm. Lasting transformation.")}</p>${twoWorlds("two-worlds")}</div><div class="profile"><div class="avatar" aria-hidden="true">${esc((p.name || "I").slice(0, 1).toUpperCase())}</div><div><h3>${t("Your journey, at your pace.")}</h3><small>${t("Works offline")} • ${t("Device-only")} • v${VERSION}</small></div></div>`;
   }
   side.querySelectorAll(".navbtn").forEach((b) => {
     const on = b.dataset.id === session.page || (b.classList.contains("fab") && session.page === "tools");

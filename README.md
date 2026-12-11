@@ -1,8 +1,10 @@
-# Istiqamah 2.17.0
+# Istiqamah 2.18.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.18.0:** a new sidebar on larger screens: a pillars mark, "Dunya & Akhirah", clearer navigation with Quick tools in the list, and the app version at a glance.
 
 **New in 2.17.0:** choose all your reminders from the bell, organise the Daily Toolkit (2 × 2, 3 × 3 or pills; drag, pin, hide), search everything from the header (with optional voice), and browse and share the daily verse, hadith and Name of Allah as clean image cards.
 
