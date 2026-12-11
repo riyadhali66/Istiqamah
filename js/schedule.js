@@ -1,17 +1,17 @@
-import { ramadanService } from "./ramadan.js?v=2.14.0";
-import { prayerService } from "./prayer.js?v=2.14.0";
-import { session } from "./session.js?v=2.14.0";
-import { CATEGORIES, timezone } from "./config.js?v=2.14.0";
-import { modal } from "./ui/core.js?v=2.14.0";
-import { t } from "./i18n.js?v=2.14.0";
-import { $, download, esc, icon, money } from "./utils.js?v=2.14.0";
-import { offsetDay } from "./dates.js?v=2.14.0";
+import { ramadanService } from "./ramadan.js?v=2.15.0";
+import { prayerService } from "./prayer.js?v=2.15.0";
+import { session } from "./session.js?v=2.15.0";
+import { CATEGORIES, timezone } from "./config.js?v=2.15.0";
+import { modal } from "./ui/core.js?v=2.15.0";
+import { t } from "./i18n.js?v=2.15.0";
+import { $, download, esc, icon, money } from "./utils.js?v=2.15.0";
+import { offsetDay } from "./dates.js?v=2.15.0";
 import {
   isPaused,
   monthKeys,
   monthlyHabits,
   score,
-} from "./records.js?v=2.14.0";
+} from "./records.js?v=2.15.0";
 
 function currentSchedule(key) {
   const prayers = prayerService.calculate(key),
@@ -223,7 +223,7 @@ function printTracker() {
         Object.values(session.state.days[k].values || {}).some((v) => v > 0),
     );
   $("#print-area").innerHTML =
-    `<article class="print-page"><h1>Istiqamah \xB7 ${esc(session.state.profile.name)}</h1><p>${t("Small deeds. Every day. Limitless results.")} \xB7 ${session.month}</p><table class="print-table"><thead><tr><th>${t("Daily intentions")}</th>${keys.map((k, i) => `<th>${i + 1}</th>`).join("")}</tr></thead><tbody>${hs
+    `<article class="print-page"><h1>Istiqamah \xB7 ${esc(session.state.profile.name)}</h1><p>${t("Steadfast habits. Prophetic rhythm. Lasting transformation.")} \xB7 ${session.month}</p><table class="print-table"><thead><tr><th>${t("Daily intentions")}</th>${keys.map((k, i) => `<th>${i + 1}</th>`).join("")}</tr></thead><tbody>${hs
       .map(
         (h) =>
           `<tr><td>${esc(t(h.label))} (${h.target} ${esc(t(h.unit))})</td>${keys

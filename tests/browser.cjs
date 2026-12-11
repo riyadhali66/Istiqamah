@@ -53,7 +53,7 @@ async function tool(page, id) {
     args: ["--no-sandbox"],
   });
   const createContext=browser.newContext.bind(browser);
-  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.14.0','seen'));return c;};
+  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.15.0','seen'));return c;};
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     acceptDownloads: true,
@@ -412,7 +412,7 @@ async function tool(page, id) {
       await page.evaluate(async () => {
         Istiqamah.adhkarLibrary.entries.splice(0,Infinity,...window.savedCounterEntries);
         SOURCE_DATA.adhkar = await (
-          await fetch("data/adhkar.json?v=2.14.0")
+          await fetch("data/adhkar.json?v=2.15.0")
         ).json();
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.storage.save();
@@ -641,7 +641,7 @@ async function tool(page, id) {
       await context.setOffline(true);
       await page.reload();
       await ready(page);
-      assert.equal(await page.title(), "Istiqamah — Small deeds. Every day.");
+      assert.equal(await page.title(), "Istiqamah — Steadfast habits. Prophetic rhythm.");
       await nav(page, "today");
       assert.equal(await page.locator(".prayer-slot").count(), 5);
       const cached = await page.evaluate(async () => {

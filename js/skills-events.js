@@ -1,16 +1,16 @@
 // Event wiring for the Skills coach.
-import { session } from "./session.js?v=2.14.0";
-import { render, celebrate, morphDone, shake } from "./ui/core.js?v=2.14.0";
-import { toast } from "./utils.js?v=2.14.0";
-import { t } from "./i18n.js?v=2.14.0";
-import { find, createSkill, updateSkill, removeSkill, toggleMilestone, renameMilestone, addMilestone, removeMilestone, replacePlan, logMinutes, markNudged, makeSmaller, setAi, askCoach } from "./skills.js?v=2.14.0";
+import { session } from "./session.js?v=2.15.0";
+import { render, celebrate, morphDone, shake } from "./ui/core.js?v=2.15.0";
+import { toast } from "./utils.js?v=2.15.0";
+import { t } from "./i18n.js?v=2.15.0";
+import { find, createSkill, updateSkill, removeSkill, toggleMilestone, renameMilestone, addMilestone, removeMilestone, replacePlan, logMinutes, markNudged, makeSmaller, setAi, askCoach } from "./skills.js?v=2.15.0";
 
 const ui = () => (session.skillsUi ??= { adding: false, coach: {} });
 const ERR = { not_configured: "The AI coach is not set up on this server yet.", offline: "You are offline. The offline coach still works.", timeout: "The coach took too long. Try again.", server: "The coach is not answering right now. Try again later.", invalid: "The coach sent an answer the app could not read. Try again." };
 
 async function runCoach(id, mode, question) {
   const s = find(id); if (!s) return;
-  const { stepTitle } = await import("./ui/skills.js?v=2.14.0");
+  const { stepTitle } = await import("./ui/skills.js?v=2.15.0");
   const c = (ui().coach[id] = { status: "loading", mode, label: mode === "plan" ? "Making a plan that fits you…" : "Thinking about your next step…" });
   render();
   try {

@@ -1,19 +1,19 @@
 // Phase 4 (2.3.0): next good deed, weekly review, share cards, invites,
 // accountability summary and feedback links. Nothing is sent anywhere unless
 // the person chooses to share it.
-import { session } from "./session.js?v=2.14.0";
-import { storage } from "./storage.js?v=2.14.0";
-import { getDay, dayHabits, isPaused, score, streak, maxStreak } from "./records.js?v=2.14.0";
-import { today, offsetDay, dateObj } from "./dates.js?v=2.14.0";
-import { prayerService } from "./prayer.js?v=2.14.0";
-import { quranService } from "./quran.js?v=2.14.0";
-import { ramadanService } from "./ramadan.js?v=2.14.0";
-import { jumuahFriday, jumuahRecord, KAHF_PAGES } from "./faith.js?v=2.14.0";
-import { effectiveStatus } from "./faith-model.js?v=2.14.0";
-import { isNative } from "./native-platform.js?v=2.14.0";
-import { t } from "./i18n.js?v=2.14.0";
-import { download, toast } from "./utils.js?v=2.14.0";
-import { APP_URL, REPO_URL, PERSONALIZE_STEPS, growthDefaults, summarizeWeek, wrapText } from "./growth-model.js?v=2.14.0";
+import { session } from "./session.js?v=2.15.0";
+import { storage } from "./storage.js?v=2.15.0";
+import { getDay, dayHabits, isPaused, score, streak, maxStreak } from "./records.js?v=2.15.0";
+import { today, offsetDay, dateObj } from "./dates.js?v=2.15.0";
+import { prayerService } from "./prayer.js?v=2.15.0";
+import { quranService } from "./quran.js?v=2.15.0";
+import { ramadanService } from "./ramadan.js?v=2.15.0";
+import { jumuahFriday, jumuahRecord, KAHF_PAGES } from "./faith.js?v=2.15.0";
+import { effectiveStatus } from "./faith-model.js?v=2.15.0";
+import { isNative } from "./native-platform.js?v=2.15.0";
+import { t } from "./i18n.js?v=2.15.0";
+import { download, toast } from "./utils.js?v=2.15.0";
+import { APP_URL, REPO_URL, PERSONALIZE_STEPS, growthDefaults, summarizeWeek, wrapText } from "./growth-model.js?v=2.15.0";
 
 // Reading never changes stored records; only an action creates the settings.
 export const growth = () => session.state.settings.growth || growthDefaults();
@@ -166,7 +166,7 @@ async function canvasFor(draw) {
   c.fillText("ISTIQAMAH", W / 2, 150);
   c.font = "28px Inter, sans-serif";
   c.fillStyle = "#cfe5d8";
-  c.fillText(t("Small deeds. Every day. Limitless results."), W / 2, 200);
+  c.fillText(t("Steadfast habits. Prophetic rhythm. Lasting transformation."), W / 2, 200);
   draw(c);
   c.fillStyle = "#efdaad";
   c.font = "30px Inter, sans-serif";
@@ -234,7 +234,7 @@ export async function shareImage(kind) {
 async function exportImage(name, blob) {
   if (isNative()) {
     try {
-      const { shareImageFile } = await import("./native-platform.js?v=2.14.0");
+      const { shareImageFile } = await import("./native-platform.js?v=2.15.0");
       await shareImageFile(name, blob);
       return "shared";
     } catch {

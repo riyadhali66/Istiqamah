@@ -4,7 +4,7 @@ const { navClick } = require('./nav-helper.cjs');
 // optional AI coach (Worker guardrails, minimal payload, opt-in UI).
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8773', server = spawn('python3', ['-m', 'http.server', '8773', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.14.0');
+const shots = path.resolve('docs/screenshots/release-2.15.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}: ${name}`); };
 
@@ -99,7 +99,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.14.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.15.0', 'seen'));
   const bodies = []; let aiMode = 'ok';
   await context.route(/\/api\/coach/, async (route) => {
     const b = JSON.parse(route.request().postData() || '{}'); bodies.push(b);
@@ -232,7 +232,11 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await skip();
     await page.locator('#recovery').waitFor();
     const txt = await page.locator('#recovery').innerText();
-    assert.match(txt, /What you missed/); assert.match(txt, /What you kept/); assert.match(txt, /Pray Fajr/); assert.match(txt, /Focus next/);
+    // 2.15.0: compact card: yesterday's %, encouragement and one tappable focus (no missed list).
+    assert.match(txt, /Yesterday/); assert.match(txt, /consistency beats perfection/); assert.match(txt, /Focus next/);
+    assert.doesNotMatch(txt, /What you missed/);
+    assert.equal(await page.locator('#recovery .focus-go[data-goto-habit]').count(), 1);
+    assert((await page.locator('#recovery').boundingBox()).height < 420, 'compact');
     assert.equal(await page.locator('.score-card').count(), 0, 'duplicate score card removed');
     assert.equal(await page.locator('.habits-card').count(), 1);
     await page.waitForTimeout(900); await page.screenshot({ path: path.join(shots, 'recovery-en-light.png') });

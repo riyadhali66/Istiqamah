@@ -1,0 +1,22 @@
+// Open the screen for a habit (2.15.0): used by "Focus next" and the Daily Rhythm.
+import { session } from "../session.js?v=2.15.0";
+import { render } from "./core.js?v=2.15.0";
+
+export function goToHabit(id) {
+  let target = `[data-habit-card="${CSS.escape(id)}"]`;
+  if (id === "adhkar-am" || id === "adhkar-pm") {
+    session.page = "reflections"; session.adhkarTab = id === "adhkar-am" ? "morning" : "evening"; target = "#adhkar-heading";
+  } else if (id.startsWith("prayer-")) { session.page = "today"; target = "#prayers-card"; }
+  else if (id.startsWith("skill-")) { session.page = "tools"; session.tool = "skills"; target = "#main"; }
+  else session.page = "today";
+  render();
+  const el = document.querySelector(target);
+  el?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (el && target.startsWith("[data-habit-card")) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200); }
+}
+document.addEventListener("click", (e) => {
+  const el = e.target.closest?.("[data-goto-habit]");
+  if (!el) return;
+  e.preventDefault();
+  goToHabit(el.dataset.gotoHabit);
+});

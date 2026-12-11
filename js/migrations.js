@@ -1,6 +1,6 @@
-import { ramadanDefaults } from './ramadan-model.js?v=2.14.0';
-import { aliases, byId } from './adhkar-data.js?v=2.14.0';
-import { faithDefaults } from './faith-model.js?v=2.14.0';
+import { ramadanDefaults } from './ramadan-model.js?v=2.15.0';
+import { aliases, byId } from './adhkar-data.js?v=2.15.0';
+import { faithDefaults } from './faith-model.js?v=2.15.0';
 // Legacy fields remain archival: no text is matched by an array position.
 export function upgradeRecords(input) {
   const s = structuredClone(input);

@@ -1,18 +1,19 @@
-import { session } from "../session.js?v=2.14.0";
-import { t } from "../i18n.js?v=2.14.0";
-import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.14.0";
-import { linkLabels, locationFields, options, render } from "./core.js?v=2.14.0";
+import { session } from "../session.js?v=2.15.0";
+import { t } from "../i18n.js?v=2.15.0";
+import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.15.0";
+import { linkLabels, locationFields, options, render } from "./core.js?v=2.15.0";
 import {
   CATEGORIES,
   CITY,
   METHODS,
   STRUGGLES,
   timezone,
-} from "../config.js?v=2.14.0";
-import { today } from "../dates.js?v=2.14.0";
-import { engine } from "../engine.js?v=2.14.0";
-import { save, syncTodayHabits } from "../records.js?v=2.14.0";
-import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.14.0";
+} from "../config.js?v=2.15.0";
+import { today } from "../dates.js?v=2.15.0";
+import { engine } from "../engine.js?v=2.15.0";
+import { save, syncTodayHabits } from "../records.js?v=2.15.0";
+import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.15.0";
+import { createSkill } from "../skills.js?v=2.15.0";
 
 const wizardTitles = [
   "About you",
@@ -35,6 +36,14 @@ function checkList(key, values) {
 }
 // Quick setup (new users): About you, Goals, Pace. "single" edits one
 // section later from the "Personalize more" card.
+// Skills to grow (2.15.0): picked here, created in Skills when the plan is finished.
+export const SKILL_CHOICES = [["Quran Recitation", "quran"], ["Arabic Language", "language"], ["Coding & Tech", "coding"], ["Business", "general"], ["Fitness", "general"]];
+function skillsPicker() {
+  if (session.state.onboarded) return "";
+  const picked = (session.draftSkills ??= []);
+  const chips = [...SKILL_CHOICES, ...picked.filter((p) => !SKILL_CHOICES.some(([n]) => n === p.name)).map((p) => [p.name, p.type])];
+  return `<div class="skills-pick"><label>${t("Skills you want to grow")}</label><p class="subtle">${t("Optional. Each one gets a small daily practice in Skills; you can add or change them anytime.")}</p><div class="chips">${chips.map(([n, ty]) => { const on = picked.some((p) => p.name === n); return `<button type="button" class="chip ${on ? "selected" : ""}" data-action="skill-pick" data-id="${esc(n)}" data-value="${ty}" aria-pressed="${on}">${esc(SKILL_CHOICES.some(([x]) => x === n) ? t(n) : n)}</button>`; }).join("")}</div><div class="row section-gap"><label class="sr-only" for="skill-custom">${t("Add your own skill")}</label><input id="skill-custom" maxlength="60" placeholder="${t("Add your own skill")}"><button type="button" class="btn secondary" data-action="skill-custom">${t("Add")}</button></div></div>`;
+}
 function wizardSteps() {
   if (session.wizardMode === "quick") return QUICK_STEPS;
   if (session.wizardMode === "single") return [session.wizardStep];
@@ -112,7 +121,7 @@ function renderWizard() {
       body = `<div class="formgrid">${selectField("marital", "Marital status", ["Single", "Married"])}${selectField("work", "Work type", ["Employee", "Business owner", "Freelancer", "Student", "Job seeker", "Homemaker", "Retired"])}${field("kids", "Number of children", "number", session.draft, 'min="0" max="15"')}${field("childNames", "Children\u2019s names and ages", "text", session.draft, 'maxlength="500" placeholder="Amina:7, Yusuf:10"')}${field("workStart", "Work starts", "time")}${field("workEnd", "Work ends", "time")}</div>`;
       break;
     case 2:
-      body = `${checkList("goals", CATEGORIES)}<div>${session.draft.goals.map((g, i) => `<div class="goals-rank"><strong>${i + 1}</strong><span>${t(g)}</span><button data-action="rank" data-id="${g}" data-value="-1" aria-label="${t("Move up")}" ${i === 0 ? "disabled" : ""}>\u2191</button><button data-action="rank" data-id="${g}" data-value="1" aria-label="${t("Move down")}" ${i === session.draft.goals.length - 1 ? "disabled" : ""}>\u2193</button></div><label>${t("Your goal")} \xB7 ${t(g)}</label><input data-goal="${g}" value="${esc(session.draft.goalText[g] || "")}" maxlength="250">`).join("")}</div>`;
+      body = `${checkList("goals", CATEGORIES)}${skillsPicker()}<div>${session.draft.goals.map((g, i) => `<div class="goals-rank"><strong>${i + 1}</strong><span>${t(g)}</span><button data-action="rank" data-id="${g}" data-value="-1" aria-label="${t("Move up")}" ${i === 0 ? "disabled" : ""}>\u2191</button><button data-action="rank" data-id="${g}" data-value="1" aria-label="${t("Move down")}" ${i === session.draft.goals.length - 1 ? "disabled" : ""}>\u2193</button></div><label>${t("Your goal")} \xB7 ${t(g)}</label><input data-goal="${g}" value="${esc(session.draft.goalText[g] || "")}" maxlength="250">`).join("")}</div>`;
       break;
     case 3:
       body = checkList("struggles", STRUGGLES);
@@ -192,6 +201,8 @@ function finishPlan() {
   session.lang = session.state.profile.language;
   session.state.habits = engine.generate(session.state.profile).habits;
   session.state.children = childrenFromDraft();
+  for (const sk of session.draftSkills || []) createSkill({ name: sk.name, type: sk.type });
+  session.draftSkills = [];
   const g = { ...growthDefaults(), ...(session.state.settings.growth || {}) };
   if (session.wizardMode === "quick") Object.assign(g, { quick: true, personalized: [], personalizeHidden: false });
   else if (session.wizardMode === "full") Object.assign(g, { quick: false, personalized: [] });
