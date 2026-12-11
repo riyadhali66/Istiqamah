@@ -3,10 +3,10 @@
 // dialog stops it. A recorded file is used when one exists for the item. Quran verses only
 // ever play the existing online human recitation (Alafasy); for duas and dhikr the device's Arabic text-to-speech voice reads
 // it: the native Android voice in the app, or speechSynthesis in a browser.
-import { adhkarLibrary } from "./adhkar-library.js?v=2.13.0";
-import { quranService } from "./quran.js?v=2.13.0";
-import { t } from "./i18n.js?v=2.13.0";
-import { esc, toast } from "./utils.js?v=2.13.0";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.14.0";
+import { quranService } from "./quran.js?v=2.14.0";
+import { t } from "./i18n.js?v=2.14.0";
+import { esc, toast } from "./utils.js?v=2.14.0";
 
 let current = null; // { key, kind: "audio"|"native"|"web", audio }
 const listeners = new Set();

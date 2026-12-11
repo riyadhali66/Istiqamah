@@ -3,28 +3,29 @@
 // → Feeling → contextual cards → Daily prayers chips → habit cards → check-in →
 // inspiration carousel → day plan → personalize chips. The focus timer lives in the
 // quick-tools menu of the ⊞ button.
-import { ramadanHome } from "./ramadan.js?v=2.13.0";
-import { faithHome, prayerLog } from "./faith.js?v=2.13.0";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.13.0";
-import { feelingCard } from "./feeling.js?v=2.13.0";
-import { skillNudgeCard } from "./skills.js?v=2.13.0";
-import { recoveryCard } from "./recovery.js?v=2.13.0";
-import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.13.0";
-import { session } from "../session.js?v=2.13.0";
-import { prayerService } from "../prayer.js?v=2.13.0";
-import { quranService } from "../quran.js?v=2.13.0";
-import { hadithService } from "../hadith.js?v=2.13.0";
-import { contentService } from "../content.js?v=2.13.0";
-import { engine } from "../engine.js?v=2.13.0";
-import { t } from "../i18n.js?v=2.13.0";
-import { esc, icon } from "../utils.js?v=2.13.0";
-import { today } from "../dates.js?v=2.13.0";
-import { hijriService } from "../hijri.js?v=2.13.0";
-import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.13.0";
-import { currentSchedule } from "../schedule.js?v=2.13.0";
-import { rollMarkup } from "./core.js?v=2.13.0";
-import { speakButton } from "../read-aloud.js?v=2.13.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.13.0";
+import { ramadanHome } from "./ramadan.js?v=2.14.0";
+import { faithHome, prayerLog, fridaySalawatCard } from "./faith.js?v=2.14.0";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.14.0";
+import { feelingCard } from "./feeling.js?v=2.14.0";
+import { skillNudgeCard } from "./skills.js?v=2.14.0";
+import { recoveryCard } from "./recovery.js?v=2.14.0";
+import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.14.0";
+import { session } from "../session.js?v=2.14.0";
+import { prayerService } from "../prayer.js?v=2.14.0";
+import { quranService } from "../quran.js?v=2.14.0";
+import { hadithService } from "../hadith.js?v=2.14.0";
+import { contentService } from "../content.js?v=2.14.0";
+import { engine } from "../engine.js?v=2.14.0";
+import { t } from "../i18n.js?v=2.14.0";
+import { esc, icon } from "../utils.js?v=2.14.0";
+import { today } from "../dates.js?v=2.14.0";
+import { hijriService } from "../hijri.js?v=2.14.0";
+import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.14.0";
+import { currentSchedule } from "../schedule.js?v=2.14.0";
+import { rollMarkup } from "./core.js?v=2.14.0";
+import { speakButton } from "../read-aloud.js?v=2.14.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.14.0";
+import { iqamaOffsets } from "../faith-model.js?v=2.14.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 const PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
@@ -67,17 +68,19 @@ ${locationCapsule(p, next, isToday)}
 
 // ---- Daily prayers: one card, five chips ----
 function prayersCard(d, prayers, next) {
+  const offs = iqamaOffsets(session.state.faith), sunrise = prayers.length ? prayerService.sunrise(session.selectedDate) : null;
   const hs = dayHabits(session.selectedDate), byName = Object.fromEntries(prayers.map((a) => [a.name, a]));
   const chips = PRAYERS.map((name) => {
     const h = hs.find((x) => x.id === "prayer-" + name);
     if (!h) return "";
     const done = (d.values[h.id] || 0) >= h.target, paused = isPaused(h, d), a = byName[name];
-    return `<button class="prayer-chip ${a ? "prayer-slot" : ""} ${done ? "done" : ""} ${next?.name === name && session.selectedDate === today() ? "next" : ""}" data-action="check" data-id="${esc(h.id)}" aria-pressed="${done}" aria-label="${esc(t(h.label))}" ${paused ? "disabled" : ""}><span class="chip-tick">${icon("check")}</span><span class="chip-name">${t(name)}</span>${a ? `<time>${esc(prayerService.format(a.date))}</time>` : ""}</button>`;
+    return `<button class="prayer-chip ${a ? "prayer-slot" : ""} ${done ? "done" : ""} ${next?.name === name && session.selectedDate === today() ? "next" : ""}" data-action="check" data-id="${esc(h.id)}" aria-pressed="${done}" aria-label="${esc(t(h.label))}" ${paused ? "disabled" : ""}><span class="chip-tick">${icon("check")}</span><span class="chip-name">${t(name)}</span>${a ? `<time>${esc(prayerService.format(a.date))}</time><small class="chip-iqama"><span class="sr-only">${t("Iqama")} </span>${esc(prayerService.format(new Date(+a.date + offs[name] * 60000)))}</small>` : ""}</button>`;
   }).join("");
   const ids = PRAYERS.map((n) => "prayer-" + n).filter((id) => hs.some((h) => h.id === id && !isPaused(h, d)));
   const doneCount = ids.filter((id) => (d.values[id] || 0) >= 1).length;
   return `<section class="card prayer-card" id="prayers-card"><div class="cardhead"><h2 class="dual"><span>${t("Daily")}</span> <span class="muted">${t("prayers")}</span></h2><span class="badge">${nf(doneCount)}/${nf(ids.length)} ${t("completed")}</span></div>
 <div class="prayer-chips">${chips}</div>
+${sunrise ? `<p class="sunrise-line"><span aria-hidden="true">☀</span> ${t("Sunrise")} <time>${esc(prayerService.format(sunrise))}</time> <span class="subtle">· ${t("Fajr time ends")}</span><span class="iqama-key"><i aria-hidden="true"></i>${t("Iqama")}</span></p>` : ""}
 ${prayers.length ? `<small class="subtle">${esc(session.state.profile.city || session.state.profile.country)} · ${esc(t(METHOD_LABELS[session.state.profile.method] || session.state.profile.method))} · ${esc(t(session.state.profile.madhab))}</small>` : `<small class="subtle">${t("Location is used only for local prayer calculations.")}</small>`}
 ${prayerLog()}</section>`;
 }
@@ -165,7 +168,7 @@ function view_today() {
   const encouragement = s === 0 ? "Nothing to catch up on. Just begin where you are." : s < 40 ? "A lovely start. Keep your next step small." : s < 80 ? "You made room for what matters today." : "A day of intention and care.";
   return `<div class="dash">` +
     hero({ s, p, prayers, next, total: active.length, completed, encouragement }) +
-    deedCard() + feelingCard() + recoveryCard() + skillNudgeCard() + reviewCard() + ramadanHome() + faithHome() +
+    deedCard() + feelingCard() + recoveryCard() + skillNudgeCard() + reviewCard() + ramadanHome() + fridaySalawatCard() + faithHome() +
     prayersCard(d, prayers, next) +
     habitsSection(d, hs, active.filter((h) => !h.id.startsWith("prayer-")).filter((h) => (d.values[h.id] || 0) >= h.target).length, active.filter((h) => !h.id.startsWith("prayer-")).length, p) +
     checkinCard(d) +

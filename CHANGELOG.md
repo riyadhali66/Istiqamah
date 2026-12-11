@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.14.0 — Iqama, sunrise, Friday salawat and the At-Tarefe adhkar
+
+- **Iqama:** each prayer now shows its adhan time with the iqama time in gold below it on Today.
+  - The Prayer log page has a **Prayer times** table (Adhan / Iqama / minutes after the adhan).
+  - Offsets can be edited per prayer, 0–90 minutes. The defaults are Fajr 20, Dhuhr 15, Asr 15, Maghrib 5 and Isha 15.
+  - Saved data from 2.13 stays valid; offsets are stored only once you change them.
+- **Sunrise (Shuruq):** shown under the prayers on Today ("Fajr time ends") and as its own row in the Prayer times table.
+- **Android reminders** (each with its own switch on the Prayer log page):
+  - "Prayer completed?" 20 minutes after each iqama, so nobody is asked while still praying (off by default).
+  - "Fajr time is ending soon — Sunrise is at HH:MM", 15 minutes before sunrise (off by default).
+  - Friday "Jumu'ah Mubarak — Don't forget to send blessings upon Prophet Muhammad ﷺ today", 30 minutes after sunrise (on by default).
+  - Notifications can now carry their own body text.
+- **Friday salawat card** on Today, beside the Jumu'ah checklist. **Mark done** ticks the checklist's salawat item too.
+- **Translation language pill** replaces "Hide translation" in Duas, Reflections, Tasbih and the full-screen counter.
+  - It offers each language the licensed sources actually provide (English today), plus **Arabic only**.
+  - The choice is remembered on the device (`istiqamah.adhkarLang`), and an earlier "hidden" choice carries over.
+  - Malayalam appears automatically once a licensed Malayalam source is bundled. No translations are written by the app.
+- **At-Tarefe sets** (`js/adhkar-tarefe.js`): Morning (16), Evening (15) and After sunset (Al-Baqarah 285–286, marked "Recited after sunset").
+  - They follow the order, counts and references of *A Summary of the Authentic Morning & Evening Adhkar* by Shaykh Abdul Aziz At-Tarefe (compiled by Yasser Peerun).
+  - The Arabic and English are the existing licensed Hisn al-Muslim catalog entries (Seen Arabic, MIT), unchanged. The PDF's transliteration and English are not bundled, because it gives no reuse permission.
+  - Each item has its own daily count. Reflections shows the At-Tarefe list by default, with a switch to the full Hisn al-Muslim list (remembered).
+  - Completing either list marks the Morning/Evening adhkar habit.
+- **Tests:**
+  - New `tests/prayers.cjs` (8 checks).
+  - The Phase 3 reminder slots include the salawat slot.
+  - The Dhikr and Feeling suites pin the full list they test.
+  - Upgrade test R starts from 2.13.0.
+
 ## 2.13.0 — A clearer "Choose dhikr"
 
 - **One bottom sheet replaces the two native dropdowns** (category + dhikr). It opens from **Change** or the category badge on the reading card, or from **Choose dhikr** in Free mode. It slides up with the app's spring motion, closes with a downward swipe, ×, Escape or a tap outside, and returns focus to where you were (`js/ui/dhikr-picker.js`).

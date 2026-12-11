@@ -2540,3 +2540,41 @@ dialog.pick-sheet::backdrop { background: rgba(9, 42, 29, 0.42); backdrop-filter
 @media (prefers-reduced-motion: reduce) { dialog.pick-sheet[open] { animation: dhikr-fade 150ms linear both !important; } }
 @media (min-width: 720px) { dialog.pick-sheet { margin: auto; height: min(760px, 86dvh); border-radius: 24px; } }
 .pick-tr.none { font-style: italic; }
+
+/* ---- Prayers 2.14.0: iqama, sunrise, Friday salawat ---- */
+.prayer-chip .chip-iqama { font-size: 10px; line-height: 1.2; color: var(--muted); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.prayer-chip.done .chip-iqama { color: inherit; opacity: 0.8; }
+.sunrise-line { display: flex; align-items: center; gap: 6px; margin: 10px 0 4px; font-size: 13px; color: var(--ink); }
+.sunrise-line > span:first-child { color: var(--goldfill); }
+.sunrise-line time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.prayer-times { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.prayer-times th, .prayer-times td { padding: 8px 6px; text-align: start; border-bottom: 1px solid var(--line); font-size: 14px; }
+.prayer-times thead th { font-size: 12px; font-weight: 500; color: var(--muted); }
+.prayer-times tbody th { font-weight: 600; }
+.prayer-times .sunrise-row th, .prayer-times .sunrise-row td { color: var(--gold); background: var(--goldsoft); }
+.prayer-times .iqama-input { width: 72px; min-height: 40px; padding: 0 10px; }
+.salawat-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: var(--r-card); color: #FFFFFF; background: linear-gradient(160deg, #124E37, #0D3E29); box-shadow: var(--card-shadow); }
+.salawat-card h2 { margin: 6px 0 4px; font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.salawat-card p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.82); }
+.salawat-card .faith-ref { color: #F2D7A6; font-size: 12px; min-height: 32px; display: inline-flex; align-items: center; }
+.salawat-badge { display: inline-block; padding: 3px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; background: rgba(217, 164, 59, 0.22); color: #F2D7A6; }
+.salawat-done { flex: none; display: grid; justify-items: center; gap: 4px; min-width: 64px; font-size: 12px; cursor: pointer; }
+.salawat-done input { width: 28px; height: 28px; accent-color: #D9A43B; }
+.salawat-card.done { background: linear-gradient(160deg, #1d6347, #124E37); }
+/* Translation language pill and list switch (2.14.0) */
+.tr-pill { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 9999px; background: var(--soft); border: 1px solid var(--line); }
+.tr-pill button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 9999px; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background var(--t-mid) var(--ease), color var(--t-mid) var(--ease); }
+.tr-pill button[aria-checked="true"] { background: var(--card); color: var(--green); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+.tr-pill button:focus-visible { outline: 2px solid var(--goldfill); outline-offset: 1px; }
+.searchrow .tr-pill { flex: none; }
+.adhkar-set { margin: 0 0 12px; }
+.dhikr-tools .tr-pill { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.16); }
+.dhikr-tools .tr-pill button { color: rgba(255, 255, 255, 0.75); }
+.dhikr-tools .tr-pill button[aria-checked="true"] { background: rgba(255, 255, 255, 0.92); color: #092A1D; }
+.when-note, .pick-when { margin: 4px 0 0; font-size: 12px; font-weight: 500; color: var(--gold); }
+.prayer-chip .chip-iqama { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sunrise-line { flex-wrap: wrap; }
+.sunrise-line .iqama-key { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--gold); font-weight: 600; }
+.sunrise-line .iqama-key i { width: 8px; height: 8px; border-radius: 50%; background: var(--goldfill); }
+.searchrow:has(.tr-pill) { flex-wrap: wrap; }
+.searchrow:has(.tr-pill) .searchbar { flex: 1 1 100%; }

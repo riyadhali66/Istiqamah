@@ -1,8 +1,8 @@
-import { isNative } from '../native-platform.js?v=2.13.0';
-import { nativeDefaults,PRAYERS } from '../native-model.js?v=2.13.0';
-import { session } from '../session.js?v=2.13.0';
-import { t } from '../i18n.js?v=2.13.0';
-import { esc } from '../utils.js?v=2.13.0';
+import { isNative } from '../native-platform.js?v=2.14.0';
+import { nativeDefaults,PRAYERS } from '../native-model.js?v=2.14.0';
+import { session } from '../session.js?v=2.14.0';
+import { t } from '../i18n.js?v=2.14.0';
+import { esc } from '../utils.js?v=2.14.0';
 export function nativeControls(){
  if(!isNative())return '';
  const p=session.state.settings.nativeNotifications || nativeDefaults();

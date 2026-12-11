@@ -1,17 +1,17 @@
 // Full-screen dhikr counter (2.7.0). Opens from any control with data-dhikr-open="<catalog id>".
 // Counts are the same daily adhkar counts the rest of the app uses (adhkarLibrary), saved
 // before any sound, vibration or animation runs.
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.13.0";
-import { session } from "../session.js?v=2.13.0";
-import { t } from "../i18n.js?v=2.13.0";
-import { esc } from "../utils.js?v=2.13.0";
-import { today } from "../dates.js?v=2.13.0";
-import { render, celebrate, openDialog, reducedMotion } from "./core.js?v=2.13.0";
-import { dhikrItem, progressFor, ambientFor } from "../dhikr-model.js?v=2.13.0";
-import { drawScene } from "./dhikr-scenes.js?v=2.13.0";
-import { soundOn, setSound, pop, haptic } from "../dhikr-feedback.js?v=2.13.0";
-import { speakButton } from "../read-aloud.js?v=2.13.0";
-import { translationToggle } from "../translation-pref.js?v=2.13.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.14.0";
+import { session } from "../session.js?v=2.14.0";
+import { t } from "../i18n.js?v=2.14.0";
+import { esc } from "../utils.js?v=2.14.0";
+import { today } from "../dates.js?v=2.14.0";
+import { render, celebrate, openDialog, reducedMotion } from "./core.js?v=2.14.0";
+import { dhikrItem, progressFor, ambientFor } from "../dhikr-model.js?v=2.14.0";
+import { drawScene } from "./dhikr-scenes.js?v=2.14.0";
+import { soundOn, setSound, pop, haptic } from "../dhikr-feedback.js?v=2.14.0";
+import { speakButton } from "../read-aloud.js?v=2.14.0";
+import { translationToggle } from "../translation-pref.js?v=2.14.0";
 
 const RING = 2 * Math.PI * 52; // circumference of the progress ring (r = 52)
 let state = null; // { entry, item, key, shown, raf, ripples, video, ctx, w, h }
@@ -140,7 +140,7 @@ function closeDhikr() {
 document.addEventListener("click", (e) => {
   const opener = e.target.closest("[data-dhikr-open]");
   if (opener) { e.preventDefault(); openDhikr(opener.dataset.dhikrOpen, opener.dataset.day || today()); return; }
-  if (!state || !e.target.closest("#dhikr") || e.target.closest("[data-speak],[data-tr-toggle]")) return;
+  if (!state || !e.target.closest("#dhikr") || e.target.closest("[data-speak],[data-tr-lang]")) return;
   const el = e.target.closest("[data-dhikr]");
   const what = el?.dataset.dhikr;
   if (what === "close") return closeDhikr();

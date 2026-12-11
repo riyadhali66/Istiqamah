@@ -7,14 +7,14 @@ export function validNativePrefs(p){
 }
 export const ownsNotification=n=>Number.isInteger(n.id)&&n.id>=100000000&&n.id<110000000;
 export function notificationId(key,slot){return 100000000+(Math.floor(Date.parse(key+'T12:00:00Z')/86400000)%100000)*100+slot;}
-// Future Friday/Dhul-Hijjah providers can register their own slots 30..99.
+// Future Friday/Dhul-Hijjah providers can register their own slots 30..99.\n// 30-34 Jumu'ah and Dhul-Hijjah, 40-44 prayer check-ins, 45 sunrise warning (2.14.0).
 // All calculations are injected: one prayer/calendar/timezone implementation.
 export function buildNotifications({prefs,start,now,offsetDay,calculate,timeOnDate,preparation,t,providers=[]}) {
  if(!validNativePrefs(prefs))throw Error('Invalid reminder settings');
  if(!prefs.enabled)return [];
- const out=[],add=(key,slot,title,date)=>{
+ const out=[],add=(key,slot,title,date,body)=>{
   if(!date||!Number.isFinite(+date)||+date<=now)return;
-  out.push({id:notificationId(key,slot),title:t(title),body:t('Your private reminder'),channelId:'istiqamah-reminders-v1',schedule:{at:new Date(+date),allowWhileIdle:true},extra:{owner:'istiqamah',day:key}});
+  out.push({id:notificationId(key,slot),title:t(title),body:body||t('Your private reminder'),channelId:'istiqamah-reminders-v1',schedule:{at:new Date(+date),allowWhileIdle:true},extra:{owner:'istiqamah',day:key}});
  };
  for(let day=0;day<7;day++){
   const key=offsetDay(start,day),prayers=calculate(key);
@@ -23,7 +23,7 @@ export function buildNotifications({prefs,start,now,offsetDay,calculate,timeOnDa
   for(const b of preparation(key)){
    const kind=b.id.includes('fajr')?'suhoor':'iftar';if(prefs.habits[kind])add(key,kind==='suhoor'?20:21,b.label,new Date(b.instant));
   }
-  for(const provider of providers)for(const item of provider(key))add(key,item.slot,item.title,item.date);
+  for(const provider of providers)for(const item of provider(key))add(key,item.slot,item.title,item.date,item.body);
  }
  return out.sort((a,b)=>+a.schedule.at-+b.schedule.at);
 }

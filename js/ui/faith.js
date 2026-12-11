@@ -1,11 +1,11 @@
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.13.0";
-import { t } from "../i18n.js?v=2.13.0";
-import { esc } from "../utils.js?v=2.13.0";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.13.0";
-import { getDay } from "../records.js?v=2.13.0";
-import { render } from "./core.js?v=2.13.0";
+import { session } from "../session.js?v=2.14.0";
+import { t } from "../i18n.js?v=2.14.0";
+import { esc } from "../utils.js?v=2.14.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.14.0";
+import { getDay } from "../records.js?v=2.14.0";
+import { render } from "./core.js?v=2.14.0";
 import {
   faith,
   quranMeta,
@@ -25,7 +25,7 @@ import {
   hifzPlan,
   situations,
   todayDua,
-} from "../faith.js?v=2.13.0";
+} from "../faith.js?v=2.14.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -36,11 +36,14 @@ import {
   qiblaDistance,
   juzProgress,
   juzOfPage,
-} from "../faith-model.js?v=2.13.0";
-import { speakButton } from "../read-aloud.js?v=2.13.0";
-import { translationBlock } from "../translation-pref.js?v=2.13.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.13.0";
-import { searchBox, registerResults } from "./dua-search-ui.js?v=2.13.0";
+  iqamaOffsets,
+  faithReminder,
+} from "../faith-model.js?v=2.14.0";
+import { prayerService } from "../prayer.js?v=2.14.0";
+import { speakButton } from "../read-aloud.js?v=2.14.0";
+import { translationBlock } from "../translation-pref.js?v=2.14.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.14.0";
+import { searchBox, registerResults } from "./dua-search-ui.js?v=2.14.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;
@@ -58,6 +61,15 @@ export function prayerLog() {
     const s = effectiveStatus(d, p), streak = onTimeStreak(session.state.days, p, today(), offsetDay);
     return `<div class="prayer-log-row"><span>${t(p)}${streak > 1 ? ` <small class="badge">${streak} ${t("on time")}</small>` : ""}</span><div class="seg" role="group" aria-label="${esc(t(p))}">${Object.entries(STATUS_LABEL).map(([v, label]) => `<button class="seg-btn ${s === v ? "on " + v : ""}" data-faith-action="prayer-status" data-prayer="${p}" data-value="${v}" aria-pressed="${s === v}">${t(label)}</button>`).join("")}</div></div>`;
   }).join("")}<small class="subtle">${t("Private. Late or missed prayers are never shown to anyone.")}</small></details>`;
+}
+
+// Friday salawat banner (2.14.0): Fridays only, beside the Jumu'ah checklist. "Mark done"
+// ticks the same salawat item as the checklist, so the two never disagree.
+export function fridaySalawatCard() {
+  const key = session.selectedDate;
+  if (key !== today() || dateObj(key).getDay() !== 5 || session.state.days[key]?.pauseFaith) return "";
+  const j = jumuahRecord(key), done = !!j.salawat;
+  return `<section class="salawat-card ${done ? "done" : ""}" id="salawat-card" aria-labelledby="salawat-title"><div><span class="salawat-badge">${t("Jumu'ah Mubarak")}</span><h2 id="salawat-title">${t("Send blessings upon the Prophet ﷺ")}</h2><p>${t("Don't forget to send blessings upon Prophet Muhammad ﷺ today.")}</p>${ref(JUMUAH_ITEMS.find((i) => i.id === "salawat"))}</div><label class="salawat-done"><input type="checkbox" data-faith="jumuah" data-friday="${key}" data-field="salawat" ${done ? "checked" : ""}><span>${t(done ? "Done" : "Mark done")}</span></label></section>`;
 }
 
 export function faithHome() {
@@ -102,11 +114,20 @@ function qibla() {
   return `<div class="grid"><section class="card center" id="qibla-card"><div class="cardhead"><h2>${t("Qibla")}</h2><span class="badge" id="qibla-bearing" data-bearing="${bearing.toFixed(2)}">${bearing.toFixed(1)}° ${t("from North")}</span></div><svg id="qibla-dial" class="qibla-dial" viewBox="0 0 200 200" role="img" aria-label="${esc(t("Qibla direction"))}: ${bearing.toFixed(0)}° ${esc(t("from North"))}"><g id="qibla-rose"><circle cx="100" cy="100" r="92" class="dial-ring"/><g class="dial-ticks">${ticks}</g><text x="100" y="40" text-anchor="middle" class="dial-n">N</text><g transform="rotate(${bearing.toFixed(2)} 100 100)"><line x1="100" y1="100" x2="100" y2="30" class="qibla-arrow"/><polygon points="100,22 92,38 108,38" class="qibla-head"/><rect x="93" y="12" width="14" height="10" rx="2" class="qibla-kaaba"/></g><circle cx="100" cy="100" r="5" class="dial-hub"/></g></svg><p id="qibla-status" class="muted" aria-live="polite">${t("Hold your phone flat. The arrow points to the Kaaba when North is at the top.")}</p><button class="btn" data-faith-action="compass">${t("Start live compass")}</button><p class="subtle">${num(km)} km · ${esc(p.city || p.country || `${(+p.lat).toFixed(2)}, ${(+p.lon).toFixed(2)}`)}</p></section><section class="card"><h2>${t("Calibration tips")}</h2><p>${t("Move your phone in a figure-of-eight a few times, away from metal, magnets and electronics.")}</p><p>${t("If no sensor is available, use the bearing above with any compass.")}</p><small class="subtle">${t("Calculated on your device from your saved location. No network is used.")}</small></section></div>`;
 }
 
+// Adhan, iqama and sunrise for today, with the editable iqama offsets and the two
+// prayer reminders added in 2.14.0 (Android only; the web app cannot wake itself up).
+function prayerTimesCard(f) {
+  const key = today(), list = prayerService.calculate(key), offs = iqamaOffsets(f), sr = prayerService.sunrise(key), fmt = (d) => esc(prayerService.format(d));
+  const rows = list.map((p) => `<tr><th scope="row">${t(p.name)}</th><td><time>${fmt(p.date)}</time></td><td><time>${fmt(new Date(+p.date + offs[p.name] * 60000))}</time></td><td><label class="sr-only" for="iqama-${p.name}">${t("Minutes after the adhan")} · ${t(p.name)}</label><input id="iqama-${p.name}" class="iqama-input" type="number" inputmode="numeric" min="0" max="90" value="${offs[p.name]}" data-faith="iqama" data-prayer="${p.name}"></td></tr>${p.name === "Fajr" && sr ? `<tr class="sunrise-row"><th scope="row">☀ ${t("Sunrise")}</th><td colspan="3"><time>${fmt(sr)}</time> <span class="subtle">· ${t("Fajr time ends")}</span></td></tr>` : ""}`).join("");
+  return `<section class="card" id="prayer-times-card"><h2>${t("Prayer times")}</h2>${list.length ? `<div class="table-wrap"><table class="prayer-times"><thead><tr><th scope="col">${t("Prayer")}</th><th scope="col">${t("Adhan")}</th><th scope="col">${t("Iqama")}</th><th scope="col">${t("Minutes after the adhan")}</th></tr></thead><tbody>${rows}</tbody></table></div><small class="subtle">${t("Set the iqama to match your mosque.")}</small>` : `<p class="muted">${t("Add your city in Settings to see prayer times.")}</p>`}
+<h3 class="section-gap">${t("Prayer reminders")}</h3>${check('data-faith="reminder" data-field="checkin"', faithReminder(f, "checkin"), "Ask if I prayed, 20 minutes after the iqama")}${check('data-faith="reminder" data-field="sunrise"', faithReminder(f, "sunrise"), "Warn me 15 minutes before sunrise")}${check('data-faith="reminder" data-field="salawat"', faithReminder(f, "salawat"), "Friday salawat reminder in the morning")}<small class="subtle">${t("These are Android reminders. Turn on Android reminders in Settings to receive them.")}</small></section>`;
+}
+
 function prayers() {
   const f = faith(), q = f.qada, tot = qadaTotals(), d = session.state.days[today()] || {};
   const week = Array.from({ length: 7 }, (_, i) => offsetDay(today(), i - 6));
   const mark = { "on-time": "●", late: "◐", missed: "○", prayed: "●" };
-  return `<div class="grid"><div class="stack"><section class="card"><div class="cardhead"><h2>${t("On-time streaks")}</h2></div><div class="heat-wrap"><table class="heatmap prayer-week"><thead><tr><th>${t("Prayer")}</th>${week.map((k) => `<th scope="col">${dateObj(k).getDate()}</th>`).join("")}<th>${t("Streak")}</th></tr></thead><tbody>${PRAYERS.map((p) => `<tr><th scope="row">${t(p)}</th>${week.map((k) => { const s = effectiveStatus(session.state.days[k], p); return `<td class="pl ${s || ""}" title="${esc(t(STATUS_LABEL[s] || (s ? "Prayed" : "Not logged")))}">${s ? mark[s] : "·"}</td>`; }).join("")}<td><b>${onTimeStreak(session.state.days, p, today(), offsetDay)}</b></td></tr>`).join("")}</tbody></table></div><small class="subtle">● ${t("On time")} · ◐ ${t("Late")} · ○ ${t("Missed")}</small></section><section class="card"><h2>${t("Sunnah prayers")}</h2><p class="muted">${t("Add optional sunnah prayers to your daily intentions.")}</p>${SUNNAH_HABITS.map(([id, label]) => check(`data-faith-action="sunnah" data-id="${id}"`, hasSunnah(id), label)).join("")}</section><section class="card"><h2>${t("High-latitude rule")}</h2><p class="muted">${t("Far north or south, Fajr and Isha may not occur at their usual angle in summer. Choose how they are estimated.")}</p><select data-faith="option" data-field="highLatitude" aria-label="${t("High-latitude rule")}">${HIGH_LATITUDE_RULES.map((r) => `<option value="${r}" ${f.highLatitude === r ? "selected" : ""}>${t({ MiddleOfTheNight: "Middle of the night (default)", SeventhOfTheNight: "Seventh of the night", TwilightAngle: "Twilight angle" }[r])}</option>`).join("")}</select><small class="subtle">${t("Android reminders use the same rule.")}</small></section></div><section class="card" id="qada-card"><div class="cardhead"><div><span class="eyebrow">${t("Private")}</span><h2>${t("Missed prayers (qada)")}</h2></div><span class="badge">${tot.owed ? `${tot.percent}%` : t("Nothing owed")}</span></div><p class="muted">${t("Every prayer you make up brings you closer. Only you can see this.")}</p>${tot.owed ? `<div class="progress-track"><div style="width:${tot.percent}%"></div></div>` : ""}<p class="subtle">${tot.owed ? `${num(tot.made)} / ${num(tot.owed)} ${t("made up")} · ${num(tot.left)} ${t("left")}` : t("No make-up prayers recorded. If you owe any, add them below; only you can see this.")}${q.target ? ` · ${t("Today")}: ${num(d.qadaMade || 0)} / ${num(q.target)}` : ""}</p>${PRAYERS.map((p) => `<div class="list-row qada-row"><div class="qada-head"><strong>${t(p)}</strong><span>${num(q.made[p])} / ${num(q.owed[p])}</span></div><div class="row wrap section-gap"><label class="sr-only" for="owed-${p}">${t("Owed")} ${t(p)}</label><input id="owed-${p}" type="number" min="${q.made[p]}" max="1000000" value="${q.owed[p]}" data-faith="owed" data-prayer="${p}" style="max-width:110px"><button class="btn secondary" data-faith-action="make-up" data-prayer="${p}" ${q.made[p] >= q.owed[p] ? "disabled" : ""}>+1 ${t("made up")}</button><button class="iconbtn" data-faith-action="make-up-undo" data-prayer="${p}" aria-label="${t("Undo")} ${t(p)}" ${q.made[p] ? "" : "disabled"}>↺</button></div></div>`).join("")}<details class="section-gap"><summary>${t("Estimate from years")}</summary><p class="subtle">${t("Sets the same number for each prayer: years × 365 + extra days. You can adjust each number afterwards.")}</p><div class="formgrid"><div><label for="qada-years">${t("Years")}</label><input id="qada-years" type="number" min="0" max="100" value="0"></div><div><label for="qada-days">${t("Extra days")}</label><input id="qada-days" type="number" min="0" max="36500" value="0"></div></div><button class="btn secondary section-gap" data-faith-action="qada-estimate">${t("Apply estimate")}</button></details><div class="formgrid section-gap"><div><label for="qada-target">${t("Daily make-up target")}</label><input id="qada-target" type="number" min="0" max="100" value="${q.target}" data-faith="option" data-field="qada.target"></div></div>${check(`data-faith="option" data-field="qada.auto"`, q.auto, "Add missed prayers from my prayer log")}<small class="subtle">${t("Ask a scholar about your own situation.")}</small></section></div>`;
+  return `<div class="grid"><div class="stack"><section class="card"><div class="cardhead"><h2>${t("On-time streaks")}</h2></div><div class="heat-wrap"><table class="heatmap prayer-week"><thead><tr><th>${t("Prayer")}</th>${week.map((k) => `<th scope="col">${dateObj(k).getDate()}</th>`).join("")}<th>${t("Streak")}</th></tr></thead><tbody>${PRAYERS.map((p) => `<tr><th scope="row">${t(p)}</th>${week.map((k) => { const s = effectiveStatus(session.state.days[k], p); return `<td class="pl ${s || ""}" title="${esc(t(STATUS_LABEL[s] || (s ? "Prayed" : "Not logged")))}">${s ? mark[s] : "·"}</td>`; }).join("")}<td><b>${onTimeStreak(session.state.days, p, today(), offsetDay)}</b></td></tr>`).join("")}</tbody></table></div><small class="subtle">● ${t("On time")} · ◐ ${t("Late")} · ○ ${t("Missed")}</small></section><section class="card"><h2>${t("Sunnah prayers")}</h2><p class="muted">${t("Add optional sunnah prayers to your daily intentions.")}</p>${SUNNAH_HABITS.map(([id, label]) => check(`data-faith-action="sunnah" data-id="${id}"`, hasSunnah(id), label)).join("")}</section><section class="card"><h2>${t("High-latitude rule")}</h2><p class="muted">${t("Far north or south, Fajr and Isha may not occur at their usual angle in summer. Choose how they are estimated.")}</p><select data-faith="option" data-field="highLatitude" aria-label="${t("High-latitude rule")}">${HIGH_LATITUDE_RULES.map((r) => `<option value="${r}" ${f.highLatitude === r ? "selected" : ""}>${t({ MiddleOfTheNight: "Middle of the night (default)", SeventhOfTheNight: "Seventh of the night", TwilightAngle: "Twilight angle" }[r])}</option>`).join("")}</select><small class="subtle">${t("Android reminders use the same rule.")}</small></section>${prayerTimesCard(f)}</div><section class="card" id="qada-card"><div class="cardhead"><div><span class="eyebrow">${t("Private")}</span><h2>${t("Missed prayers (qada)")}</h2></div><span class="badge">${tot.owed ? `${tot.percent}%` : t("Nothing owed")}</span></div><p class="muted">${t("Every prayer you make up brings you closer. Only you can see this.")}</p>${tot.owed ? `<div class="progress-track"><div style="width:${tot.percent}%"></div></div>` : ""}<p class="subtle">${tot.owed ? `${num(tot.made)} / ${num(tot.owed)} ${t("made up")} · ${num(tot.left)} ${t("left")}` : t("No make-up prayers recorded. If you owe any, add them below; only you can see this.")}${q.target ? ` · ${t("Today")}: ${num(d.qadaMade || 0)} / ${num(q.target)}` : ""}</p>${PRAYERS.map((p) => `<div class="list-row qada-row"><div class="qada-head"><strong>${t(p)}</strong><span>${num(q.made[p])} / ${num(q.owed[p])}</span></div><div class="row wrap section-gap"><label class="sr-only" for="owed-${p}">${t("Owed")} ${t(p)}</label><input id="owed-${p}" type="number" min="${q.made[p]}" max="1000000" value="${q.owed[p]}" data-faith="owed" data-prayer="${p}" style="max-width:110px"><button class="btn secondary" data-faith-action="make-up" data-prayer="${p}" ${q.made[p] >= q.owed[p] ? "disabled" : ""}>+1 ${t("made up")}</button><button class="iconbtn" data-faith-action="make-up-undo" data-prayer="${p}" aria-label="${t("Undo")} ${t(p)}" ${q.made[p] ? "" : "disabled"}>↺</button></div></div>`).join("")}<details class="section-gap"><summary>${t("Estimate from years")}</summary><p class="subtle">${t("Sets the same number for each prayer: years × 365 + extra days. You can adjust each number afterwards.")}</p><div class="formgrid"><div><label for="qada-years">${t("Years")}</label><input id="qada-years" type="number" min="0" max="100" value="0"></div><div><label for="qada-days">${t("Extra days")}</label><input id="qada-days" type="number" min="0" max="36500" value="0"></div></div><button class="btn secondary section-gap" data-faith-action="qada-estimate">${t("Apply estimate")}</button></details><div class="formgrid section-gap"><div><label for="qada-target">${t("Daily make-up target")}</label><input id="qada-target" type="number" min="0" max="100" value="${q.target}" data-faith="option" data-field="qada.target"></div></div>${check(`data-faith="option" data-field="qada.auto"`, q.auto, "Add missed prayers from my prayer log")}<small class="subtle">${t("Ask a scholar about your own situation.")}</small></section></div>`;
 }
 
 function hifz() {

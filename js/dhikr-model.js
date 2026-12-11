@@ -13,7 +13,7 @@ const BY_ID = {
   // Morning istighfar, 100 times (Seen Arabic).
   "seen-morning-33": "forgiveness",
 };
-const BY_CATEGORY = { sleep: "sleep", morning: "morning", forgiveness: "forgiveness" };
+const BY_CATEGORY = { sleep: "sleep", morning: "morning", forgiveness: "forgiveness", "tarefe-morning": "morning" };
 
 // Video for a detailed theme (Higgsfield clips, see docs/DHIKR-MEDIA.md), scrubbed by progress.
 // Empty means the built-in canvas scene is drawn instead. A video that fails to load
@@ -31,13 +31,13 @@ export const AMBIENT = {
 
 export function themeFor(entry) {
   if (!entry) return "simple";
-  return BY_ID[entry.id] || BY_CATEGORY[entry.category] || "simple";
+  return BY_ID[entry.id] || BY_ID[entry.base] || BY_CATEGORY[entry.category] || "simple";
 }
 export function tierFor(entry) {
   return DETAILED.includes(themeFor(entry)) ? "detailed" : "simple";
 }
 export function ambientFor(entry) {
-  return AMBIENT[entry?.category] || AMBIENT.default;
+  return AMBIENT[entry?.category] || AMBIENT[entry?.period] || AMBIENT.default;
 }
 export function mediaFor(entry) {
   const url = MEDIA[themeFor(entry)] || "";

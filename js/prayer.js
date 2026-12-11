@@ -1,14 +1,15 @@
-import { session } from "./session.js?v=2.13.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.13.0";
-import { timezone } from "./config.js?v=2.13.0";
-import { $, toast } from "./utils.js?v=2.13.0";
-import { t } from "./i18n.js?v=2.13.0";
-import { playAdhan } from "./reminders.js?v=2.13.0";
+import { session } from "./session.js?v=2.14.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.14.0";
+import { timezone } from "./config.js?v=2.14.0";
+import { $, toast } from "./utils.js?v=2.14.0";
+import { t } from "./i18n.js?v=2.14.0";
+import { playAdhan } from "./reminders.js?v=2.14.0";
 
 const prayerService = {
-  calculate(key) {
+  // One adhan.js PrayerTimes per day: prayers, sunrise and (2.14.0) iqama come from it.
+  times(key) {
     const p = session.state.profile;
-    if (p.lat === "" || p.lon === "" || !window.adhan) return [];
+    if (p.lat === "" || p.lon === "" || !window.adhan) return null;
     try {
       const params = (
         adhan.CalculationMethod[p.method] ||
@@ -21,17 +22,31 @@ const prayerService = {
       const rule = session.state.faith?.highLatitude;
       if (rule && adhan.HighLatitudeRule[rule])
         params.highLatitudeRule = adhan.HighLatitudeRule[rule];
-      const times = new adhan.PrayerTimes(
+      return new adhan.PrayerTimes(
         new adhan.Coordinates(+p.lat, +p.lon),
         dateObj(key),
         params,
       );
-      return ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
-        .map((n) => ({ name: n, date: times[n.toLowerCase()] }))
-        .filter((a) => Number.isFinite(a.date.getTime()));
     } catch {
-      return [];
+      return null;
     }
+  },
+  calculate(key) {
+    const times = this.times(key);
+    if (!times) return [];
+    return ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
+      .map((n) => ({ name: n, date: times[n.toLowerCase()] }))
+      .filter((a) => Number.isFinite(a.date.getTime()));
+  },
+  // Sunrise (Shuruq): the end of Fajr time.
+  sunrise(key) {
+    const d = this.times(key)?.sunrise;
+    return d && Number.isFinite(d.getTime()) ? d : null;
+  },
+  // Iqama = adhan + the user's offset for that prayer (minutes).
+  iqama(key, name, offsets) {
+    const a = this.calculate(key).find((p) => p.name === name)?.date;
+    return a ? new Date(+a + (offsets?.[name] ?? 0) * 60000) : null;
   },
   format(date) {
     return new Intl.DateTimeFormat(session.lang, {
