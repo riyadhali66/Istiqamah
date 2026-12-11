@@ -3,7 +3,7 @@
 const { navClick } = require('./nav-helper.cjs');
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8784', server = spawn('python3', ['-m', 'http.server', '8784', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.17.0');
+const shots = path.resolve('docs/screenshots/release-2.18.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}: ${name}`); };
 
@@ -29,7 +29,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.17.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.18.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-11T09:00:00+04:00') });
@@ -75,7 +75,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
     await navClick(page, 'tools'); await page.locator('[data-action="tool"][data-id="manzil"]').click();
     await page.locator('#manzil-step').waitFor();
     assert.equal(await page.locator('.manzil-ar').evaluate((e) => parseFloat(getComputedStyle(e).fontSize)), before + 4);
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.17.0'); session.manzil.i = 78; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.18.0'); session.manzil.i = 78; Istiqamah.render(); });
     assert.match(await count(), /Verse 79 of 79/);
     assert.equal(await page.locator('#manzil-step [data-manzil="done"]').count(), 1);
   });
@@ -92,7 +92,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
 
   await check('Mark Manzil completed adds a Manzil intention, raises today\'s score, shows "Done today"; tapping again undoes it', async () => {
     const score0 = await page.evaluate(() => Istiqamah.score(Istiqamah.today()));
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.17.0'); session.manzil.i = 78; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.18.0'); session.manzil.i = 78; Istiqamah.render(); });
     await page.locator('[data-manzil="done"]').click();
     await page.waitForFunction(() => Istiqamah.getDay().values.manzil === 1);
     assert(await page.evaluate(() => Istiqamah.state.habits.some((h) => h.id === 'manzil' && h.category === 'Faith')));

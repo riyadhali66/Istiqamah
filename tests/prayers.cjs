@@ -4,7 +4,7 @@
 const { navClick } = require('./nav-helper.cjs');
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8782', server = spawn('python3', ['-m', 'http.server', '8782', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.17.0');
+const shots = path.resolve('docs/screenshots/release-2.18.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Prayers ${++n}: ${name}`); };
 
@@ -14,7 +14,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Prayers ${++n}
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.17.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.18.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   // Friday 11 December 2026, 07:30 in Dubai.
@@ -27,7 +27,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Prayers ${++n}
 
   await check('Today: every prayer shows adhan and iqama (default offsets 20/15/15/5/15) and sunrise ends Fajr', async () => {
     const r = await page.evaluate(async () => {
-      const { prayerService } = await import('./js/prayer.js?v=2.17.0');
+      const { prayerService } = await import('./js/prayer.js?v=2.18.0');
       const key = '2026-12-11', list = prayerService.calculate(key), sr = prayerService.sunrise(key);
       return { times: list.map((p) => [p.name, prayerService.format(p.date), prayerService.format(new Date(+p.date + { Fajr: 20, Dhuhr: 15, Asr: 15, Maghrib: 5, Isha: 15 }[p.name] * 60000))]), sunrise: prayerService.format(sr), fajrBefore: +list[0].date < +sr && +sr < +list[1].date };
     });
@@ -51,9 +51,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Prayers ${++n}
     assert.equal(await card.locator('[data-field="salawat"]').isChecked(), true);
     await card.locator('#iqama-Dhuhr').fill('25'); await card.locator('#iqama-Dhuhr').blur();
     await page.waitForFunction(() => Istiqamah.state.faith.iqama?.Dhuhr === 25);
-    assert.equal(await page.evaluate(async () => (await import('./js/faith.js?v=2.17.0')).setIqama('Asr', 120)), false);
-    assert.equal(await page.evaluate(async () => (await import('./js/faith-model.js?v=2.17.0')).validFaith({ ...Istiqamah.state.faith, iqama: { Fajr: -1, Dhuhr: 1, Asr: 1, Maghrib: 1, Isha: 1 } })), false);
-    const old = await page.evaluate(async () => { const m = await import('./js/faith-model.js?v=2.17.0'); const f = structuredClone(Istiqamah.state.faith); delete f.iqama; f.reminders = { jumuah: true, dhulHijjah: true }; return m.validFaith(f); });
+    assert.equal(await page.evaluate(async () => (await import('./js/faith.js?v=2.18.0')).setIqama('Asr', 120)), false);
+    assert.equal(await page.evaluate(async () => (await import('./js/faith-model.js?v=2.18.0')).validFaith({ ...Istiqamah.state.faith, iqama: { Fajr: -1, Dhuhr: 1, Asr: 1, Maghrib: 1, Isha: 1 } })), false);
+    const old = await page.evaluate(async () => { const m = await import('./js/faith-model.js?v=2.18.0'); const f = structuredClone(Istiqamah.state.faith); delete f.iqama; f.reminders = { jumuah: true, dhulHijjah: true }; return m.validFaith(f); });
     assert.equal(old, true, '2.13 saved data without iqama is still valid');
     await card.screenshot({ path: path.join(shots, 'prayer-times-card.png') });
   });
@@ -62,12 +62,12 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Prayers ${++n}
     await page.locator('#prayer-times-card [data-field="checkin"]').check();
     await page.locator('#prayer-times-card [data-field="sunrise"]').check();
     const r = await page.evaluate(async () => {
-      const { faithProviders } = await import('./js/faith.js?v=2.17.0');
-      const { prayerService } = await import('./js/prayer.js?v=2.17.0');
-      const { buildNotifications, nativeDefaults } = await import('./js/native-model.js?v=2.17.0');
-      const { offsetDay } = await import('./js/dates.js?v=2.17.0');
-      const { zonedDate } = await import('./js/schedule.js?v=2.17.0');
-      const { t } = await import('./js/i18n.js?v=2.17.0');
+      const { faithProviders } = await import('./js/faith.js?v=2.18.0');
+      const { prayerService } = await import('./js/prayer.js?v=2.18.0');
+      const { buildNotifications, nativeDefaults } = await import('./js/native-model.js?v=2.18.0');
+      const { offsetDay } = await import('./js/dates.js?v=2.18.0');
+      const { zonedDate } = await import('./js/schedule.js?v=2.18.0');
+      const { t } = await import('./js/i18n.js?v=2.18.0');
       const key = '2026-12-11', providers = faithProviders({ timeOnDate: zonedDate });
       const items = providers.flatMap((p) => p(key));
       const list = prayerService.calculate(key), sr = prayerService.sunrise(key), iq = Istiqamah.state.faith.iqama;
@@ -99,7 +99,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Prayers ${++n}
     await card.locator('input[data-field="salawat"]').check();
     await page.waitForFunction(() => Istiqamah.getDay('2026-12-11').jumuah?.salawat === true);
     assert(await page.locator('#jumuah-card input[data-field="salawat"]').isChecked());
-    const notFriday = await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.17.0'); const { fridaySalawatCard } = await import('./js/ui/faith.js?v=2.17.0'); const { prayerService } = await import('./js/prayer.js?v=2.17.0'); void prayerService; const real = Date.now; session.selectedDate = '2026-12-10'; const html = fridaySalawatCard(); session.selectedDate = '2026-12-11'; return html; });
+    const notFriday = await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.18.0'); const { fridaySalawatCard } = await import('./js/ui/faith.js?v=2.18.0'); const { prayerService } = await import('./js/prayer.js?v=2.18.0'); void prayerService; const real = Date.now; session.selectedDate = '2026-12-10'; const html = fridaySalawatCard(); session.selectedDate = '2026-12-11'; return html; });
     assert.equal(notFriday, '');
   });
 
@@ -113,15 +113,15 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Prayers ${++n}
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await navClick(page, 'reflections');
     assert(await page.locator('#adhkar-list .tr').first().isHidden());
     await page.evaluate(() => { localStorage.removeItem('istiqamah.adhkarLang'); localStorage.setItem('istiqamah.showTranslation', 'off'); });
-    assert.equal(await page.evaluate(async () => (await import('./js/translation-pref.js?v=2.17.0')).translationLang()), 'none');
-    const ml = await page.evaluate(async () => { const m = await import('./js/translation-pref.js?v=2.17.0'); const e = Istiqamah.adhkarLibrary.entries.at(-1); e.translations = { ...(e.translations || {}), ml: 'TEST FIXTURE' }; const langs = m.translationLanguages(); delete e.translations.ml; return langs; });
+    assert.equal(await page.evaluate(async () => (await import('./js/translation-pref.js?v=2.18.0')).translationLang()), 'none');
+    const ml = await page.evaluate(async () => { const m = await import('./js/translation-pref.js?v=2.18.0'); const e = Istiqamah.adhkarLibrary.entries.at(-1); e.translations = { ...(e.translations || {}), ml: 'TEST FIXTURE' }; const langs = m.translationLanguages(); delete e.translations.ml; return langs; });
     assert.deepEqual(ml, ['en', 'ml']);
     await page.evaluate(() => { localStorage.setItem('istiqamah.adhkarLang', 'en'); localStorage.removeItem('istiqamah.showTranslation'); });
   });
 
   await check('At-Tarefe sets: 16 morning, 15 evening, 1 after sunset; licensed catalog text; summary counts and references', async () => {
     const r = await page.evaluate(async () => {
-      const L = Istiqamah.adhkarLibrary, data = await import('./js/adhkar-data.js?v=2.17.0'), byId = new Map(data.entries.map((e) => [e.id, e]));
+      const L = Istiqamah.adhkarLibrary, data = await import('./js/adhkar-data.js?v=2.18.0'), byId = new Map(data.entries.map((e) => [e.id, e]));
       const sets = ['tarefe-morning', 'tarefe-evening', 'tarefe-night'].map((c) => L.list(c));
       return {
         sizes: sets.map((s) => s.length),

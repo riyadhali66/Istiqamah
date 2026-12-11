@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.18.0 — New sidebar
+
+- **Wide-screen sidebar** (`js/ui/shell.js`, 851 px and wider) restyled to the supplied design:
+  - **Brand:** a new mark of five ascending pillars with a point of light, set in an emerald tile. The app icon and onboarding keep the existing mark.
+  - **Header line:** "في الدنيا والآخرة • Dunya & Akhirah". Arabic readers see the Arabic only once.
+  - **Navigation:** Today, Progress, Reflections, Settings and Quick tools. The active page is a filled emerald pill. Progress and Reflections have new icons.
+  - **Quick tools menu:** now opens directly under its button.
+  - **Footer:** the tagline with a sprig icon, the user's initial and "Works offline • Device-only • v2.18.0". The version is read from the boot script, so it is always current.
+- **Sizes:** 300 px wide on desktop and 232 px on tablets, where the header line is hidden because the footer repeats it. The phone dock is unchanged.
+- **Fonts:** bundled fonts only (Inter, Amiri), with no Google Fonts request, so the sidebar works offline.
+- **Translations:** new UI words in all five languages.
+- **Tests:** `tests/sidebar.cjs` (8 checks) and an upgrade test from 2.17.0.
+
 ## 2.17.0 — Reminders, toolkit, search and share
 
 - **Choose your reminders** (bell; `js/ui/reminder-sheet.js`): one bottom sheet with five grouped switches. Each group uses the existing settings, so the sheet and Settings always agree.

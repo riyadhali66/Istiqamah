@@ -2,16 +2,16 @@
 // Each window lists the habits anchored to it (tap to open) and the plan blocks that fall in
 // it. The current window glows; a window whose habits are all done gets a check.
 // Anchors chosen with "+ Anchor a habit" are kept on this device.
-import { session } from "../session.js?v=2.17.0";
-import { t } from "../i18n.js?v=2.17.0";
-import { esc, icon } from "../utils.js?v=2.17.0";
-import { today } from "../dates.js?v=2.17.0";
-import { timezone } from "../config.js?v=2.17.0";
-import { prayerService } from "../prayer.js?v=2.17.0";
-import { currentSchedule } from "../schedule.js?v=2.17.0";
-import { dayHabits, getDay, isPaused } from "../records.js?v=2.17.0";
-import { modal, render } from "./core.js?v=2.17.0";
-import "./goto.js?v=2.17.0";
+import { session } from "../session.js?v=2.18.0";
+import { t } from "../i18n.js?v=2.18.0";
+import { esc, icon } from "../utils.js?v=2.18.0";
+import { today } from "../dates.js?v=2.18.0";
+import { timezone } from "../config.js?v=2.18.0";
+import { prayerService } from "../prayer.js?v=2.18.0";
+import { currentSchedule } from "../schedule.js?v=2.18.0";
+import { dayHabits, getDay, isPaused } from "../records.js?v=2.18.0";
+import { modal, render } from "./core.js?v=2.18.0";
+import "./goto.js?v=2.18.0";
 
 export const WINDOWS = [
   ["fajr", "After Fajr"],

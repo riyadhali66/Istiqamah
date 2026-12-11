@@ -2890,3 +2890,49 @@ dialog.pick-sheet::backdrop { background: rgba(9, 42, 29, 0.42); backdrop-filter
 .org-toggle { display: grid; place-items: center; width: 44px; padding: 0; }
 .org-toggle .icon { width: 18px; height: 18px; }
 .org-handle:focus-visible { outline: 2px solid var(--goldfill); border-radius: 10px; }
+
+/* ==== 2.18.0: sidebar (wide screens) ==== */
+.gold-dot { fill: var(--goldfill); stroke: none; }
+.side-logo { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 18px;
+  background: linear-gradient(155deg, #18543b 0%, #0f3a28 100%); box-shadow: 0 8px 18px rgba(19, 71, 49, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.12); }
+.side-logo svg { stroke: #E5C372; }
+.side-logo circle { fill: #E5C372; stroke: none; }
+.two-worlds { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; margin: 4px 0 0; font-size: 12px; font-weight: 500; color: var(--gold); white-space: nowrap; }
+.two-worlds .ar { font-family: Amiri, "Noto Naskh Arabic", serif; font-size: 13.5px; line-height: 1.2; }
+.two-worlds .tw-dot { color: color-mix(in srgb, var(--muted) 55%, transparent); }
+@media (min-width: 851px) {
+  .sidebar { width: 300px; padding: 28px 22px 24px; background: color-mix(in srgb, var(--bg) 60%, var(--card)); border-inline-end: 1px solid var(--line); overflow-y: auto; }
+  main { margin-inline-start: 300px; }
+  .sidebar .side-brand { gap: 13px; padding-bottom: 22px; border-bottom: 1px solid var(--line); font-size: inherit; letter-spacing: 0; }
+  .brand-info { min-width: 0; }
+  .brand-info b { display: block; font-size: 23px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); }
+  .brand-info small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .sidebar .dock { margin-top: 22px; gap: 8px; }
+  .sidebar .dock-pill { gap: 8px; }
+  .sidebar .navbtn { gap: 14px; min-height: 48px; padding: 13px 18px; border-radius: var(--pill, 9999px); font-size: 15.5px; font-weight: 500; color: var(--ink);
+    transition: background-color var(--t-mid) var(--ease), color var(--t-mid) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-mid) var(--ease); }
+  .sidebar .navbtn .icon { width: 21px; height: 21px; color: var(--muted); transition: color var(--t-mid) var(--ease); }
+  .sidebar .navbtn:hover:not(.active) { background: var(--tint); color: var(--green); }
+  .sidebar .navbtn:hover:not(.active) .icon { color: var(--green); }
+  .sidebar .navbtn:active { transform: scale(0.985); }
+  .sidebar .navbtn.active { background: var(--strong); color: var(--on-strong); font-weight: 600; box-shadow: 0 6px 16px rgba(19, 71, 49, 0.22); }
+  .sidebar .navbtn.active .icon { color: var(--on-strong); }
+  .sidebar .navbtn:focus-visible { outline: 2px solid var(--goldfill); outline-offset: 2px; }
+  .sidebar .navbtn.fab.menu-open:not(.active) { background: var(--tint); color: var(--green); }
+  .quick-menu { top: calc(100% + 8px); width: 100%; }
+  .sidebar .side-note { margin-top: auto; padding: 18px 4px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13.5px; line-height: 1.48; font-weight: 500; color: var(--ink); }
+  .sidebar .side-note > .icon { display: block; width: 22px; height: 22px; margin-bottom: 10px; color: var(--gold); }
+  .sidebar .side-note p { margin: 0; }
+  .sidebar .side-note .two-worlds { margin-top: 8px; }
+  .sidebar .profile { gap: 12px; padding-top: 16px; border-top: 0; }
+  .sidebar .avatar { width: 34px; height: 34px; background: var(--soft); color: var(--gold); font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .sidebar .profile h3 { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .sidebar .profile small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+}
+@media (min-width: 851px) and (max-width: 1150px) {
+  .sidebar { width: 232px; padding-inline: 14px; } main { margin-inline-start: 232px; }
+  .side-logo { width: 48px; height: 48px; border-radius: 15px; } .side-logo svg { width: 28px; height: 28px; }
+  .sidebar .side-brand { gap: 11px; } .brand-info b { font-size: 20px; }
+  .sidebar .side-brand .two-worlds { display: none; }
+}
+@media (min-width: 851px) and (max-height: 760px) { .sidebar .side-note > p:first-of-type, .sidebar .side-note > .icon { display: none; } }
