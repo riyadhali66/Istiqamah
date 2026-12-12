@@ -1,16 +1,16 @@
 // Event wiring for the Phase 3 screens. Kept apart from app.js so each
 // feature can be reviewed on its own.
-import { session } from "./session.js?v=2.21.0";
-import { today } from "./dates.js?v=2.21.0";
-import { render } from "./ui/core.js?v=2.21.0";
-import { toast } from "./utils.js?v=2.21.0";
-import { t } from "./i18n.js?v=2.21.0";
-import { adhkarLibrary } from "./adhkar-library.js?v=2.21.0";
-import { ramadanService } from "./ramadan.js?v=2.21.0";
-import { prayerService } from "./prayer.js?v=2.21.0";
-import { chooseDhikrCategory, openAdabGuide, openQadaLog } from "./ui/faith.js?v=2.21.0";
-import { storage } from "./storage.js?v=2.21.0";
-import { turnAngle } from "./faith-model.js?v=2.21.0";
+import { session } from "./session.js?v=2.21.1";
+import { today } from "./dates.js?v=2.21.1";
+import { render } from "./ui/core.js?v=2.21.1";
+import { toast } from "./utils.js?v=2.21.1";
+import { t } from "./i18n.js?v=2.21.1";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.21.1";
+import { ramadanService } from "./ramadan.js?v=2.21.1";
+import { prayerService } from "./prayer.js?v=2.21.1";
+import { chooseDhikrCategory, openAdabGuide, openQadaLog } from "./ui/faith.js?v=2.21.1";
+import { storage } from "./storage.js?v=2.21.1";
+import { turnAngle } from "./faith-model.js?v=2.21.1";
 import {
   faith,
   setPrayerStatus,
@@ -32,7 +32,7 @@ import {
   setIqama,
   setAdjustment,
   exportEvents,
-} from "./faith.js?v=2.21.0";
+} from "./faith.js?v=2.21.1";
 
 export function deliverPrayerNotification(data) {
   if (!trackNotificationPrayer(data)) return;

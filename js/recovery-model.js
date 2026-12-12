@@ -1,4 +1,4 @@
-import { trackingStart, missEligible } from "./tracking.js?v=2.21.0";
+import { trackingStart, missEligible } from "./tracking.js?v=2.21.1";
 // Recovery goal: pure rules. Looks at the last 3 days for what was missed and at
 // the last 7 days for what the person keeps, then proposes one small focus,
 // anchored to a habit they already do well (habit stacking).

@@ -670,7 +670,7 @@
   "Years": "साल",
   "You are facing the Qibla.": "आपका रुख़ क़िबला की ओर है।",
   "from North": "उत्तर से",
-  "left": "बाक़ी",
+  "left": "बाकी",
   "made up": "अदा की",
   "on time": "वक़्त पर",
   "pages read": "पढ़े गए पन्ने",
@@ -1301,5 +1301,9 @@
   "Sources": "स्रोत",
   "Prayer check-ins work while the app is open in a browser.": "ब्राउज़र में ऐप खुला होने पर नमाज़ के चेक-इन मिलते हैं।",
   "Prayer sky, qada tracking for prayers and Ramadan fasts, and separate Dhikr and Dua views.": "नमाज़ के समय के साथ बदलता आसमान, नमाज़ और रमज़ान के रोज़ों की क़ज़ा का हिसाब, और ज़िक्र व दुआ के अलग पेज।",
-  "Turn on Android reminders in Settings for system delivery.": "सिस्टम सूचनाओं के लिए सेटिंग्स में Android रिमाइंडर चालू करें।"
+  "Turn on Android reminders in Settings for system delivery.": "सिस्टम सूचनाओं के लिए सेटिंग्स में Android रिमाइंडर चालू करें।",
+  "What's new in 2.21.1": "2.21.1 में नया क्या है",
+  "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.": "आज एक कार्ड में: मौजूदा नमाज़, उलटी गिनती, स्थान और तारीख़ आपकी पाँच नमाज़ों के साथ, और सुनहरा रंग अब उस नमाज़ को दिखाता है जिसका वक़्त है। ज़िक्र और दुआएँ ऊपर से आदाब गाइड खोलते हैं।",
+  "{prayer} at {time}": "{prayer} {time} बजे",
+  "Guide / Adab": "गाइड / आदाब"
 }

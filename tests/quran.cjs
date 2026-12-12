@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const { chromium } = require('playwright'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8788', server = spawn('python3', ['-m', 'http.server', '8788', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.21.0');
+const shots = path.resolve('docs/screenshots/release-2.21.1');
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 let browser, n = 0;
@@ -59,7 +59,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Quran ${++n}: 
 
   await check('offline: cache v2-21-0 holds the reader and all four data files; hashes recorded; sources credited', async () => {
     const sw = fs.readFileSync('sw.js', 'utf8'), assets = fs.readFileSync('ASSET-SHA256.txt', 'utf8'), notes = fs.readFileSync('SOURCE-NOTICES.md', 'utf8');
-    assert.match(sw, /istiqamah-v2-21-0/);
+    assert.match(sw, /istiqamah-v2-21-1/);
     for (const f of ['surahs.json', 'juzs.json', 'quran-uthmani.json', 'quran-en.json']) {
       assert(sw.includes(`./data/quran/${f}`), f); assert(assets.includes(`${sha(`data/quran/${f}`)}  data/quran/${f}`), `hash ${f}`);
     }
@@ -78,7 +78,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Quran ${++n}: 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.1', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);

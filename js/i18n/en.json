@@ -1301,5 +1301,9 @@
   "Sources": "Sources",
   "Prayer check-ins work while the app is open in a browser.": "Prayer check-ins work while the app is open in a browser.",
   "Prayer sky, qada tracking for prayers and Ramadan fasts, and separate Dhikr and Dua views.": "Prayer sky, qada tracking for prayers and Ramadan fasts, and separate Dhikr and Dua views.",
-  "Turn on Android reminders in Settings for system delivery.": "Turn on Android reminders in Settings for system delivery."
+  "Turn on Android reminders in Settings for system delivery.": "Turn on Android reminders in Settings for system delivery.",
+  "What's new in 2.21.1": "What's new in 2.21.1",
+  "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.": "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.",
+  "{prayer} at {time}": "{prayer} at {time}",
+  "Guide / Adab": "Guide / Adab"
 }

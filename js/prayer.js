@@ -1,10 +1,10 @@
-import { session } from "./session.js?v=2.21.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.21.0";
-import { timezone } from "./config.js?v=2.21.0";
-import { $, toast } from "./utils.js?v=2.21.0";
-import { t } from "./i18n.js?v=2.21.0";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.21.0";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.21.0";
+import { session } from "./session.js?v=2.21.1";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.21.1";
+import { timezone } from "./config.js?v=2.21.1";
+import { $, toast } from "./utils.js?v=2.21.1";
+import { t } from "./i18n.js?v=2.21.1";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.21.1";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.21.1";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 
@@ -116,7 +116,7 @@ const prayerService = {
       const nf2 = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
       const html = `${nf2(Math.floor(sec / 3600))}<small>${t("h")}</small> ${nf2(Math.floor((sec % 3600) / 60))}<small>${t("min")}</small>`;
       if (big.innerHTML !== html) big.innerHTML = html;
-      const next = $("#sky-next"), label = `${t("Next")}: ${t(p.name)} ${this.format(p.date)}`;
+      const next = $("#sky-next"), label = t("{prayer} at {time}").replace("{prayer}", t(p.name)).replace("{time}", this.format(p.date));
       if (next && next.textContent !== label) next.textContent = label;
     }
     if (sky && session.selectedDate === today()) {
@@ -133,8 +133,12 @@ const prayerService = {
         if (time.textContent !== text) time.textContent = text;
         time.hidden = !phase.date;
       }
+      // 2.21.1: gold marks the prayer whose time it is now; "next" stays for screen readers' context only.
       sky.querySelectorAll(".prayer-slot").forEach((chip) => {
         chip.classList.toggle("next", chip.dataset.id === "prayer-" + p?.name);
+        const now = chip.dataset.id === "prayer-" + phase.name;
+        chip.classList.toggle("now", now);
+        if (now) chip.setAttribute("aria-current", "time"); else chip.removeAttribute("aria-current");
       });
     }
     const key = today();

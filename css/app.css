@@ -3059,3 +3059,50 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
   .dash-hero .date-pill input[type="date"] { padding-inline: 8px; }
   .dash .sky-stats > div { padding-inline: 7px; }
 }
+
+/* ==== 2.21.1: one hero card (current prayer + location/date + prayers), gold on the current prayer ==== */
+.dash-hero .hero-card { margin-block-start: 14px; background: color-mix(in srgb, var(--card) 92%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid color-mix(in srgb, #fff 35%, transparent); box-shadow: 0 10px 30px rgba(0, 0, 0, .14); }
+.hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-block-end: 14px;
+  margin-block-end: 12px; border-bottom: 1px solid var(--line); }
+.hero-now { min-width: 0; display: grid; gap: 2px; }
+.now-badge { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--pill);
+  background: var(--goldsoft); color: var(--accent); font-size: 13px; font-weight: 600; }
+.now-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.now-time { font-size: clamp(30px, 9vw, 40px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.next-line { margin: 0; font-size: 13px; color: var(--muted); }
+.next-line #sky-next { color: var(--ink); font-weight: 600; }
+.dash-hero .next-line .sky-count { font-size: inherit; font-weight: 600; letter-spacing: 0; line-height: inherit; color: var(--ink); }
+.dash-hero .next-line .sky-count small { font-size: inherit; color: inherit; margin-inline: 1px 4px; }
+.now-past { margin: 0; font-weight: 600; color: var(--ink); }
+.hero-meta { display: grid; justify-items: end; align-content: start; gap: 4px; text-align: end; flex: none; max-width: 52%; min-width: 0; }
+.dash-hero .hero-meta .loc-capsule { display: inline-flex; align-items: center; gap: 4px; min-height: var(--tap); padding: 0 2px;
+  background: none; border: 0; color: var(--green); font: inherit; font-weight: 600; cursor: pointer; }
+.dash-hero .hero-meta .loc-capsule.static { color: var(--muted); font-weight: 500; min-height: 0; }
+.dash-hero .hero-meta .loc-capsule .icon { width: 16px; height: 16px; }
+.dash-hero .hero-meta .date-text b { display: block; color: var(--ink); font-size: 14px; }
+.dash-hero .hero-meta .date-text small { display: block; color: var(--muted); font-size: 12px; opacity: 1; }
+.dash-hero .hero-meta .date-pill { padding: 0; border: 0; background: none; }
+.dash-hero .hero-meta .date-pill input { min-height: 44px; padding: 4px 10px; border-radius: var(--pill); border: 1px solid var(--line);
+  background: var(--soft); color: var(--ink); font: inherit; font-size: 13px; }
+.prayer-chip.next { border-color: var(--line); background: var(--soft); }
+.prayer-chip.now { border-color: var(--accent); background: var(--goldsoft); box-shadow: inset 0 0 0 1px var(--accent); }
+.prayer-chip.now .chip-name, .prayer-chip.now time { color: var(--accent); font-weight: 700; }
+.hero-divider { border: 0; border-top: 1px solid var(--line); margin: 12px 0 2px; }
+.hero-all { font-weight: 600; }
+[dir="rtl"] .flip-rtl { display: inline-block; transform: scaleX(-1); }
+.dash-hero > .sky-stats { margin-top: 12px; color: var(--ink); background: color-mix(in srgb, var(--card) 92%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid color-mix(in srgb, #fff 30%, transparent); }
+.dash-hero > .sky-stats > div { padding: 12px; }
+.dash-hero > .sky-stats > div > span { color: var(--muted); }
+.dash-hero > .sky-stats .score-ring circle { stroke: var(--line); }
+.dash-hero > .sky-stats .score-ring .bar { stroke: var(--primary); }
+.tool-head-actions { gap: 8px; align-items: center; }
+.guide-pill { min-height: var(--tap); border-radius: var(--pill); display: inline-flex; align-items: center; gap: 6px; padding-inline: 14px; }
+.guide-pill .icon { width: 18px; height: 18px; stroke-width: 1.5px; }
+@media (max-width: 360px) { .hero-top { flex-wrap: wrap; } .hero-meta { max-width: none; justify-items: start; text-align: start; } }
+.sky.dash-hero .hero-meta .loc-capsule { width: auto; background: none; border: 0; box-shadow: none; padding: 0 2px; min-height: var(--tap); color: var(--green); }
+.sky.dash-hero .hero-meta .loc-capsule .loc-place { color: var(--green); font-size: 15px; font-weight: 600; }
+.sky.dash-hero .hero-meta .loc-capsule .icon { color: var(--accent); }
+.hero-all .flip-rtl { margin-inline-start: 4px; }

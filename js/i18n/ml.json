@@ -1301,5 +1301,9 @@
   "Sources": "സ്രോതസ്സുകൾ",
   "Prayer check-ins work while the app is open in a browser.": "ബ്രൗസറിൽ ആപ്പ് തുറന്നിരിക്കുമ്പോൾ നമസ്കാര ഓർമ്മപ്പെടുത്തലുകൾ ലഭിക്കും.",
   "Prayer sky, qada tracking for prayers and Ramadan fasts, and separate Dhikr and Dua views.": "നമസ്കാരസമയത്തിനനുസരിച്ചുള്ള ആകാശം, നമസ്കാരത്തിന്റെയും റമദാൻ നോമ്പിന്റെയും ഖദാ രേഖ, ദിക്‌റിനും ദുആയ്ക്കും പ്രത്യേക കാഴ്ചകൾ.",
-  "Turn on Android reminders in Settings for system delivery.": "സിസ്റ്റം അറിയിപ്പുകൾക്കായി ക്രമീകരണങ്ങളിൽ ആൻഡ്രോയിഡ് ഓർമ്മപ്പെടുത്തലുകൾ ഓണാക്കുക."
+  "Turn on Android reminders in Settings for system delivery.": "സിസ്റ്റം അറിയിപ്പുകൾക്കായി ക്രമീകരണങ്ങളിൽ ആൻഡ്രോയിഡ് ഓർമ്മപ്പെടുത്തലുകൾ ഓണാക്കുക.",
+  "What's new in 2.21.1": "2.21.1-ൽ പുതിയത്",
+  "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.": "ഇന്ന് ഒറ്റ കാർഡിൽ: ഇപ്പോഴത്തെ നമസ്കാരം, കൗണ്ട്ഡൗൺ, സ്ഥലം, തീയതി എന്നിവ അഞ്ച് നമസ്കാരങ്ങൾക്കൊപ്പം; സമയമായ നമസ്കാരം ഇനി സ്വർണ്ണ നിറത്തിൽ. ദിക്റും ദുആകളും മുകളിൽ നിന്ന് ആദാബ് ഗൈഡ് തുറക്കും.",
+  "{prayer} at {time}": "{prayer} {time}-ന്",
+  "Guide / Adab": "ഗൈഡ് / ആദാബ്"
 }
