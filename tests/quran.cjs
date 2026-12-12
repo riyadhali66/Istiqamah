@@ -1,10 +1,10 @@
 'use strict';
-// 2.20.0: the offline Quran — data integrity (Tanzil verbatim with its notice, King Fahd parity,
+// 2.21.0: the offline Quran — data integrity (Tanzil verbatim with its notice, King Fahd parity,
 // Pickthall English), offline cache, i18n parity, and the reader in the browser.
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const { chromium } = require('playwright'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8788', server = spawn('python3', ['-m', 'http.server', '8788', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.20.0');
+const shots = path.resolve('docs/screenshots/release-2.21.0');
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 let browser, n = 0;
@@ -57,9 +57,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Quran ${++n}: 
     assert.doesNotMatch(fs.readFileSync('tools/build-quran-data.mjs', 'utf8'), /abdelhaleem|sahih/i);
   });
 
-  await check('offline: cache v2-20-0 holds the reader and all four data files; hashes recorded; sources credited', async () => {
+  await check('offline: cache v2-21-0 holds the reader and all four data files; hashes recorded; sources credited', async () => {
     const sw = fs.readFileSync('sw.js', 'utf8'), assets = fs.readFileSync('ASSET-SHA256.txt', 'utf8'), notes = fs.readFileSync('SOURCE-NOTICES.md', 'utf8');
-    assert.match(sw, /istiqamah-v2-20-0/);
+    assert.match(sw, /istiqamah-v2-21-0/);
     for (const f of ['surahs.json', 'juzs.json', 'quran-uthmani.json', 'quran-en.json']) {
       assert(sw.includes(`./data/quran/${f}`), f); assert(assets.includes(`${sha(`data/quran/${f}`)}  data/quran/${f}`), `hash ${f}`);
     }
@@ -70,7 +70,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Quran ${++n}: 
   await check('all 5 languages share identical keys, including the Quran words', async () => {
     const keys = (l) => Object.keys(json(`js/i18n/${l}.json`)).sort();
     for (const l of ['ar', 'ur', 'ml', 'hi']) assert.deepEqual(keys(l), keys('en'), l);
-    for (const k of ['Quran', 'Continue Reading', 'Surahs', 'Juz', 'Bookmarks', 'Mark as Read', 'Arabic text', 'English translation', "What's new in 2.20.0"]) assert(keys('en').includes(k), k);
+    for (const k of ['Quran', 'Continue Reading', 'Surahs', 'Juz', 'Bookmarks', 'Mark as Read', 'Arabic text', 'English translation', "What's new in 2.21.0"]) assert(keys('en').includes(k), k);
   });
 
   for (let i = 0; i < 50; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 100)); }
@@ -78,7 +78,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Quran ${++n}: 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.20.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);

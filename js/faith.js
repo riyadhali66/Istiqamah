@@ -2,27 +2,29 @@
 // events calendar and situation duas. Religious text is never generated here:
 // duas come from the bundled licensed adhkar catalog, and Jumu'ah items only
 // link to their verified Sunnah.com references.
-import { session } from "./session.js?v=2.20.0";
-import { storage } from "./storage.js?v=2.20.0";
-import { getDay, syncTodayHabits } from "./records.js?v=2.20.0";
-import { today, offsetDay, dateObj } from "./dates.js?v=2.20.0";
-import { hijriService } from "./hijri.js?v=2.20.0";
-import { prayerService } from "./prayer.js?v=2.20.0";
-import { adhkarLibrary } from "./adhkar-library.js?v=2.20.0";
-import { icsEscape } from "./schedule.js?v=2.20.0";
-import { download } from "./utils.js?v=2.20.0";
-import { t } from "./i18n.js?v=2.20.0";
+import { session } from "./session.js?v=2.21.0";
+import { storage } from "./storage.js?v=2.21.0";
+import { getDay, syncTodayHabits } from "./records.js?v=2.21.0";
+import { today, offsetDay, dateObj } from "./dates.js?v=2.21.0";
+import { hijriService } from "./hijri.js?v=2.21.0";
+import { prayerService } from "./prayer.js?v=2.21.0";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.21.0";
+import { icsEscape } from "./schedule.js?v=2.21.0";
+import { download } from "./utils.js?v=2.21.0";
+import { t } from "./i18n.js?v=2.21.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
   faithDefaults,
+  effectiveStatus,
+  STATUSES,
   faithReminder,
   iqamaOffsets,
   newPageEntry,
   planDay,
   ratePage,
   nextNewPages,
-} from "./faith-model.js?v=2.20.0";
+} from "./faith-model.js?v=2.21.0";
 
 export const faith = () => (session.state.faith ??= faithDefaults());
 const save = () => storage.save();
@@ -33,7 +35,7 @@ export function quranMeta() {
   return meta;
 }
 export function loadQuranMeta() {
-  metaPromise ??= fetch(new URL("../data/quran-meta.json?v=2.20.0", import.meta.url))
+  metaPromise ??= fetch(new URL("../data/quran-meta.json?v=2.21.0", import.meta.url))
     .then((r) => {
       if (!r.ok) throw Error("Quran metadata unavailable");
       return r.json();
@@ -185,39 +187,62 @@ export function setJumuah(friday, field, value) {
 }
 
 // ---- Prayer log and missed prayers (qada) ----
-export function setPrayerStatus(key, prayer, status) {
-  if (!PRAYERS.includes(prayer)) return false;
-  const d = getDay(key), q = faith().qada;
+export function setPrayerStatus(key, prayer, status, { confirm = false } = {}) {
+  if (!PRAYERS.includes(prayer) || ![...STATUSES, "prayed"].includes(status)) return false;
+  if (session.state.days[key]?.pauseFaith) return false;
+  const previousDay = session.state.days[key] && structuredClone(session.state.days[key]);
+  const d = getDay(key), q = faith().qada, previousOwed = q.owed[prayer];
   d.prayerStatus ??= {};
-  const next = d.prayerStatus[prayer] === status ? null : status;
-  if (next) d.prayerStatus[prayer] = next;
+  const next = !confirm && d.prayerStatus[prayer] === status ? null : status;
+  if (next && next !== "prayed") d.prayerStatus[prayer] = next;
   else delete d.prayerStatus[prayer];
-  d.values["prayer-" + prayer] = next === "on-time" || next === "late" ? 1 : 0;
+  d.values["prayer-" + prayer] = next && next !== "missed" ? 1 : 0;
   d.qadaAuto ??= {};
-  if (next === "missed" && q.auto && !d.qadaAuto[prayer]) {
+  if (next === "missed" && (confirm || q.auto) && !d.qadaAuto[prayer] && previousOwed < 1e6) {
     q.owed[prayer] += 1;
     d.qadaAuto[prayer] = true;
   } else if (next !== "missed" && d.qadaAuto[prayer]) {
     q.owed[prayer] = Math.max(q.made[prayer], q.owed[prayer] - 1);
     delete d.qadaAuto[prayer];
   }
-  return save();
+  if (save()) return true;
+  q.owed[prayer] = previousOwed;
+  if (previousDay) session.state.days[key] = previousDay;
+  else delete session.state.days[key];
+  return false;
 }
+
+export function trackNotificationPrayer(data) {
+  const key = today();
+  if (!session.state.onboarded || data?.type !== "PRAYER_TRACK" || data.day !== key || !PRAYERS.includes(data.prayer)) return false;
+  const status = effectiveStatus(session.state.days[key], data.prayer);
+  if (status && status !== "missed") return true;
+  return setPrayerStatus(key, data.prayer, "prayed", { confirm: true });
+}
+
 export function makeUp(prayer, delta = 1) {
   const q = faith().qada;
   if (!PRAYERS.includes(prayer)) return false;
   const next = Math.max(0, Math.min(q.owed[prayer], q.made[prayer] + delta));
   if (next === q.made[prayer]) return false;
   const d = getDay(today());
-  d.qadaMade = Math.max(0, Math.min(1000, (d.qadaMade || 0) + (next - q.made[prayer])));
+  const previousMade = q.made[prayer], previousDaily = d.qadaMade;
+  d.qadaMade = Math.max(0, Math.min(1000, (d.qadaMade || 0) + (next - previousMade)));
   q.made[prayer] = next;
-  return save();
+  if (save()) return true;
+  q.made[prayer] = previousMade;
+  if (previousDaily == null) delete d.qadaMade;
+  else d.qadaMade = previousDaily;
+  return false;
 }
 export function setOwed(prayer, n) {
   const q = faith().qada;
   if (!PRAYERS.includes(prayer)) return false;
+  const previous = q.owed[prayer];
   q.owed[prayer] = Math.max(q.made[prayer], Math.min(1e6, Math.trunc(+n) || 0));
-  return save();
+  if (save()) return true;
+  q.owed[prayer] = previous;
+  return false;
 }
 // Simple, transparent estimate: years × 365 days + extra days, the same
 // number for each prayer. The person can adjust every number afterwards.
@@ -354,7 +379,7 @@ export function faithProviders({ timeOnDate }) {
         const offs = iqamaOffsets(f);
         for (const [i, name] of PRAYERS.entries()) {
           const iq = prayerService.iqama(key, name, offs);
-          if (iq) out.push({ slot: 40 + i, title: `${t("Prayer completed?")} · ${t(name)}`, body: t("Tap to open Istiqamah and mark it."), date: new Date(+iq + 20 * 60000) });
+          if (iq) out.push({ slot: 40 + i, title: `${t("Prayer completed?")} · ${t(name)}`, body: t("Tap to mark this prayer as prayed."), date: new Date(+iq + 20 * 60000) });
         }
       }
       if (faithReminder(f, "sunrise")) {

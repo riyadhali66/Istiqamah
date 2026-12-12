@@ -1831,26 +1831,23 @@ dialog { border-radius: var(--r-card); border: 1px solid var(--hair); background
 .page-heading p { font-size: 14px; }
 
 /* Prayer sky hero (Today) */
-.sky { position: relative; margin: -80px -38px 18px; padding: 92px 38px 22px; color: var(--sky-ink, #111827);
-  background: linear-gradient(180deg, var(--s1) 0%, var(--s2) 36%, var(--s3) 64%, var(--bg) 100%); overflow: hidden; }
-.sky::after { content: ""; position: absolute; width: 260px; height: 260px; top: -70px; inset-inline-end: -50px; border-radius: 50%;
-  background: radial-gradient(circle, var(--glow, rgba(255, 240, 214, 0.85)) 0%, transparent 70%); pointer-events: none; }
+/* Prayer-time sky */
+.sky { position: relative; margin: -80px -38px 0; padding: 92px 38px 24px; overflow: hidden;
+  --sky-sub: #F2EFE8; color: #fff;
+  background: linear-gradient(155deg, var(--sky-start, #0F1726), var(--sky-end, #202E45)); }
+.sky[data-sky="fajr"] { --sky-start: #543026; --sky-end: #734433; --sky-glow: #F5B787; }
+.sky[data-sky="sunrise"] { --sky-start: #5C3628; --sky-end: #7A4B36; --sky-glow: #FFD090; }
+.sky[data-sky="dhuhr"] { --sky-start: #1B4358; --sky-end: #2E5C73; --sky-glow: #C2E7FA; }
+.sky[data-sky="asr"] { --sky-start: #244957; --sky-end: #4A5648; --sky-glow: #FFDA9D; }
+.sky[data-sky="maghrib"] { --sky-start: #192238; --sky-end: #4A333B; --sky-glow: #F7A3B0; }
+.sky[data-sky="isha"] { --sky-start: #0F1726; --sky-end: #202E45; --sky-glow: #A4BCE8; }
+.sky::after { content: ""; position: absolute; width: 180px; height: 180px; inset-block-start: 28px; inset-inline-end: 4%;
+  border-radius: 50%; background: var(--sky-glow); filter: blur(56px); opacity: .20; pointer-events: none; }
 .sky > * { position: relative; z-index: 1; }
-.sky-fajr { --s1: #9fb2d9; --s2: #d9b8c4; --s3: #ecd9d3; --glow: rgba(255, 214, 196, 0.8); --sky-sub: #4a3f56; }
-.sky-dhuhr { --s1: #9cc9ec; --s2: #c8e2f2; --s3: #e3eef5; --glow: rgba(255, 252, 230, 0.9); --sky-sub: #2f4a5e; }
-.sky-asr { --s1: #e6b57a; --s2: #efcb9c; --s3: #f2e2cb; --glow: rgba(255, 240, 214, 0.9); --sky-sub: #5a4a33; }
-.sky-maghrib { --s1: #c9756a; --s2: #e3a37f; --s3: #efd2bd; --glow: rgba(255, 210, 170, 0.75); --sky-sub: #5b3a2f; }
-.sky-isha { --s1: #1b2a4a; --s2: #2a3d63; --s3: #8a96b0; --glow: rgba(232, 225, 200, 0.35); --sky-ink: #ffffff; --sky-sub: #d1d9ea; }
-[data-theme="dark"] .sky { --sky-ink: #ffffff; --sky-sub: #c9d1df; --glow: rgba(232, 225, 200, 0.18); }
-[data-theme="dark"] .sky-fajr { --s1: #2b3150; --s2: #4a3b52; --s3: #2a2c2f; }
-[data-theme="dark"] .sky-dhuhr { --s1: #1d3550; --s2: #23415a; --s3: #1b2a2c; }
-[data-theme="dark"] .sky-asr { --s1: #4a3520; --s2: #3a2e22; --s3: #1f241f; }
-[data-theme="dark"] .sky-maghrib { --s1: #4a2626; --s2: #3e2a26; --s3: #1f2220; }
-[data-theme="dark"] .sky-isha { --s1: #0b1b3a; --s2: #14284a; --s3: #132a2b; }
 .sky-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .glass-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; border-radius: var(--pill);
   background: rgba(255, 255, 255, 0.35); backdrop-filter: blur(12px); font-size: 12px; font-weight: 500; color: var(--sky-sub); }
-[data-theme="dark"] .glass-pill, .sky-isha .glass-pill { background: rgba(255, 255, 255, 0.12); }
+[data-theme="dark"] .glass-pill { background: rgba(255, 255, 255, 0.12); }
 .glass-pill input[type="date"] { min-height: 32px; padding: 2px 8px; border: 0; border-radius: var(--pill); background: rgba(255, 255, 255, 0.55); color: #111827; font-size: 12px; width: auto; }
 .sky h1 { margin-top: 26px; font-size: clamp(24px, 6vw, 30px); font-weight: 400; color: inherit; }
 .sky h1 .muted { color: var(--sky-sub); }
@@ -1859,7 +1856,6 @@ dialog { border-radius: var(--r-card); border: 1px solid var(--hair); background
 .sky-count small { font-size: 0.42em; color: var(--sky-sub); margin-inline: 2px 8px; }
 .sky-stats { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 24px;
   background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.5); max-width: 560px; }
-[data-theme="dark"] .sky-stats, .sky-isha .sky-stats { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.1); }
 .sky-stats > div { padding: 14px 16px; min-width: 0; }
 .sky-stats > div + div { border-inline-start: 1px solid rgba(127, 127, 127, 0.18); }
 .sky-stats b { display: block; font-size: 28px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.15; }
@@ -2143,11 +2139,6 @@ details[open]:not(.fold-card):not(.fold-inline):not(.credits-fold) > summary::af
 [data-page="today"] .topbar .iconbtn { color: #FFFFFF; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.14); backdrop-filter: blur(16px); }
 [data-page="today"] .topbar .today-label { color: var(--ivory); }
 
-/* Hero: midnight emerald into moss, then the alabaster canvas */
-.sky.dash-hero, [data-theme="dark"] .sky.dash-hero { --sky-ink: #FFFFFF; --sky-sub: var(--ivory); color: #FFFFFF;
-  background: linear-gradient(180deg, var(--emerald-900) 0%, var(--emerald-800) calc(100% - 120px), color-mix(in srgb, var(--emerald-800) 55%, var(--bg)) calc(100% - 64px), var(--bg) 100%); padding-bottom: 104px; margin-bottom: -64px; }
-.dash-hero + * { position: relative; z-index: 1; }
-.sky.dash-hero::after { background: radial-gradient(circle, rgba(217, 164, 59, 0.16) 0%, transparent 70%); }
 .sky.dash-hero h1 { color: #FFFFFF; } .sky.dash-hero h1 .muted { color: var(--ivory); opacity: 0.86; }
 .sky.dash-hero .glass-pill { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--ivory); }
 .sky.dash-hero .glass-pill input[type="date"] { background: rgba(255, 255, 255, 0.92); color: #0F3A2E; min-height: 36px; }
@@ -2160,19 +2151,13 @@ details[open]:not(.fold-card):not(.fold-inline):not(.credits-fold) > summary::af
 .loc-capsule.static { cursor: default; }
 .loc-capsule.busy { cursor: progress; }
 .loc-capsule.busy .icon { animation: soft-pulse 1.2s var(--ease) infinite; }
-.sky.dash-hero .sky-stats { margin-top: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: var(--r-card); max-width: 560px; }
-.sky.dash-hero .sky-stats > div { padding: 14px 12px; }
-.sky.dash-hero .sky-stats > div + div { border-inline-start: 1px solid rgba(255, 255, 255, 0.14); }
-.sky.dash-hero .sky-stats b { color: #FFFFFF; font-size: 26px; }
-.sky.dash-hero .sky-stats > div span { color: var(--ivory); }
-.score-line { display: flex; align-items: center; gap: 6px; }
+.score-line { display: flex; align-items: center; gap: 5px; }
 .score-ring { width: 26px; height: 26px; flex: none; transform: rotate(-90deg); }
 .score-ring circle { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 4; }
 .score-ring .bar { stroke: var(--goldfill); stroke-linecap: round; transition: stroke-dashoffset var(--t-spring) var(--spring); }
 .sky-stats.rose .score-ring { animation: ring-pulse 0.4s var(--ease); }
-.sky.dash-hero .sky-stats > div > span { display: block; font-size: 12px; font-weight: 500; }
-.sky.dash-hero .sky-note { grid-column: 1 / -1; margin: 0; padding: 10px 14px 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); color: var(--ivory); font-size: 13px; }
+.sky-stats > div > span { display: block; font-size: 12px; font-weight: 500; }
+.sky-note { grid-column: 1 / -1; margin: 0; padding: 10px 14px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 @keyframes ring-pulse { 0% { transform: rotate(-90deg) scale(1); } 45% { transform: rotate(-90deg) scale(1.14); filter: drop-shadow(0 0 6px rgba(217, 164, 59, 0.7)); } 100% { transform: rotate(-90deg) scale(1); } }
 @keyframes soft-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 
@@ -2582,7 +2567,7 @@ dialog.pick-sheet::backdrop { background: rgba(9, 42, 29, 0.42); backdrop-filter
 /* ==== 2.15.0 redesign ==== */
 /* Header: greeting, full-width date card, location & next-prayer card (same width as the stats card) */
 .sky.dash-hero .greeting { margin: 4px 0 14px; }
-.sky.dash-hero .date-card, .sky.dash-hero .loc-card, .sky.dash-hero .sky-stats { width: 100%; max-width: 560px; box-sizing: border-box; }
+.sky.dash-hero .date-card, .sky.dash-hero .loc-card { width: 100%; box-sizing: border-box; }
 .sky.dash-hero .date-card { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: var(--r-card);
   background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .date-icon, .loc-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); color: var(--goldfill); }
@@ -3029,3 +3014,48 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
 .quran-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .quran-controls .btn, .quran-reader-top .btn { min-height: 44px; white-space: nowrap; }
 .quran-banner .cardhead { flex-wrap: wrap; gap: 12px; }
+
+
+/* Today, More and worship tools */
+.sky-current { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-block: 8px 12px; }
+.sky-current h2, .sky-current time { color: #fff; font-size: clamp(22px, 4vw, 28px); font-weight: 600; }
+.sky-current time { font-variant-numeric: tabular-nums; }
+.dash-hero .prayer-card { margin-block-start: 12px; padding: clamp(8px, 3vw, 16px); color: var(--ink); }
+.dash-hero .prayer-card .linkbtn, .dash-hero .prayer-log summary { min-height: var(--tap); display: inline-flex; align-items: center; }
+.dash-hero .prayer-log .seg-btn { min-height: var(--tap); }
+.dash-hero .prayer-chip { min-width: var(--tap); }
+.dash-hero .prayer-chips { grid-template-columns: repeat(5, minmax(var(--tap), 1fr)); }
+.dash-hero .date-card { background: rgba(0, 0, 0, .13); }
+.dash-hero .date-text small, .dash-hero .loc-capsule small, .dash-hero .loc-next #sky-next { color: #fff; opacity: 1; }
+.dash-hero .prayer-card .badge { min-width: max-content; }
+.dash-hero .prayer-card h2 { font-size: clamp(17px, 5vw, 22px); }
+.dash > .sky-stats { margin-top: 0; padding: 0; color: var(--ink); background: var(--card); }
+.dash .sky-stats > div { padding: 12px; }
+.dash .sky-stats > div > span { color: var(--muted); }
+.dash .sky-stats .score-ring circle { stroke: var(--line); }
+.dash .sky-stats .score-ring .bar { stroke: var(--primary); }
+.home-feature-grid { display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 6px; }
+.home-feature-grid .tool-tile { min-width: 0; padding: 6px 2px; min-height: 68px; gap: 4px; }
+.home-feature-grid .tool-icon { width: 32px; height: 32px; }
+.home-feature-grid .tool-name { max-width: 100%; overflow-wrap: anywhere; font-size: 12px; }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.more-grid .tool-tile { width: 100%; min-height: 70px; }
+.more-grid .icon, .home-feature-grid .icon { stroke-width: 1.5px; }
+#more-search { min-height: var(--tap); border-radius: var(--pill); }
+#more-hub [hidden], #duas-view [hidden] { display: none; }
+#more-hub .linkbtn, .standalone-tool .linkbtn, #home-features .linkbtn,
+#fast-qada-card .linkbtn, #duas-view .linkbtn, #duas-view .chip, #dhikr-view .chip,
+#dhikr-view .inline-check { min-height: var(--tap); min-width: var(--tap); }
+#duas-view .chip { display: inline-flex; align-items: center; text-decoration: none; }
+.standalone-tool { margin-block-end: 16px; }
+.qada-summary { padding-inline-start: 20px; }
+#prayer-checkin:empty { display: none; }
+.checkin-date { display: block; }
+.dhikr-steps { margin-block-start: 8px; gap: 6px; }
+.rabbana-row .quote, #dhikr-entries .quote, #adab-guide .quote { white-space: pre-wrap; }
+@media (max-width: 360px) {
+  .dash-hero .prayer-card .cardhead { flex-wrap: wrap; }
+  .dash-hero .prayer-chips { gap: 3px; }
+  .dash-hero .date-pill input[type="date"] { padding-inline: 8px; }
+  .dash .sky-stats > div { padding-inline: 7px; }
+}

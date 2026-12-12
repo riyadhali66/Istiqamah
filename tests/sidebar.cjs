@@ -3,7 +3,7 @@
 // Quick tools last, footer with the running version; the phone dock is unchanged.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8786', server = spawn('python3', ['-m', 'http.server', '8786', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.20.0');
+const shots = path.resolve('docs/screenshots/release-2.21.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}: ${name}`); };
 
@@ -13,7 +13,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.20.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);

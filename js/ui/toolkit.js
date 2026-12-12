@@ -1,19 +1,20 @@
 // Toolkit (2.15.0): one list of tools with their line icons, used by the Daily Toolkit grid
 // on Today and the Toolkit page. Ramadan is seasonal on Today: shown during Ramadan and the
 // three days before it (Hijri calendar, with the user's moon-sighting adjustment).
-import { session } from "../session.js?v=2.20.0";
-import { t } from "../i18n.js?v=2.20.0";
-import { today, offsetDay } from "../dates.js?v=2.20.0";
-import { hijri } from "../faith.js?v=2.20.0";
-import { manzilCard } from "./manzil.js?v=2.20.0";
+import { esc } from "../utils.js?v=2.21.0";
+import { session } from "../session.js?v=2.21.0";
+import { t } from "../i18n.js?v=2.21.0";
+import { today, offsetDay } from "../dates.js?v=2.21.0";
+import { hijri } from "../faith.js?v=2.21.0";
+import { manzilCard } from "./manzil.js?v=2.21.0";
 
 export const TOOLS = [
-  ["quran", "Quran", "book"],
-  ["manzil", "Manzil", "shield"],
-  ["tasbih", "Tasbih", "tasbih"],
+  ["quran", "Quran", "book", { group: "worship", feature: 1 }],
+  ["manzil", "Manzil", "shield", { group: "worship", feature: 5 }],
+  ["tasbih", "Tasbih", "tasbih", { group: "worship", feature: 4 }],
   ["qibla", "Qibla", "compass"],
-  ["prayers", "Prayer log", "prayer"],
-  ["duas", "Duas", "hands"],
+  ["prayers", "Prayer log", "prayer", { group: "worship", label: "Prayers" }],
+  ["duas", "Duas", "hands", { group: "worship", feature: 2 }],
   ["calendar", "Islamic calendar", "calendar"],
   ["skills", "Skills", "skills"],
   ["hifz", "Hifz", "hifz"],
@@ -21,7 +22,14 @@ export const TOOLS = [
   ["wealth", "Wealth", "wealth"],
   ["library", "Online library", "library"],
   ["words", "Word log", "words"],
+  ["dhikr", "Dhikr", "sprig", { group: "worship", feature: 3, hub: true }],
+  ["qada", "Qada tracker", "calendar", { group: "utility", hub: true }],
+  ["progress", "Habit dashboard", "trend", { group: "utility", hub: true, attrs: 'data-action="nav" data-id="progress"' }],
+  ["reminders", "Reminders", "bell", { group: "utility", hub: true, attrs: "data-reminders-open" }],
+  ["guide", "Adab & guides", "book", { group: "utility", hub: true, attrs: 'data-faith-action="guide"' }],
+  ["sources", "Sources", "library", { group: "utility", hub: true, attrs: 'data-action="nav" data-id="settings" data-anchor="sources"' }],
 ];
+const ORGANISABLE = TOOLS.filter(([, , , meta]) => !meta?.hub);
 const RAMADAN = ["ramadan", "Ramadan", "lantern"];
 const KIDS = ["kids", "Kids Mode", "family"];
 
@@ -36,13 +44,13 @@ export const DENSITIES = [["2x2", "2 × 2"], ["3x3", "3 × 3"], ["pills", "Compa
 export function toolPrefs() {
   let p = {};
   try { p = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch {}
-  const ids = TOOLS.map(([id]) => id), clean = (a) => (Array.isArray(a) ? a.filter((x) => ids.includes(x)) : null);
+  const ids = ORGANISABLE.map(([id]) => id), clean = (a) => (Array.isArray(a) ? a.filter((x) => ids.includes(x)) : null);
   const order = clean(p.order) || [];
   return { density: DENSITIES.some(([d]) => d === p.density) ? p.density : "3x3", order: [...order, ...ids.filter((x) => !order.includes(x))], pinned: clean(p.pinned) ?? ["manzil"], hidden: clean(p.hidden) ?? [] };
 }
 export function saveToolPrefs(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch {} }
 export function arranged({ includeHidden = false } = {}) {
-  const p = toolPrefs(), byId = Object.fromEntries(TOOLS.map((x) => [x[0], x]));
+  const p = toolPrefs(), byId = Object.fromEntries(ORGANISABLE.map((x) => [x[0], x]));
   const list = [...p.order.filter((id) => p.pinned.includes(id)), ...p.order.filter((id) => !p.pinned.includes(id))].map((id) => byId[id]);
   return includeHidden ? list : list.filter(([id]) => !p.hidden.includes(id));
 }
@@ -54,6 +62,42 @@ export function toolList({ dashboard = false } = {}) {
   return list;
 }
 const svg = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+function featureLink([id, name, ic, meta = {}]) {
+  const label = meta.label || name;
+  const attrs = meta.attrs || `data-dash="tool" data-id="${id}"`;
+  return `<button class="tool-tile" ${attrs}><span class="tool-icon">${svg(ic)}</span><span class="tool-name">${t(label)}</span></button>`;
+}
+
+export function featuresRow() {
+  const items = TOOLS.filter(([, , , meta]) => meta?.feature)
+    .sort((a, b) => a[3].feature - b[3].feature);
+  return `<section class="card" id="home-features" aria-labelledby="features-title">
+<div class="cardhead"><h2 id="features-title">${t("Features")}</h2><button class="linkbtn" data-dash="tool" data-id="more">${t("More")}</button></div>
+<div class="home-feature-grid">${items.map(featureLink).join("")}</div></section>`;
+}
+
+export function moreHub() {
+  const all = [...arranged({ includeHidden: true }), ...TOOLS.filter(([, , , meta]) => meta?.hub)];
+  const groups = [["worship", "Deen & Worship"], ["utility", "Habit & Utility"]];
+  return `<section id="more-hub" class="stack"><div class="cardhead"><h1>${t("More")}</h1><button class="linkbtn" data-action="tool" data-id="tasbih">${t("All tools")}</button></div>
+<label for="more-search" class="sr-only">${t("Search features")}</label><input type="search" id="more-search" placeholder="${t("Search features")}" autocomplete="off">
+${groups.map(([group, title]) => `<section class="card more-group"><h2>${t(title)}</h2><ul class="more-grid">${all.filter(([, , , meta]) => meta?.group === group)
+    .map((item) => `<li data-feature-names="${esc([item[0], item[1], item[3].label, t(item[3].label || item[1]), title, t(title)].filter(Boolean).join(" "))}">${featureLink(item)}</li>`).join("")}</ul></section>`).join("")}
+<p class="muted" id="more-empty" role="status" hidden>${t("No matching features")}</p></section>`;
+}
+
+document.addEventListener("input", (event) => {
+  if (event.target.id !== "more-search") return;
+  const root = event.target.closest("#more-hub");
+  const query = event.target.value.trim().toLocaleLowerCase(session.lang);
+  root.querySelectorAll(".more-group").forEach((group) => {
+    const items = [...group.querySelectorAll("[data-feature-names]")];
+    for (const item of items) item.hidden = !item.dataset.featureNames.toLocaleLowerCase(session.lang).includes(query);
+    group.hidden = items.every((item) => item.hidden);
+  });
+  root.querySelector("#more-empty").hidden = !!root.querySelector(".more-group:not([hidden])");
+});
 
 export function toolkitGrid() {
   const p = toolPrefs(), list = toolList({ dashboard: true });
@@ -75,7 +119,7 @@ function rowHtml([id, label, ic], p) {
 }
 let draft = null;
 function sheetHtml() {
-  const byId = Object.fromEntries(TOOLS.map((x) => [x[0], x]));
+  const byId = Object.fromEntries(ORGANISABLE.map((x) => [x[0], x]));
   return `<div class="pick-head"><span class="pick-handle" aria-hidden="true"></span><div class="row between"><h2 id="org-title">${t("Organise your menu")}</h2><button type="button" class="iconbtn" data-org-close aria-label="${t("Close")}">×</button></div><p class="muted">${t("Choose a layout, then drag, pin or hide tools.")}</p><div class="tr-pill org-density" role="radiogroup" aria-label="${t("Layout")}">${DENSITIES.map(([v, l]) => `<button type="button" role="radio" data-org-density="${v}" aria-checked="${draft.density === v}">${t(l)}</button>`).join("")}</div></div>
 <p class="sr-only" id="org-keys">${t("Use the arrow keys to move up or down.")}</p><ol class="org-list" id="org-list" data-noswipe>${draft.order.map((id) => rowHtml(byId[id], draft)).join("")}</ol>
 <p class="subtle org-note">☾ ${t("Ramadan shows by itself during Ramadan and the 3 days before it.")}</p>
@@ -83,7 +127,7 @@ function sheetHtml() {
 }
 function redraw(d, focusSel) { d.innerHTML = sheetHtml(); if (focusSel) d.querySelector(focusSel)?.focus(); }
 export async function openOrganiser() {
-  const { openDialog } = await import("./core.js?v=2.20.0");
+  const { openDialog } = await import("./core.js?v=2.21.0");
   draft = toolPrefs();
   let d = document.querySelector("#organise-sheet");
   if (!d) {
@@ -113,10 +157,10 @@ async function onSheetClick(e) {
   const flip = (arr) => (draft[arr] = draft[arr].includes(id) ? draft[arr].filter((x) => x !== id) : [...draft[arr], id]);
   if (e.target.closest("[data-org-pin]") && id) { flip("pinned"); return redraw(d, `[data-org="${id}"] [data-org-pin]`); }
   if (e.target.closest("[data-org-hide]") && id) { flip("hidden"); return redraw(d, `[data-org="${id}"] [data-org-hide]`); }
-  if (e.target.closest("[data-org-reset]")) { draft = { density: "3x3", order: TOOLS.map(([x]) => x), pinned: ["manzil"], hidden: [] }; return redraw(d); }
+  if (e.target.closest("[data-org-reset]")) { draft = { density: "3x3", order: ORGANISABLE.map(([x]) => x), pinned: ["manzil"], hidden: [] }; return redraw(d); }
   if (e.target.closest("[data-org-save]")) {
     saveToolPrefs(draft); d.close();
-    const { render } = await import("./core.js?v=2.20.0");
+    const { render } = await import("./core.js?v=2.21.0");
     render(); document.querySelector("#daily-toolkit")?.scrollIntoView({ block: "start" });
   }
 }

@@ -1,9 +1,23 @@
-import { session } from "./session.js?v=2.20.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.20.0";
-import { timezone } from "./config.js?v=2.20.0";
-import { $, toast } from "./utils.js?v=2.20.0";
-import { t } from "./i18n.js?v=2.20.0";
-import { playAdhan } from "./reminders.js?v=2.20.0";
+import { session } from "./session.js?v=2.21.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.21.0";
+import { timezone } from "./config.js?v=2.21.0";
+import { $, toast } from "./utils.js?v=2.21.0";
+import { t } from "./i18n.js?v=2.21.0";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.21.0";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.21.0";
+
+const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
+
+export function prayerPhase(prayers, sunrise, now = Date.now(), previousIsha = null) {
+  if (!prayers.length) {
+    const hour = new Date(now).getHours();
+    return { name: PHASE_HOURS.filter(([start]) => hour >= start).at(-1)?.[1] || "Isha" };
+  }
+  const phases = sunrise ? [...prayers, { name: "Sunrise", date: sunrise }] : prayers;
+  return phases.reduce((current, phase) =>
+    +phase.date <= now && (!current.date || phase.date > current.date) ? phase : current,
+    { name: "Isha", date: previousIsha });
+}
 
 const prayerService = {
   // One adhan.js PrayerTimes per day: prayers, sunrise and (2.14.0) iqama come from it.
@@ -34,7 +48,7 @@ const prayerService = {
   calculate(key) {
     const times = this.times(key);
     if (!times) return [];
-    return ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
+    return PRAYERS
       .map((n) => ({ name: n, date: times[n.toLowerCase()] }))
       .filter((a) => Number.isFinite(a.date.getTime()));
   },
@@ -55,6 +69,24 @@ const prayerService = {
       hour12: false,
       timeZone: session.state.profile.tz || timezone(),
     }).format(date);
+  },
+  phase(key = today(), now = Date.now(), prayers = this.calculate(key), sunrise = this.sunrise(key)) {
+    if (key !== today()) return { name: "Isha" };
+    const fajr = prayers.find((p) => p.name === "Fajr");
+    const previousIsha = fajr && +fajr.date > now
+      ? this.calculate(offsetDay(key, -1)).find((p) => p.name === "Isha")?.date
+      : null;
+    return prayerPhase(prayers, sunrise, now, previousIsha);
+  },
+  unlogged(key, now = Date.now()) {
+    const day = session.state.days[key];
+    if (!session.state.onboarded || day?.pauseFaith) return [];
+    const times = this.times(key);
+    if (!times) return [];
+    const nextFajr = this.times(offsetDay(key, 1))?.fajr;
+    const ends = [times.sunrise, times.asr, times.maghrib, times.isha, nextFajr];
+    return PRAYERS.filter((name, i) => Number.isFinite(+ends[i]) && ends[i] && now >= +ends[i] && !effectiveStatus(day, name) &&
+      (day?.snapshot || session.state.habits).some((h) => h.id === "prayer-" + name));
   },
   next() {
     let now = Date.now();
@@ -80,7 +112,7 @@ const prayerService = {
     // Prayer sky: keep the big countdown and the sky colour current.
     const sky = $(".sky"), big = $("#sky-count");
     if (big && p) {
-      const sec = Math.max(0, Math.floor((p.date - Date.now()) / 1e3)), nf = (n) => new Intl.NumberFormat(session.lang, { useGrouping: false }).format(n);
+      const sec = Math.max(0, Math.floor((p.date - Date.now()) / 1e3));
       const nf2 = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
       const html = `${nf2(Math.floor(sec / 3600))}<small>${t("h")}</small> ${nf2(Math.floor((sec % 3600) / 60))}<small>${t("min")}</small>`;
       if (big.innerHTML !== html) big.innerHTML = html;
@@ -88,22 +120,44 @@ const prayerService = {
       if (next && next.textContent !== label) next.textContent = label;
     }
     if (sky && session.selectedDate === today()) {
-      const past = this.calculate(today()).filter((a) => a.date.getTime() <= Date.now());
-      const period = "sky-" + (past.at(-1)?.name || "Isha").toLowerCase();
-      if (!sky.classList.contains(period)) { sky.classList.remove("sky-fajr", "sky-dhuhr", "sky-asr", "sky-maghrib", "sky-isha"); sky.classList.add(period); }
+      const phase = this.phase();
+      sky.dataset.sky = phase.name.toLowerCase();
+      const current = $("#sky-current");
+      if (current) {
+        const text = t("Now") + " · " + t(phase.name);
+        if (current.textContent !== text) current.textContent = text;
+      }
+      const time = $("#sky-current-time");
+      if (time) {
+        const text = phase.date ? this.format(phase.date) : "";
+        if (time.textContent !== text) time.textContent = text;
+        time.hidden = !phase.date;
+      }
+      sky.querySelectorAll(".prayer-slot").forEach((chip) => {
+        chip.classList.toggle("next", chip.dataset.id === "prayer-" + p?.name);
+      });
+    }
+    const key = today();
+    if (session.state.settings.reminders && faithReminder(session.state.faith, "checkin")) {
+      const offsets = iqamaOffsets(session.state.faith);
+      for (const prayer of this.calculate(key)) {
+        const due = +prayer.date + (offsets[prayer.name] + 20) * 60000;
+        const elapsed = Date.now() - due;
+        const day = session.state.days[key];
+        if (elapsed >= 0 && elapsed < 15000 && !day?.pauseFaith && !effectiveStatus(day, prayer.name)) {
+          showPrayerNotification(key, prayer.name, due);
+        }
+      }
     }
     if (p && session.state.settings.reminders) {
       const previous = this.calculate(today()).find(
         (a) => Math.abs(a.date - Date.now()) < 15e3,
       );
-      if (previous && this.last !== previous.date.toISOString()) {
+      if (previous && session.state.settings.nativeNotifications?.prayers?.[previous.name] !== false &&
+          this.last !== previous.date.toISOString()) {
         this.last = previous.date.toISOString();
         toast(t(previous.name));
-        if ("Notification" in window && Notification.permission === "granted")
-          new Notification("Istiqamah", {
-            body: t(previous.name),
-            icon: "icon-192.png",
-          });
+        showPrayerNotification(key, previous.name);
         playAdhan();
       }
     }

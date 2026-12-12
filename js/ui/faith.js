@@ -1,11 +1,13 @@
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.20.0";
-import { t } from "../i18n.js?v=2.20.0";
-import { esc } from "../utils.js?v=2.20.0";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.20.0";
-import { getDay } from "../records.js?v=2.20.0";
-import { render } from "./core.js?v=2.20.0";
+import { session } from "../session.js?v=2.21.0";
+import { t } from "../i18n.js?v=2.21.0";
+import { esc } from "../utils.js?v=2.21.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.21.0";
+import { ramadanService } from "../ramadan.js?v=2.21.0";
+import { fastQadaCard } from "./fasting.js?v=2.21.0";
+import { getDay } from "../records.js?v=2.21.0";
+import { modal, render } from "./core.js?v=2.21.0";
 import {
   faith,
   quranMeta,
@@ -25,7 +27,7 @@ import {
   hifzPlan,
   situations,
   todayDua,
-} from "../faith.js?v=2.20.0";
+} from "../faith.js?v=2.21.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -38,12 +40,14 @@ import {
   juzOfPage,
   iqamaOffsets,
   faithReminder,
-} from "../faith-model.js?v=2.20.0";
-import { prayerService } from "../prayer.js?v=2.20.0";
-import { speakButton } from "../read-aloud.js?v=2.20.0";
-import { translationBlock } from "../translation-pref.js?v=2.20.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.20.0";
-import { searchBox, registerResults } from "./dua-search-ui.js?v=2.20.0";
+} from "../faith-model.js?v=2.21.0";
+import { prayerService } from "../prayer.js?v=2.21.0";
+import { speakButton } from "../read-aloud.js?v=2.21.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.21.0";
+import { translationBlock, translationToggle } from "../translation-pref.js?v=2.21.0";
+import { getBookmarks, loadQuran } from "./quran.js?v=2.21.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.21.0";
+import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.21.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;
@@ -61,6 +65,67 @@ export function prayerLog() {
     const s = effectiveStatus(d, p), streak = onTimeStreak(session.state.days, p, today(), offsetDay);
     return `<div class="prayer-log-row"><span>${t(p)}${streak > 1 ? ` <small class="badge">${streak} ${t("on time")}</small>` : ""}</span><div class="seg" role="group" aria-label="${esc(t(p))}">${Object.entries(STATUS_LABEL).map(([v, label]) => `<button class="seg-btn ${s === v ? "on " + v : ""}" data-faith-action="prayer-status" data-prayer="${p}" data-value="${v}" aria-pressed="${s === v}">${t(label)}</button>`).join("")}</div></div>`;
   }).join("")}<small class="subtle">${t("Private. Late or missed prayers are never shown to anyone.")}</small></details>`;
+}
+
+const qadaExplanation = () => t("Make up missed obligatory prayers and fasts.");
+
+function checkInItems(key) {
+  const previous = offsetDay(key, -1);
+  const lastIsha = key === today() && session.state.days[previous] && prayerService.unlogged(previous).includes("Isha");
+  return [
+    ...(lastIsha ? [[previous, "Isha"]] : []),
+    ...prayerService.unlogged(key).map((prayer) => [key, prayer]),
+  ];
+}
+
+function checkInMarkup(items) {
+  if (!items.length) return "";
+  return `<section class="card" aria-labelledby="prayer-checkin-title">
+<h2 id="prayer-checkin-title">${t("Prayer check-in")}</h2>
+${items.map(([key, prayer]) => `<div class="list-row row between wrap">
+<span>${esc(t("Did you pray {prayer}?").replace("{prayer}", t(prayer)))}<small class="subtle checkin-date">${esc(new Intl.DateTimeFormat(session.lang, { dateStyle: "medium" }).format(dateObj(key)))}</small></span>
+<div class="row"><button class="btn secondary" data-faith-action="check-in" data-day="${key}" data-prayer="${prayer}" data-value="prayed">${t("Prayed")}</button><button class="btn secondary" data-faith-action="check-in" data-day="${key}" data-prayer="${prayer}" data-value="missed">${t("Missed")}</button></div></div>`).join("")}</section>`;
+}
+
+export function prayerCheckIn() {
+  const items = checkInItems(session.selectedDate);
+  return `<div id="prayer-checkin" data-pending="${esc(JSON.stringify(items))}">${checkInMarkup(items)}</div>`;
+}
+
+export function updatePrayerCheckIn() {
+  const root = document.querySelector("#prayer-checkin");
+  if (!root || session.selectedDate !== today()) return;
+  const items = checkInItems(session.selectedDate), pending = JSON.stringify(items);
+  if (root.dataset.pending === pending) return;
+  root.dataset.pending = pending;
+  root.innerHTML = checkInMarkup(items);
+}
+
+export function qadaReminder() {
+  const prayers = qadaTotals().left;
+  const fasts = ramadanService.qadaYears().filter((row) => row.remaining);
+  if (!prayers && !fasts.length) return "";
+  return `<section class="card" id="qada-reminder">
+<div class="cardhead"><h2>${t("Qada tracker")}</h2></div><p>${qadaExplanation()}</p>
+<ul class="qada-summary">${prayers ? `<li>${t("Missed prayers (qada)")} · ${num(prayers)} ${t("left")}</li>` : ""}
+${fasts.map(({ year: hijriYear, missed, paid }) => `<li>${t("Ramadan")} ${year(hijriYear)} ${t("AH")} · ${t("Missed")} ${num(missed)} · ${t("Make-ups logged")} ${num(paid)}</li>`).join("")}</ul>
+<div class="row wrap"><button class="btn" data-faith-action="qada-log">${t("Log qada")}</button><button class="btn secondary" data-dash="tool" data-id="qada">${t("Manage")}</button></div>
+</section>`;
+}
+
+export function openQadaLog() {
+  const { owed, made } = faith().qada;
+  const prayers = PRAYERS.filter((p) => owed[p] > made[p]);
+  const fasts = ramadanService.qadaYears().filter((r) => r.remaining);
+  const group = (label, buttons) => buttons.length ? `<h3>${t(label)}</h3><div class="row wrap">${buttons.join("")}</div>` : "";
+  modal("Log qada", `<div class="stack" id="qada-log">
+${group("Missed prayers (qada)", prayers.map((p) => `<button class="btn secondary" data-faith-action="make-up" data-prayer="${p}">${t(p)} · ${num(owed[p] - made[p])}</button>`))}
+${group("Missed Ramadan fasts", fasts.map(({ year: hijriYear, remaining }) => `<button class="btn secondary" data-faith-action="fast-qada" data-year="${hijriYear}" data-value="1">${year(hijriYear)} ${t("AH")} · ${num(remaining)}</button>`))}
+</div>`);
+}
+
+function qada() {
+  return `<div class="grid">${prayerQadaCard()}${fastQadaCard()}</div>`;
 }
 
 // Friday salawat banner (2.14.0): Fridays only, beside the Jumu'ah checklist. "Mark done"
@@ -94,15 +159,98 @@ function duaBody(e) {
   const source = e.provenance?.dataset || "Azkar DB";
   return `<div class="row between dua-head"><span class="badge">${esc(t(e.categoryLabel || ""))}${e.count ? ` · ${num(e.count)}×` : ""}</span>${speakButton(e.id)}</div><p class="quote" lang="ar" dir="rtl" style="font-size:21px;line-height:1.9;white-space:pre-line">${esc(e.text)}</p>${translationBlock(e)}<span class="source">${esc(source)}${e.provenance?.license ? " · " + esc(e.provenance.license) : ""}</span>${e.reference ? `<details><summary class="subtle">${t("Source reference")}</summary><p lang="ar" dir="rtl" class="subtle" style="white-space:pre-line">${esc(e.reference)}</p></details>` : ""}`;
 }
-const duaRow = (e) => `<div class="list-row dua-row">${duaBody(e)}<div class="row wrap"><button class="btn secondary" data-dhikr-open="${esc(e.id)}">${t("Open counter")}</button><button class="linkbtn" data-faith-action="dua-tasbih" data-id="${esc(e.id)}">${t("Count in Tasbih")} →</button></div></div>`;
-registerResults("duas", {
-  render: (entries) => `<section class="card">${entries.map(duaRow).join("")}</section>`,
-  extra: (e) => situations().filter((s) => s.entries.some((x) => x.id === e.id)).map((s) => s.title + " " + (s.struggle || "")).join(" "),
+function duaRow(e) {
+  const saved = session.state.adhkarPrefs.favorites.includes(e.id);
+  return `<article class="list-row dua-row" data-dua-entry="${esc(e.id)}">${duaBody(e)}<div class="row wrap">
+<button class="btn secondary" data-dhikr-open="${esc(e.id)}">${t("Open counter")}</button>
+<button class="linkbtn" data-faith-action="dua-tasbih" data-id="${esc(e.id)}">${t("Count in Tasbih")} →</button>
+<button class="linkbtn" data-faith-action="dua-bookmark" data-id="${esc(e.id)}" aria-pressed="${saved}">${t(saved ? "Remove bookmark" : "Bookmark")}</button>
+</div></article>`;
+}
+
+// References only. The visible Arabic and any available translation come from
+// the same unmodified ayah arrays as the offline reader.
+const RABBANA = [
+  [2, 127], [2, 128], [2, 201], [2, 250], [2, 286],
+  [3, 8], [3, 9], [3, 16], [3, 53], [3, 147], [3, 191], [3, 192], [3, 193], [3, 194],
+  [4, 75], [5, 83], [5, 114], [7, 23], [7, 47], [7, 89], [7, 126],
+  [10, 85], [10, 86], [14, 37], [14, 38], [14, 40], [14, 41], [18, 10],
+  [20, 45], [23, 106], [23, 109], [25, 65], [25, 74], [40, 7], [40, 8],
+  [44, 12], [59, 10], [60, 4], [60, 5], [66, 8],
+];
+let rabbanaEntries = null;
+const ayah = (data, s, a) => ({
+  s, a, id: `${s}:${a}`, text: data.uthmani[s - 1]?.[a - 1], en: data.en[s - 1]?.[a - 1],
 });
+const quranReference = (e) => `<span class="source">${t("Quran")} <bdi dir="ltr">${e.id}</bdi> · <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a></span>`;
+function ayahText(e) {
+  return `<p class="quote" lang="ar" dir="rtl">${esc(e.text)}</p>${translationBlock(e)}${quranReference(e)}`;
+}
+function rabbanaRow(e) {
+  const saved = getBookmarks().includes(e.id);
+  return `<article class="list-row rabbana-row" data-rabbana="${e.id}">${ayahText(e)}
+<button class="linkbtn" data-quran="bm" data-s="${e.s}" data-a="${e.a}" aria-pressed="${saved}">${t(saved ? "Remove bookmark" : "Bookmark")}</button></article>`;
+}
+registerResults("duas", {
+  entries: () => [...adhkarLibrary.entries, ...(rabbanaEntries || [])],
+  render: (entries) => `<section class="card">${entries.map((e) => e.s ? rabbanaRow(e) : duaRow(e)).join("")}</section>`,
+  extra: (e) => e.s ? `${e.id} Rabbana ${t("Rabbana duas")}` : situations()
+    .filter((s) => s.entries.some((x) => x.id === e.id)).map((s) => s.title + " " + t(s.title) + " " + (s.struggle || "")).join(" "),
+});
+
+const DHIKR_CATEGORIES = [
+  ["morning", "Morning"], ["evening", "Evening"], ["after-prayer", "After salah"], ["general", "General"],
+];
+function dhikr() {
+  const category = session.dhikrCategory || "morning", key = today();
+  const guided = !!session.dhikrGuided;
+  const entries = adhkarLibrary.list(category);
+  return `<section id="dhikr-view" class="stack">
+<div class="card row between wrap"><div class="row wrap" role="group" aria-label="${t("Category")}">
+${DHIKR_CATEGORIES.map(([id, label]) => `<button class="chip" data-faith-action="dhikr-category" data-id="${id}" aria-pressed="${id === category}">${t(label)}</button>`).join("")}
+</div><label class="inline-check"><input type="checkbox" data-faith="dhikr-guided" ${guided ? "checked" : ""}>${t("Guided mode")}</label></div>
+${dailyDhikrCard("dhikr")}
+${translationToggle()}
+<div class="stack" id="dhikr-entries">${entries.map((e) => {
+    const n = adhkarLibrary.count(e, key), target = adhkarLibrary.target(e);
+    const done = target ? n >= target : n > 0;
+    const control = guided
+      ? `<button class="btn secondary" data-dhikr-open="${esc(e.id)}" data-dhikr-sequence="${category}">${t("Open counter")}</button>`
+      : `<button class="btn secondary" data-faith-action="dhikr-count" data-id="${esc(e.id)}" ${target && done ? "disabled" : ""} ${target ? "" : `aria-pressed="${done}"`}>${t(target ? (done ? "Done" : "Count") : (done ? "Done" : "Mark done"))}</button>`;
+    return `<article class="card" tabindex="-1" data-dhikr-entry="${esc(e.id)}">${duaBody(e)}
+<div class="row wrap">${control}${target ? `<output aria-live="polite">${num(n)} / ${num(target)}</output>` : ""}</div>
+</article>`;
+  }).join("")}</div></section>`;
+}
+
+export function chooseDhikrCategory(id) {
+  if (!DHIKR_CATEGORIES.some(([key]) => key === id)) return;
+  session.dhikrCategory = id;
+  render();
+  document.querySelector(`[data-faith-action="dhikr-category"][data-id="${id}"]`)?.focus({ preventScroll: true });
+}
+
+function rabbanaPanel(tab) {
+  if (!rabbanaEntries) return `<p class="muted">${t("Loading…")}</p>`;
+  const list = tab === "bookmarks" ? rabbanaEntries.filter((e) => getBookmarks().includes(e.id)) : rabbanaEntries;
+  return list.map(rabbanaRow).join("");
+}
+
+export function openAdabGuide() {
+  const timed = adhkarLibrary.resolve("azkar-5f4c8bd3bb1fc1b4f284");
+  modal("Adab & guides", `<div class="stack" id="adab-guide">
+<h3>${t("Dhikr vs dua")}</h3><p>${t("Dhikr means remembering Allah. Dua means asking Allah.")}</p>
+${timed ? `<section data-guide-reference><h3>${t("Times for dua")}</h3><p class="quote" lang="ar" dir="rtl">${esc(timed.text)}</p><p class="source" lang="ar" dir="rtl">${esc(timed.reference)}</p><small>${esc(timed.provenance.dataset)}</small></section>` : ""}
+<div id="adab-etiquette"><p>${t("Loading…")}</p></div></div>`);
+  const target = document.querySelector("#adab-etiquette");
+  loadQuran().then((data) => {
+    target.innerHTML = `<section data-guide-reference><h3>${t("Dua etiquette")}</h3>${ayahText(ayah(data, 7, 55))}</section>`;
+  }).catch(() => { target.textContent = t("Readings could not be loaded. Your records are safe."); });
+}
 
 // ---------------------------------------------------------------- Toolkit
 function view_faith(kind) {
-  return { qibla, prayers, hifz, calendar, duas }[kind]();
+  return { qibla, prayers, hifz, calendar, duas, dhikr, qada }[kind]();
 }
 
 function qibla() {
@@ -120,14 +268,19 @@ function prayerTimesCard(f) {
   const key = today(), list = prayerService.calculate(key), offs = iqamaOffsets(f), sr = prayerService.sunrise(key), fmt = (d) => esc(prayerService.format(d));
   const rows = list.map((p) => `<tr><th scope="row">${t(p.name)}</th><td><time>${fmt(p.date)}</time></td><td><time>${fmt(new Date(+p.date + offs[p.name] * 60000))}</time></td><td><label class="sr-only" for="iqama-${p.name}">${t("Minutes after the adhan")} · ${t(p.name)}</label><input id="iqama-${p.name}" class="iqama-input" type="number" inputmode="numeric" min="0" max="90" value="${offs[p.name]}" data-faith="iqama" data-prayer="${p.name}"></td></tr>${p.name === "Fajr" && sr ? `<tr class="sunrise-row"><th scope="row">☀ ${t("Sunrise")}</th><td colspan="3"><time>${fmt(sr)}</time> <span class="subtle">· ${t("Fajr time ends")}</span></td></tr>` : ""}`).join("");
   return `<section class="card" id="prayer-times-card"><h2>${t("Prayer times")}</h2>${list.length ? `<div class="table-wrap"><table class="prayer-times"><thead><tr><th scope="col">${t("Prayer")}</th><th scope="col">${t("Adhan")}</th><th scope="col">${t("Iqama")}</th><th scope="col">${t("Minutes after the adhan")}</th></tr></thead><tbody>${rows}</tbody></table></div><small class="subtle">${t("Set the iqama to match your mosque.")}</small>` : `<p class="muted">${t("Add your city in Settings to see prayer times.")}</p>`}
-<h3 class="section-gap">${t("Prayer reminders")}</h3>${check('data-faith="reminder" data-field="checkin"', faithReminder(f, "checkin"), "Ask if I prayed, 20 minutes after the iqama")}${check('data-faith="reminder" data-field="sunrise"', faithReminder(f, "sunrise"), "Warn me 15 minutes before sunrise")}${check('data-faith="reminder" data-field="salawat"', faithReminder(f, "salawat"), "Friday salawat reminder in the morning")}<small class="subtle">${t("These are Android reminders. Turn on Android reminders in Settings to receive them.")}</small></section>`;
+<h3 class="section-gap">${t("Prayer reminders")}</h3>${check('data-faith="reminder" data-field="checkin"', faithReminder(f, "checkin"), "Ask if I prayed, 20 minutes after the iqama")}${check('data-faith="reminder" data-field="sunrise"', faithReminder(f, "sunrise"), "Warn me 15 minutes before sunrise")}${check('data-faith="reminder" data-field="salawat"', faithReminder(f, "salawat"), "Friday salawat reminder in the morning")}<small class="subtle">${t("Prayer check-ins work while the app is open in a browser.")} ${t("Turn on Android reminders in Settings for system delivery.")}</small></section>`;
 }
 
 function prayers() {
-  const f = faith(), q = f.qada, tot = qadaTotals(), d = session.state.days[today()] || {};
+  const f = faith();
   const week = Array.from({ length: 7 }, (_, i) => offsetDay(today(), i - 6));
   const mark = { "on-time": "●", late: "◐", missed: "○", prayed: "●" };
-  return `<div class="grid"><div class="stack"><section class="card"><div class="cardhead"><h2>${t("On-time streaks")}</h2></div><div class="heat-wrap"><table class="heatmap prayer-week"><thead><tr><th>${t("Prayer")}</th>${week.map((k) => `<th scope="col">${dateObj(k).getDate()}</th>`).join("")}<th>${t("Streak")}</th></tr></thead><tbody>${PRAYERS.map((p) => `<tr><th scope="row">${t(p)}</th>${week.map((k) => { const s = effectiveStatus(session.state.days[k], p); return `<td class="pl ${s || ""}" title="${esc(t(STATUS_LABEL[s] || (s ? "Prayed" : "Not logged")))}">${s ? mark[s] : "·"}</td>`; }).join("")}<td><b>${onTimeStreak(session.state.days, p, today(), offsetDay)}</b></td></tr>`).join("")}</tbody></table></div><small class="subtle">● ${t("On time")} · ◐ ${t("Late")} · ○ ${t("Missed")}</small></section><section class="card"><h2>${t("Sunnah prayers")}</h2><p class="muted">${t("Add optional sunnah prayers to your daily intentions.")}</p>${SUNNAH_HABITS.map(([id, label]) => check(`data-faith-action="sunnah" data-id="${id}"`, hasSunnah(id), label)).join("")}</section><section class="card"><h2>${t("High-latitude rule")}</h2><p class="muted">${t("Far north or south, Fajr and Isha may not occur at their usual angle in summer. Choose how they are estimated.")}</p><select data-faith="option" data-field="highLatitude" aria-label="${t("High-latitude rule")}">${HIGH_LATITUDE_RULES.map((r) => `<option value="${r}" ${f.highLatitude === r ? "selected" : ""}>${t({ MiddleOfTheNight: "Middle of the night (default)", SeventhOfTheNight: "Seventh of the night", TwilightAngle: "Twilight angle" }[r])}</option>`).join("")}</select><small class="subtle">${t("Android reminders use the same rule.")}</small></section>${prayerTimesCard(f)}</div><section class="card" id="qada-card"><div class="cardhead"><div><span class="eyebrow">${t("Private")}</span><h2>${t("Missed prayers (qada)")}</h2></div><span class="badge">${tot.owed ? `${tot.percent}%` : t("Nothing owed")}</span></div><p class="muted">${t("Every prayer you make up brings you closer. Only you can see this.")}</p>${tot.owed ? `<div class="progress-track"><div style="width:${tot.percent}%"></div></div>` : ""}<p class="subtle">${tot.owed ? `${num(tot.made)} / ${num(tot.owed)} ${t("made up")} · ${num(tot.left)} ${t("left")}` : t("No make-up prayers recorded. If you owe any, add them below; only you can see this.")}${q.target ? ` · ${t("Today")}: ${num(d.qadaMade || 0)} / ${num(q.target)}` : ""}</p>${PRAYERS.map((p) => `<div class="list-row qada-row"><div class="qada-head"><strong>${t(p)}</strong><span>${num(q.made[p])} / ${num(q.owed[p])}</span></div><div class="row wrap section-gap"><label class="sr-only" for="owed-${p}">${t("Owed")} ${t(p)}</label><input id="owed-${p}" type="number" min="${q.made[p]}" max="1000000" value="${q.owed[p]}" data-faith="owed" data-prayer="${p}" style="max-width:110px"><button class="btn secondary" data-faith-action="make-up" data-prayer="${p}" ${q.made[p] >= q.owed[p] ? "disabled" : ""}>+1 ${t("made up")}</button><button class="iconbtn" data-faith-action="make-up-undo" data-prayer="${p}" aria-label="${t("Undo")} ${t(p)}" ${q.made[p] ? "" : "disabled"}>↺</button></div></div>`).join("")}<details class="section-gap"><summary>${t("Estimate from years")}</summary><p class="subtle">${t("Sets the same number for each prayer: years × 365 + extra days. You can adjust each number afterwards.")}</p><div class="formgrid"><div><label for="qada-years">${t("Years")}</label><input id="qada-years" type="number" min="0" max="100" value="0"></div><div><label for="qada-days">${t("Extra days")}</label><input id="qada-days" type="number" min="0" max="36500" value="0"></div></div><button class="btn secondary section-gap" data-faith-action="qada-estimate">${t("Apply estimate")}</button></details><div class="formgrid section-gap"><div><label for="qada-target">${t("Daily make-up target")}</label><input id="qada-target" type="number" min="0" max="100" value="${q.target}" data-faith="option" data-field="qada.target"></div></div>${check(`data-faith="option" data-field="qada.auto"`, q.auto, "Add missed prayers from my prayer log")}<small class="subtle">${t("Ask a scholar about your own situation.")}</small></section></div>`;
+  return `<div class="grid"><div class="stack"><section class="card"><div class="cardhead"><h2>${t("On-time streaks")}</h2></div><div class="heat-wrap"><table class="heatmap prayer-week"><thead><tr><th>${t("Prayer")}</th>${week.map((k) => `<th scope="col">${dateObj(k).getDate()}</th>`).join("")}<th>${t("Streak")}</th></tr></thead><tbody>${PRAYERS.map((p) => `<tr><th scope="row">${t(p)}</th>${week.map((k) => { const s = effectiveStatus(session.state.days[k], p); return `<td class="pl ${s || ""}" title="${esc(t(STATUS_LABEL[s] || (s ? "Prayed" : "Not logged")))}">${s ? mark[s] : "·"}</td>`; }).join("")}<td><b>${onTimeStreak(session.state.days, p, today(), offsetDay)}</b></td></tr>`).join("")}</tbody></table></div><small class="subtle">● ${t("On time")} · ◐ ${t("Late")} · ○ ${t("Missed")}</small></section><section class="card"><h2>${t("Sunnah prayers")}</h2><p class="muted">${t("Add optional sunnah prayers to your daily intentions.")}</p>${SUNNAH_HABITS.map(([id, label]) => check(`data-faith-action="sunnah" data-id="${id}"`, hasSunnah(id), label)).join("")}</section><section class="card"><h2>${t("High-latitude rule")}</h2><p class="muted">${t("Far north or south, Fajr and Isha may not occur at their usual angle in summer. Choose how they are estimated.")}</p><select data-faith="option" data-field="highLatitude" aria-label="${t("High-latitude rule")}">${HIGH_LATITUDE_RULES.map((r) => `<option value="${r}" ${f.highLatitude === r ? "selected" : ""}>${t({ MiddleOfTheNight: "Middle of the night (default)", SeventhOfTheNight: "Seventh of the night", TwilightAngle: "Twilight angle" }[r])}</option>`).join("")}</select><small class="subtle">${t("Android reminders use the same rule.")}</small></section>${prayerTimesCard(f)}</div>${prayerQadaCard()}</div>`;
+}
+
+function prayerQadaCard() {
+  const q = faith().qada, tot = qadaTotals(), d = session.state.days[today()] || {};
+  return `<section class="card" id="qada-card"><div class="cardhead"><div><span class="eyebrow">${t("Private")}</span><h2>${t("Missed prayers (qada)")}</h2></div><span class="badge">${tot.owed ? `${tot.percent}%` : t("Nothing owed")}</span></div><p class="muted">${qadaExplanation()}</p>${tot.owed ? `<div class="progress-track"><div style="width:${tot.percent}%"></div></div>` : ""}<p class="subtle">${tot.owed ? `${num(tot.made)} / ${num(tot.owed)} ${t("made up")} · ${num(tot.left)} ${t("left")}` : t("No make-up prayers recorded. If you owe any, add them below; only you can see this.")}${q.target ? ` · ${t("Today")}: ${num(d.qadaMade || 0)} / ${num(q.target)}` : ""}</p>${PRAYERS.map((p) => `<div class="list-row qada-row"><div class="qada-head"><strong>${t(p)}</strong><span>${num(q.made[p])} / ${num(q.owed[p])}</span></div><div class="row wrap section-gap"><label class="sr-only" for="owed-${p}">${t("Owed")} ${t(p)}</label><input id="owed-${p}" type="number" min="${q.made[p]}" max="1000000" value="${q.owed[p]}" data-faith="owed" data-prayer="${p}" style="max-width:110px"><button class="btn secondary" data-faith-action="add-past-prayer" data-prayer="${p}" ${q.owed[p] >= 1e6 ? "disabled" : ""}>${t("Add past missed prayer")}</button><button class="btn secondary" data-faith-action="make-up" data-prayer="${p}" ${q.made[p] >= q.owed[p] ? "disabled" : ""}>+1 ${t("made up")}</button><button class="iconbtn" data-faith-action="make-up-undo" data-prayer="${p}" aria-label="${t("Undo")} ${t(p)}" ${q.made[p] ? "" : "disabled"}>↺</button></div></div>`).join("")}<details class="section-gap"><summary>${t("Estimate from years")}</summary><p class="subtle">${t("Sets the same number for each prayer: years × 365 + extra days. You can adjust each number afterwards.")}</p><div class="formgrid"><div><label for="qada-years">${t("Years")}</label><input id="qada-years" type="number" min="0" max="100" value="0"></div><div><label for="qada-days">${t("Extra days")}</label><input id="qada-days" type="number" min="0" max="36500" value="0"></div></div><button class="btn secondary section-gap" data-faith-action="qada-estimate">${t("Apply estimate")}</button></details><div class="formgrid section-gap"><div><label for="qada-target">${t("Daily make-up target")}</label><input id="qada-target" type="number" min="0" max="100" value="${q.target}" data-faith="option" data-field="qada.target"></div></div>${check(`data-faith="option" data-field="qada.auto"`, q.auto, "Add missed prayers from my prayer log")}<small class="subtle">${t("Ask a scholar about your own situation.")}</small></section>`;
 }
 
 function hifz() {
@@ -159,8 +312,33 @@ function calendar() {
 }
 
 function duas() {
+  const tab = session.duaTab || "situations";
   const hidden = faith().duas.hidden, chosen = session.state.profile.struggles || [];
-  return `<div class="stack">${dailyDhikrCard("duas")}${searchBox("duas")}<div id="duas-results" hidden></div><div class="stack" id="duas-browse">${situations().map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.map(duaRow).join("")}</section>`).join("")}</div><small class="subtle">${t("Only duas from the bundled, licensed collections are shown. Situations without a licensed source are left out.")}</small></div>`;
+  const groups = situations();
+  if (!rabbanaEntries) loadQuran().then((data) => {
+    rabbanaEntries = RABBANA.map(([s, a]) => ayah(data, s, a));
+    const panel = document.querySelector("#rabbana-panel");
+    if (panel) panel.innerHTML = rabbanaPanel(session.duaTab);
+    if (document.querySelector("#search-duas")) apply("duas");
+  }).catch(() => {
+    const panel = document.querySelector("#rabbana-panel");
+    if (panel) panel.textContent = t("Readings could not be loaded. Your records are safe.");
+  });
+  const tabs = [["situations", "Situations"], ["rabbana", "Rabbana duas"], ["bookmarks", "Bookmarks"]];
+  let browse;
+  if (tab === "situations") {
+    browse = `<nav class="row wrap" aria-label="${t("Situations")}">${groups.map((s) => `<a class="chip" href="#duas-${s.id}">${t(s.title)}</a>`).join("")}</nav>
+${groups.map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.map(duaRow).join("")}</section>`).join("")}`;
+  } else if (tab === "bookmarks") {
+    const saved = session.state.adhkarPrefs.favorites.map((id) => adhkarLibrary.resolve(id)).filter(Boolean);
+    const empty = !saved.length && !rabbanaEntries?.some((e) => getBookmarks().includes(e.id));
+    browse = `<section class="card">${saved.map(duaRow).join("")}<div id="rabbana-panel">${rabbanaPanel(tab)}</div>${empty ? `<p class="muted">${t("No bookmarks yet.")}</p>` : ""}</section>`;
+  } else {
+    browse = `<section class="card" id="rabbana-panel">${rabbanaPanel(tab)}</section>`;
+  }
+  return `<div class="stack" id="duas-view">${searchBox("duas")}
+<div class="row wrap" role="group" aria-label="${t("Duas")}">${tabs.map(([id, label]) => `<button class="chip" data-faith-action="dua-tab" data-id="${id}" aria-pressed="${id === tab}">${t(label)}</button>`).join("")}</div>
+<div id="duas-results" hidden></div><div class="stack" id="duas-browse">${browse}</div></div>`;
 }
 
 export { view_faith };

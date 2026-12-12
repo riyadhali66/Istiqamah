@@ -1,4 +1,5 @@
 export const PRAYERS=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+export const PRAYER_TRACK = 'PRAYER_TRACK';
 export const HABITS=['morning','evening','quran','bedtime','suhoor','iftar'];
 export const nativeDefaults=()=>({enabled:false,before:0,prayers:Object.fromEntries(PRAYERS.map(p=>[p,true])),habits:Object.fromEntries(HABITS.map(p=>[p,false])),times:{morning:'06:30',evening:'18:30',quran:'07:00',bedtime:'22:00'}});
 export function validNativePrefs(p){
@@ -14,7 +15,10 @@ export function buildNotifications({prefs,start,now,offsetDay,calculate,timeOnDa
  if(!prefs.enabled)return [];
  const out=[],add=(key,slot,title,date,body)=>{
   if(!date||!Number.isFinite(+date)||+date<=now)return;
-  out.push({id:notificationId(key,slot),title:t(title),body:body||t('Your private reminder'),channelId:'istiqamah-reminders-v1',schedule:{at:new Date(+date),allowWhileIdle:true},extra:{owner:'istiqamah',day:key}});
+  const prayer = PRAYERS[slot - 40];
+  const extra = { owner: 'istiqamah', day: key };
+  if (prayer) Object.assign(extra, { type: PRAYER_TRACK, prayer });
+  out.push({id:notificationId(key,slot),title:t(title),body:body||t('Your private reminder'),channelId:'istiqamah-reminders-v1',schedule:{at:new Date(+date),allowWhileIdle:true},extra,...(prayer ? { actionTypeId: PRAYER_TRACK } : {})});
  };
  for(let day=0;day<7;day++){
   const key=offsetDay(start,day),prayers=calculate(key);

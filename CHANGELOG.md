@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.21.0 — Prayer sky, qada, Dhikr and Duas
+
+### New in 2.21.0
+
+- Today shows a prayer-time sky, the current and next prayer, a five-prayer log, sunrise and iqama. The habit summary and worship shortcuts follow the prayer card.
+- Prayer check-ins ask what happened after a prayer window closes. Confirming a missed prayer adds it to qada. Manage missed prayers and Ramadan make-up fasts by Hijri year from the qada tracker.
+- Existing Ramadan make-up totals are allocated to the oldest recorded Ramadan years first. Any excess remains in the saved total.
+- Android prayer check-in notifications offer **Mark as prayed**. In the browser, the open app delivers reminders, and a notification tap can record the prayer.
+- The searchable More hub leads to worship and habit tools. Dhikr has a list and a guided counter. Duas has situation categories, search, bookmarks, Quranic Rabbana verses and a reference-backed adab guide.
+
+### Not included
+
+- An always-on “Now · <Prayer>” Android banner requires custom native Android code.
+
 ## 2.20.0 — Offline Quran reader
 
 - **The full Quran, offline:**

@@ -3,13 +3,13 @@
 // King Fahd Quran Complex Uthmani Hafs Arabic and Marmaduke Pickthall's English (1930, public
 // domain). Nothing is written, translated or edited here; verses are only shown in order.
 // "Mark Manzil completed" ticks a Manzil intention for today, so it counts in the score and streak.
-import { session } from "../session.js?v=2.20.0";
-import { t } from "../i18n.js?v=2.20.0";
-import { esc, icon, toast } from "../utils.js?v=2.20.0";
-import { today } from "../dates.js?v=2.20.0";
-import { getDay, save, syncTodayHabits } from "../records.js?v=2.20.0";
-import { render, celebrate } from "./core.js?v=2.20.0";
-import { translationToggle, showTranslation } from "../translation-pref.js?v=2.20.0";
+import { session } from "../session.js?v=2.21.0";
+import { t } from "../i18n.js?v=2.21.0";
+import { esc, icon, toast } from "../utils.js?v=2.21.0";
+import { today } from "../dates.js?v=2.21.0";
+import { getDay, save, syncTodayHabits } from "../records.js?v=2.21.0";
+import { render, celebrate } from "./core.js?v=2.21.0";
+import { translationToggle, showTranslation } from "../translation-pref.js?v=2.21.0";
 
 export const HABIT = { id: "manzil", label: "Manzil", category: "Faith", target: 1, unit: "", weight: 1 };
 const SIZE_KEY = "istiqamah.manzilSize", MODE_KEY = "istiqamah.manzilMode";
@@ -21,7 +21,7 @@ const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : sessio
 let data = null, loading = null;
 export function loadManzil() {
   if (data) return Promise.resolve(data);
-  return (loading ??= fetch("data/manzil.json?v=2.20.0").then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then((d) => (data = d)).catch((e) => { loading = null; throw e; }));
+  return (loading ??= fetch("data/manzil.json?v=2.21.0").then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then((d) => (data = d)).catch((e) => { loading = null; throw e; }));
 }
 export const manzilDone = (key = today()) => (getDay(key).values?.manzil || 0) >= 1;
 const ui = () => (session.manzil ??= { i: 0 });

@@ -1,11 +1,11 @@
 // Live search bar for the Duas and Adhkar views (2.8.0). Filtering happens in place as you
 // type: the input is never re-rendered, so focus and the keyboard stay put.
-import { session } from "../session.js?v=2.20.0";
-import { t } from "../i18n.js?v=2.20.0";
-import { esc } from "../utils.js?v=2.20.0";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.20.0";
-import { matches, search } from "../dua-search.js?v=2.20.0";
-import { translationToggle } from "../translation-pref.js?v=2.20.0";
+import { session } from "../session.js?v=2.21.0";
+import { t } from "../i18n.js?v=2.21.0";
+import { esc } from "../utils.js?v=2.21.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.21.0";
+import { matches, search } from "../dua-search.js?v=2.21.0";
+import { translationToggle } from "../translation-pref.js?v=2.21.0";
 
 const results = {}; // scope -> { render(entries) -> html, extra(entry) -> keywords }
 export function registerResults(scope, fns) { results[scope] = fns; }
@@ -37,7 +37,7 @@ export function apply(scope) {
     const r = results[scope], box = root.querySelector(`#${scope}-results`), normal = root.querySelector(`#${scope}-browse`);
     if (!r || !box) return;
     if (!q) { box.hidden = true; box.innerHTML = ""; if (normal) normal.hidden = false; return; }
-    const found = search(adhkarLibrary.entries, q, r.extra || (() => ""));
+    const found = search(r.entries?.() || adhkarLibrary.entries, q, r.extra || (() => ""));
     shown = found.length;
     box.innerHTML = found.length ? r.render(found.slice(0, 40)) + (found.length > 40 ? `<small class="subtle">${t("Showing the first 40. Add a word to narrow it down.")}</small>` : "") : searchEmpty().replace(" hidden", "");
     box.hidden = false; if (normal) normal.hidden = true;

@@ -58,6 +58,12 @@ export function validRamadan(value, day = false) {
       (k) => number(value[k]),
     ) &&
     Number.isInteger(value.qadaPaid) &&
+    (value.qadaYears == null || obj(value.qadaYears) &&
+      Object.entries(value.qadaYears).every(([year, row]) =>
+        /^1[3-6]\d{2}$|^1700$/.test(year) && obj(row) &&
+        Number.isInteger(row.added) && number(row.added, 30) &&
+        Number.isInteger(row.paid) && number(row.paid, 1e9)) &&
+      Object.values(value.qadaYears).reduce((total, row) => total + row.paid, 0) <= value.qadaPaid) &&
     Number.isInteger(value.fitrPeople) &&
     value.fitrPeople >= 1 &&
     value.fitrPeople <= 100 &&
