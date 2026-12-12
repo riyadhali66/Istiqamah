@@ -6,15 +6,15 @@
 //   quran   → the Quran reminder; on automatically when you have a Quran or Hifz goal
 //   jumuah  → Jumu'ah (Al-Kahf, last hour) and the Friday salawat reminder
 // On Android they are scheduled by the app; in a browser, reminders only work while it is open.
-import { session } from "../session.js?v=2.21.0";
-import { t } from "../i18n.js?v=2.21.0";
-import { toast } from "../utils.js?v=2.21.0";
-import { storage } from "../storage.js?v=2.21.0";
-import { nativeDefaults, PRAYERS } from "../native-model.js?v=2.21.0";
-import { faith } from "../faith.js?v=2.21.0";
-import { faithReminder } from "../faith-model.js?v=2.21.0";
-import { isNative } from "../native-platform.js?v=2.21.0";
-import { openDialog, render } from "./core.js?v=2.21.0";
+import { session } from "../session.js?v=2.21.1";
+import { t } from "../i18n.js?v=2.21.1";
+import { toast } from "../utils.js?v=2.21.1";
+import { storage } from "../storage.js?v=2.21.1";
+import { nativeDefaults, PRAYERS } from "../native-model.js?v=2.21.1";
+import { faith } from "../faith.js?v=2.21.1";
+import { faithReminder } from "../faith-model.js?v=2.21.1";
+import { isNative } from "../native-platform.js?v=2.21.1";
+import { openDialog, render } from "./core.js?v=2.21.1";
 
 const TOUCHED = "istiqamah.quranReminderSet";
 const svg = (n) => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -78,7 +78,7 @@ async function save(d) {
     const LN = window.IstiqamahPlugins?.LocalNotifications;
     const r = await LN?.requestPermissions().catch(() => null);
     toast(r?.display === "granted" ? "Your reminders are set." : "Notifications are off. Allow them in Android settings to receive reminders.");
-    const { rescheduleNative } = await import("../native.js?v=2.21.0");
+    const { rescheduleNative } = await import("../native.js?v=2.21.1");
     await rescheduleNative(true);
   } else if ("Notification" in window) {
     const perm = await Notification.requestPermission().catch(() => "denied");

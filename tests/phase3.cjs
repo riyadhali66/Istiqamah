@@ -4,16 +4,16 @@ const { navClick } = require('./nav-helper.cjs');
 // events calendar, situation duas, high-latitude rule, schema 4 migration.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8768', server = spawn('python3', ['-m', 'http.server', '8768', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.21.0');
+const shots = path.resolve('docs/screenshots/release-2.21.1');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Phase 3 ${++n}: ${name}`); };
-const V = '?v=2.21.0';
+const V = '?v=2.21.1';
 (async () => {
   for (let i = 0; i < 50; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise(r => setTimeout(r, 100)); }
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', acceptDownloads: true });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.1', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Thursday 10 December 2026, morning (Dubai).
@@ -291,7 +291,7 @@ const V = '?v=2.21.0';
     // A real stored schema 3 record upgrades on load with its exact bytes kept.
     const c2 = await browser.newContext({ timezoneId: 'Asia/Dubai' }), p2 = await c2.newPage();
     const v3 = await page.evaluate(() => { const s = structuredClone(Istiqamah.state); s.schemaVersion = 3; delete s.faith; for (const d of Object.values(s.days)) { delete d.prayerStatus; delete d.qadaAuto; delete d.qadaMade; delete d.jumuah; delete d.dhulHijjah; delete d.hifz; } return JSON.stringify(s); });
-    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.21.0', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
+    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.21.1', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
     await p2.goto(base); await p2.waitForFunction(() => window.Istiqamah?.state.schemaVersion === 4);
     assert.equal(await p2.evaluate(() => localStorage.getItem('istiqamah.migration.v4')), v3);
     assert.equal(await p2.evaluate(() => JSON.parse(localStorage.getItem('istiqamah.v1')).schemaVersion), 4);

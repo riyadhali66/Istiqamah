@@ -1,7 +1,7 @@
 // Optional SunnahSource online library client. Requests go to the Istiqamah
 // Worker (/api/ss/...), which adds the API key; the browser never sees it.
-import { PROXY_ORIGIN } from "./online-config.js?v=2.21.0";
-import { query, normalize, apiLang, TTL, STATIC_TTL } from "./sunnahsource-model.js?v=2.21.0";
+import { PROXY_ORIGIN } from "./online-config.js?v=2.21.1";
+import { query, normalize, apiLang, TTL, STATIC_TTL } from "./sunnahsource-model.js?v=2.21.1";
 
 const CACHE = "sunnahsource-v1"; // not "istiqamah-*": app updates must not delete it
 const memory = new Map();

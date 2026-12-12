@@ -1,13 +1,13 @@
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.21.0";
-import { t } from "../i18n.js?v=2.21.0";
-import { esc } from "../utils.js?v=2.21.0";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.21.0";
-import { ramadanService } from "../ramadan.js?v=2.21.0";
-import { fastQadaCard } from "./fasting.js?v=2.21.0";
-import { getDay } from "../records.js?v=2.21.0";
-import { modal, render } from "./core.js?v=2.21.0";
+import { session } from "../session.js?v=2.21.1";
+import { t } from "../i18n.js?v=2.21.1";
+import { esc } from "../utils.js?v=2.21.1";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.21.1";
+import { ramadanService } from "../ramadan.js?v=2.21.1";
+import { fastQadaCard } from "./fasting.js?v=2.21.1";
+import { getDay } from "../records.js?v=2.21.1";
+import { modal, render } from "./core.js?v=2.21.1";
 import {
   faith,
   quranMeta,
@@ -27,7 +27,7 @@ import {
   hifzPlan,
   situations,
   todayDua,
-} from "../faith.js?v=2.21.0";
+} from "../faith.js?v=2.21.1";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -40,14 +40,14 @@ import {
   juzOfPage,
   iqamaOffsets,
   faithReminder,
-} from "../faith-model.js?v=2.21.0";
-import { prayerService } from "../prayer.js?v=2.21.0";
-import { speakButton } from "../read-aloud.js?v=2.21.0";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.21.0";
-import { translationBlock, translationToggle } from "../translation-pref.js?v=2.21.0";
-import { getBookmarks, loadQuran } from "./quran.js?v=2.21.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.21.0";
-import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.21.0";
+} from "../faith-model.js?v=2.21.1";
+import { prayerService } from "../prayer.js?v=2.21.1";
+import { speakButton } from "../read-aloud.js?v=2.21.1";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.21.1";
+import { translationBlock, translationToggle } from "../translation-pref.js?v=2.21.1";
+import { getBookmarks, loadQuran } from "./quran.js?v=2.21.1";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.21.1";
+import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.21.1";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;

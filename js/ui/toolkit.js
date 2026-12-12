@@ -1,12 +1,12 @@
 // Toolkit (2.15.0): one list of tools with their line icons, used by the Daily Toolkit grid
 // on Today and the Toolkit page. Ramadan is seasonal on Today: shown during Ramadan and the
 // three days before it (Hijri calendar, with the user's moon-sighting adjustment).
-import { esc } from "../utils.js?v=2.21.0";
-import { session } from "../session.js?v=2.21.0";
-import { t } from "../i18n.js?v=2.21.0";
-import { today, offsetDay } from "../dates.js?v=2.21.0";
-import { hijri } from "../faith.js?v=2.21.0";
-import { manzilCard } from "./manzil.js?v=2.21.0";
+import { esc } from "../utils.js?v=2.21.1";
+import { session } from "../session.js?v=2.21.1";
+import { t } from "../i18n.js?v=2.21.1";
+import { today, offsetDay } from "../dates.js?v=2.21.1";
+import { hijri } from "../faith.js?v=2.21.1";
+import { manzilCard } from "./manzil.js?v=2.21.1";
 
 export const TOOLS = [
   ["quran", "Quran", "book", { group: "worship", feature: 1 }],
@@ -127,7 +127,7 @@ function sheetHtml() {
 }
 function redraw(d, focusSel) { d.innerHTML = sheetHtml(); if (focusSel) d.querySelector(focusSel)?.focus(); }
 export async function openOrganiser() {
-  const { openDialog } = await import("./core.js?v=2.21.0");
+  const { openDialog } = await import("./core.js?v=2.21.1");
   draft = toolPrefs();
   let d = document.querySelector("#organise-sheet");
   if (!d) {
@@ -160,7 +160,7 @@ async function onSheetClick(e) {
   if (e.target.closest("[data-org-reset]")) { draft = { density: "3x3", order: ORGANISABLE.map(([x]) => x), pinned: ["manzil"], hidden: [] }; return redraw(d); }
   if (e.target.closest("[data-org-save]")) {
     saveToolPrefs(draft); d.close();
-    const { render } = await import("./core.js?v=2.21.0");
+    const { render } = await import("./core.js?v=2.21.1");
     render(); document.querySelector("#daily-toolkit")?.scrollIntoView({ block: "start" });
   }
 }

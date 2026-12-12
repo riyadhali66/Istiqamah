@@ -1,8 +1,8 @@
 // Recovery goal: state for today's goal (stored in settings.recovery).
-import { session } from "./session.js?v=2.21.0";
-import { today, offsetDay } from "./dates.js?v=2.21.0";
-import { getDay, isPaused, save } from "./records.js?v=2.21.0";
-import { recoveryPlan } from "./recovery-model.js?v=2.21.0";
+import { session } from "./session.js?v=2.21.1";
+import { today, offsetDay } from "./dates.js?v=2.21.1";
+import { getDay, isPaused, save } from "./records.js?v=2.21.1";
+import { recoveryPlan } from "./recovery-model.js?v=2.21.1";
 
 export const plan = () => recoveryPlan(session.state, today(), offsetDay, isPaused);
 export function goal() {

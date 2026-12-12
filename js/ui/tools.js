@@ -1,14 +1,16 @@
-import { session } from "../session.js?v=2.21.0";
-import { t } from "../i18n.js?v=2.21.0";
-import { moreHub, toolkitTabs } from "./toolkit.js?v=2.21.0";
-import { view_manzil } from "./manzil.js?v=2.21.0";
-import { view_quran } from "./quran.js?v=2.21.0";
+import { session } from "../session.js?v=2.21.1";
+import { t } from "../i18n.js?v=2.21.1";
+import { moreHub, toolkitTabs } from "./toolkit.js?v=2.21.1";
+import { view_manzil } from "./manzil.js?v=2.21.1";
+import { view_quran } from "./quran.js?v=2.21.1";
 
 function view_tools() {
   if (session.tool === "more") return moreHub();
   if (["dhikr", "duas", "qada"].includes(session.tool)) {
     const title = { dhikr: "Dhikr", duas: "Duas", qada: "Qada tracker" }[session.tool];
-    return `<div class="cardhead standalone-tool"><h1>${t(title)}</h1><button class="linkbtn" data-dash="tool" data-id="more">${t("More")}</button></div>` + this.faith(session.tool);
+    // 2.21.1: Dhikr and Duas open the Adab & best-times guide straight from their header.
+    const guide = session.tool === "qada" ? "" : `<button class="btn secondary guide-pill" data-faith-action="guide" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>${t("Guide / Adab")}</button>`;
+    return `<div class="cardhead standalone-tool"><h1>${t(title)}</h1><div class="row tool-head-actions">${guide}<button class="linkbtn" data-dash="tool" data-id="more">${t("More")}</button></div></div>` + this.faith(session.tool);
   }
   return (
     this.heading(

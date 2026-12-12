@@ -1301,5 +1301,9 @@
   "Sources": "ماخذ",
   "Prayer check-ins work while the app is open in a browser.": "براؤزر میں نماز کی یاددہانی ایپ کھلی ہونے پر کام کرتی ہے۔",
   "Prayer sky, qada tracking for prayers and Ramadan fasts, and separate Dhikr and Dua views.": "نماز کے وقت کے مطابق آسمان، نمازوں اور رمضان کے روزوں کی قضا کا حساب، اور ذکر اور دعا کی الگ اسکرینیں۔",
-  "Turn on Android reminders in Settings for system delivery.": "سسٹم کی اطلاعات کے لیے ترتیبات میں اینڈرائیڈ یاددہانیاں آن کریں۔"
+  "Turn on Android reminders in Settings for system delivery.": "سسٹم کی اطلاعات کے لیے ترتیبات میں اینڈرائیڈ یاددہانیاں آن کریں۔",
+  "What's new in 2.21.1": "2.21.1 میں نیا کیا ہے",
+  "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.": "آج ایک کارڈ میں: موجودہ نماز، الٹی گنتی، مقام اور تاریخ آپ کی پانچ نمازوں کے ساتھ، اور سنہرا رنگ اب اس نماز کو نمایاں کرتا ہے جس کا وقت ہے۔ ذکر اور دعائیں اوپر سے آداب کی رہنمائی کھولتے ہیں۔",
+  "{prayer} at {time}": "{prayer} {time} بجے",
+  "Guide / Adab": "رہنمائی / آداب"
 }

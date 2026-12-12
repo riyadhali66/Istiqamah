@@ -670,7 +670,7 @@
   "Years": "السنوات",
   "You are facing the Qibla.": "أنت تتجه نحو القبلة.",
   "from North": "من الشمال",
-  "left": "متبقية",
+  "left": "متبقٍ",
   "made up": "مقضية",
   "on time": "في وقتها",
   "pages read": "صفحات مقروءة",
@@ -1301,5 +1301,9 @@
   "Sources": "المصادر",
   "Prayer check-ins work while the app is open in a browser.": "تعمل متابعة الصلاة في المتصفح أثناء فتح التطبيق.",
   "Prayer sky, qada tracking for prayers and Ramadan fasts, and separate Dhikr and Dua views.": "سماء تتغير مع أوقات الصلاة، ومتابعة قضاء الصلوات وصيام رمضان، وصفحتان للذكر والدعاء.",
-  "Turn on Android reminders in Settings for system delivery.": "فعّل تذكيرات أندرويد في الإعدادات لتلقّي إشعارات النظام."
+  "Turn on Android reminders in Settings for system delivery.": "فعّل تذكيرات أندرويد في الإعدادات لتلقّي إشعارات النظام.",
+  "What's new in 2.21.1": "ما الجديد في 2.21.1",
+  "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.": "اليوم في بطاقة واحدة: الصلاة الحالية والعدّ التنازلي والموقع والتاريخ مع صلواتك الخمس، واللون الذهبي يميّز الصلاة التي حان وقتها. ويفتح الذكر والأدعية دليل الآداب من أعلى الصفحة.",
+  "{prayer} at {time}": "{prayer} الساعة {time}",
+  "Guide / Adab": "الدليل / الآداب"
 }

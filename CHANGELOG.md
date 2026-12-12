@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.21.1 — One hero card
+
+- **Today's hero is one card** on the prayer sky:
+  - **Top left:** "Now · <prayer>", its time, and "<next prayer> at <time> · <countdown> left".
+  - **Top right:** the city (opens prayer times, or asks for a location), the Hijri date with the weekday, and the day picker.
+  - **Below:** the five prayers with sunrise and iqama, then "View all prayer times →".
+  - The separate date and location cards are gone. The habit summary now sits just below the card, still on the sky.
+- **Gold marks the current prayer** (Dhuhr during Dhuhr, with `aria-current`) and moves with the clock. Between sunrise and Dhuhr no prayer is gold.
+- **Guide / Adab:** a pill in the header of the Dhikr and Duas pages opens the Adab & best-times guide.
+- **Tests:** `tests/home.cjs` adds three checks (unified card, current-prayer gold, Guide pills) and saves `docs/screenshots/release-2.21.1/home-2.21.1.png`. Dashboard and redesign tests follow the new layout. Upgrade test from 2.21.0 added.
+
 ## 2.21.0 — Prayer sky, qada, Dhikr and Duas
 
 ### New in 2.21.0
