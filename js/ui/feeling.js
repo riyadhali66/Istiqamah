@@ -1,18 +1,18 @@
 // Feeling check-in (2.8.0): a card on Today and a three-step sheet.
 // Step 1 feeling + intensity, step 2 reason (optional), step 3 a bundled verse and a
 // bundled dhikr. The check-in is saved on this device before the guidance is shown.
-import { session } from "../session.js?v=2.19.0";
-import { storage } from "../storage.js?v=2.19.0";
-import { getDay } from "../records.js?v=2.19.0";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.19.0";
-import { today } from "../dates.js?v=2.19.0";
-import { t } from "../i18n.js?v=2.19.0";
-import { $, esc } from "../utils.js?v=2.19.0";
-import { render, modal } from "./core.js?v=2.19.0";
-import { quranMeta, loadQuranMeta } from "../faith.js?v=2.19.0";
-import { EMOTIONS, REASONS, emotionById, reasonById, guidanceFor, versesFor, refLabel } from "../feeling-model.js?v=2.19.0";
-import { speakButton, stop } from "../read-aloud.js?v=2.19.0";
-import { translationBlock, translationToggle } from "../translation-pref.js?v=2.19.0";
+import { session } from "../session.js?v=2.20.0";
+import { storage } from "../storage.js?v=2.20.0";
+import { getDay } from "../records.js?v=2.20.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.20.0";
+import { today } from "../dates.js?v=2.20.0";
+import { t } from "../i18n.js?v=2.20.0";
+import { $, esc } from "../utils.js?v=2.20.0";
+import { render, modal } from "./core.js?v=2.20.0";
+import { quranMeta, loadQuranMeta } from "../faith.js?v=2.20.0";
+import { EMOTIONS, REASONS, emotionById, reasonById, guidanceFor, versesFor, refLabel } from "../feeling-model.js?v=2.20.0";
+import { speakButton, stop } from "../read-aloud.js?v=2.20.0";
+import { translationBlock, translationToggle } from "../translation-pref.js?v=2.20.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang).format(n);
 const draft = () => (session.feelingDraft ??= { step: 1, emotion: null, intensity: 50, reason: null, note: "" });

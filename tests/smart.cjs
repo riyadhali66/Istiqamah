@@ -3,7 +3,7 @@
 const { navClick } = require('./nav-helper.cjs');
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8785', server = spawn('python3', ['-m', 'http.server', '8785', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.19.0');
+const shots = path.resolve('docs/screenshots/release-2.20.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: ${name}`); };
 
@@ -15,7 +15,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
   await context.grantPermissions(['notifications', 'clipboard-read', 'clipboard-write'], { origin: base });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
   await context.addInitScript(() => {
-    localStorage.setItem('istiqamah.releaseSeen.2.19.0', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.20.0', 'seen');
     // A fake speech recogniser: no audio leaves the test.
     window.__spoke = 0;
     window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__spoke++; setTimeout(() => { this.onresult?.({ results: [[{ transcript: 'travel' }]] }); this.onend?.(); }, 20); } };
@@ -63,9 +63,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
 
   await check('fasting reminders: evening before Monday/Thursday (slot 35) and before the White Days (slot 36)', async () => {
     const r = await page.evaluate(async () => {
-      const { faithProviders, hijri } = await import('./js/faith.js?v=2.19.0');
-      const { zonedDate } = await import('./js/schedule.js?v=2.19.0');
-      const { offsetDay } = await import('./js/dates.js?v=2.19.0');
+      const { faithProviders, hijri } = await import('./js/faith.js?v=2.20.0');
+      const { zonedDate } = await import('./js/schedule.js?v=2.20.0');
+      const { offsetDay } = await import('./js/dates.js?v=2.20.0');
       const p = faithProviders({ timeOnDate: zonedDate });
       const slots = (k) => p.flatMap((f) => f(k)).map((x) => x.slot);
       let k12 = '2026-12-01'; while (hijri(k12).day !== 12) k12 = offsetDay(k12, 1);
@@ -77,11 +77,11 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
   await check('toolkit organiser: Edit or long-press; 2×2 / 3×3 / pills; pin, hide and reorder (drag or keys); remembered', async () => {
     await page.locator('#daily-toolkit [data-toolkit="edit"]').click();
     const d = page.locator('#organise-sheet[open]'); await d.waitFor(); await settled(d); // let the sheet finish sliding up
-    assert.equal(await d.locator('.org-row').count(), 12);
+    assert.equal(await d.locator('.org-row').count(), 13);
     await d.locator('[data-org="qibla"] [data-org-hide]').click();
     await d.locator('[data-org="duas"] [data-org-pin]').click();
     await d.locator('[data-org="words"] [data-org-drag]').focus(); await page.keyboard.press('ArrowUp');
-    assert.equal(await d.locator('.org-row').nth(10).getAttribute('data-org'), 'words');
+    assert.equal(await d.locator('.org-row').nth(11).getAttribute('data-org'), 'words'); // Quran (2.20.0) is the 13th tool
     await d.locator('[data-org="wealth"]').scrollIntoViewIfNeeded();
     const h = await d.locator('[data-org="wealth"] [data-org-drag]').boundingBox(), target = await d.locator('[data-org="skills"]').boundingBox();
     await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2); await page.mouse.down();
@@ -107,7 +107,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
     await page.locator('#organise-sheet[open]').waitFor(); await page.waitForTimeout(450);
     await page.locator('#organise-sheet [data-org-density="pills"]').click(); await page.locator('#organise-sheet [data-org-save]').click();
     await page.locator('#daily-toolkit .tool-pills').waitFor();
-    assert.equal(await page.locator('#daily-toolkit .tool-pill').count(), 11, '12 tools minus hidden Qibla');
+    assert.equal(await page.locator('#daily-toolkit .tool-pill').count(), 12, '13 tools minus hidden Qibla');
     assert.equal(await page.locator('#manzil-card').count(), 0, 'compact pills: Manzil is a pill too');
     await page.locator('#daily-toolkit [data-toolkit="edit"]').click(); await page.locator('#organise-sheet[open]').waitFor(); await page.waitForTimeout(450); await page.locator('#organise-sheet [data-org-reset]').click(); await page.locator('#organise-sheet [data-org-save]').click();
     await page.locator('#manzil-card').waitFor();

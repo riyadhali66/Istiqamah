@@ -1,7 +1,8 @@
-import { session } from "../session.js?v=2.19.0";
-import { t } from "../i18n.js?v=2.19.0";
-import { toolkitTabs } from "./toolkit.js?v=2.19.0";
-import { view_manzil } from "./manzil.js?v=2.19.0";
+import { session } from "../session.js?v=2.20.0";
+import { t } from "../i18n.js?v=2.20.0";
+import { toolkitTabs } from "./toolkit.js?v=2.20.0";
+import { view_manzil } from "./manzil.js?v=2.20.0";
+import { view_quran } from "./quran.js?v=2.20.0";
 
 function view_tools() {
   return (
@@ -14,6 +15,7 @@ function view_tools() {
       {
         ramadan: () => this.ramadan(),
         manzil: () => view_manzil(),
+        quran: () => view_quran(),
         tasbih: () => this.tasbih(),
         skills: () => this.skills(),
         wealth: () => this.wealth(),

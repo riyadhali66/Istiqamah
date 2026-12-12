@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.20.0 — Offline Quran reader
+
+- **The full Quran, offline:**
+  - All 114 surahs (6,236 ayahs) and 30 juz, bundled with the app (`data/quran/`, about 2.2 MB, cached for offline use).
+  - **Arabic:** Tanzil Quran Text (Uthmani 1.1), verbatim, with Tanzil's copyright notice kept.
+  - **English:** Marmaduke Pickthall (public domain), from the same pinned source as Manzil.
+  - Each ayah is checked letter by letter against the King Fahd Complex Hafs text.
+- **Index:**
+  - Search by surah number, Arabic name or transliterated name.
+  - Surahs, Juz and Bookmarks tabs.
+  - A Continue reading banner.
+- **Reader:**
+  - Uthmani Arabic with ayah-end markers.
+  - A Basmala header (none for Al-Fatihah, where it is ayah 1, or At-Tawbah).
+  - A− / A+ font size and a translation switch.
+  - Bookmark or mark any ayah as read, with a daily count of ayahs read.
+  - Previous / next surah.
+- **Where:** Toolkit → Quran.
+- **Tests:** `tests/quran.cjs` (data, Tanzil notice, King Fahd parity, offline cache, i18n, and the reader in the browser) and an upgrade test from 2.19.0.
+
 ## 2.19.0 — Refined Emerald
 
 - **Palette:** the supplied Refined Emerald tokens for light and dark.
