@@ -1,0 +1,287 @@
+"use strict";
+const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
+const fs = require("node:fs");
+const { chromium } = require("playwright");
+
+const port = 8789;
+const base = `http://127.0.0.1:${port}`;
+const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { stdio: "ignore" });
+let browser, count = 0;
+async function check(label, fn) {
+  await fn();
+  console.log(`PASS Home ${++count}: ${label}`);
+}
+
+(async () => {
+  for (let attempt = 0; attempt < 50; attempt++) {
+    if (await fetch(base).then((response) => response.ok).catch(() => false)) break;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH || undefined,
+    headless: true,
+    args: ["--no-sandbox"],
+  });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: "Asia/Dubai", reducedMotion: "reduce" });
+  const page = await context.newPage(), errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await context.route((url) => url.origin !== base, (route) => route.abort());
+  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.21.0", "seen"));
+  await page.clock.setFixedTime(new Date("2026-12-09T06:05:00+04:00"));
+  await page.goto(base);
+  await page.waitForFunction(() => !!window.Istiqamah);
+  await page.locator('[data-action="skip-wizard"]').click();
+  await page.locator('[data-action="finish-wizard"]').click();
+
+  const home = () => page.locator('.dock [data-id="today"]').click();
+  const feature = (id) => page.locator(`#home-features [data-id="${id}"]`).click();
+  const goToPrayer = async (name, offset = 0) => {
+    const instant = await page.evaluate(({ name, offset }) => {
+      const { prayerService, today } = Istiqamah;
+      const date = name === "Sunrise" ? prayerService.sunrise(today()) : prayerService.calculate(today()).find((p) => p.name === name).date;
+      return +date + offset;
+    }, { name, offset });
+    await page.clock.setFixedTime(new Date(instant));
+    await page.waitForFunction((phase) => document.querySelector(".dash-hero")?.dataset.sky === phase, name.toLowerCase());
+  };
+
+  await check("clock fallback and live adhan/sunrise phases use the six gradients", async () => {
+    assert.equal(await page.locator(".dash-hero").getAttribute("data-sky"), "sunrise");
+    await page.evaluate(() => {
+      const app = Istiqamah;
+      Object.assign(app.state.profile, { city: "Dubai", lat: 25.2048, lon: 55.2708, tz: "Asia/Dubai" });
+      if (!app.storage.save()) throw new Error("Could not save test location");
+      app.render();
+    });
+    const phases = [
+      ["Fajr", "rgb(84, 48, 38)", "rgb(115, 68, 51)"],
+      ["Sunrise", "rgb(92, 54, 40)", "rgb(122, 75, 54)"],
+      ["Dhuhr", "rgb(27, 67, 88)", "rgb(46, 92, 115)"],
+      ["Asr", "rgb(36, 73, 87)", "rgb(74, 86, 72)"],
+      ["Maghrib", "rgb(25, 34, 56)", "rgb(74, 51, 59)"],
+      ["Isha", "rgb(15, 23, 38)", "rgb(32, 46, 69)"],
+    ];
+    for (const [phase, start, end] of phases) {
+      await goToPrayer(phase, 1000);
+      assert.equal(await page.locator("#sky-current").innerText(), `Now · ${phase}`);
+      const image = await page.locator(".dash-hero").evaluate((el) => getComputedStyle(el).backgroundImage);
+      assert(image.includes(start) && image.includes(end), image);
+    }
+    assert.deepEqual(await page.locator(".dash-hero").evaluate((el) => {
+      const orb = getComputedStyle(el, "::after");
+      return [orb.filter, orb.opacity];
+    }), ["blur(56px)", "0.2"]);
+  });
+
+  await check("Today places the prayer card before habits, features and the next good deed", async () => {
+    assert.equal(await page.locator(".dash-hero h1").innerText(), "Assalamu Alaikum");
+    assert.equal(await page.locator(".dash-hero #prayers-card .prayer-chip").count(), 5);
+    const titleColor = await page.locator("#prayers-card h2").evaluate((el) => getComputedStyle(el).color);
+    assert.equal(titleColor, "rgb(16, 35, 28)");
+    assert.match(await page.locator("#prayers-card .badge").innerText(), /0\/5 completed/);
+    assert.match(await page.locator(".date-text").innerText(), /1448 AH[\s\S]*December/);
+    assert(await page.locator("#sky-count").isVisible());
+    const cards = await page.locator(".dash").evaluate((el) => [...el.children].map((node) => node.id || node.classList[0]));
+    assert.deepEqual(cards.slice(0, 5), ["sky", "card", "home-features", "prayer-checkin", "next-deed"]);
+    assert.match(await page.locator(".sky-stats").innerText(), /Today's score[\s\S]*Day streak[\s\S]*Intentions done/);
+    assert.deepEqual(await page.locator("#home-features .tool-tile").evaluateAll((tiles) => tiles.map((tile) => tile.dataset.id)),
+      ["quran", "duas", "dhikr", "tasbih", "manzil"]);
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      assert(await page.locator(".prayer-chip").evaluateAll((chips) => chips.every((chip) => chip.offsetWidth >= 44 && chip.offsetHeight >= 44)));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
+    await page.getByRole("button", { name: "View all prayer times" }).click();
+    await page.locator("#prayer-times-card").waitFor();
+    await home();
+  });
+
+  await check("only a confirmed missed prayer enters qada; Prayed completes the same log", async () => {
+    const prompt = (name) => page.locator("#prayer-checkin .list-row").filter({ hasText: `Did you pray ${name}?` });
+    assert(await prompt("Asr").isVisible());
+    assert.equal(await page.locator("#qada-reminder").count(), 0);
+    assert.deepEqual(await page.evaluate(() => [Istiqamah.getDay().prayerStatus, Istiqamah.state.faith.qada.owed.Asr]), [undefined, 0]);
+    await prompt("Asr").getByRole("button", { name: "Missed" }).click();
+    await page.locator("#qada-reminder").waitFor();
+    assert.deepEqual(await page.evaluate(() => [Istiqamah.getDay().prayerStatus.Asr, Istiqamah.state.faith.qada.owed.Asr]), ["missed", 1]);
+    await prompt("Maghrib").getByRole("button", { name: "Prayed" }).click();
+    assert.equal(await page.locator('.prayer-chip[data-id="prayer-Maghrib"]').getAttribute("aria-pressed"), "true");
+    assert.equal(await page.evaluate(() => Istiqamah.state.faith.qada.owed.Maghrib), 0);
+    await page.locator("#qada-reminder").getByRole("button", { name: "Log qada" }).click();
+    await page.locator("#qada-log").getByRole("button", { name: /Asr/ }).click();
+    assert.equal(await page.evaluate(() => Istiqamah.state.faith.qada.made.Asr), 1);
+    assert.equal(await page.locator("#qada-reminder").count(), 0);
+  });
+
+  await check("searchable More hub opens the shared qada tracker and groups tools in two columns", async () => {
+    await feature("more");
+    const hub = page.locator("#more-hub");
+    assert.deepEqual(await hub.locator("h2").allTextContents(), ["Deen & Worship", "Habit & Utility"]);
+    assert.equal(await hub.locator("li").count(), 11);
+    assert.equal(await hub.locator(".more-grid").first().evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length), 2);
+    await hub.locator("#more-search").fill("qada");
+    assert.deepEqual(await hub.locator("li:visible").allTextContents(), ["Qada tracker"]);
+    await hub.getByRole("button", { name: "Qada tracker" }).click();
+    await page.locator('#qada-card [data-prayer="Fajr"][data-faith-action="add-past-prayer"]').click();
+    const fasting = page.locator("#fast-qada-card");
+    await fasting.locator("#fast-qada-year").fill("1447");
+    await fasting.locator("#fast-qada-count").fill("3");
+    await fasting.getByRole("button", { name: "Save" }).click();
+    await fasting.getByRole("button", { name: "Log a make-up fast" }).click();
+    assert.deepEqual(await page.evaluate(() => Istiqamah.ramadanService.qadaYears()), [
+      { year: 1447, recorded: 0, added: 3, missed: 3, paid: 1, remaining: 2 },
+    ]);
+    await home();
+    await page.locator("#qada-reminder").getByRole("button", { name: "Manage" }).click();
+    await fasting.getByText(/1447 AH/).waitFor();
+  });
+
+  await check("legacy make-up totals are allocated oldest first without rewriting records", async () => {
+    const result = await page.evaluate(() => {
+      const app = Istiqamah, state = app.state;
+      const dayRecords = state.days, config = state.ramadanConfig;
+      try {
+        state.days = {
+          "2025-03-01": { ramadanV3: { season: 1446, makeUpNeeded: true } },
+          "2026-02-18": { ramadanV3: { season: 1447, makeUpNeeded: true } },
+        };
+        const { qadaYears, ...legacy } = config;
+        state.ramadanConfig = { ...legacy, qadaPaid: 1 };
+        return {
+          rows: app.ramadanService.qadaYears().map(({ year, paid, remaining }) => [year, paid, remaining]),
+          persistedYearData: "qadaYears" in state.ramadanConfig,
+        };
+      } finally {
+        state.days = dayRecords;
+        state.ramadanConfig = config;
+      }
+    });
+    assert.deepEqual(result, { rows: [[1446, 1, 0], [1447, 0, 1]], persistedYearData: false });
+    await home();
+    assert.match(await page.locator("#qada-reminder").innerText(), /Ramadan 1447 AH · Missed 3 · Make-ups logged 1/);
+  });
+
+  await check("Dhikr categories have full lists, shared counts and optional step-by-step mode", async () => {
+    await feature("dhikr");
+    const view = page.locator("#dhikr-view");
+    assert.deepEqual(await view.locator('[data-faith-action="dhikr-category"]').allTextContents(), ["Morning", "Evening", "After salah", "General"]);
+    await view.getByRole("button", { name: "After salah" }).click();
+    const entries = view.locator("#dhikr-entries [data-dhikr-entry]");
+    assert.equal(await entries.count(), await page.evaluate(() => Istiqamah.adhkarLibrary.list("after-prayer").length));
+    const first = entries.first(), id = await first.getAttribute("data-dhikr-entry");
+    await first.locator('[data-faith-action="dhikr-count"]').click();
+    assert.equal(await page.evaluate((id) => Istiqamah.getDay().adhkarCounts[id], id), 1);
+    await view.getByLabel("Guided mode").check();
+    await first.getByRole("button", { name: "Open counter" }).click();
+    const guided = page.locator("#dhikr[open]");
+    await guided.getByRole("button", { name: "Next dhikr" }).click();
+    assert.match(await guided.locator(".dhikr-steps").innerText(), /2 \/ /);
+    await guided.getByRole("button", { name: "Close" }).click();
+  });
+
+  await check("Dua situations, search and bookmarks use bundled entries; Rabbana is verbatim Quran", async () => {
+    await home();
+    await feature("duas");
+    const view = page.locator("#duas-view");
+    await view.locator("#search-duas").fill("debt");
+    const row = view.locator("#duas-results [data-dua-entry]").first();
+    const id = await row.getAttribute("data-dua-entry");
+    await row.getByRole("button", { name: "Bookmark", exact: true }).click();
+    await view.locator("#search-duas").fill("");
+    await view.getByRole("button", { name: "Bookmarks" }).click();
+    assert(await view.locator(`[data-dua-entry="${id}"]`).isVisible());
+    await view.getByRole("button", { name: "Rabbana duas" }).click();
+    const first = view.locator('[data-rabbana="2:127"]');
+    await first.waitFor();
+    const corpus = JSON.parse(fs.readFileSync("data/quran/quran-uthmani.json"));
+    assert.equal(await first.locator(".quote").textContent(), corpus.text[1][126]);
+    await first.getByRole("button", { name: "Bookmark", exact: true }).click();
+    await view.getByRole("button", { name: "Bookmarks" }).click();
+    assert(await first.isVisible());
+    assert.equal(await page.locator("#dhikr-view").count(), 0);
+  });
+
+  await check("Adab shows bundled references for both timing and etiquette", async () => {
+    await home();
+    await feature("more");
+    await page.getByRole("button", { name: "Adab & guides" }).click();
+    const guide = page.locator("#adab-guide");
+    await guide.getByText("Dua etiquette").waitFor();
+    assert.equal(await guide.locator("[data-guide-reference] .source").count(), 2);
+    assert.match(await guide.locator("#adab-etiquette .source").innerText(), /Quran 7:55/);
+    const source = await page.evaluate(() => {
+      const e = Istiqamah.adhkarLibrary.resolve("azkar-5f4c8bd3bb1fc1b4f284");
+      return [e.text, e.reference];
+    });
+    assert.equal(await guide.locator("[data-guide-reference] .quote").first().textContent(), source[0]);
+    assert.equal(await guide.locator("[data-guide-reference] .source").first().textContent(), source[1]);
+    await page.locator("#modal").getByRole("button", { name: "Close" }).click();
+  });
+
+  await check("notification action and body clicks complete today's prayer; stale clicks do not", async () => {
+    await home();
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    const worker = context.serviceWorkers()[0];
+    const key = await page.evaluate(() => Istiqamah.today());
+    for (const [prayer, action, day, done] of [
+      ["Dhuhr", "PRAYER_TRACK", key, true],
+      ["Fajr", "", key, true],
+      ["Isha", "PRAYER_TRACK", "2026-12-08", false],
+    ]) {
+      await worker.evaluate(({ prayer, action, day }) => new Promise((resolve, reject) => {
+        const event = new Event("notificationclick");
+        Object.assign(event, {
+          action, notification: { data: { type: "PRAYER_TRACK", prayer, day }, close() {} },
+          waitUntil(operation) {
+            // Chromium reserves window focus for trusted notification clicks.
+            operation.then(resolve, (error) => error.name === "InvalidAccessError" ? resolve() : reject(error));
+          },
+        });
+        self.dispatchEvent(event);
+      }), { prayer, action, day });
+      const chip = page.locator(`[data-id="prayer-${prayer}"].prayer-chip`);
+      if (done) await page.waitForFunction((id) => document.querySelector(`[data-id="prayer-${id}"].prayer-chip`).getAttribute("aria-pressed") === "true", prayer);
+      assert.equal(await chip.getAttribute("aria-pressed"), String(done));
+    }
+    await page.goto(`${base}/?prayerTrack=Isha&prayerDay=${key}`);
+    await page.locator('.prayer-chip[data-id="prayer-Isha"][aria-pressed="true"]').waitFor();
+    assert.equal(new URL(page.url()).search, "");
+  });
+
+  await check("all five catalogs match, and the new worker serves the worship views offline", async () => {
+    const catalogs = ["en", "ar", "ur", "ml", "hi"].map((lang) => JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`)));
+    for (const catalog of catalogs) assert.deepEqual(Object.keys(catalog).sort(), Object.keys(catalogs[0]).sort());
+    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.21.0"]));
+    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-21-0")));
+    await context.setOffline(true);
+    await page.reload();
+    await feature("duas");
+    await page.getByRole("button", { name: "Rabbana duas" }).click();
+    await page.locator('[data-rabbana="2:127"]').waitFor();
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.evaluate(async () => {
+      const { loadTranslations } = await import("./js/i18n.js?v=2.21.0");
+      const { session } = await import("./js/session.js?v=2.21.0");
+      await loadTranslations("ar");
+      session.lang = "ar";
+      session.state.settings.theme = "dark";
+      Istiqamah.render();
+    });
+    await home();
+    assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
+    await feature("more");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    await page.locator('#more-hub [data-id="dhikr"]').click();
+    await page.locator("#dhikr-entries").waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    assert.deepEqual(errors, []);
+  });
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}).finally(async () => {
+  await browser?.close();
+  server.kill();
+});

@@ -1,8 +1,8 @@
-import { session } from "../session.js?v=2.20.0";
-import { t } from "../i18n.js?v=2.20.0";
-import { esc, icon, toast } from "../utils.js?v=2.20.0";
-import { today } from "../dates.js?v=2.20.0";
-import { render } from "./core.js?v=2.20.0";
+import { session } from "../session.js?v=2.21.0";
+import { t } from "../i18n.js?v=2.21.0";
+import { esc, icon, toast } from "../utils.js?v=2.21.0";
+import { today } from "../dates.js?v=2.21.0";
+import { render } from "./core.js?v=2.21.0";
 
 const LAST_KEY = "istiqamah.quranLast";
 const BM_KEY = "istiqamah.quranBookmarks";
@@ -16,14 +16,17 @@ let loading = null;
 export function loadQuran() {
   if (cache) return Promise.resolve(cache);
   return (loading ??= Promise.all([
-    fetch("data/quran/surahs.json?v=2.20.0").then((r) => r.json()),
-    fetch("data/quran/juzs.json?v=2.20.0").then((r) => r.json()),
-    fetch("data/quran/quran-uthmani.json?v=2.20.0").then((r) => r.json()),
-    fetch("data/quran/quran-en.json?v=2.20.0").then((r) => r.json()),
+    fetch("data/quran/surahs.json?v=2.21.0").then((r) => r.json()),
+    fetch("data/quran/juzs.json?v=2.21.0").then((r) => r.json()),
+    fetch("data/quran/quran-uthmani.json?v=2.21.0").then((r) => r.json()),
+    fetch("data/quran/quran-en.json?v=2.21.0").then((r) => r.json()),
   ]).then(([s, j, u, e]) => {
     // Tanzil text and metadata, Pickthall English (see tools/build-quran-data.mjs and SOURCE-NOTICES.md).
     cache = { surahs: s.surahs, juzs: j.juzs, uthmani: u.text, basmala: u.basmala, en: e.text };
     return cache;
+  }).catch((error) => {
+    loading = null;
+    throw error;
   }));
 }
 
@@ -42,7 +45,7 @@ const writeJson = (k, v) => {
 
 const getLast = () => readJson(LAST_KEY, { s: 1, a: 1 });
 const setLast = (s, a) => writeJson(LAST_KEY, { s, a });
-const getBookmarks = () => readJson(BM_KEY, []);
+export const getBookmarks = () => readJson(BM_KEY, []);
 const toggleBookmark = (s, a) => {
   const key = `${s}:${a}`;
   const list = getBookmarks();

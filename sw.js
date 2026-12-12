@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-20-0";
+const CACHE = "istiqamah-v2-21-0";
 const SHELL = [
   "./",
   "./index.html",
@@ -17,7 +17,7 @@ const SHELL = [
   "./js/native-model.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.20.0.js",
+  "./js/boot-2.21.0.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
@@ -219,4 +219,25 @@ self.addEventListener("fetch", (event) => {
       }),
     );
   }
+});
+
+self.addEventListener("notificationclick", (event) => {
+  const { type, day, prayer } = event.notification.data || {};
+  if (type !== "PRAYER_TRACK" || (event.action && event.action !== "PRAYER_TRACK") ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(day) || !["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].includes(prayer)) return;
+  event.notification.close();
+  event.waitUntil((async () => {
+    const home = new URL("./", self.registration.scope);
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const client = windows.find(({ url }) => {
+      const page = new URL(url);
+      return page.origin === home.origin && [home.pathname, home.pathname + "index.html"].includes(page.pathname);
+    });
+    if (client) {
+      client.postMessage({ type, day, prayer });
+      return client.focus();
+    }
+    home.search = new URLSearchParams({ prayerTrack: prayer, prayerDay: day });
+    return self.clients.openWindow(home.href);
+  })());
 });

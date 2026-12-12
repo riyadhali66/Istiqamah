@@ -1,9 +1,9 @@
-import { session } from "./session.js?v=2.20.0";
-import { today, offsetDay } from "./dates.js?v=2.20.0";
-import { hijriService } from "./hijri.js?v=2.20.0";
-import { prayerService } from "./prayer.js?v=2.20.0";
-import { storage } from "./storage.js?v=2.20.0";
-import { getDay } from "./records.js?v=2.20.0";
+import { session } from "./session.js?v=2.21.0";
+import { today, offsetDay } from "./dates.js?v=2.21.0";
+import { hijriService } from "./hijri.js?v=2.21.0";
+import { prayerService } from "./prayer.js?v=2.21.0";
+import { storage } from "./storage.js?v=2.21.0";
+import { getDay } from "./records.js?v=2.21.0";
 const span = (a, b) =>
   Math.round(
     (Date.parse(a + "T12:00:00Z") - Date.parse(b + "T12:00:00Z")) / 86400000,
@@ -170,20 +170,55 @@ export const ramadanService = {
       behind: read < (target / ctx.length) * Math.max(0, (ctx.day || 1) - 1),
     };
   },
+  qadaYears() {
+    const { qadaYears, qadaPaid } = session.state.ramadanConfig;
+    const records = {};
+    for (const { ramadanV3 } of Object.values(session.state.days)) {
+      if (ramadanV3?.makeUpNeeded) records[ramadanV3.season] = (records[ramadanV3.season] || 0) + 1;
+    }
+    const years = [...new Set([...Object.keys(records), ...Object.keys(qadaYears || {})])].sort();
+    // Older versions recorded one total. Allocate it oldest-first until the
+    // first edit stores per-year values. Any excess remains in the old total.
+    let legacy = qadaYears ? 0 : qadaPaid;
+    return years.map((year) => {
+      const recorded = records[year] || 0;
+      const added = qadaYears?.[year]?.added || 0;
+      const missed = recorded + added;
+      const paid = qadaYears?.[year]?.paid ?? Math.min(legacy, missed);
+      legacy -= Math.min(legacy, paid);
+      return { year: Number(year), recorded, added, missed, paid, remaining: Math.max(0, missed - paid) };
+    });
+  },
   qada() {
-    const missed = Object.values(session.state.days).filter(
-      (d) => d.ramadanV3?.makeUpNeeded,
-    ).length;
+    const rows = this.qadaYears();
     return {
-      missed,
-      paid: this.config().qadaPaid,
-      remaining: Math.max(0, missed - this.config().qadaPaid),
+      missed: rows.reduce((sum, row) => sum + row.missed, 0),
+      paid: session.state.ramadanConfig.qadaPaid,
+      remaining: rows.reduce((sum, row) => sum + row.remaining, 0),
     };
   },
+  editFastQada(year, { added, delta } = {}) {
+    const currentYear = hijriService.parts(today())?.year || 1700;
+    if (!Number.isInteger(year) || year < 1300 || year > Math.min(1700, currentYear)) return false;
+    const c = session.state.ramadanConfig;
+    const rows = this.qadaYears();
+    const row = rows.find((r) => r.year === year) || { added: 0, paid: 0, remaining: 0 };
+    if (added != null && (!Number.isInteger(added) || added < 0 || added > 30)) return false;
+    if (delta != null && (delta === 1 ? !row.remaining : delta !== -1 || !row.paid)) return false;
+    const previous = c.qadaYears, previousPaid = c.qadaPaid;
+    c.qadaYears = Object.fromEntries(rows.map((r) => [r.year, { added: r.added, paid: r.paid }]));
+    c.qadaYears[year] = { added: added ?? row.added, paid: row.paid + (delta || 0) };
+    c.qadaPaid += delta || 0;
+    if (storage.save()) return true;
+    if (previous == null) delete c.qadaYears;
+    else c.qadaYears = previous;
+    c.qadaPaid = previousPaid;
+    return false;
+  },
   makeUp(delta = 1) {
-    const c = this.config();
-    c.qadaPaid = Math.min(this.qada().missed, Math.max(0, c.qadaPaid + delta));
-    storage.save();
+    const rows = this.qadaYears();
+    const row = delta === 1 ? rows.find((r) => r.remaining) : rows.reverse().find((r) => r.paid);
+    return row ? this.editFastQada(row.year, { delta }) : false;
   },
   mode(value) {
     const c = this.config();
