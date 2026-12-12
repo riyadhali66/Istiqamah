@@ -2,7 +2,7 @@
 // 2.9.0 bento dashboard: bug fixes, tokens, layout, motion rules and the verification checklist.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8776', server = spawn('python3', ['-m', 'http.server', '8776', '--bind', '127.0.0.1'], { stdio: 'ignore' });
-const shots = path.resolve('docs/screenshots/release-2.19.0');
+const shots = path.resolve('docs/screenshots/release-2.20.0');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Dashboard ${++n}: ${name}`); };
 const lum = (hex) => { const c = hex.match(/\d+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -14,7 +14,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', permissions: ['geolocation'], geolocation: { latitude: 24.2075, longitude: 55.7447 } });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.19.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.20.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-09T09:30:00+04:00') });
@@ -222,7 +222,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     assert.match(await page.locator('.dash-hero').evaluate((el) => getComputedStyle(el).backgroundImage), /rgb\(16, 41, 31\)/);
     await page.screenshot({ path: path.join(shots, 'today-dark-en.png') });
     await page.locator('[data-action="theme"]').click();
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.19.0'), { loadTranslations } = await import('./js/i18n.js?v=2.19.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.20.0'), { loadTranslations } = await import('./js/i18n.js?v=2.20.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     assert.match(await page.locator('.date-card .date-text b').innerText(), /جمادى الآخرة .* هـ/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); assert(!overflow, 'no sideways scroll');
     await page.screenshot({ path: path.join(shots, 'today-ar.png'), fullPage: false });

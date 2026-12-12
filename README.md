@@ -4,7 +4,7 @@ A local-first companion for small, consistent steps. English, Arabic, Urdu, Mala
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
 
-**New in 2.20.0:** complete offline Quran reader with all 114 Surahs (6,236 ayahs, Tanzil.net Uthmani), 30 Juz, bookmarks, adjustable font size, translation toggle, and reading progress.
+**New in 2.20.0:** the full Quran offline: 114 surahs and 30 juz, Tanzil Uthmani Arabic with Pickthall's English, bookmarks, continue reading, font size and a daily count of ayahs read.
 
 **New in 2.19.0:** Refined Emerald, a calmer palette in light and dark. On phones: a frosted sticky header, a full-width tab bar, and windows that slide up as swipeable sheets.
 

@@ -1,15 +1,14 @@
 import { session } from "../session.js?v=2.20.0";
 import { t } from "../i18n.js?v=2.20.0";
-import { esc, icon } from "../utils.js?v=2.20.0";
+import { esc, icon, toast } from "../utils.js?v=2.20.0";
 import { today } from "../dates.js?v=2.20.0";
-import { render, toast } from "./core.js?v=2.20.0";
+import { render } from "./core.js?v=2.20.0";
 
 const LAST_KEY = "istiqamah.quranLast";
 const BM_KEY = "istiqamah.quranBookmarks";
 const SIZE_KEY = "istiqamah.quranSize";
 const TR_KEY = "istiqamah.quranTr";
 const DAILY_KEY = "istiqamah.quranDaily";
-const BISMILLAH = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
 
 let cache = null;
 let loading = null;
@@ -21,8 +20,9 @@ export function loadQuran() {
     fetch("data/quran/juzs.json?v=2.20.0").then((r) => r.json()),
     fetch("data/quran/quran-uthmani.json?v=2.20.0").then((r) => r.json()),
     fetch("data/quran/quran-en.json?v=2.20.0").then((r) => r.json()),
-  ]).then(([surahs, juzs, uthmani, en]) => {
-    cache = { surahs, juzs, uthmani, en };
+  ]).then(([s, j, u, e]) => {
+    // Tanzil text and metadata, Pickthall English (see tools/build-quran-data.mjs and SOURCE-NOTICES.md).
+    cache = { surahs: s.surahs, juzs: j.juzs, uthmani: u.text, basmala: u.basmala, en: e.text };
     return cache;
   }));
 }
@@ -64,14 +64,10 @@ function bumpDailyCount() {
   writeJson(DAILY_KEY, { date: today(), count: cur + 1 });
 }
 
+// Tanzil's terms: name the source and link to tanzil.net so readers can follow corrections.
+const credit = () => `<p class="quran-credit subtle">${t("Arabic text")}: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Quran Text (Uthmani 1.1)</a> · ${t("English translation")}: Marmaduke Pickthall</p>`;
 const toArabicDigits = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 const ui = () => (session.quran ??= { view: "index", tab: "surahs", s: 1, a: 1, q: "" });
-
-export function quranResumeCard() {
-  const last = getLast();
-  const daily = getDailyCount();
-  return `<article class="card quran-resume-card"><div class="cardhead"><div><span class="eyebrow">${t("Quran")}</span><h3>${t("Continue Reading")}</h3><p class="subtle">${t("Surah")} ${last.s} : ${t("Ayah")} ${last.a}${daily > 0 ? ` · ${daily} ${t("Ayahs")} ${t("Today")}` : ""}</p></div><button class="btn" data-quran="open" data-s="${last.s}" data-a="${last.a}">${t("Continue Reading")}</button></div></article>`;
-}
 
 function renderIndex(data) {
   const st = ui();
@@ -136,6 +132,7 @@ function renderIndex(data) {
       </div>
     </div>
     ${listHtml}
+    ${credit()}
   </div>`;
 }
 
@@ -154,10 +151,7 @@ function renderReader(data) {
   const versesHtml = ayahs
     .map((raw, idx) => {
       const aNum = idx + 1;
-      let text = raw;
-      if (showBismillah && aNum === 1 && text.startsWith(BISMILLAH)) {
-        text = text.slice(BISMILLAH.length).trim();
-      }
+      const text = raw;
       const isBm = bookmarks.has(`${surah.n}:${aNum}`);
       const isLast = last.s === surah.n && last.a === aNum;
       return `<article class="quran-ayah ${isLast ? "is-last" : ""}" id="qa-${surah.n}-${aNum}">
@@ -173,25 +167,26 @@ function renderReader(data) {
 
   return `<div class="quran-root" style="--quran-size:${size}px">
     <section class="card quran-reader-head">
-      <div class="cardhead">
+      <div class="quran-reader-top">
         <button class="btn secondary" data-quran="back">← ${t("Surahs")}</button>
         <div class="quran-reader-title">
           <h2>${surah.n}. ${esc(surah.tname)} <span lang="ar" dir="rtl">${esc(surah.name)}</span></h2>
           <p class="subtle">${t(surah.type)} · ${surah.ayas} ${t("Ayahs")}</p>
         </div>
-        <div class="row">
-          <button class="btn secondary" data-quran="size" data-v="-2" aria-label="${t("Font Size")} -">A-</button>
-          <button class="btn secondary" data-quran="size" data-v="2" aria-label="${t("Font Size")} +">A+</button>
-          <button class="btn ${showTr ? "" : "secondary"}" data-quran="tr" aria-pressed="${showTr}">${t("Translation")}</button>
-        </div>
       </div>
-      ${showBismillah ? `<p class="quran-bismillah" lang="ar" dir="rtl">${BISMILLAH}</p>` : ""}
+      <div class="quran-controls" role="group" aria-label="${t("Font Size")}">
+        <button class="btn secondary" data-quran="size" data-v="-2" aria-label="${t("Font Size")} −">A−</button>
+        <button class="btn secondary" data-quran="size" data-v="2" aria-label="${t("Font Size")} +">A+</button>
+        <button class="btn ${showTr ? "" : "secondary"}" data-quran="tr" aria-pressed="${showTr}">${t("Translation")}</button>
+      </div>
+      ${showBismillah ? `<p class="quran-bismillah" lang="ar" dir="rtl">${esc(data.basmala)}</p>` : ""}
     </section>
     <section class="card quran-reader-body">${versesHtml}</section>
     <div class="quran-nav-bottom">
       ${surah.n > 1 ? `<button class="btn secondary" data-quran="open" data-s="${surah.n - 1}" data-a="1">← ${t("Previous Surah")}</button>` : "<span></span>"}
       ${surah.n < 114 ? `<button class="btn" data-quran="open" data-s="${surah.n + 1}" data-a="1">${t("Next Surah")} →</button>` : "<span></span>"}
     </div>
+    ${credit()}
   </div>`;
 }
 

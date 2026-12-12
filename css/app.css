@@ -3020,3 +3020,12 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
 .quran-act{min-height:44px;padding:8px 14px;font-size:.85rem}
 .quran-nav-bottom{display:flex;justify-content:space-between;gap:12px}
 .quran-nav-bottom .btn{min-height:44px}
+.quran-credit { margin: 4px 2px 0; font-size: 12px; }
+.quran-credit a { color: var(--green); }
+.quran-reader-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.quran-reader-title { flex: 1 1 180px; min-width: 0; }
+.quran-reader-title h2 { margin: 0; font-size: var(--fs-h3, 20px); }
+.quran-reader-title p { margin: 2px 0 0; }
+.quran-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.quran-controls .btn, .quran-reader-top .btn { min-height: 44px; white-space: nowrap; }
+.quran-banner .cardhead { flex-wrap: wrap; gap: 12px; }
