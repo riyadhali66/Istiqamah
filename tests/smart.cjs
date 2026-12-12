@@ -107,7 +107,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
     await page.locator('#organise-sheet[open]').waitFor(); await page.waitForTimeout(450);
     await page.locator('#organise-sheet [data-org-density="pills"]').click(); await page.locator('#organise-sheet [data-org-save]').click();
     await page.locator('#daily-toolkit .tool-pills').waitFor();
-    assert.equal(await page.locator('#daily-toolkit .tool-pill').count(), 11, '12 tools minus hidden Qibla');
+    assert.equal(await page.locator('#daily-toolkit .tool-pill').count(), 12, '13 tools minus hidden Qibla');
     assert.equal(await page.locator('#manzil-card').count(), 0, 'compact pills: Manzil is a pill too');
     await page.locator('#daily-toolkit [data-toolkit="edit"]').click(); await page.locator('#organise-sheet[open]').waitFor(); await page.waitForTimeout(450); await page.locator('#organise-sheet [data-org-reset]').click(); await page.locator('#organise-sheet [data-org-save]').click();
     await page.locator('#manzil-card').waitFor();
