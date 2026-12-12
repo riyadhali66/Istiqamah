@@ -2,10 +2,10 @@
 // A small pill: each language that the licensed sources actually provide, plus "Arabic only".
 // The choice is remembered on this device (localStorage) and survives reloads and navigation.
 // Translations are shown only from the licensed catalog fields; nothing is translated here.
-import { session } from "./session.js?v=2.19.0";
-import { t } from "./i18n.js?v=2.19.0";
-import { esc } from "./utils.js?v=2.19.0";
-import { adhkarLibrary } from "./adhkar-library.js?v=2.19.0";
+import { session } from "./session.js?v=2.20.0";
+import { t } from "./i18n.js?v=2.20.0";
+import { esc } from "./utils.js?v=2.20.0";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.20.0";
 
 export const LANG_KEY = "istiqamah.adhkarLang";
 const LEGACY_KEY = "istiqamah.showTranslation";
@@ -56,6 +56,6 @@ document.addEventListener("click", (e) => {
   apply();
   for (const x of document.querySelectorAll("[data-tr-lang]")) x.setAttribute("aria-checked", String(x.dataset.trLang === v));
   // A different language changes the text itself, so redraw (open dialogs keep their own text).
-  if (v !== "none") import("./ui/core.js?v=2.19.0").then((m) => m.render()).catch(() => {});
+  if (v !== "none") import("./ui/core.js?v=2.20.0").then((m) => m.render()).catch(() => {});
 });
 apply();

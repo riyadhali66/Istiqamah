@@ -2996,3 +2996,27 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
   dialog[open] { animation: none !important; }
   .habit-card:active, .loc-card:active { transform: none; }
 }
+
+/* Quran Reader (2.20.0) */
+.quran-root{display:grid;gap:16px}
+.quran-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.quran-search{flex:1 1 240px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.quran-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.quran-surah-card{display:flex;align-items:center;gap:12px;min-height:64px;padding:14px 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:start;cursor:pointer;transition:border-color .15s,transform .15s}
+.quran-surah-card:hover{border-color:var(--primary);transform:translateY(-1px)}
+.quran-num{display:inline-grid;place-items:center;min-width:36px;height:36px;border-radius:999px;background:var(--soft,rgba(27,90,73,.1));color:var(--primary);font-weight:600;font-size:.9rem}
+.quran-meta{flex:1;min-width:0;display:grid;gap:2px}
+.quran-meta small{color:var(--muted)}
+.quran-ar-name{font-size:1.25rem;font-weight:600;color:var(--primary)}
+.quran-bismillah{text-align:center;font-size:calc(var(--quran-size,28px) * 1.05);line-height:2;margin:16px 0 4px;color:var(--primary)}
+.quran-reader-body{display:grid;gap:18px}
+.quran-ayah{padding-bottom:16px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.quran-ayah:last-child{border-bottom:none;padding-bottom:0}
+.quran-ayah.is-last{background:var(--soft,rgba(27,90,73,.06));padding:14px;border-radius:16px}
+.quran-ar-text{font-size:var(--quran-size,28px);line-height:2.1;margin:0;color:var(--ink)}
+.quran-ayah-end{color:var(--accent);font-size:.82em;margin-inline-start:6px}
+.quran-en-text{margin:0;color:var(--muted);line-height:1.65;font-size:.98rem}
+.quran-ayah-actions{display:flex;flex-wrap:wrap;gap:8px}
+.quran-act{min-height:44px;padding:8px 14px;font-size:.85rem}
+.quran-nav-bottom{display:flex;justify-content:space-between;gap:12px}
+.quran-nav-bottom .btn{min-height:44px}

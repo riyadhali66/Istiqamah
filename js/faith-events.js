@@ -1,11 +1,11 @@
 // Event wiring for the Phase 3 screens. Kept apart from app.js so each
 // feature can be reviewed on its own.
-import { session } from "./session.js?v=2.19.0";
-import { render } from "./ui/core.js?v=2.19.0";
-import { toast } from "./utils.js?v=2.19.0";
-import { t } from "./i18n.js?v=2.19.0";
-import { storage } from "./storage.js?v=2.19.0";
-import { turnAngle } from "./faith-model.js?v=2.19.0";
+import { session } from "./session.js?v=2.20.0";
+import { render } from "./ui/core.js?v=2.20.0";
+import { toast } from "./utils.js?v=2.20.0";
+import { t } from "./i18n.js?v=2.20.0";
+import { storage } from "./storage.js?v=2.20.0";
+import { turnAngle } from "./faith-model.js?v=2.20.0";
 import {
   faith,
   setPrayerStatus,
@@ -26,7 +26,7 @@ import {
   setIqama,
   setAdjustment,
   exportEvents,
-} from "./faith.js?v=2.19.0";
+} from "./faith.js?v=2.20.0";
 
 const done = (ok) => {
   if (ok !== false) render();

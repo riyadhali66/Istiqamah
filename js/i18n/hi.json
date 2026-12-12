@@ -1245,5 +1245,21 @@
   "What's new in 2.18.0": "2.18.0 में नया क्या है",
   "A new sidebar on larger screens: a fresh mark, clearer navigation with Quick tools in the list, and the app version at a glance.": "बड़ी स्क्रीन पर नया साइडबार: नया निशान, साफ़ नेविगेशन जिसमें क्विक टूल्स सूची में हैं, और ऐप का वर्ज़न एक नज़र में।",
   "What's new in 2.19.0": "2.19.0 में नया क्या है",
-  "Refined Emerald: a calmer palette in light and dark, a frosted header and full-width tab bar on phones, and windows that slide up as sheets you can swipe away.": "निखरा पन्ना: लाइट और डार्क में शांत रंग, फ़ोन पर धुंधला हेडर और पूरी चौड़ाई का टैब बार, और विंडो जो नीचे से शीट की तरह ऊपर आती हैं और स्वाइप करके बंद होती हैं।"
+  "Refined Emerald: a calmer palette in light and dark, a frosted header and full-width tab bar on phones, and windows that slide up as sheets you can swipe away.": "निखरा पन्ना: लाइट और डार्क में शांत रंग, फ़ोन पर धुंधला हेडर और पूरी चौड़ाई का टैब बार, और विंडो जो नीचे से शीट की तरह ऊपर आती हैं और स्वाइप करके बंद होती हैं।",
+  "Surahs": "सूरहें",
+  "Bookmarks": "बुकमार्क",
+  "Ayah": "आयत",
+  "Ayahs": "आयतें",
+  "Meccan": "मक्की",
+  "Medinan": "मदनी",
+  "Continue Reading": "पढ़ना जारी रखें",
+  "Search Surah by name or number": "नाम या नंबर से सूरह खोजें",
+  "Font Size": "फ़ॉन्ट आकार",
+  "Mark as Read": "पढ़ा हुआ चिह्नित करें",
+  "Previous Surah": "पिछली सूरह",
+  "Next Surah": "अगली सूरह",
+  "No bookmarks yet.": "अभी कोई बुकमार्क नहीं है।",
+  "Loading...": "लोड हो रहा है...",
+  "What's new in 2.20.0": "2.20.0 में नया क्या है",
+  "Complete offline Quran reader with all 114 Surahs, 30 Juz, bookmarks, and reading progress.": "सभी 114 सूरहों, 30 पारों, बुकमार्क और पठन प्रगति के साथ पूर्ण ऑफ़लाइन क़ुरआन रीडर।"
 }

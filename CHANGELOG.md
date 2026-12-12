@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.20.0 — Offline Quran Reader
+
+- **Complete Offline Quran:** all 114 Surahs (6,236 ayahs) and 30 Juz bundled offline using Tanzil.net Uthmani Arabic text and verified Abdel Haleem English translation (`fawazahmed0/quran-api`).
+- **Surah & Juz Index:** search by Surah number, Arabic name, or transliterated name; browse by Surahs (1–114), Juz (1–30), or Bookmarks; Continue Reading banner.
+- **Quran Reader:** distraction-free Uthmani Arabic with traditional ayah end markers, Bismillah header (omitted for Surah 1 and Surah 9), adjustable font size (`A-`/`A+`), translation toggle, bookmarking, and daily reading progress.
+
 ## 2.19.0 — Refined Emerald
 
 - **Palette:** the supplied Refined Emerald tokens for light and dark.
