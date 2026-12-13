@@ -27,7 +27,7 @@ async function check(label, fn) {
   const page = await context.newPage(), errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await context.route((url) => url.origin !== base, (route) => route.abort());
-  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.23.0", "seen"));
+  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.24.0", "seen"));
   await page.clock.setFixedTime(new Date("2026-12-09T06:05:00+04:00"));
   await page.goto(base);
   await page.waitForFunction(() => !!window.Istiqamah);
@@ -76,20 +76,17 @@ async function check(label, fn) {
 
   await check("Today places the prayer card before habits, features and the next good deed", async () => {
     assert.equal(await page.locator(".dash-hero h1").innerText(), "Assalamu Alaikum");
-    assert.equal(await page.locator(".dash-hero #prayers-card .prayer-chip").count(), 5);
-    const titleColor = await page.locator("#prayers-card > .cardhead h2").evaluate((el) => getComputedStyle(el).color);
-    assert.equal(titleColor, "rgb(255, 255, 255)"); // 2.21.2: white on the glass card
-    assert.match(await page.locator("#prayers-card .badge").innerText(), /0\/5 completed/);
-    assert.match(await page.locator(".hero-meta .date-text").innerText(), /1448 AH[\s\S]*day/); // 2.21.1: Hijri date + weekday in the hero card
+    assert.equal(await page.locator(".dash-hero .prayer-chip, .dash #day-picker").count(), 0);
+    assert.match(await page.locator(".hero-meta .date-text").innerText(), /1448 AH/);
     assert(await page.locator("#sky-count").isVisible());
     const cards = await page.locator(".dash").evaluate((el) => [...el.children].map((node) => node.id || node.classList[0]));
-    assert.deepEqual(cards, ["sky", "card", "daily-actions"]);
+    assert.deepEqual(cards, ["sky", "quick-jump-card", "daily-actions"]);
     assert.match(await page.locator(".sky-stats").innerText(), /Today's score[\s\S]*Day streak[\s\S]*Intentions done/);
-    assert.deepEqual(await page.locator(".quick-jump-btn").evaluateAll((tiles) => tiles.map((tile) => tile.dataset.id)),
-      ["quran", "duas", "dhikr", "tasbih", "manzil"]);
+    assert.deepEqual(await page.locator(".quick-jump-btn").evaluateAll((tiles) => tiles.map((tile) => tile.dataset.feature)),
+      ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "qada", "guide", "reminders", "sources"]);
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 844 });
-      assert(await page.locator(".prayer-chip").evaluateAll((chips) => chips.every((chip) => chip.offsetWidth >= 44 && chip.offsetHeight >= 44)));
+      assert(await page.locator(".quick-jump-btn").evaluateAll((chips) => chips.every((chip) => chip.offsetWidth >= 44 && chip.offsetHeight >= 44)));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     }
     await page.getByRole("button", { name: "View all prayer times" }).click();
@@ -97,7 +94,7 @@ async function check(label, fn) {
     await home();
   });
 
-  await check("2.21.1: one hero card holds now/next, location, Hijri date + weekday, day picker, prayers and View all", async () => {
+  await check("2.21.1: one hero card holds now/next, location, Hijri date and View all", async () => {
     await home();
     await goToPrayer("Dhuhr", 60 * 60 * 1000);
     const card = page.locator(".dash-hero #prayers-card");
@@ -106,33 +103,30 @@ async function check(label, fn) {
     assert.equal(await page.locator(".dash-hero > .loc-card").count(), 0, "no separate location card");
     assert.equal(await card.locator(".hero-top #sky-current").innerText(), "Now · Dhuhr");
     assert.match(await card.locator(".hero-top #sky-current-time").innerText(), /^\d{1,2}:\d{2} (am|pm)$/);
-    assert.match(await card.locator(".hero-top .next-line").innerText(), /^Asr at \d{1,2}:\d{2} pm · \d+h \d+min left$/);
+    assert.match(await card.locator(".hero-top .next-line").innerText(), /^Next: Asr at \d{1,2}:\d{2} pm · \d+h \d+min left$/);
     assert.equal(await card.locator(".hero-meta .loc-capsule").innerText(), "Dubai");
-    assert.match(await card.locator(".hero-meta .date-text").innerText(), /1448 AH\s+Wednesday/);
-    assert.equal(await card.locator(".hero-meta #day-picker").inputValue(), "2026-12-09");
-    assert.equal(await card.locator(".prayer-chip").count(), 5);
+    assert.match(await card.locator(".hero-meta .date-text").innerText(), /1448 AH/);
+    assert.equal(await card.locator(".prayer-chip, #day-picker").count(), 0);
     assert.equal((await card.locator(".hero-all").innerText()).replace(/\s+/g, " "), "View all prayer times →");
     assert(await page.locator(".dash-hero > .sky-stats").evaluate((el) => el.previousElementSibling.id === "prayers-card"));
     // Card order inside: now/next + meta, then the prayers, then the link.
-    const order = await card.evaluate((el) => ["hero-top", "prayer-chips", "hero-all"].map((c) => [...el.querySelectorAll("*")].findIndex((n) => n.classList.contains(c))));
+    const order = await card.evaluate((el) => ["greeting", "hero-top", "hero-all"].map((c) => [...el.querySelectorAll("*")].findIndex((n) => n.classList.contains(c))));
     assert(order[0] < order[1] && order[1] < order[2], order.join(","));
-    for (const sel of [".hero-meta .loc-capsule", ".hero-meta #day-picker"]) assert((await card.locator(sel).boundingBox()).height >= 44, sel);
+    for (const sel of [".hero-meta .loc-capsule", ".hero-all"]) assert((await card.locator(sel).boundingBox()).height >= 44, sel);
     fs.mkdirSync("docs/screenshots/release-2.21.1", { recursive: true });
     await page.screenshot({ path: "docs/screenshots/release-2.21.1/home-2.21.1.png" });
   });
 
   await check("2.21.1: gold marks the current prayer, not the next one, and follows the clock", async () => {
-    const gold = () => page.locator("#prayers-card .prayer-chip.now").evaluateAll((els) => els.map((e) => e.dataset.id));
-    assert.deepEqual(await gold(), ["prayer-Dhuhr"]);
-    assert.equal(await page.locator('#prayers-card [data-id="prayer-Dhuhr"]').getAttribute("aria-current"), "time");
-    assert.equal(await page.locator('#prayers-card [data-id="prayer-Asr"]').evaluate((e) => e.classList.contains("now")), false);
-    const accent = await page.locator('#prayers-card [data-id="prayer-Dhuhr"]').evaluate((e) => getComputedStyle(e).borderColor);
-    assert.equal(accent, "rgb(226, 190, 120)"); // 2.21.2: light gold on the glass sky
-    await goToPrayer("Asr", 60 * 1000);
-    await page.waitForFunction(() => document.querySelector('#prayers-card [data-id="prayer-Asr"]')?.classList.contains("now"));
-    assert.deepEqual(await gold(), ["prayer-Asr"]);
-    await goToPrayer("Sunrise", 60 * 1000);
-    await page.waitForFunction(() => !document.querySelector("#prayers-card .prayer-chip.now"));
+    for (const phase of ["Dhuhr", "Asr", "Sunrise"]) {
+      await goToPrayer(phase, 60000);
+      await page.locator(".hero-all").click();
+      await page.locator("#prayer-checks").waitFor();
+      assert.equal(await page.locator("#day-picker").inputValue(), "2026-12-09");
+      const active = await page.locator(".prayer-chip.now[aria-current=time]").evaluateAll(els => els.map(e => e.dataset.id));
+      assert.deepEqual(active, phase === "Sunrise" ? [] : ["prayer-" + phase]);
+      await home();
+    }
   });
 
   await check("2.21.1: Dhikr and Duas headers open the Adab guide from a 44px Guide / Adab pill", async () => {
@@ -153,8 +147,9 @@ async function check(label, fn) {
   });
 
   await check("2.21.2: a touch that becomes a scroll leaves no tick; empty circles are crisp rings", async () => {
-    await goToPrayer("Isha", 8 * 60 * 60 * 1000); // ~03:00, still Isha
-    const isha = page.locator('#prayers-card [data-id="prayer-Isha"]');
+    await goToPrayer("Isha", 60 * 60 * 1000); // Isha on the selected prayer date
+    await page.locator(".hero-all").click();
+    const isha = page.locator('#prayer-checks [data-id="prayer-Isha"]');
     assert.equal(await isha.evaluate((e) => e.classList.contains("now")), true);
     // Inspect the immediate visual state before the clock can redraw the prayer card.
     assert.equal(await isha.evaluate((el) => {
@@ -165,22 +160,22 @@ async function check(label, fn) {
     assert.equal(await isha.evaluate((e) => e.classList.contains("pending")), false, "scroll cancels the fill");
     await isha.dispatchEvent("pointerdown", { bubbles: true, pointerType: "touch" });
     await isha.dispatchEvent("pointerup", { bubbles: true, pointerType: "touch" });
-    await page.waitForFunction(() => !document.querySelector('#prayers-card [data-id="prayer-Isha"]').classList.contains("pending"));
-    await page.waitForFunction(() => [...document.querySelectorAll("#prayers-card .prayer-chip:not(.done) .chip-tick .icon")].every((e) => getComputedStyle(e).opacity === "0"), null, { timeout: 3000 }).catch(() => {});
-    assert.equal(await page.locator("#prayers-card .prayer-chip:not(.done) .chip-tick .icon").evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== "0").length), 0, "no tick on unprayed prayers");
+    await page.waitForFunction(() => !document.querySelector('#prayer-checks [data-id="prayer-Isha"]').classList.contains("pending"));
+    await page.waitForFunction(() => [...document.querySelectorAll("#prayer-checks .prayer-chip:not(.done) .chip-tick .icon")].every((e) => getComputedStyle(e).opacity === "0"), null, { timeout: 3000 }).catch(() => {});
+    assert.equal(await page.locator("#prayer-checks .prayer-chip:not(.done) .chip-tick .icon").evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== "0").length), 0, "no tick on unprayed prayers");
     const ring = await isha.locator(".chip-tick").evaluate((e) => { const c = getComputedStyle(e); return [c.opacity, c.borderTopWidth, c.borderTopStyle]; });
     assert.equal(ring[0], "1"); assert.match(ring[1], /^1(\.5)?px$/); assert.equal(ring[2], "solid"); // 1.5px rounds to 1px at 1x
-    await goToPrayer("Isha", 1000);
+    await home(); await goToPrayer("Isha", 1000);
   });
 
   await check("2.21.2: times are 12-hour (\"6:47 pm\") by default; the Prayer times switch flips to 24h and back", async () => {
     await home();
     assert.match(await page.locator("#sky-current-time").innerText(), /^\d{1,2}:\d{2} pm$/);
     assert.match(await page.locator("#sky-next").innerText(), /^Fajr at \d{1,2}:\d{2} am$/);
-    for (const t of await page.locator("#prayers-card .prayer-chip time").allInnerTexts()) assert.match(t, /^\d{1,2}:\d{2} (am|pm)$/, t);
-    assert.match(await page.locator("#prayers-card .sunrise-line time").innerText(), /^\d{1,2}:\d{2} am$/);
     await page.locator('#prayers-card [data-action="prayer-times"]').last().click();
     await page.locator("#prayer-times-card").waitFor();
+    for (const t of await page.locator("#prayer-checks .prayer-chip time").allInnerTexts()) assert.match(t, /^\d{1,2}:\d{2} (am|pm)$/, t);
+    assert.match(await page.locator("#prayer-checks .sunrise-line time").innerText(), /^\d{1,2}:\d{2} am$/);
     await page.locator('[data-faith-action="time-format"][data-value="24h"]').click();
     await page.waitForFunction(() => /^\d{2}:\d{2}$/.test(document.querySelector("#prayer-times-card tbody time")?.textContent || ""));
     assert.equal(await page.evaluate(() => localStorage.getItem("istiqamah.timeFormat")), "24h");
@@ -199,7 +194,7 @@ async function check(label, fn) {
     await home(); // cached: shows at once, no lookup
     assert.equal(await page.locator("#loc-capsule .loc-place").innerText(), "Al Ain City");
     assert.doesNotMatch(await page.locator(".dash-hero").innerText(), /\d+\.\d{2}, \d+\.\d{2}/);
-    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.23.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
+    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.24.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
     assert.equal(nearest, null, "nothing within 40 km gives no name");
     await page.evaluate(() => { Istiqamah.state.profile.city = "My Town"; Istiqamah.storage.save(); });
     await home();
@@ -226,15 +221,17 @@ async function check(label, fn) {
   });
 
   await check("only a confirmed missed prayer enters qada; Prayed completes the same log", async () => {
-    const prompt = (name) => page.locator("#prayer-checkin .list-row").filter({ hasText: `Did you pray ${name}?` });
-    assert(await prompt("Asr").isVisible());
+    const prompt = page.locator("#prayer-checkin .check-strip");
+    assert.equal(await prompt.count(), 1);
+    assert.match(await prompt.innerText(), /Prayed Maghrib/);
     assert.equal(await page.locator("#qada-reminder").count(), 0);
-    assert.deepEqual(await page.evaluate(() => [Istiqamah.getDay().prayerStatus, Istiqamah.state.faith.qada.owed.Asr]), [undefined, 0]);
-    await prompt("Asr").getByRole("button", { name: "Missed" }).click();
+    await prompt.getByRole("button", { name: /Yes/ }).click();
+    assert.equal(await page.evaluate(() => Istiqamah.getDay().values["prayer-Maghrib"]), 1);
+    assert.match(await prompt.innerText(), /Prayed Asr/);
+    assert.equal(await page.evaluate(() => Istiqamah.state.faith.qada.owed.Asr), 0);
+    await prompt.getByRole("button", { name: "Missed" }).click();
     await page.locator("#qada-reminder").waitFor();
     assert.deepEqual(await page.evaluate(() => [Istiqamah.getDay().prayerStatus.Asr, Istiqamah.state.faith.qada.owed.Asr]), ["missed", 1]);
-    await prompt("Maghrib").getByRole("button", { name: "Prayed" }).click();
-    assert.equal(await page.locator('.prayer-chip[data-id="prayer-Maghrib"]').getAttribute("aria-pressed"), "true");
     assert.equal(await page.evaluate(() => Istiqamah.state.faith.qada.owed.Maghrib), 0);
     await page.locator("#qada-reminder").getByRole("button", { name: "Log qada" }).click();
     await page.locator("#qada-log").getByRole("button", { name: /Asr/ }).click();
@@ -299,7 +296,7 @@ async function check(label, fn) {
     const first = entries.first(), id = await first.getAttribute("data-dhikr-entry");
     await first.locator('[data-faith-action="dhikr-count"]').click();
     assert.equal(await page.evaluate((id) => Istiqamah.getDay().adhkarCounts[id], id), 1);
-    await view.getByLabel("Guided mode").check();
+    assert.equal(await view.getByLabel("Guided mode").count(), 0);
     await first.getByRole("button", { name: "Open counter" }).click();
     const guided = page.locator("#dhikr[open]");
     await guided.getByRole("button", { name: "Next dhikr" }).click();
@@ -368,11 +365,11 @@ async function check(label, fn) {
         });
         self.dispatchEvent(event);
       }), { prayer, action, day });
-      const chip = page.locator(`[data-id="prayer-${prayer}"].prayer-chip`);
-      if (done) await page.waitForFunction((id) => document.querySelector(`[data-id="prayer-${id}"].prayer-chip`).getAttribute("aria-pressed") === "true", prayer);
-      assert.equal(await chip.getAttribute("aria-pressed"), String(done));
+      if (done) await page.waitForFunction(name => Istiqamah.getDay().values["prayer-" + name] === 1, prayer);
+      assert.equal(await page.evaluate(name => !!Istiqamah.getDay().values["prayer-" + name], prayer), done);
     }
     await page.goto(`${base}/?prayerTrack=Isha&prayerDay=${key}`);
+    await page.locator(".hero-all").click();
     await page.locator('.prayer-chip[data-id="prayer-Isha"][aria-pressed="true"]').waitFor();
     assert.equal(new URL(page.url()).search, "");
   });
@@ -380,8 +377,8 @@ async function check(label, fn) {
   await check("all five catalogs match, and the new worker serves the worship views offline", async () => {
     const catalogs = ["en", "ar", "ur", "ml", "hi"].map((lang) => JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`)));
     for (const catalog of catalogs) assert.deepEqual(Object.keys(catalog).sort(), Object.keys(catalogs[0]).sort());
-    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.23.0"]));
-    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-23-0")));
+    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.24.0"]));
+    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-24-0")));
     await context.setOffline(true);
     await page.reload();
     await feature("duas");
@@ -389,8 +386,8 @@ async function check(label, fn) {
     await page.locator('[data-rabbana="2:127"]').waitFor();
     await page.setViewportSize({ width: 320, height: 844 });
     await page.evaluate(async () => {
-      const { loadTranslations } = await import("./js/i18n.js?v=2.23.0");
-      const { session } = await import("./js/session.js?v=2.23.0");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.24.0");
+      const { session } = await import("./js/session.js?v=2.24.0");
       await loadTranslations("ar");
       session.lang = "ar";
       session.state.settings.theme = "dark";

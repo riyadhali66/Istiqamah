@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.24.0 — Daily tools and navigation
+
+- Move date selection and all five prayer checks into Prayers. Keep one check-in, a short intention row and ten swipeable shortcuts on Today.
+- Compact the Worship grid, unify Dua categories and give every Dhikr item a counter. Highlight readings and offer a chime when Arabic speech is unavailable.
+- Add page increments and a stepper, confirm Qada saves, and group rhythm and consistency charts near the top of Progress.
+- Group four Settings editors in expandable rows. Restore previous views on Back and require a second press within two seconds to exit from Today on Android.
+- Refresh all five languages and the offline cache. Keep the existing storage schema and bundled readings.
+
 ## 2.23.0 — Daily checks and worship navigation
 
 - Show four dock labels and a distinct mosque icon. Group the dates beside the prayer countdown.

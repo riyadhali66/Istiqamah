@@ -37,7 +37,7 @@ module.exports = async ({ browser, base, check, seed }) => {
   async function setDate(page, date) {
     await page.clock.setFixedTime(new Date(date + "T08:00:00+04:00"));
     await page.evaluate(async () => {
-      const { session } = await import("./js/session.js?v=2.23.0");
+      const { session } = await import("./js/session.js?v=2.24.0");
       session.selectedDate = Istiqamah.today();
       Istiqamah.render();
     });
@@ -47,6 +47,7 @@ module.exports = async ({ browser, base, check, seed }) => {
       .locator('[data-action="nav"][data-id="settings"]')
       .first()
       .click();
+    await page.locator('[data-panel="ramadan"] > summary').click();
     await page.locator("#ramadan-mode").waitFor();
   }
   await check(
@@ -219,6 +220,7 @@ module.exports = async ({ browser, base, check, seed }) => {
     async () => {
       const { context, page } = await open("2027-02-10");
       await navClick(page, "today");
+      await page.locator(".hero-all").click();
       await page.locator("#day-picker").fill("2027-02-09");
       await page.locator("#day-picker").dispatchEvent("change");
       await navClick(page, "tools");
@@ -321,6 +323,7 @@ module.exports = async ({ browser, base, check, seed }) => {
       for (const lang of ["en", "ar", "ur", "ml", "hi"])
         for (const theme of ["light", "dark"]) {
           await settings(page);
+          await page.locator('[data-panel="personal"] > summary').click();
           await page.locator('[data-profile="language"]').selectOption(lang);
           await page.waitForFunction(
             (l) => document.documentElement.lang === l,
@@ -351,7 +354,7 @@ module.exports = async ({ browser, base, check, seed }) => {
     async () => {
       const { context, page } = await open("2026-11-08");
       const result = await page.evaluate(async () => {
-        const { migrate } = await import("./js/storage.js?v=2.23.0");
+        const { migrate } = await import("./js/storage.js?v=2.24.0");
         return {
           state: Istiqamah.state,
           original: localStorage.getItem("istiqamah.migration.v4"),

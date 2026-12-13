@@ -1,8 +1,14 @@
-# Istiqamah 2.23.0
+# Istiqamah 2.24.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.24.0** • Swipe through ten tools on Today. Open Prayers to choose a date or check all five prayers. Progress puts the charts inside Consistency & Rhythm. The Quran shortcuts add pages to the existing daily record. The +1 Juz shortcut estimates 20 pages, adjustable with the stepper.
+
+When an Arabic voice is unavailable, Listen highlights the reading and plays a short chime where supported. Relieving has no verified entry in the current offline bundle. The category explains this when opened.
+
+[Today](docs/screenshots/release-2.24.0/tab-today.png) · [Worship](docs/screenshots/release-2.24.0/tab-worship.png) · [Duas](docs/screenshots/release-2.24.0/tab-duas.png) · [Dhikr](docs/screenshots/release-2.24.0/tab-dhikr.png) · [Progress](docs/screenshots/release-2.24.0/tab-progress.png) · [Settings](docs/screenshots/release-2.24.0/tab-settings.png)
 
 **New in 2.23.0** • Today keeps intention checks, the next deed, Qada and Feeling together. Tap the score strip to manage goals, review your week or log missed prayers and fasts. Worship puts Prayers first and gives Adab, Smart Reminders and Sources their own shortcuts.
 

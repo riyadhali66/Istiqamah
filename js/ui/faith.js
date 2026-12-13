@@ -1,13 +1,14 @@
+import { prayerChecks } from "./today.js?v=2.24.0";
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.23.0";
-import { t } from "../i18n.js?v=2.23.0";
-import { esc } from "../utils.js?v=2.23.0";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.23.0";
-import { ramadanService } from "../ramadan.js?v=2.23.0";
-import { fastQadaCard } from "./fasting.js?v=2.23.0";
-import { getDay } from "../records.js?v=2.23.0";
-import { modal, render } from "./core.js?v=2.23.0";
+import { session } from "../session.js?v=2.24.0";
+import { t } from "../i18n.js?v=2.24.0";
+import { esc } from "../utils.js?v=2.24.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.24.0";
+import { ramadanService } from "../ramadan.js?v=2.24.0";
+import { fastQadaCard } from "./fasting.js?v=2.24.0";
+import { getDay } from "../records.js?v=2.24.0";
+import { modal, render } from "./core.js?v=2.24.0";
 import {
   faith,
   quranMeta,
@@ -27,7 +28,7 @@ import {
   hifzPlan,
   situations,
   todayDua,
-} from "../faith.js?v=2.23.0";
+} from "../faith.js?v=2.24.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -40,14 +41,14 @@ import {
   juzOfPage,
   iqamaOffsets,
   faithReminder,
-} from "../faith-model.js?v=2.23.0";
-import { prayerService, timeFormat } from "../prayer.js?v=2.23.0";
-import { speakButton } from "../read-aloud.js?v=2.23.0";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.23.0";
-import { translationBlock, translationToggle } from "../translation-pref.js?v=2.23.0";
-import { getBookmarks, loadQuran } from "./quran.js?v=2.23.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.23.0";
-import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.23.0";
+} from "../faith-model.js?v=2.24.0";
+import { prayerService, timeFormat } from "../prayer.js?v=2.24.0";
+import { speakButton } from "../read-aloud.js?v=2.24.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.24.0";
+import { translationBlock, translationToggle } from "../translation-pref.js?v=2.24.0";
+import { getBookmarks, loadQuran } from "./quran.js?v=2.24.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.24.0";
+import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.24.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;
@@ -80,11 +81,10 @@ function checkInItems(key) {
 
 function checkInMarkup(items) {
   if (!items.length) return "";
-  return `<section class="card" aria-labelledby="prayer-checkin-title">
-<h3 id="prayer-checkin-title">${t("Prayer check-in")}</h3>
-${items.map(([key, prayer]) => `<div class="list-row row between wrap">
-<span>${esc(t("Did you pray {prayer}?").replace("{prayer}", t(prayer)))}<small class="subtle checkin-date">${esc(new Intl.DateTimeFormat(session.lang, { dateStyle: "medium" }).format(dateObj(key)))}</small></span>
-<div class="row"><button class="btn secondary" data-faith-action="check-in" data-day="${key}" data-prayer="${prayer}" data-value="prayed">${t("Prayed")}</button><button class="btn secondary" data-faith-action="check-in" data-day="${key}" data-prayer="${prayer}" data-value="missed">${t("Missed")}</button></div></div>`).join("")}</section>`;
+  const [key, prayer] = items.at(-1);
+  const label = t("Prayed {prayer}?").replace("{prayer}", t(prayer));
+  const choice = (value, text) => `<button class="pillbtn" data-faith-action="check-in" data-day="${key}" data-prayer="${prayer}" data-value="${value}">${text}</button>`;
+  return `<div class="check-strip"><span>${esc(label)}</span>${choice("prayed", t("Yes") + " ✓")}${choice("missed", t("Missed"))}</div>`;
 }
 
 export function prayerCheckIn() {
@@ -207,31 +207,51 @@ registerResults("duas", {
 const DHIKR_CATEGORIES = [
   ["morning", "Morning"], ["evening", "Evening"], ["after-prayer", "After salah"], ["general", "General"],
 ];
+const designs = {
+  situations: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  bookmarks: "M6 3h12v18l-6-4-6 4z",
+  distress: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM12 15l-3-3c-3-3 1-6 3-3 2-3 6 0 3 3z",
+  debt: "M12 3v17m-5 0h10M3 7l18-2M6 7l-4 8q4 4 8 0zm12-1-4 8q4 4 8 0z",
+  sleep: "M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11zM17 2v7m-3.5-3.5h7",
+  waking: "M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4M3 8l3 3m15-3-3 3",
+  food: "M3 12h18q-1 8-9 8t-9-8zm5-8q-3 2 0 5m5-6q-3 3 0 6m5-5q-3 2 0 5",
+  travel: "M2 12 22 3l-8 19-3-8zm9 2L22 3",
+  relieving: "M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13zM9 15q0 3 3 3",
+};
+function categoryIcon(id) {
+  const key = ({morning:"waking",evening:"sleep"})[id] || id;
+  const symbol = ({rabbana:"hands",home:"home","after-prayer":"mosque",general:"sprig"})[key];
+  return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${symbol ? `<use href="#i-${symbol}"/>` : `<path d="${designs[key]}"/>`}</svg>`;
+}
+
 function dhikr() {
   const category = session.dhikrCategory || "morning", key = today();
-  const guided = !!session.dhikrGuided;
+
   const entries = adhkarLibrary.list(category);
   return `<section id="dhikr-view" class="stack">
-<div class="card row between wrap"><div class="row wrap" role="group" aria-label="${t("Category")}">
-${DHIKR_CATEGORIES.map(([id, label]) => `<button class="chip" data-faith-action="dhikr-category" data-id="${id}" aria-pressed="${id === category}">${t(label)}</button>`).join("")}
-</div><label class="inline-check"><input type="checkbox" data-faith="dhikr-guided" ${guided ? "checked" : ""}>${t("Guided mode")}</label></div>
-${dailyDhikrCard("dhikr")}
+<div class="category-grid" role="group" aria-label="${t("Category")}">
+${DHIKR_CATEGORIES.map(([id, label]) => `<button class="category-tile" data-faith-action="dhikr-category" data-id="${id}" aria-pressed="${id === category}">${categoryIcon(id)}${t(label)}</button>`).join("")}
+</div>
 ${translationToggle()}
 <div class="stack" id="dhikr-entries">${entries.map((e) => {
     const n = adhkarLibrary.count(e, key), target = adhkarLibrary.target(e);
     const done = target ? n >= target : n > 0;
-    const control = guided
-      ? `<button class="btn secondary" data-dhikr-open="${esc(e.id)}" data-dhikr-sequence="${category}">${t("Open counter")}</button>`
-      : `<button class="btn secondary" data-faith-action="dhikr-count" data-id="${esc(e.id)}" ${target && done ? "disabled" : ""} ${target ? "" : `aria-pressed="${done}"`}>${t(target ? (done ? "Done" : "Count") : (done ? "Done" : "Mark done"))}</button>`;
-    return `<article class="card" tabindex="-1" data-dhikr-entry="${esc(e.id)}">${duaBody(e)}
-<div class="row wrap">${control}${target ? `<output aria-live="polite">${num(n)} / ${num(target)}</output>` : ""}</div>
-</article>`;
-  }).join("")}</div></section>`;
+    const progress = Math.min(1, n / (target || 1));
+    return `<article class="daily-dhikr counted-reading" tabindex="-1" data-dhikr-entry="${esc(e.id)}">${duaBody(e)}
+      <div class="dd-bar">
+        <svg class="dd-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="trk"/><circle cx="18" cy="18" r="15" class="val" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - progress * 100}"/></svg>
+        <output aria-live="polite">${num(n)} / ${num(target || 1)}</output>
+        <button class="btn" data-faith-action="dhikr-count" data-id="${esc(e.id)}" ${target && done ? "disabled" : ""} ${target ? "" : `aria-pressed="${done}"`}>${t(done ? "Done" : "Count")}</button>
+        <button class="iconbtn" aria-label="${t("Open counter")}" data-dhikr-open="${esc(e.id)}" data-dhikr-sequence="${category}">${categoryIcon("general")}</button>
+      </div>
+    </article>`;
+  }).join("")}</div>${dailyDhikrCard("dhikr")}</section>`;
 }
 
 export function chooseDhikrCategory(id) {
   if (!DHIKR_CATEGORIES.some(([key]) => key === id)) return;
   session.dhikrCategory = id;
+  session.dhikrSelected = true;
   render();
   document.querySelector(`[data-faith-action="dhikr-category"][data-id="${id}"]`)?.focus({ preventScroll: true });
 }
@@ -271,7 +291,7 @@ function qibla() {
 // Adhan, iqama and sunrise for today, with the editable iqama offsets and the two
 // prayer reminders added in 2.14.0 (Android only; the web app cannot wake itself up).
 function prayerTimesCard(f) {
-  const key = today(), list = prayerService.calculate(key), offs = iqamaOffsets(f), sr = prayerService.sunrise(key), fmt = (d) => esc(prayerService.format(d));
+  const key = session.selectedDate, list = prayerService.calculate(key), offs = iqamaOffsets(f), sr = prayerService.sunrise(key), fmt = (d) => esc(prayerService.format(d));
   const rows = list.map((p) => `<tr><th scope="row">${t(p.name)}</th><td><time>${fmt(p.date)}</time></td><td><time>${fmt(new Date(+p.date + offs[p.name] * 60000))}</time></td><td><label class="sr-only" for="iqama-${p.name}">${t("Minutes after the adhan")} · ${t(p.name)}</label><input id="iqama-${p.name}" class="iqama-input" type="number" inputmode="numeric" min="0" max="90" value="${offs[p.name]}" data-faith="iqama" data-prayer="${p.name}"></td></tr>${p.name === "Fajr" && sr ? `<tr class="sunrise-row"><th scope="row">☀ ${t("Sunrise")}</th><td colspan="3"><time>${fmt(sr)}</time> <span class="subtle">· ${t("Fajr time ends")}</span></td></tr>` : ""}`).join("");
   const tf = timeFormat(), seg = (v, label) => `<button class="${tf === v ? "active" : ""}" data-faith-action="time-format" data-value="${v}" aria-pressed="${tf === v}">${label}</button>`;
   return `<section class="card" id="prayer-times-card"><div class="cardhead"><h2>${t("Prayer times")}</h2><div class="segmented time-format" role="group" aria-label="${t("Time format")}">${seg("12h", "12h")}${seg("24h", "24h")}</div></div>${list.length ? `<div class="table-wrap"><table class="prayer-times"><thead><tr><th scope="col">${t("Prayer")}</th><th scope="col">${t("Adhan")}</th><th scope="col">${t("Iqama")}</th><th scope="col">${t("Minutes after the adhan")}</th></tr></thead><tbody>${rows}</tbody></table></div><small class="subtle">${t("Set the iqama to match your mosque.")}</small>` : `<p class="muted">${t("Add your city in Settings to see prayer times.")}</p>`}
@@ -283,7 +303,7 @@ function prayers() {
   const week = Array.from({ length: 7 }, (_, i) => offsetDay(today(), i - 6));
   const mark = { "on-time": "●", late: "◐", missed: "○", prayed: "●" };
   return `<div class="row wrap"><button class="pillbtn" data-action="tool" data-id="qibla">${t("Qibla")}</button><button class="pillbtn" data-action="nav" data-id="settings" data-anchor="prayer-settings">${t("Calculation method")}</button></div>
-  <div class="grid"><div class="stack">${prayerTimesCard(f)}${prayerLog() ? `<section class="card prayer-log-card">${prayerLog()}</section>` : ""}<section class="card"><div class="cardhead"><h2>${t("On-time streaks")}</h2></div><div class="heat-wrap"><table class="heatmap prayer-week"><thead><tr><th>${t("Prayer")}</th>${week.map((k) => `<th scope="col">${dateObj(k).getDate()}</th>`).join("")}<th>${t("Streak")}</th></tr></thead><tbody>${PRAYERS.map((p) => `<tr><th scope="row">${t(p)}</th>${week.map((k) => { const s = effectiveStatus(session.state.days[k], p); return `<td class="pl ${s || ""}" title="${esc(t(STATUS_LABEL[s] || (s ? "Prayed" : "Not logged")))}">${s ? mark[s] : "·"}</td>`; }).join("")}<td><b>${onTimeStreak(session.state.days, p, today(), offsetDay)}</b></td></tr>`).join("")}</tbody></table></div><small class="subtle">● ${t("On time")} · ◐ ${t("Late")} · ○ ${t("Missed")}</small></section><section class="card"><h2>${t("Sunnah prayers")}</h2><p class="muted">${t("Add optional sunnah prayers to your daily intentions.")}</p>${SUNNAH_HABITS.map(([id, label]) => check(`data-faith-action="sunnah" data-id="${id}"`, hasSunnah(id), label)).join("")}</section><section class="card"><h2>${t("High-latitude rule")}</h2><p class="muted">${t("Far north or south, Fajr and Isha may not occur at their usual angle in summer. Choose how they are estimated.")}</p><select data-faith="option" data-field="highLatitude" aria-label="${t("High-latitude rule")}">${HIGH_LATITUDE_RULES.map((r) => `<option value="${r}" ${f.highLatitude === r ? "selected" : ""}>${t({ MiddleOfTheNight: "Middle of the night (default)", SeventhOfTheNight: "Seventh of the night", TwilightAngle: "Twilight angle" }[r])}</option>`).join("")}</select><small class="subtle">${t("Android reminders use the same rule.")}</small></section></div>${prayerQadaCard()}</div>`;
+  <div class="grid"><div class="stack">${prayerChecks()}${prayerTimesCard(f)}${prayerLog() ? `<section class="card prayer-log-card">${prayerLog()}</section>` : ""}<section class="card"><div class="cardhead"><h2>${t("On-time streaks")}</h2></div><div class="heat-wrap"><table class="heatmap prayer-week"><thead><tr><th>${t("Prayer")}</th>${week.map((k) => `<th scope="col">${dateObj(k).getDate()}</th>`).join("")}<th>${t("Streak")}</th></tr></thead><tbody>${PRAYERS.map((p) => `<tr><th scope="row">${t(p)}</th>${week.map((k) => { const s = effectiveStatus(session.state.days[k], p); return `<td class="pl ${s || ""}" title="${esc(t(STATUS_LABEL[s] || (s ? "Prayed" : "Not logged")))}">${s ? mark[s] : "·"}</td>`; }).join("")}<td><b>${onTimeStreak(session.state.days, p, today(), offsetDay)}</b></td></tr>`).join("")}</tbody></table></div><small class="subtle">● ${t("On time")} · ◐ ${t("Late")} · ○ ${t("Missed")}</small></section><section class="card"><h2>${t("Sunnah prayers")}</h2><p class="muted">${t("Add optional sunnah prayers to your daily intentions.")}</p>${SUNNAH_HABITS.map(([id, label]) => check(`data-faith-action="sunnah" data-id="${id}"`, hasSunnah(id), label)).join("")}</section><section class="card"><h2>${t("High-latitude rule")}</h2><p class="muted">${t("Far north or south, Fajr and Isha may not occur at their usual angle in summer. Choose how they are estimated.")}</p><select data-faith="option" data-field="highLatitude" aria-label="${t("High-latitude rule")}">${HIGH_LATITUDE_RULES.map((r) => `<option value="${r}" ${f.highLatitude === r ? "selected" : ""}>${t({ MiddleOfTheNight: "Middle of the night (default)", SeventhOfTheNight: "Seventh of the night", TwilightAngle: "Twilight angle" }[r])}</option>`).join("")}</select><small class="subtle">${t("Android reminders use the same rule.")}</small></section></div>${prayerQadaCard()}</div>`;
 }
 
 function prayerQadaCard() {
@@ -322,7 +342,7 @@ function calendar() {
 function duas() {
   const tab = session.duaTab || "situations";
   const hidden = faith().duas.hidden, chosen = session.state.profile.struggles || [];
-  const groups = situations();
+  const groups = [...situations(), {id:"relieving", title:"Relieving", entries:[]}];
   if (!rabbanaEntries) loadQuran().then((data) => {
     rabbanaEntries = RABBANA.map(([s, a]) => ayah(data, s, a));
     const panel = document.querySelector("#rabbana-panel");
@@ -335,8 +355,7 @@ function duas() {
   const tabs = [["situations", "Situations"], ["rabbana", "Rabbana duas"], ["bookmarks", "Bookmarks"]];
   let browse;
   if (tab === "situations") {
-    browse = `<nav class="row wrap" aria-label="${t("Situations")}">${groups.map((s) => `<a class="chip" href="#duas-${s.id}">${t(s.title)}</a>`).join("")}</nav>
-${groups.map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.map(duaRow).join("")}</section>`).join("")}`;
+    browse = `${groups.filter(s => session.duaGroup ? session.duaGroup === s.id : s.entries.length).map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.length ? s.entries.map(duaRow).join("") : `<p>${t("No verified reading is bundled for this category.")}</p>`}</section>`).join("")}`;
   } else if (tab === "bookmarks") {
     const saved = session.state.adhkarPrefs.favorites.map((id) => adhkarLibrary.resolve(id)).filter(Boolean);
     const empty = !saved.length && !rabbanaEntries?.some((e) => getBookmarks().includes(e.id));
@@ -345,7 +364,7 @@ ${groups.map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhea
     browse = `<section class="card" id="rabbana-panel">${rabbanaPanel(tab)}</section>`;
   }
   return `<div class="stack" id="duas-view">${searchBox("duas")}
-<div class="row wrap" role="group" aria-label="${t("Duas")}">${tabs.map(([id, label]) => `<button class="chip" data-faith-action="dua-tab" data-id="${id}" aria-pressed="${id === tab}">${t(label)}</button>`).join("")}</div>
+<div class="category-grid" role="group" aria-label="${t("Duas")}">${tabs.map(([id, label]) => `<button class="category-tile" data-faith-action="dua-tab" data-id="${id}" aria-pressed="${id === tab}">${categoryIcon(id)}${t(label)}</button>`).join("")}${tab === "situations" ? groups.map(s => `<button class="category-tile" data-faith-action="dua-group" data-id="${s.id}" aria-pressed="${session.duaGroup === s.id}">${categoryIcon(s.id)}${t(s.title)}</button>`).join("") : ""}</div>
 <div id="duas-results" hidden></div><div class="stack" id="duas-browse">${browse}</div></div>`;
 }
 

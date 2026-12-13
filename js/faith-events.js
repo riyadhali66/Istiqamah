@@ -1,16 +1,16 @@
 // Event wiring for the Phase 3 screens. Kept apart from app.js so each
 // feature can be reviewed on its own.
-import { session } from "./session.js?v=2.23.0";
-import { today } from "./dates.js?v=2.23.0";
-import { render } from "./ui/core.js?v=2.23.0";
-import { toast } from "./utils.js?v=2.23.0";
-import { t } from "./i18n.js?v=2.23.0";
-import { adhkarLibrary } from "./adhkar-library.js?v=2.23.0";
-import { ramadanService } from "./ramadan.js?v=2.23.0";
-import { prayerService, setTimeFormat } from "./prayer.js?v=2.23.0";
-import { chooseDhikrCategory, openAdabGuide, openQadaLog } from "./ui/faith.js?v=2.23.0";
-import { storage } from "./storage.js?v=2.23.0";
-import { turnAngle } from "./faith-model.js?v=2.23.0";
+import { session } from "./session.js?v=2.24.0";
+import { today } from "./dates.js?v=2.24.0";
+import { render } from "./ui/core.js?v=2.24.0";
+import { toast } from "./utils.js?v=2.24.0";
+import { t } from "./i18n.js?v=2.24.0";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.24.0";
+import { ramadanService } from "./ramadan.js?v=2.24.0";
+import { prayerService, setTimeFormat } from "./prayer.js?v=2.24.0";
+import { chooseDhikrCategory, openAdabGuide, openQadaLog } from "./ui/faith.js?v=2.24.0";
+import { storage } from "./storage.js?v=2.24.0";
+import { turnAngle } from "./faith-model.js?v=2.24.0";
 import {
   faith,
   setPrayerStatus,
@@ -32,7 +32,7 @@ import {
   setIqama,
   setAdjustment,
   exportEvents,
-} from "./faith.js?v=2.23.0";
+} from "./faith.js?v=2.24.0";
 
 export function deliverPrayerNotification(data) {
   if (!trackNotificationPrayer(data)) return;
@@ -110,7 +110,13 @@ document.addEventListener("click", (e) => {
       }
       return;
     }
+    case "dua-group":
+      session.duaGroup = id;
+      render();
+      document.getElementById("duas-" + id)?.scrollIntoView({ block: "start" });
+      return;
     case "dua-tab":
+      session.duaGroup = null;
       session.duaTab = id;
       if (session.duaSearch) session.duaSearch.duas = "";
       render();
@@ -182,11 +188,6 @@ document.addEventListener("change", (e) => {
       return done(setHifzOption(field, value));
     case "adjust":
       return done(setAdjustment(value));
-    case "dhikr-guided":
-      session.dhikrGuided = value;
-      render();
-      document.querySelector('[data-faith="dhikr-guided"]')?.focus({ preventScroll: true });
-      return;
     case "dua-show": {
       const s = { distress: "Stress / anxiety", debt: "Money problems", sleep: "Poor sleep" }[id];
       if (value && s && !session.state.profile.struggles.includes(s)) session.state.profile.struggles.push(s);
@@ -262,10 +263,26 @@ document.addEventListener("submit", (event) => {
   if (!event.target.matches("[data-fast-qada-form]")) return;
   event.preventDefault();
   const fields = new FormData(event.target);
-  done(ramadanService.editFastQada(+fields.get("year"), { added: +fields.get("added") }));
+  if (!ramadanService.editFastQada(+fields.get("year"), { added: +fields.get("added") })) return;
+  render();
+  const form = document.querySelector("[data-fast-qada-form]");
+  form.elements.year.value = fields.get("year");
+  form.elements.added.value = fields.get("added");
+  const button = form.querySelector("button[type=submit]");
+  button.textContent = t("Saved") + " ✓";
+  button.classList.add("saved");
+  toast("Saved");
 });
 document.addEventListener("change", (event) => {
   if (event.target.id !== "fast-qada-year") return;
   const row = ramadanService.qadaYears().find((item) => item.year === event.target.valueAsNumber);
   event.target.form.elements.added.value = row?.added ?? 0;
+});
+
+document.addEventListener("input", event => {
+  const button = event.target.closest("[data-fast-qada-form]")?.querySelector(".saved");
+  if (button) {
+    button.textContent = t("Save");
+    button.classList.remove("saved");
+  }
 });

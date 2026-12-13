@@ -1,4 +1,4 @@
-import { habitManager } from "./settings.js?v=2.23.0";
+import { habitManager } from "./settings.js?v=2.24.0";
 import {
   categoryScore,
   dayHabits,
@@ -9,20 +9,20 @@ import {
   monthlyHabits,
   score,
   streak,
-} from "../records.js?v=2.23.0";
-import { habitsSection, checkinCard } from "./today.js?v=2.23.0";
-import { view_faith } from "./faith.js?v=2.23.0";
-import { feelingCard, feelingHistory } from "./feeling.js?v=2.23.0";
-import { recoveryCard } from "./recovery.js?v=2.23.0";
-import { skillNudgeCard } from "./skills.js?v=2.23.0";
-import { rhythmCard } from "./rhythm.js?v=2.23.0";
-import { session } from "../session.js?v=2.23.0";
-import { t } from "../i18n.js?v=2.23.0";
-import { offsetDay, today } from "../dates.js?v=2.23.0";
-import { esc, money } from "../utils.js?v=2.23.0";
-import { CATEGORIES } from "../config.js?v=2.23.0";
-import { shareHub, reviewCard } from "./growth.js?v=2.23.0";
-import { dayStatus } from "../tracking.js?v=2.23.0";
+} from "../records.js?v=2.24.0";
+import { habitsSection, checkinCard } from "./today.js?v=2.24.0";
+import { view_faith } from "./faith.js?v=2.24.0";
+import { feelingCard, feelingHistory } from "./feeling.js?v=2.24.0";
+import { recoveryCard } from "./recovery.js?v=2.24.0";
+import { skillNudgeCard } from "./skills.js?v=2.24.0";
+import { rhythmCard } from "./rhythm.js?v=2.24.0";
+import { session } from "../session.js?v=2.24.0";
+import { t } from "../i18n.js?v=2.24.0";
+import { offsetDay, today } from "../dates.js?v=2.24.0";
+import { esc, icon } from "../utils.js?v=2.24.0";
+import { CATEGORIES } from "../config.js?v=2.24.0";
+import { shareHub, reviewCard, deedCard } from "./growth.js?v=2.24.0";
+import { dayStatus } from "../tracking.js?v=2.24.0";
 
 const dateLabel = (k) => new Intl.DateTimeFormat(session.lang === "ar" ? "ar-EG" : session.lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(k + "T12:00:00"));
 
@@ -64,16 +64,9 @@ function view_progress() {
     ) +
     `<div class="statgrid"><section class="card"><span class="eyebrow">${t("Today's score")}</span><strong>${score(session.selectedDate)}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Monthly average")}</span><strong>${avg}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Days with check-ins")}</span><strong>${active.length}<span style="font-size:15px"> / ${eligible.length}</span></strong><small>${t("One small step, a little closer.")}</small></section><section class="card"><span class="eyebrow">${t("Day streak")}</span><strong> ${streak()}</strong><small>${t("Milestones")} ${[7, 21, 40].map((n) => `${maxStreak() >= n ? "\u2726" : "\u25C7"} ${n}`).join(" \xB7 ")}</small></section></div>` +
     weekOverview() +
-    habitsSection(d, hs, restDone, restActive.length, session.state.profile) +
-    `<details class="card plan-editor" ${document.querySelector(".plan-editor")?.open ? "open" : ""}>
-      <summary>${t("Manage habits")} · ${t("Add habit")}</summary>
-      ${habitManager()}
-      <button class="linkbtn" data-action="reset-plan">${t("Reset plan")}</button>
-    </details>` +
-    `<section class="card qada-progress-card" id="progress-qada"><h2>${t("Qada tracker")}</h2>${view_faith("qada")}</section>` +
-    feelingCard() + checkinCard(d) + feelingHistory(keys) +
-    rhythmCard() + recoveryCard() + skillNudgeCard() + reviewCard() +
-    `<section class="card"><div class="cardhead"><h2>${t("Your consistency map")}</h2><small>\u25CB \u2192 \u25CF</small></div><div class="heat-wrap"><table class="heatmap"><thead><tr><th>${t("Daily intentions")}</th>${keys.map((k, i) => `<th scope="col">${i + 1}</th>`).join("")}</tr></thead><tbody>${allHabits
+    `<details class="consistency-folder" data-panel="consistency" ${session.panel === "consistency" ? "open" : ""}>
+      <summary>${icon("trend")}${t("Consistency & Rhythm")}${icon("chevron")}</summary>
+      ${rhythmCard()}<section class="card"><div class="cardhead"><h2>${t("Your consistency map")}</h2><small>\u25CB \u2192 \u25CF</small></div><div class="heat-wrap"><table class="heatmap"><thead><tr><th>${t("Daily intentions")}</th>${keys.map((k, i) => `<th scope="col">${i + 1}</th>`).join("")}</tr></thead><tbody>${allHabits
       .map(
         (h) =>
           `<tr><td>${esc(t(h.label))}</td>${keys
@@ -114,7 +107,17 @@ function view_progress() {
       },
     ).join(
       "",
-    )}</div><div class="grid"><section class="card"><div class="cardhead"><h2>${t("Daily score")}</h2></div><div class="chartbox"><canvas id="score-chart" role="img" aria-label="${t("Daily score")}"></canvas></div></section><section class="card"><div class="cardhead"><h2>${t("Category balance")}</h2></div><div class="chartbox"><canvas id="radar-chart" role="img" aria-label="${t("Category balance")}"></canvas></div></section><section class="card full"><div class="cardhead"><h2>${t("Mood & sleep")}</h2></div><div class="chartbox"><canvas id="mood-chart" role="img" aria-label="${t("Mood & sleep")}"></canvas></div></section></div>${this.review()}${shareHub()}`
+    )}</div><div class="grid"><section class="card"><div class="cardhead"><h2>${t("Daily score")}</h2></div><div class="chartbox"><canvas id="score-chart" role="img" aria-label="${t("Daily score")}"></canvas></div></section><section class="card"><div class="cardhead"><h2>${t("Category balance")}</h2></div><div class="chartbox"><canvas id="radar-chart" role="img" aria-label="${t("Category balance")}"></canvas></div></section><section class="card full"><div class="cardhead"><h2>${t("Mood & sleep")}</h2></div><div class="chartbox"><canvas id="mood-chart" role="img" aria-label="${t("Mood & sleep")}"></canvas></div></section></div></details>` +
+    habitsSection(d, hs, restDone, restActive.length, session.state.profile) +
+    `<details class="card plan-editor" data-panel="plan" ${session.panel === "plan" ? "open" : ""}>
+      <summary>${t("Manage habits")} · ${t("Add habit")}</summary>
+      ${habitManager()}
+      <button class="linkbtn" data-action="reset-plan">${t("Reset plan")}</button>
+    </details>` +
+    `<section class="card qada-progress-card" id="progress-qada"><h2>${t("Qada tracker")}</h2>${view_faith("qada")}</section>` +
+    feelingCard() + checkinCard(d) + feelingHistory(keys) +
+    deedCard() + recoveryCard() + skillNudgeCard() + reviewCard() +
+    `${this.review()}${shareHub()}`
   );
 }
 export { view_progress };
