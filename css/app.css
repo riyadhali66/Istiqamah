@@ -3395,99 +3395,6 @@ details[data-panel][open] > section { animation:rise 200ms var(--ease); }
 .settings-groups details[data-panel] > summary { min-height: 50px; padding: 12px 14px; }
 .settings-groups details[data-panel] > section { margin: 0; border-radius: 0 0 18px 18px; }
 
-/* How to Pray & Hajj/Umrah interactive guide views */
-.guide-view { gap: 12px; }
-.guide-header h1 { margin: 0; font-size: 24px; font-weight: 500; }
-.guide-header p { margin: 2px 0 0; }
-.guide-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  padding: 4px;
-  border-radius: 16px;
-  background: var(--tint);
-  border: 1px solid var(--line);
-}
-.guide-tab {
-  min-height: 44px;
-  padding: 8px 6px;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  overflow-wrap: anywhere;
-}
-.guide-tab.active {
-  background: var(--emerald);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(15, 58, 46, 0.22);
-}
-.guide-progress-card { display: grid; gap: 8px; }
-.guide-list { gap: 12px; }
-.guide-step { display: grid; gap: 10px; }
-.guide-step.done { border-color: rgba(27, 90, 73, 0.42); }
-.guide-step-head { display: flex; align-items: flex-start; gap: 10px; }
-.guide-step-titles { min-width: 0; flex: 1; }
-.guide-step-titles h3 { margin: 2px 0 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
-.guide-badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--warm-gold);
-  letter-spacing: 0.02em;
-}
-.guide-illus {
-  margin: 0;
-  padding: 6px;
-  border-radius: 14px;
-  background: #F6F4EF;
-  border: 1px solid rgba(27, 90, 73, 0.16);
-  display: flex;
-  justify-content: center;
-}
-.guide-illus img {
-  display: block;
-  width: 100%;
-  max-width: 260px;
-  height: auto;
-  border-radius: 10px;
-}
-.guide-body { margin: 0; line-height: 1.6; font-size: 14.5px; }
-.guide-tip {
-  margin: 0;
-  padding: 8px 10px;
-  border-inline-start: 3px solid var(--warm-gold);
-  background: var(--tint);
-  border-radius: 8px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.guide-dua-box {
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--tint);
-  border: 1px solid var(--line);
-  display: grid;
-  gap: 6px;
-}
-.guide-dua-box .quote, .guide-dua-card .quote { margin: 0; font-size: 20px; line-height: 1.9; }
-.guide-translit { margin: 0; font-size: 13px; line-height: 1.5; font-style: italic; }
-.guide-meaning { margin: 0; font-size: 14px; line-height: 1.55; }
-.guide-dua-card { display: grid; gap: 8px; }
-.guide-dua-card h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--emerald); }
-html[data-theme="dark"] .guide-dua-card h3 { color: #9FD6BC; }
-.guide-rakah-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.guide-rakah-table th, .guide-rakah-table td {
-  padding: 8px 6px;
-  text-align: start;
-  border-bottom: 1px solid var(--line);
-}
-.guide-rakah-table th { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-
 /* 9-language script font fallbacks & compact sizing for Indic scripts */
 :lang(ta) { font-family: "Inter", "Noto Sans Tamil", "Nirmala UI", "Latha", system-ui, sans-serif; }
 :lang(bn) { font-family: "Inter", "Noto Sans Bengali", "Nirmala UI", "Vrinda", system-ui, sans-serif; }
@@ -3501,3 +3408,35 @@ html[data-theme="dark"] .guide-dua-card h3 { color: #9FD6BC; }
   .view-arrival, details[data-panel][open] > section { animation:fade-in 150ms var(--ease) !important; }
   .category-tile:active, .tool-tile:active, .quick-jump-btn:active { transform:none; }
 }
+
+/* Full-book reader */
+.book-reader { max-width:680px; margin-inline:auto; min-width:0; overflow-wrap:anywhere; }
+.book-reader h1 { font-size:clamp(20px,5vw,26px); line-height:1.35; margin:8px 0; }
+.book-pills { display:flex; gap:8px; position:sticky; top:0; z-index:12; background:var(--bg); overflow-x:auto; padding:10px 0; scrollbar-width:thin; }
+@media(max-width:850px) { .book-pills { top:calc(64px + env(safe-area-inset-top)); } }
+.book-reader button[data-topic], .book-reader summary { font:inherit; font-size:14px; font-weight:500; min-height:44px; padding:10px 15px; border-radius:24px; background:var(--card); color:var(--ink); border:1px solid var(--line); cursor:pointer; }
+.book-pills button { flex:none; white-space:nowrap; }
+.book-reader button[aria-pressed=true], .book-reader footer button:last-child { background:#1b5a49; color:white; }
+.book-reader header, .book-reader footer, .book-reader label { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.book-reader header { margin:6px 0 10px; }
+.book-reader h2 { margin:0; font-size:18px; line-height:1.45; }
+.book-reader label { min-height:44px; font-size:14px; cursor:pointer; }
+.book-reader input { width:21px; height:21px; accent-color:#1b5a49; }
+.book-art { display:block; width:100%; height:190px; object-fit:contain; border-radius:16px; background:#fbf5ed; box-shadow:0 5px 14px rgb(15 58 46 / 9%); }
+.book-piece { padding:14px; border-radius:17px; background:var(--card); border:1px solid var(--line); margin-block:12px; font-size:16px; line-height:1.7; }
+.book-piece summary { background:var(--soft); }
+.book-piece[open] summary { margin-bottom:12px; }
+.book-text span { display:block; text-align:start; }
+.book-text span { white-space:pre-wrap; }
+.book-text span + span { margin-top:6px; }
+.book-meta { color:var(--muted); font-size:12px; }
+.book-rtl { font-size:21px; line-height:1.95; }
+.book-term { border-bottom:1px solid var(--line); padding-block:6px; unicode-bidi:plaintext; }
+.book-text [data-form]:not([data-form=""])::before { content:attr(data-form); display:inline-block; margin-inline-end:8px; color:#248466; }
+.book-text [data-form="✕"]::before { color:#c35a42; }
+.book-reader footer { padding:10px 0 30px; }
+.book-reader footer button:only-child { margin-inline-start:auto; }
+.book-reader .wash-step { justify-content:flex-start; gap:12px; padding-block:8px; font-size:16px; }
+.book-reader .wash-step + .wash-step { border-top:1px solid var(--line); }
+.book-reader .wash-step input { flex:none; }
+.worship-bento .tool-icon .icon { stroke-width:1.5px; }

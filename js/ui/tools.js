@@ -1,11 +1,13 @@
-import { session } from "../session.js?v=2.25.0";
-import { t } from "../i18n.js?v=2.25.0";
-import { moreHub, toolkitTabs } from "./toolkit.js?v=2.25.0";
-import { view_manzil } from "./manzil.js?v=2.25.0";
-import { view_quran } from "./quran.js?v=2.25.0";
-import { view_pray_guide, view_hajj_umrah } from "./guides.js?v=2.25.0";
+import { session } from "../session.js?v=2.26.0";
+import { t } from "../i18n.js?v=2.26.0";
+import { moreHub, toolkitTabs } from "./toolkit.js?v=2.26.0";
+import { view_manzil } from "./manzil.js?v=2.26.0";
+import { view_quran } from "./quran.js?v=2.26.0";
+
+import { bookView } from "./book.js?v=2.26.0";
 
 function view_tools() {
+  if (["wudu", "salah", "umrah", "hajj"].includes(session.tool)) return bookView();
   if (!session.tool || session.tool === "more") return moreHub();
   if (["dhikr", "duas", "qada"].includes(session.tool)) {
     const title = { dhikr: "Dhikr", duas: "Duas", qada: "Qada tracker" }[session.tool];
@@ -20,8 +22,6 @@ function view_tools() {
         ramadan: () => this.ramadan(),
         manzil: () => view_manzil(),
         quran: () => view_quran(),
-        "pray-guide": () => view_pray_guide(),
-        "hajj-umrah": () => view_hajj_umrah(),
         tasbih: () => this.tasbih(),
         skills: () => this.skills(),
         wealth: () => this.wealth(),
