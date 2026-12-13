@@ -72,7 +72,17 @@ async function check(label, fn) {
     assert.deepEqual(cards, ["sky", "quick-jump-card", "daily-actions"]);
     assert.match(await page.locator(".sky-stats").innerText(), /Today's score[\s\S]*Day streak[\s\S]*Intentions done/);
     assert.deepEqual(await page.locator(".quick-jump-btn").evaluateAll((tiles) => tiles.map((tile) => tile.dataset.feature)),
-      ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "wudu", "salah", "umrah", "hajj", "qada", "guide", "reminders", "sources"]);
+      ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "qibla", "wudu", "salah", "umrah", "hajj", "qada", "guide", "reminders", "sources"]);
+    // 2.27.1: Qibla sits between Prayers and Wudu, with the Worship tile's icon, styling and route.
+    const qibla = page.locator('.quick-jump-btn[data-feature="qibla"]');
+    assert.equal(await qibla.locator("use").getAttribute("href"), "#feature-qibla");
+    const look = (el) => { const c = getComputedStyle(el), i = getComputedStyle(el.querySelector(".feature-art")); return [c.width, c.height, c.borderRadius, i.backgroundColor, i.borderRadius]; };
+    assert.deepEqual(await qibla.evaluate(look), await page.locator('.quick-jump-btn[data-feature="prayers"]').evaluate(look));
+    await qibla.scrollIntoViewIfNeeded();
+    await qibla.click();
+    await page.locator("#qibla-card").waitFor();
+    await page.locator('.dock-pill [data-id="today"]').click();
+    await page.locator(".quick-jump-card").waitFor();
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 844 });
       assert(await page.locator(".quick-jump-btn").evaluateAll((chips) => chips.every((chip) => chip.offsetWidth >= 44 && chip.offsetHeight >= 44)));

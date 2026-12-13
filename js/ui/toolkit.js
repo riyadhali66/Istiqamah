@@ -86,7 +86,7 @@ export function featuresRow() {
 }
 
 export function quickJumpRow() {
-  const ids = ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "wudu", "salah", "umrah", "hajj", "qada", "guide", "reminders", "sources"];
+  const ids = ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "qibla", "wudu", "salah", "umrah", "hajj", "qada", "guide", "reminders", "sources"];
   return `<section class="quick-jump-card" aria-label="${t("Features")}"><h2>${t("Features")}</h2>
     <div class="quick-jump-row">${ids.map(id => {
       const [, name, ic, meta] = TOOLS.find(row => row[0] === id);

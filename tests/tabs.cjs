@@ -50,7 +50,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     assert.strictEqual(await page.locator('.dash-hero > .sky-stats').count(), 1, 'slim habit strip inside hero');
     const skyStatsText = await page.locator('.dash-hero > .sky-stats').textContent();
     assert(/0.*d/.test(skyStatsText), `streak shows 0d (got: ${skyStatsText})`);
-    assert.strictEqual(await page.locator('.quick-jump-btn').count(), 14, 'fourteen feature tiles');
+    assert.strictEqual(await page.locator('.quick-jump-btn').count(), 15, 'fifteen feature tiles (Qibla added in 2.27.1)');
     const rail = page.locator('.quick-jump-row');
     assert(await rail.evaluate(el => el.scrollWidth > el.clientWidth && getComputedStyle(el).scrollSnapType === 'x mandatory'));
     for (const icon of await rail.locator('svg').all()) {
