@@ -24,9 +24,10 @@ async function ready(page) {
 }
 async function nav(page, id) {
   await navClick(page, id);
+  const tabId = id === "reflections" ? "tools" : id;
   await page.waitForFunction(
-    (id) => document.querySelector(".navbtn.active")?.dataset.id === id,
-    id,
+    (tabId) => document.querySelector(".navbtn.active")?.dataset.id === tabId,
+    tabId,
   );
 }
 async function tool(page, id) {
@@ -53,7 +54,7 @@ async function tool(page, id) {
     args: ["--no-sandbox"],
   });
   const createContext=browser.newContext.bind(browser);
-  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.21.2','seen'));return c;};
+  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.22.0','seen'));return c;};
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     acceptDownloads: true,
@@ -198,6 +199,7 @@ async function tool(page, id) {
     },
   );
   await check("journal, mood, and stress persist after reload", async () => {
+    await navClick(page, "progress");
     // 2.6.0: the reflection is folded inside the Check in card until opened.
     if (!(await page.locator(".journal-fold").evaluate((d) => d.open))) await page.locator(".journal-fold > summary").click();
     await page
@@ -208,6 +210,7 @@ async function tool(page, id) {
     await page.locator("#stress").dispatchEvent("change");
     await page.reload();
     await ready(page);
+    await navClick(page, "progress");
     assert.equal(
       await page.locator('[data-journal="well"]').inputValue(),
       "A peaceful walk with my children",
@@ -223,6 +226,7 @@ async function tool(page, id) {
         await page.evaluate(() => Istiqamah.score(Istiqamah.today())),
         100,
       );
+      await nav(page, "today");
       assert(
         await page
           .locator('[data-action="check"][data-id="prayer-Fajr"]')
@@ -236,6 +240,7 @@ async function tool(page, id) {
         return a.habitStreak(h);
       });
       assert.equal(streak, 1);
+      await nav(page, "progress");
       await page.locator("#pause-faith").uncheck();
     },
   );
@@ -353,6 +358,7 @@ async function tool(page, id) {
     );
     await page.reload();
     await ready(page);
+    await navClick(page, "progress");
     assert.equal(await page.evaluate(() => Istiqamah.state.tasbih.count), 33);
   });
   await check(
@@ -412,7 +418,7 @@ async function tool(page, id) {
       await page.evaluate(async () => {
         Istiqamah.adhkarLibrary.entries.splice(0,Infinity,...window.savedCounterEntries);
         SOURCE_DATA.adhkar = await (
-          await fetch("data/adhkar.json?v=2.21.2")
+          await fetch("data/adhkar.json?v=2.22.0")
         ).json();
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.storage.save();

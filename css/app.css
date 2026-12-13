@@ -3175,3 +3175,17 @@ html[data-sky="maghrib"] { --sky-top: #192238; } html[data-sky="isha"] { --sky-t
 .dash-hero .prayer-chip { padding-block: 6px; }
 .place-credit { display: block; margin-top: 8px; } .place-credit a { color: var(--green); }
 .sky.dash-hero .hero-meta .loc-capsule { min-height: 44px; } .dash-hero .hero-top .date-pill input { min-height: 44px; }
+
+/* ---- 2.22.0: 4-tab architecture & Worship Bento ---- */
+@media (max-width: 900px) {
+  .dock-pill { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.dock-pill .navbtn { min-height: 44px; min-width: 44px; }
+.quick-jump-card { padding: 10px 12px; }
+.quick-jump-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.quick-jump-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 48px; padding: 8px 4px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--soft); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.quick-jump-btn:hover { border-color: var(--green); }
+.quick-jump-btn .icon { width: 18px; height: 18px; stroke-width: 1.5; }
+.worship-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+.worship-bento .tool-tile { width: 100%; min-height: 64px; }
+.qada-progress-card .card { border: 0; padding: 0; box-shadow: none; background: transparent; }

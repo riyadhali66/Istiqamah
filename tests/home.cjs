@@ -27,7 +27,7 @@ async function check(label, fn) {
   const page = await context.newPage(), errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await context.route((url) => url.origin !== base, (route) => route.abort());
-  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.21.2", "seen"));
+  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.22.0", "seen"));
   await page.clock.setFixedTime(new Date("2026-12-09T06:05:00+04:00"));
   await page.goto(base);
   await page.waitForFunction(() => !!window.Istiqamah);
@@ -35,7 +35,7 @@ async function check(label, fn) {
   await page.locator('[data-action="finish-wizard"]').click();
 
   const home = () => page.locator('.dock [data-id="today"]').click();
-  const feature = (id) => page.locator(`#home-features [data-id="${id}"]`).click();
+  const feature = (id) => id === "more" ? page.locator('.dock [data-id="tools"]').click() : page.locator(`.quick-jump-btn[data-id="${id}"]`).click();
   const goToPrayer = async (name, offset = 0) => {
     const instant = await page.evaluate(({ name, offset }) => {
       const { prayerService, today } = Istiqamah;
@@ -77,15 +77,15 @@ async function check(label, fn) {
   await check("Today places the prayer card before habits, features and the next good deed", async () => {
     assert.equal(await page.locator(".dash-hero h1").innerText(), "Assalamu Alaikum");
     assert.equal(await page.locator(".dash-hero #prayers-card .prayer-chip").count(), 5);
-    const titleColor = await page.locator("#prayers-card h2").evaluate((el) => getComputedStyle(el).color);
-    assert.equal(titleColor, "rgb(255, 255, 255)"); // 2.21.2: white on the glass card
+    const titleColor = await page.locator("#prayers-card > .cardhead h2").evaluate((el) => getComputedStyle(el).color);
+    assert.equal(titleColor, "rgb(255, 255, 255)"); // 2.22.0: white on the glass card
     assert.match(await page.locator("#prayers-card .badge").innerText(), /0\/5 completed/);
     assert.match(await page.locator(".hero-meta .date-text").innerText(), /1448 AH[\s\S]*day/); // 2.21.1: Hijri date + weekday in the hero card
     assert(await page.locator("#sky-count").isVisible());
     const cards = await page.locator(".dash").evaluate((el) => [...el.children].map((node) => node.id || node.classList[0]));
-    assert.deepEqual(cards.slice(0, 5), ["sky", "home-features", "card", "prayer-checkin", "next-deed"]); // 2.21.2: "How did you pray?" card follows Features // 2.21.1: the habit summary sits inside the sky
+    assert.deepEqual(cards, ["sky", "card", "next-deed"]);
     assert.match(await page.locator(".sky-stats").innerText(), /Today's score[\s\S]*Day streak[\s\S]*Intentions done/);
-    assert.deepEqual(await page.locator("#home-features .tool-tile").evaluateAll((tiles) => tiles.map((tile) => tile.dataset.id)),
+    assert.deepEqual(await page.locator(".quick-jump-btn").evaluateAll((tiles) => tiles.map((tile) => tile.dataset.id)),
       ["quran", "duas", "dhikr", "tasbih", "manzil"]);
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 844 });
@@ -127,7 +127,7 @@ async function check(label, fn) {
     assert.equal(await page.locator('#prayers-card [data-id="prayer-Dhuhr"]').getAttribute("aria-current"), "time");
     assert.equal(await page.locator('#prayers-card [data-id="prayer-Asr"]').evaluate((e) => e.classList.contains("now")), false);
     const accent = await page.locator('#prayers-card [data-id="prayer-Dhuhr"]').evaluate((e) => getComputedStyle(e).borderColor);
-    assert.equal(accent, "rgb(226, 190, 120)"); // 2.21.2: light gold on the glass sky
+    assert.equal(accent, "rgb(226, 190, 120)"); // 2.22.0: light gold on the glass sky
     await goToPrayer("Asr", 60 * 1000);
     await page.waitForFunction(() => document.querySelector('#prayers-card [data-id="prayer-Asr"]')?.classList.contains("now"));
     assert.deepEqual(await gold(), ["prayer-Asr"]);
@@ -152,7 +152,7 @@ async function check(label, fn) {
     await goToPrayer("Isha", 1000); // leave the clock where the next checks expect it
   });
 
-  await check("2.21.2: a touch that becomes a scroll leaves no tick; empty circles are crisp rings", async () => {
+  await check("2.22.0: a touch that becomes a scroll leaves no tick; empty circles are crisp rings", async () => {
     await goToPrayer("Isha", 8 * 60 * 60 * 1000); // ~03:00, still Isha
     const isha = page.locator('#prayers-card [data-id="prayer-Isha"]');
     assert.equal(await isha.evaluate((e) => e.classList.contains("now")), true);
@@ -170,7 +170,7 @@ async function check(label, fn) {
     await goToPrayer("Isha", 1000);
   });
 
-  await check("2.21.2: times are 12-hour (\"6:47 pm\") by default; the Prayer times switch flips to 24h and back", async () => {
+  await check("2.22.0: times are 12-hour (\"6:47 pm\") by default; the Prayer times switch flips to 24h and back", async () => {
     await home();
     assert.match(await page.locator("#sky-current-time").innerText(), /^\d{1,2}:\d{2} pm$/);
     assert.match(await page.locator("#sky-next").innerText(), /^Fajr at \d{1,2}:\d{2} am$/);
@@ -188,7 +188,7 @@ async function check(label, fn) {
     assert.match(await page.locator("#sky-current-time").innerText(), /(am|pm)$/);
   });
 
-  await check("2.21.2: coordinates become a place name offline (24.22, 55.76 → Al Ain City); a typed city wins; never raw numbers", async () => {
+  await check("2.22.0: coordinates become a place name offline (24.22, 55.76 → Al Ain City); a typed city wins; never raw numbers", async () => {
     const saved = await page.evaluate(() => { const p = Istiqamah.state.profile, keep = { city: p.city, lat: p.lat, lon: p.lon }; Object.assign(p, { city: "", country: "", lat: 24.22, lon: 55.76 }); Istiqamah.storage.save(); localStorage.removeItem("istiqamah.placeName"); return keep; });
     await home();
     await page.waitForFunction(() => document.querySelector("#loc-capsule .loc-place")?.textContent === "Al Ain City");
@@ -196,7 +196,7 @@ async function check(label, fn) {
     await home(); // cached: shows at once, no lookup
     assert.equal(await page.locator("#loc-capsule .loc-place").innerText(), "Al Ain City");
     assert.doesNotMatch(await page.locator(".dash-hero").innerText(), /\d+\.\d{2}, \d+\.\d{2}/);
-    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.21.2")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
+    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.22.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
     assert.equal(nearest, null, "nothing within 40 km gives no name");
     await page.evaluate(() => { Istiqamah.state.profile.city = "My Town"; Istiqamah.storage.save(); });
     await home();
@@ -205,7 +205,7 @@ async function check(label, fn) {
     await home();
   });
 
-  await check("2.21.2: one glass sky — clear top bar, translucent hero card and a slim one-row strip; Features above the fold", async () => {
+  await check("2.22.0: one glass sky — clear top bar, translucent hero card and a slim one-row strip; Features above the fold", async () => {
     const glass = await page.locator(".dash-hero #prayers-card").evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.backdropFilter]; });
     assert.equal(glass[0], "rgba(255, 255, 255, 0.09)"); assert.equal(glass[1], "rgb(255, 255, 255)"); assert.match(glass[2], /blur\(14px\)/);
     assert.equal(await page.locator(".topbar").evaluate((e) => getComputedStyle(e).backgroundColor), "rgba(0, 0, 0, 0)");
@@ -216,10 +216,9 @@ async function check(label, fn) {
     assert(Math.max(...tops) - Math.min(...tops) <= 2, "one row");
     assert.equal(await strip.locator("b").first().evaluate((e) => getComputedStyle(e).fontSize), "18px");
     assert.equal(await page.locator(".dash-hero .prayer-log").count(), 0, "How did you pray? is not in the hero");
-    assert.equal(await page.locator(".prayer-log-card .prayer-log").count(), 1);
     await page.evaluate(() => scrollTo(0, 0));
-    const tile = await page.locator("#home-features [data-id=\"manzil\"]").boundingBox(), dock = await page.locator("#sidebar").boundingBox();
-    assert(tile.y + tile.height <= dock.y + 1, `Features above the fold (${tile.y + tile.height} vs ${dock.y})`);
+    const tile = await page.locator('.quick-jump-btn[data-id="manzil"]').boundingBox(), dock = await page.locator("#sidebar").boundingBox();
+    assert(tile.y + tile.height <= dock.y + 1, `Quick-jump above the fold (${tile.y + tile.height} vs ${dock.y})`);
     await page.screenshot({ path: "docs/screenshots/release-2.21.1/home-2.21.2.png" });
   });
 
@@ -240,15 +239,14 @@ async function check(label, fn) {
     assert.equal(await page.locator("#qada-reminder").count(), 0);
   });
 
-  await check("searchable More hub opens the shared qada tracker and groups tools in two columns", async () => {
+  await check("searchable Worship hub opens the shared qada tracker and groups tools in two columns", async () => {
     await feature("more");
     const hub = page.locator("#more-hub");
-    assert.deepEqual(await hub.locator("h2").allTextContents(), ["Deen & Worship", "Habit & Utility"]);
-    assert.equal(await hub.locator("li").count(), 11);
-    assert.equal(await hub.locator(".more-grid").first().evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length), 2);
+    assert.equal(await hub.locator(".worship-bento").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length), 2);
     await hub.locator("#more-search").fill("qada");
     assert.deepEqual(await hub.locator("li:visible").allTextContents(), ["Qada tracker"]);
     await hub.getByRole("button", { name: "Qada tracker" }).click();
+    await page.locator('#progress-qada').waitFor();
     await page.locator('#qada-card [data-prayer="Fajr"][data-faith-action="add-past-prayer"]').click();
     const fasting = page.locator("#fast-qada-card");
     await fasting.locator("#fast-qada-year").fill("1447");
@@ -379,8 +377,8 @@ async function check(label, fn) {
   await check("all five catalogs match, and the new worker serves the worship views offline", async () => {
     const catalogs = ["en", "ar", "ur", "ml", "hi"].map((lang) => JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`)));
     for (const catalog of catalogs) assert.deepEqual(Object.keys(catalog).sort(), Object.keys(catalogs[0]).sort());
-    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.21.2"]));
-    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-21-2")));
+    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.22.0"]));
+    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-22-0")));
     await context.setOffline(true);
     await page.reload();
     await feature("duas");
@@ -388,8 +386,8 @@ async function check(label, fn) {
     await page.locator('[data-rabbana="2:127"]').waitFor();
     await page.setViewportSize({ width: 320, height: 844 });
     await page.evaluate(async () => {
-      const { loadTranslations } = await import("./js/i18n.js?v=2.21.2");
-      const { session } = await import("./js/session.js?v=2.21.2");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.22.0");
+      const { session } = await import("./js/session.js?v=2.22.0");
       await loadTranslations("ar");
       session.lang = "ar";
       session.state.settings.theme = "dark";

@@ -2,3 +2,12 @@
 data/AZKAR-REUSE.txt whitespace=-blank-at-eol
 
 android/gradlew.bat text eol=crlf
+
+# Keep LF line endings on Windows checkouts (2.22.0 arrived as CRLF).
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf

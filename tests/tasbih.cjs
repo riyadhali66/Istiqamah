@@ -24,7 +24,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tasbih ${++n}:
     const files = ['en', 'ar', 'ur', 'ml', 'hi'].map((l) => JSON.parse(fs.readFileSync(`js/i18n/${l}.json`, 'utf8')));
     const keys = JSON.stringify(Object.keys(files[0]).sort());
     for (const f of files) assert.equal(JSON.stringify(Object.keys(f).sort()), keys);
-    for (const k of ['Counter mode', 'Dhikr', 'Free', 'Tap the ring to count', 'Alhamdulillah — target complete', 'Reset this count to zero?', 'Screen on', 'Daily dhikr', "Today's target", "What's new in 2.21.2"]) assert(files.every((f) => f[k]), k);
+    for (const k of ['Counter mode', 'Dhikr', 'Free', 'Tap the ring to count', 'Alhamdulillah — target complete', 'Reset this count to zero?', 'Screen on', 'Daily dhikr', "Today's target", "What's new in 2.22.0"]) assert(files.every((f) => f[k]), k);
   });
 
   for (let i = 0; i < 50; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 100)); }
@@ -33,7 +33,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tasbih ${++n}:
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
   await context.addInitScript(() => {
-    localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen');
     window.__vib = []; navigator.vibrate = (p) => { window.__vib.push(p); return true; };
     window.__tones = 0;
     const Real = window.AudioContext;
@@ -193,10 +193,11 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tasbih ${++n}:
     });
   }
 
-  await check('daily dhikr: same entry on Today and Duas, credited source only, Count opens the shared counter', async () => {
+  await check('daily dhikr: on Dhikr screen, credited source only, Count opens the shared counter', async () => {
     await nav('today');
-    const card = page.locator('#daily-dhikr-today'); await card.waitFor();
-    const e = await page.evaluate(async () => { const m = await import('./js/ui/daily-dhikr.js?v=2.21.2'); const d = m.dailyDhikr(); return { id: d.id, count: d.count, ref: d.reference, again: m.dailyDhikr().id, tomorrow: m.dailyDhikr('2026-12-11').id }; });
+    await page.locator('.quick-jump-btn[data-id="dhikr"]').click();
+    const card = page.locator('#daily-dhikr-dhikr'); await card.waitFor();
+    const e = await page.evaluate(async () => { const m = await import('./js/ui/daily-dhikr.js?v=2.22.0'); const d = m.dailyDhikr(); return { id: d.id, count: d.count, ref: d.reference, again: m.dailyDhikr().id, tomorrow: m.dailyDhikr('2026-12-11').id }; });
     assert.equal(e.id, e.again); assert(e.count >= 1);
     assert.equal(await card.locator('.dd-source').count(), e.ref ? 1 : 0);
     assert.equal(await card.locator('.dd-go').getAttribute('data-dhikr-open'), e.id);
@@ -206,12 +207,10 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tasbih ${++n}:
     const dlg = page.locator('#dhikr'); await dlg.waitFor();
     await dlg.locator('[data-dhikr="tap"]').click();
     await dlg.locator('[data-dhikr="close"]').click();
-    await page.locator('#daily-dhikr-today .dd-count strong').getByText(`1 / ${e.count}`).waitFor();
+    await page.locator('#daily-dhikr-dhikr .dd-count strong').getByText(`1 / ${e.count}`).waitFor();
     assert.equal(await page.evaluate((id) => Istiqamah.getDay().adhkarCounts[id], e.id), 1);
-    await page.locator('#daily-dhikr-today summary').click();
-    assert.equal(await page.locator('#daily-dhikr-today .dd-bento article').count(), e.ref ? 3 : 3);
-    await page.locator('#home-features [data-id="dhikr"]').click();
-    await page.locator('#daily-dhikr-dhikr').waitFor();
+    await page.locator('#daily-dhikr-dhikr summary').click();
+    assert.equal(await page.locator('#daily-dhikr-dhikr .dd-bento article').count(), e.ref ? 3 : 3);
     assert.equal(await page.locator('#daily-dhikr-dhikr .dd-go').getAttribute('data-dhikr-open'), e.id);
     assert.equal((await page.locator('#daily-dhikr-dhikr .dd-count strong').innerText()).trim(), `1 / ${e.count}`);
   });
@@ -229,7 +228,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tasbih ${++n}:
     // Each card: occasion, count (or your goal), Arabic preview without book brackets, meaning or an honest note.
     const cards = await sheet.locator('.pick-card').evaluateAll((els) => els.map((b) => ({ occ: b.querySelector('.pick-occasion')?.textContent.trim(), count: b.querySelector('.pick-count')?.textContent.trim(), ar: b.querySelector('.pick-ar')?.textContent, tr: b.querySelector('.pick-tr')?.textContent.trim(), h: b.getBoundingClientRect().height })));
     for (const c of cards) { assert(c.occ && c.count && c.tr, JSON.stringify(c)); assert(!/\(\(|\)\)|[{}]/.test(c.ar), c.ar); assert(c.h >= 44); }
-    const pv = await page.evaluate(async () => { const m = await import('./js/ui/dhikr-picker.js?v=2.21.2'); return [m.previewArabic('((قال)) {نص}'), m.previewArabic('كلمة '.repeat(40), 30)]; });
+    const pv = await page.evaluate(async () => { const m = await import('./js/ui/dhikr-picker.js?v=2.22.0'); return [m.previewArabic('((قال)) {نص}'), m.previewArabic('كلمة '.repeat(40), 30)]; });
     assert.equal(pv[0], 'قال نص'); assert(pv[1].endsWith('…') && !pv[1].includes('كلم…'), pv[1]);
     await sheet.locator('[data-pick-cat="all"]').click();
     await sheet.locator('#dhikr-search').fill('الحمد لله');
@@ -253,8 +252,8 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tasbih ${++n}:
     await openPicker(page); assert.equal(await page.locator('#dhikr-picker .pick-tr').count(), 0, 'no meaning line in Arabic');
     assert(await page.evaluate(() => document.querySelector('#dhikr-picker').scrollWidth <= innerWidth + 1));
     await page.waitForTimeout(500); await page.screenshot({ path: path.join(shots, 'choose-dhikr-ar.png') }); await page.keyboard.press('Escape');
-    await nav('today'); await page.locator('#daily-dhikr-today').waitFor();
-    assert.equal((await page.locator('#daily-dhikr-today .dd-title').innerText()).trim(), 'ذكر اليوم');
+    await nav('today'); await page.locator('.quick-jump-btn[data-id="dhikr"]').click(); await page.locator('#daily-dhikr-dhikr').waitFor();
+    assert.equal((await page.locator('#daily-dhikr-dhikr .dd-title').innerText()).trim(), 'ذكر اليوم');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.evaluate(() => { Istiqamah.state.profile.language = 'en'; Istiqamah.storage.save(); });
   });
@@ -262,7 +261,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tasbih ${++n}:
   await check('reduced motion: counting still works; no runtime errors', async () => {
     const rm = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     await rm.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-    const p = await rm.newPage(); await p.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'));
+    const p = await rm.newPage(); await p.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen'));
     await p.goto(base); await p.waitForFunction(() => !!window.Istiqamah);
     await p.locator('[data-draft="city"]').fill('Dubai'); await p.locator('[data-draft="city"]').blur();
     await p.locator('[data-action="skip-wizard"]').click(); await p.locator('[data-action="finish-wizard"]').click();

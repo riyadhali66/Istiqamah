@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.22.0 — Organized 4-tab architecture
+
+- **4 equal bottom tabs (no floating gear/FAB):** Today, Worship, Progress, Settings. Same labels in the wide-screen sidebar.
+- **Today (4 blocks):** sky + glass prayer card, slim habit strip (`0d` streak), quick-jump row (Quran / Duas / Dhikr / Tasbih / Manzil), and one contextual card (Qada reminder if pending, otherwise Next good deed).
+- **Worship tab:** 2-column Bento shelf for Quran, Duas, Dhikr, Tasbih, Manzil, and Adab & Guides, plus all other devotional and utility tools below.
+- **Progress tab:** Daily intentions, score + streak, and the Qada tracker (missed prayers + missed Ramadan fasts) alongside the monthly overview and charts.
+- **Settings tab:** Added 12h / 24h time format selector alongside city/location, prayer calculation method, notifications/reminders, 5 languages, theme, backup/restore, and sources.
+
 ## 2.21.2 — Glass sky, 12-hour times, place names
 
 - **One sky from the top edge:**

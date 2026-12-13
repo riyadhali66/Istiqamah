@@ -1311,5 +1311,10 @@
   "Time format": "تنسيق الوقت",
   "Score": "النتيجة",
   "Today is one sky now: glass cards, a slim score strip and your Features above the fold. Times show as 6:47 pm (switch to 24h on Prayer times), your location shows a place name instead of coordinates, and a prayer you only touched while scrolling no longer looks ticked.": "صار اليوم سماءً واحدة: بطاقات زجاجية وشريط نتيجة نحيف وميزاتك ظاهرة دون تمرير. تظهر الأوقات بنظام 12 ساعة (يمكنك التبديل إلى 24 ساعة في أوقات الصلاة)، ويظهر موقعك باسم المكان بدل الإحداثيات، والصلاة التي لمستها أثناء التمرير فقط لم تعد تبدو مُنجزة.",
-  "Place names": "أسماء الأماكن"
+  "Place names": "أسماء الأماكن",
+  "What's new in 2.22.0": "ما الجديد في 2.22.0",
+  "Four clean tabs — Today, Worship, Progress, and Settings — with one home per feature. Today keeps only your sky prayer card, habit strip, quick-jump row, and one contextual card.": "أربع تبويبات واضحة — اليوم، العبادة، التقدم، والإعدادات — مع مكان واحد لكل ميزة.",
+  "Worship": "العبادة",
+  "More tools": "أدوات أخرى",
+  "d": "ي"
 }

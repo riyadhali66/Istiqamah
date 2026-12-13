@@ -15,7 +15,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
   await context.grantPermissions(['notifications', 'clipboard-read', 'clipboard-write'], { origin: base });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
   await context.addInitScript(() => {
-    localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen');
     // A fake speech recogniser: no audio leaves the test.
     window.__spoke = 0;
     window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__spoke++; setTimeout(() => { this.onresult?.({ results: [[{ transcript: 'travel' }]] }); this.onend?.(); }, 20); } };
@@ -63,9 +63,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
 
   await check('fasting reminders: evening before Monday/Thursday (slot 35) and before the White Days (slot 36)', async () => {
     const r = await page.evaluate(async () => {
-      const { faithProviders, hijri } = await import('./js/faith.js?v=2.21.2');
-      const { zonedDate } = await import('./js/schedule.js?v=2.21.2');
-      const { offsetDay } = await import('./js/dates.js?v=2.21.2');
+      const { faithProviders, hijri } = await import('./js/faith.js?v=2.22.0');
+      const { zonedDate } = await import('./js/schedule.js?v=2.22.0');
+      const { offsetDay } = await import('./js/dates.js?v=2.22.0');
       const p = faithProviders({ timeOnDate: zonedDate });
       const slots = (k) => p.flatMap((f) => f(k)).map((x) => x.slot);
       let k12 = '2026-12-01'; while (hijri(k12).day !== 12) k12 = offsetDay(k12, 1);
@@ -75,11 +75,12 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
   });
 
   await check('toolkit organiser: Edit or long-press; 2×2 / 3×3 / pills; pin, hide and reorder (drag or keys); remembered', async () => {
+    await navClick(page, 'tools');
     await page.locator('#daily-toolkit [data-toolkit="edit"]').click();
     const d = page.locator('#organise-sheet[open]'); await d.waitFor(); await settled(d); // let the sheet finish sliding up
     assert.equal(await d.locator('.org-row').count(), 13);
     await d.locator('[data-org="qibla"] [data-org-hide]').click();
-    await d.locator('[data-org="duas"] [data-org-pin]').click();
+    await d.locator('[data-org="fasting"] [data-org-pin]').click();
     await d.locator('[data-org="words"] [data-org-drag]').focus(); await page.keyboard.press('ArrowUp');
     assert.equal(await d.locator('.org-row').nth(11).getAttribute('data-org'), 'words'); // Quran (2.21.0) is the 13th tool
     await d.locator('[data-org="wealth"]').scrollIntoViewIfNeeded();
@@ -92,22 +93,22 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
     // Today re-renders after the save; read the grid once the new layout is in.
     await page.waitForFunction(() => !document.querySelector('#organise-sheet[open]') && !!document.querySelector('#daily-toolkit .tool-grid.density-2x2'));
     const ids = await page.$$eval('#daily-toolkit .tool-tile', (els) => els.map((e) => e.dataset.id));
-    assert.equal(ids[0], 'duas', 'pinned first (after the Manzil feature card)');
+    assert.equal(ids[0], 'fasting', 'pinned first (after the Manzil feature card)');
     assert(!ids.includes('qibla'), 'hidden from Today');
     assert(ids.indexOf('wealth') < ids.indexOf('skills'), 'dragged above Skills');
     assert(await page.locator('#daily-toolkit .tool-grid.density-2x2').count());
     await page.locator('#daily-toolkit').screenshot({ path: path.join(shots, 'toolkit-2x2.png') });
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah);
+    await navClick(page, 'tools');
+    await page.locator('#daily-toolkit').waitFor();
     assert(await page.locator('#daily-toolkit .tool-grid.density-2x2').count(), 'remembered');
-    await navClick(page, 'tools'); await page.locator('.tool-tabs').waitFor(); assert.equal(await page.locator('.tool-tabs [data-id="qibla"]').count(), 1, 'hidden tools stay on the Toolkit page');
-    await navClick(page, 'today');
     await page.locator('#daily-toolkit .tool-tile').first().scrollIntoViewIfNeeded();
     const tile = await page.locator('#daily-toolkit .tool-tile').first().boundingBox();
     await page.mouse.move(tile.x + 20, tile.y + 20); await page.mouse.down(); await page.waitForTimeout(700); await page.mouse.up();
     await page.locator('#organise-sheet[open]').waitFor(); await page.waitForTimeout(450);
     await page.locator('#organise-sheet [data-org-density="pills"]').click(); await page.locator('#organise-sheet [data-org-save]').click();
     await page.locator('#daily-toolkit .tool-pills').waitFor();
-    assert.equal(await page.locator('#daily-toolkit .tool-pill').count(), 12, '13 tools minus hidden Qibla');
+    assert.equal(await page.locator('#daily-toolkit .tool-pill').count(), 8, '9 secondary tools minus hidden Qibla');
     assert.equal(await page.locator('#manzil-card').count(), 0, 'compact pills: Manzil is a pill too');
     await page.locator('#daily-toolkit [data-toolkit="edit"]').click(); await page.locator('#organise-sheet[open]').waitFor(); await page.waitForTimeout(450); await page.locator('#organise-sheet [data-org-reset]').click(); await page.locator('#organise-sheet [data-org-save]').click();
     await page.locator('#manzil-card').waitFor();
@@ -145,6 +146,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
   });
 
   await check('daily inspiration: tap a card to open; arrows and dots browse 7 days; Share makes a clean image; More copies text', async () => {
+    await navClick(page, 'reflections');
     await page.locator('.verse-slide .quran').first().click();
     const d = page.locator('#insp-dialog[open]'); await d.waitFor();
     assert.equal(await d.locator('.insp-dots .dot').count(), 7);

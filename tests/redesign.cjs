@@ -14,7 +14,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Redesign ${++n
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-11T09:46:00+04:00') });
@@ -49,6 +49,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Redesign ${++n
   });
 
   await check('intentions: every card is full width; mood orbs reveal their label when chosen', async () => {
+    await navClick(page, 'progress');
     const w = await page.$$eval('#intentions .habit-card', (els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
     assert(w.length >= 3 && w.every((x) => x === w[0]), w.join(','));
     const orbs = page.locator('.mood-orbs .mood-orb');
@@ -63,44 +64,49 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Redesign ${++n
   });
 
   await check('daily dhikr follows the time: morning adhkar at 09:46, evening adhkar after Asr', async () => {
-    const badge = await page.locator('#daily-dhikr-today .dd-badge').innerText();
+    await navClick(page, 'tools');
+    await page.locator('#more-hub [data-action="tool"][data-id="dhikr"]').click();
+    const badge = await page.locator('#daily-dhikr-dhikr .dd-badge').innerText();
     assert.match(badge, /Morning/);
     const r = await page.evaluate(async () => {
-      const m = await import('./js/ui/daily-dhikr.js?v=2.21.2');
+      const m = await import('./js/ui/daily-dhikr.js?v=2.22.0');
       return [m.dhikrPeriod(Date.parse('2026-12-11T09:46:00+04:00'), '2026-12-11'), m.dhikrPeriod(Date.parse('2026-12-11T16:00:00+04:00'), '2026-12-11'), m.dhikrPeriod(Date.parse('2026-12-11T02:00:00+04:00'), '2026-12-11'), m.dailyDhikr('2026-12-11', Date.parse('2026-12-11T16:00:00+04:00')).category];
     });
     assert.deepEqual(r, ['morning', 'evening', 'evening', 'tarefe-evening']);
   });
 
-  await check('Daily Toolkit on Today: icon cards for every daily tool; Ramadan only in season (and 3 days before)', async () => {
-    const ids = await page.$$eval('#daily-toolkit .tool-tile', (els) => els.map((e) => e.dataset.id));
-    assert.deepEqual(ids, ['quran', 'tasbih', 'qibla', 'prayers', 'duas', 'calendar', 'skills', 'hifz', 'fasting', 'wealth', 'library', 'words']);
-    assert(await page.$$eval('#daily-toolkit .tool-icon use', (u) => u.every((x) => document.querySelector(x.getAttribute('href')))));
-    const season = await page.evaluate(async () => { const m = await import('./js/ui/toolkit.js?v=2.21.2'); const { hijri } = await import('./js/faith.js?v=2.21.2'); const { offsetDay } = await import('./js/dates.js?v=2.21.2'); let k = '2027-01-15'; while (hijri(k).month !== 9) k = offsetDay(k, 1); return [m.ramadanSeason(offsetDay(k, -3)), m.ramadanSeason(offsetDay(k, -4)), m.ramadanSeason(k), m.ramadanSeason('2026-12-11')]; });
+  await check('Worship shelf: icon cards for every daily tool; Ramadan only in season (and 3 days before)', async () => {
+    await navClick(page, 'tools');
+    await page.locator('#more-hub').waitFor();
+    const ids = await page.$$eval('#more-hub .tool-tile[data-id]', (els) => els.map((e) => e.dataset.id));
+    for (const id of ['quran', 'tasbih', 'qibla', 'prayers', 'duas', 'calendar', 'skills', 'hifz', 'fasting', 'wealth', 'library', 'words']) assert(ids.includes(id), id);
+    assert(await page.$$eval('#more-hub .tool-icon use', (u) => u.every((x) => document.querySelector(x.getAttribute('href')))));
+    const season = await page.evaluate(async () => { const m = await import('./js/ui/toolkit.js?v=2.22.0'); const { hijri } = await import('./js/faith.js?v=2.22.0'); const { offsetDay } = await import('./js/dates.js?v=2.22.0'); let k = '2027-01-15'; while (hijri(k).month !== 9) k = offsetDay(k, 1); return [m.ramadanSeason(offsetDay(k, -3)), m.ramadanSeason(offsetDay(k, -4)), m.ramadanSeason(k), m.ramadanSeason('2026-12-11')]; });
     assert.deepEqual(season, [true, false, true, false]);
     await page.locator('#daily-toolkit').screenshot({ path: path.join(shots, 'daily-toolkit.png') });
     await page.locator('#daily-toolkit [data-id="qibla"]').click();
-    await page.waitForFunction(() => document.querySelector('[data-action="tool"][data-id="qibla"]')?.getAttribute('aria-pressed') === 'true');
+    await page.locator('#qibla-bearing').waitFor();
   });
 
-  await check('Toolkit page: icon bento cards (Ramadan kept last out of season); new tagline in header and footer', async () => {
-    const tiles = page.locator('.tool-tabs .tool-tile');
+  await check('Worship page: icon bento cards; new tagline in footer', async () => {
+    await navClick(page, 'tools');
+    await page.locator('#more-hub').waitFor();
+    const tiles = page.locator('#more-hub .tool-tile');
     assert((await tiles.count()) >= 12);
-    assert.equal(await tiles.last().getAttribute('data-id'), 'ramadan');
-    assert.equal(await page.locator('.tool-tabs .tool-tile .tool-icon').count(), await tiles.count());
-    assert.match(await page.locator('#main').innerText(), /Steadfast habits\. Prophetic rhythm\. Lasting transformation\./);
+    assert.equal(await page.locator('#more-hub .tool-tile .tool-icon').count(), await tiles.count());
+    assert.match(await page.locator('.footer').innerText(), /Steadfast habits\. Prophetic rhythm\. Lasting transformation\./);
     assert.match(await page.locator('.footer').innerText(), /Transform your daily life through consistent, intentional deeds\./);
-    await page.locator('.tool-tabs').screenshot({ path: path.join(shots, 'toolkit-cards.png') });
+    await page.locator('#more-hub').screenshot({ path: path.join(shots, 'toolkit-cards.png') });
   });
 
-  await check('navigation icons share one 1.5px stroke; the quick-tools button shows the 8-point star', async () => {
+  await check('navigation icons share one 1.5px stroke; the Worship tab shows the 8-point star', async () => {
     const strokes = await page.$$eval('.dock .icon', (els) => els.map((e) => getComputedStyle(e).strokeWidth));
-    assert(strokes.length >= 5 && strokes.every((s) => s === '1.5px'), strokes.join(','));
-    assert.equal(await page.locator('.dock .fab use').getAttribute('href'), '#i-grid');
+    assert(strokes.length === 4 && strokes.every((s) => s === '1.5px'), strokes.join(','));
+    assert.equal(await page.locator('.dock [data-id="tools"] use').getAttribute('href'), '#i-grid');
   });
 
   await check('Feeling card has a calm ambient light that stops with reduced motion; dark + Arabic hold at 390px; no errors', async () => {
-    await navClick(page, 'today');
+    await navClick(page, 'progress');
     assert.equal(await page.locator('#feeling-card .feel-aura i').count(), 3);
     assert.notEqual(await page.locator('#feeling-card .feel-aura i').first().evaluate((e) => getComputedStyle(e).animationName), 'none');
     await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -9,9 +9,9 @@ let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}: ${name}`); };
 
 (async () => {
-  const m = await import(path.resolve('js/skills-model.js'));
-  const coach = await import(path.resolve('worker/coach.js'));
-  const entry = await import(path.resolve('worker/index.js'));
+  const m = await import(require('node:url').pathToFileURL(path.resolve('js/skills-model.js')).href);
+  const coach = await import(require('node:url').pathToFileURL(path.resolve('worker/coach.js')).href);
+  const entry = await import(require('node:url').pathToFileURL(path.resolve('worker/index.js')).href);
   const off = (k, d) => { const x = new Date(k + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + d); return x.toISOString().slice(0, 10); };
   let c = 0; const mk = () => 'id' + (++c).toString().padStart(4, '0');
 
@@ -75,7 +75,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   });
 
   await check('recovery model: misses from the last 3 days, strengths from 7, focus on a non-prayer habit, anchored', async () => {
-    const r = await import(path.resolve('js/recovery-model.js'));
+    const r = await import(require('node:url').pathToFileURL(path.resolve('js/recovery-model.js')).href);
     const hs = [{ id: 'prayer-Fajr', label: 'Pray Fajr', category: 'Faith', target: 1, unit: '', weight: 1 }, { id: 'prayer-Asr', label: 'Pray Asr', category: 'Faith', target: 1, unit: '', weight: 1 }, { id: 'gym', label: 'Gym session', category: 'Health & Fitness', target: 45, unit: 'minutes', weight: 1 }, { id: 'read', label: 'Read Quran', category: 'Faith', target: 2, unit: 'pages', weight: 1 }, { id: 'skill-abcd1234', label: 'MQL5', category: 'Skills', target: 20, unit: 'minutes', weight: 1 }];
     const days = {};
     for (let i = 1; i <= 7; i++) { const k = off('2026-12-09', -i); days[k] = { snapshot: hs, values: { 'prayer-Fajr': 1, ...(i > 3 ? { gym: 45, read: 2, 'prayer-Asr': 1 } : i === 3 ? { read: 2 } : {}) } }; }
@@ -99,7 +99,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen'));
   const bodies = []; let aiMode = 'ok';
   await context.route(/\/api\/coach/, async (route) => {
     const b = JSON.parse(route.request().postData() || '{}'); bodies.push(b);
@@ -144,7 +144,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     assert.equal(await page.evaluate(() => Istiqamah.validate(Istiqamah.state)), true);
     const card = await page.locator(`#skill-${sid}`).innerText();
     assert.match(card, /Coding & tech/); assert.match(card, /Learn the basics: variables, loops, functions/); assert.match(card, /Weeks to go/);
-    await nav('today');
+    await nav('progress');
     assert.equal(await page.locator(`[data-action="check"][data-id="skill-${sid}"]`).count(), 1);
   });
 
@@ -204,6 +204,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   await check('follow-up: after 3 missed days Today nudges; "Log 10 minutes" logs and clears it', async () => {
     await page.clock.setSystemTime(new Date('2026-12-13T10:00:00+04:00'));
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await skip();
+    await nav('progress');
     await page.locator('#skill-nudge').waitFor();
     assert.match(await page.locator('#skill-nudge').innerText(), /no practice for 3 days/);
     await page.waitForTimeout(900); await page.screenshot({ path: path.join(shots, 'skills-nudge-en-light.png') });
@@ -230,6 +231,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   await check('Today: recovery card after a weak day; goal set, done, celebrated; "Not today" hides it; credits fold', async () => {
     await page.evaluate(() => { const s = Istiqamah.state; s.profile.language = 'en'; s.settings.theme = 'light'; const hs = s.habits.map((h) => ({ ...h })); for (let i = 1; i <= 7; i++) { const k = Istiqamah.offsetDay(Istiqamah.today(), -i); const v = {}; hs.forEach((h, j) => { if (h.id === 'prayer-Fajr' || i > 3 || j % 4 === 0) v[h.id] = h.target; }); s.days[k] = { ...(s.days[k] || { journal: {}, adhkar: {}, kids: {} }), values: v, snapshot: hs }; } s.created = '2026-11-20T08:00:00.000Z'; Istiqamah.storage.save(); });
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await skip();
+    await nav('progress');
     await page.locator('#recovery').waitFor();
     const txt = await page.locator('#recovery').innerText();
     // 2.15.0: compact card: yesterday's %, encouragement and one tappable focus (no missed list).
@@ -250,6 +252,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     assert(await page.evaluate(([h, tg]) => (Istiqamah.getDay().values[h] || 0) >= tg, [habit, +target]));
     await page.evaluate(() => { delete Istiqamah.state.settings.recovery; Istiqamah.storage.save(); });
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await skip();
+    await nav('progress');
     await page.locator('[data-recovery-action="dismiss"]').click();
     assert.equal(await page.locator('#recovery').count(), 0);
     await nav('settings');

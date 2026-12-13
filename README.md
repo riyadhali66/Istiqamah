@@ -1,8 +1,10 @@
-# Istiqamah 2.21.2
+# Istiqamah 2.22.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.22.0:** organized 4-tab architecture (Today, Worship, Progress, Settings) with one home per feature, no floating gear/FAB, 2-column Worship Bento shelf, Qada + daily intentions on Progress, and 12h/24h switch in Settings.
 
 **New in 2.21.2:** one glass sky on Today with a slim score strip and Features above the fold; 12-hour times (24h optional); place names instead of coordinates, offline (GeoNames, CC BY 4.0).
 

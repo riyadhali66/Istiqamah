@@ -1311,5 +1311,10 @@
   "Time format": "സമയ ഫോർമാറ്റ്",
   "Score": "സ്കോർ",
   "Today is one sky now: glass cards, a slim score strip and your Features above the fold. Times show as 6:47 pm (switch to 24h on Prayer times), your location shows a place name instead of coordinates, and a prayer you only touched while scrolling no longer looks ticked.": "ഇന്ന് ഇനി ഒറ്റ ആകാശം: ഗ്ലാസ് കാർഡുകൾ, നേർത്ത സ്കോർ സ്ട്രിപ്പ്, സ്ക്രോൾ ചെയ്യാതെ ഫീച്ചറുകൾ. സമയം 12 മണിക്കൂർ രീതിയിൽ (നമസ്കാര സമയങ്ങളിൽ 24 മണിക്കൂറിലേക്ക് മാറ്റാം), സ്ഥലം കോർഡിനേറ്റുകൾക്ക് പകരം സ്ഥലപ്പേരോടെ, സ്ക്രോൾ ചെയ്യുമ്പോൾ മാത്രം തൊട്ട നമസ്കാരം ഇനി പൂർത്തിയായതായി കാണില്ല.",
-  "Place names": "സ്ഥലപ്പേരുകൾ"
+  "Place names": "സ്ഥലപ്പേരുകൾ",
+  "What's new in 2.22.0": "2.22.0-ൽ പുതിയത്",
+  "Four clean tabs — Today, Worship, Progress, and Settings — with one home per feature. Today keeps only your sky prayer card, habit strip, quick-jump row, and one contextual card.": "നാല് വൃത്തിയുള്ള ടാബുകൾ — ഇന്ന്, ആരാധന, പുരോഗതി, ക്രമീകരണങ്ങൾ — ഓരോ ഫീച്ചറിനും ഒരൊറ്റ ഇടം.",
+  "Worship": "ആരാധന",
+  "More tools": "കൂടുതൽ ടൂളുകൾ",
+  "d": "ദി"
 }

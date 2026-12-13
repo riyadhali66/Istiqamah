@@ -29,7 +29,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-11T09:00:00+04:00') });
@@ -38,12 +38,13 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
   await page.locator('[data-action="skip-wizard"]').click(); await page.locator('[data-action="finish-wizard"]').click();
   if (await page.locator('[data-action="ramadan-setup-skip"]').isVisible()) await page.locator('[data-action="ramadan-setup-skip"]').click();
 
-  await check('Today: Manzil card in the Daily Toolkit with subtitle, "Not yet today" and Recite →; also in Quick tools', async () => {
+  await check('Worship: Manzil card in the toolkit with subtitle, "Not yet today" and Recite →; also in Today quick-jump', async () => {
+    assert.equal(await page.locator('.quick-jump-btn[data-id="manzil"]').count(), 1);
+    await navClick(page, 'tools');
     const card = page.locator('#daily-toolkit #manzil-card');
     assert.match(await card.innerText(), /Manzil[\s\S]*Verses of protection & ruqyah[\s\S]*Not yet today[\s\S]*Recite →/);
     assert.equal(await card.locator('.manzil-icon use').getAttribute('href'), '#i-shield');
     await card.scrollIntoViewIfNeeded(); await card.screenshot({ path: path.join(shots, 'manzil-card.png') });
-    assert.equal(await page.locator('#quick-menu [data-id="manzil"]').count(), 1);
   });
 
   await check('Recite opens the reader in view; continuous scroll moves the "Verse X of 79" counter', async () => {
@@ -75,7 +76,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
     await navClick(page, 'tools'); await page.locator('[data-action="tool"][data-id="manzil"]').click();
     await page.locator('#manzil-step').waitFor();
     assert.equal(await page.locator('.manzil-ar').evaluate((e) => parseFloat(getComputedStyle(e).fontSize)), before + 4);
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.21.2'); session.manzil.i = 78; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.22.0'); session.manzil.i = 78; Istiqamah.render(); });
     assert.match(await count(), /Verse 79 of 79/);
     assert.equal(await page.locator('#manzil-step [data-manzil="done"]').count(), 1);
   });
@@ -92,16 +93,17 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
 
   await check('Mark Manzil completed adds a Manzil intention, raises today\'s score, shows "Done today"; tapping again undoes it', async () => {
     const score0 = await page.evaluate(() => Istiqamah.score(Istiqamah.today()));
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.21.2'); session.manzil.i = 78; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.22.0'); session.manzil.i = 78; Istiqamah.render(); });
     await page.locator('[data-manzil="done"]').click();
     await page.waitForFunction(() => Istiqamah.getDay().values.manzil === 1);
     assert(await page.evaluate(() => Istiqamah.state.habits.some((h) => h.id === 'manzil' && h.category === 'Faith')));
     assert(await page.evaluate(() => Istiqamah.getDay().snapshot.some((h) => h.id === 'manzil')));
     assert((await page.evaluate(() => Istiqamah.score(Istiqamah.today()))) > score0);
     assert.equal(await page.evaluate(() => Istiqamah.validate(Istiqamah.state)), true);
-    await navClick(page, 'today');
-    assert.match(await page.locator('#manzil-card .mf-badge').innerText(), /Done today/);
+    await navClick(page, 'progress');
     assert.equal(await page.locator('[data-habit-card="manzil"]').count(), 1);
+    await navClick(page, 'tools');
+    assert.match(await page.locator('#manzil-card .mf-badge').innerText(), /Done today/);
     await page.locator('#manzil-card .mf-go').click(); await page.locator('[data-manzil="done"]').click();
     await page.waitForFunction(() => Istiqamah.getDay().values.manzil === 0);
   });

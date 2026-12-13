@@ -13,7 +13,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
@@ -39,10 +39,10 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
     const h = (await line.boundingBox()).height; assert(h < 26, `two-worlds line wraps (${h}px)`);
   });
 
-  await check('navigation: Today, Progress, Reflections, Settings, Quick tools; active item is a filled emerald pill', async () => {
+  await check('navigation: Today, Worship, Progress, Settings; active item is a filled emerald pill', async () => {
     const labels = await side.locator('.dock .navbtn > span').allInnerTexts();
-    assert.deepEqual(labels, ['Today', 'Progress', 'Reflections', 'Settings', 'Quick tools']);
-    assert.deepEqual(await side.locator('.dock .navbtn > svg > use').evaluateAll((u) => u.map((x) => x.getAttribute('href'))), ['#i-home', '#i-trend', '#i-journal', '#i-settings', '#i-grid']);
+    assert.deepEqual(labels, ['Today', 'Worship', 'Progress', 'Settings']);
+    assert.deepEqual(await side.locator('.dock .navbtn > svg > use').evaluateAll((u) => u.map((x) => x.getAttribute('href'))), ['#i-home', '#i-grid', '#i-trend', '#i-settings']);
     const active = side.locator('.navbtn.active');
     assert.equal(await active.count(), 1); assert.equal(await active.getAttribute('aria-current'), 'page');
     const cs = await active.evaluate((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.color, s.borderRadius]; });
@@ -65,14 +65,12 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
     await side.screenshot({ path: path.join(shots, 'sidebar-light.png') });
   });
 
-  await check('Quick tools opens its menu right under the button, fully inside the window', async () => {
-    const fab = side.locator('.fab'); await fab.click();
-    const menu = page.locator('#quick-menu.open'); await menu.waitFor(); await page.waitForTimeout(450);
-    const f = await fab.boundingBox(), m = await menu.boundingBox();
-    assert(m.y >= f.y + f.height && m.y - (f.y + f.height) < 16, JSON.stringify({ f, m }));
-    assert(m.y + m.height <= 900 && m.x >= 0);
+  await check('Worship tab replaces the old Quick tools FAB and opens the 2-column Bento shelf', async () => {
+    assert.equal(await page.locator('.fab, #quick-menu').count(), 0, 'no floating FAB or quick-menu');
+    await side.locator('.navbtn[data-id="tools"]').click();
+    await page.locator('#more-hub .worship-bento').waitFor();
     await page.screenshot({ path: path.join(shots, 'sidebar-quick-tools.png') });
-    await page.keyboard.press('Escape'); await page.mouse.click(900, 450);
+    await side.locator('.navbtn[data-id="today"]').click();
   });
 
   await check('dark theme and Arabic: tokens follow the theme, the Arabic line shows once, layout mirrors', async () => {
@@ -105,7 +103,8 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
     await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(200);
     for (const s of ['.side-brand', '.side-note', '.profile']) assert(!(await side.locator(s).isVisible()), s);
     assert.equal(await side.locator('.dock-pill .navbtn').count(), 4);
-    const fab = await side.locator('.fab').boundingBox(); assert(fab.width === 60 && fab.height === 60);
+    assert.equal(await side.locator('.fab').count(), 0);
+    for (const b of await side.locator('.dock-pill .navbtn').all()) assert((await b.boundingBox()).height >= 44);
     assert.deepEqual(errors, []);
   });
 

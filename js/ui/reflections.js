@@ -1,14 +1,18 @@
-import { earlierProgress } from "./tasbih.js?v=2.21.2";
-import { t } from "../i18n.js?v=2.21.2";
-import { session } from "../session.js?v=2.21.2";
-import { adhkarService, adhkarCategory } from "../adhkar.js?v=2.21.2";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.21.2";
-import { getDay } from "../records.js?v=2.21.2";
-import { $, esc, icon } from "../utils.js?v=2.21.2";
-import { modal, render } from "./core.js?v=2.21.2";
-import { speakButton } from "../read-aloud.js?v=2.21.2";
-import { translationBlock } from "../translation-pref.js?v=2.21.2";
-import { searchBox, searchEmpty } from "./dua-search-ui.js?v=2.21.2";
+import { earlierProgress } from "./tasbih.js?v=2.22.0";
+import { t } from "../i18n.js?v=2.22.0";
+import { session } from "../session.js?v=2.22.0";
+import { adhkarService, adhkarCategory } from "../adhkar.js?v=2.22.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.22.0";
+import { getDay } from "../records.js?v=2.22.0";
+import { $, esc, icon } from "../utils.js?v=2.22.0";
+import { modal, render } from "./core.js?v=2.22.0";
+import { speakButton } from "../read-aloud.js?v=2.22.0";
+import { translationBlock } from "../translation-pref.js?v=2.22.0";
+import { searchBox, searchEmpty } from "./dua-search-ui.js?v=2.22.0";
+import { inspiration } from "./today.js?v=2.22.0";
+import { quranService } from "../quran.js?v=2.22.0";
+import { hadithService } from "../hadith.js?v=2.22.0";
+import { contentService } from "../content.js?v=2.22.0";
 
 // Personal writing (2.11.0): the same day record as Today's "Your quiet reflection".
 const PROMPTS = [["well", "What went well?", "Write one small win from today…"], ["improve", "What to fix tomorrow?", "One gentle change for tomorrow…"], ["grateful", "3 things I am grateful for", "A person, a moment, a mercy…"]];
@@ -44,6 +48,7 @@ function view_reflections() {
   return (
     this.heading(t("Reflections"), "Your quiet reflection") +
     writingCard() +
+    inspiration(quranService.daily(), hadithService.get(), contentService.daily("names")) +
     `<h2 class="section-title dual" id="adhkar-heading"><span>${t("Adhkar")}</span> <span class="muted">${t("morning and evening")}</span></h2><div class="tabs"><button class="tab ${session.adhkarTab === "morning" ? "active" : ""}" data-action="adhkar-tab" data-id="morning">${t("Morning adhkar")}</button><button class="tab ${session.adhkarTab === "evening" ? "active" : ""}" data-action="adhkar-tab" data-id="evening">${t("Evening adhkar")}</button></div>${setSwitch()}${searchBox("adhkar")}<section class="card" id="adhkar-list">${!adhkarGroups()[0][1].length ? `<p>${t("Download optional adhkar in Settings. Your saved counts are kept.")}</p><button class="btn secondary" data-action="nav" data-id="settings">${t("Settings")}</button>` : ""}${adhkarGroups()
       .flatMap(([cat, list]) => list.map((a, i) => [cat, a, i]))
       .map(([cat, a, i]) => {
