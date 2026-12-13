@@ -219,7 +219,7 @@ async function check(label, fn) {
     await page.evaluate(() => scrollTo(0, 0));
     const tile = await page.locator('.quick-jump-btn[data-id="manzil"]').boundingBox(), dock = await page.locator("#sidebar").boundingBox();
     assert(tile.y + tile.height <= dock.y + 1, `Quick-jump above the fold (${tile.y + tile.height} vs ${dock.y})`);
-    await page.screenshot({ path: "docs/screenshots/release-2.21.1/home-2.22.0.png" });
+    await page.screenshot({ path: "docs/screenshots/release-2.21.1/home-2.21.2.png" });
   });
 
   await check("only a confirmed missed prayer enters qada; Prayed completes the same log", async () => {
