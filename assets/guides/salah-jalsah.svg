@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Jalsah and Tashahhud sitting posture">
+  <rect x="2" y="2" width="236" height="156" rx="16" fill="#F6F4EF" stroke="#1B5A49" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g fill="none" stroke="#1B5A49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Floor line -->
+    <line x1="28" y1="138" x2="212" y2="138" stroke-opacity="0.35"/>
+    <!-- Upright seated torso -->
+    <circle cx="132" cy="40" r="10" fill="#E3EFEA"/>
+    <path d="M132 52 L132 106"/>
+    <!-- Seated legs (iftirash: sitting on left foot, right foot upright at rear) -->
+    <path d="M132 106 L94 112 L136 135 L162 135 L162 122"/>
+    <!-- Arm resting on thigh with right index finger pointing toward Qibla -->
+    <path d="M132 64 L112 96 L94 106"/>
+    <path d="M94 106 L80 100" stroke="#926B28" stroke-width="2.4"/>
+    <circle cx="79" cy="100" r="2.5" fill="#926B28" stroke="none"/>
+    <!-- Gaze dotted line toward raised index finger -->
+    <line x1="123" y1="45" x2="82" y2="98" stroke="#926B28" stroke-width="1.3" stroke-dasharray="3 4"/>
+    
+  </g>
+</svg>

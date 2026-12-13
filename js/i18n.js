@@ -1,9 +1,21 @@
-import { session } from "./session.js?v=2.24.0";
+import { session } from "./session.js?v=2.25.0";
+export const LANGUAGES = [
+  ["en", "English"],
+  ["ar", "العربية"],
+  ["ur", "اردو"],
+  ["ml", "മലയാളം"],
+  ["hi", "हिन्दी"],
+  ["ta", "தமிழ்"],
+  ["bn", "বাংলা"],
+  ["id", "Bahasa Indonesia"],
+  ["tr", "Türkçe"],
+];
+export const LANG_CODES = LANGUAGES.map(([code]) => code);
 const translations = {},
   loaded = new Map();
 export function loadTranslations(language = session.lang || "en") {
   if (language === "en") return Promise.resolve();
-  if (!["ar", "ur", "ml", "hi"].includes(language))
+  if (!LANG_CODES.includes(language))
     return Promise.reject(new Error("Unknown language"));
   if (!loaded.has(language))
     loaded.set(
@@ -11,7 +23,7 @@ export function loadTranslations(language = session.lang || "en") {
       (async () => {
         try {
           const response = await fetch(
-            new URL(`./i18n/${language}.json?v=2.24.0`, import.meta.url),
+            new URL(`./i18n/${language}.json?v=2.25.0`, import.meta.url),
           );
           if (!response.ok) throw new Error("Interface catalog unavailable");
           const catalog = await response.json();

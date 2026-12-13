@@ -1,5 +1,5 @@
-import { dateObj } from "./dates.js?v=2.24.0";
-import { session } from "./session.js?v=2.24.0";
+import { dateObj } from "./dates.js?v=2.25.0";
+import { session } from "./session.js?v=2.25.0";
 
 // Hijri month names (calendar labels, not religious text).
 const HIJRI_MONTHS = {
@@ -8,6 +8,10 @@ const HIJRI_MONTHS = {
   ur: ["محرم", "صفر", "ربیع الاول", "ربیع الثانی", "جمادی الاول", "جمادی الثانی", "رجب", "شعبان", "رمضان", "شوال", "ذوالقعدہ", "ذوالحجہ"],
   ml: ["മുഹർറം", "സഫർ", "റബീഉൽ അവ്വൽ", "റബീഉൽ ആഖിർ", "ജുമാദൽ ഊലാ", "ജുമാദൽ ആഖിറ", "റജബ്", "ശഅബാൻ", "റമദാൻ", "ശവ്വാൽ", "ദുൽ ഖഅദ", "ദുൽ ഹിജ്ജ"],
   hi: ["मुहर्रम", "सफ़र", "रबी उल-अव्वल", "रबी उस-सानी", "जुमादा अल-अव्वल", "जुमादा अस-सानी", "रजब", "शाबान", "रमज़ान", "शव्वाल", "ज़ुल-क़ादा", "ज़ुल-हिज्जा"],
+  ta: ["முஹர்ரம்", "ஸஃபர்", "ரபீஉல் அவ்வல்", "ரபீஉல் ஆகிர்", "ஜுமாதல் ஊலா", "ஜுமாதல் ஆகிரா", "ரஜப்", "ஷஅபான்", "ரமழான்", "ஷவ்வால்", "துல்கஅதா", "துல்ஹஜ்"],
+  bn: ["মুহররম", "সফর", "রবিউল আউয়াল", "রবিউস সানি", "জমাদিউল আউয়াল", "জমাদিউস সানি", "রজব", "শাবান", "রমজান", "শাওয়াল", "জিলকদ", "জিলহজ"],
+  id: ["Muharram", "Safar", "Rabiul Awal", "Rabiul Akhir", "Jumadil Awal", "Jumadil Akhir", "Rajab", "Sya'ban", "Ramadan", "Syawal", "Dzulkaidah", "Dzulhijjah"],
+  tr: ["Muharrem", "Safer", "Rebiülevvel", "Rebiülahir", "Cemaziyelevvel", "Cemaziyelahir", "Recep", "Şaban", "Ramazan", "Şevval", "Zilkade", "Zilhicce"],
 };
 export { HIJRI_MONTHS };
 
@@ -43,7 +47,7 @@ const hijriService = {
     if (!h) return "";
     const names = HIJRI_MONTHS[session.lang] || HIJRI_MONTHS.en;
     const nf = new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false });
-    const era = { en: "AH", ar: "هـ", ur: "ھ", ml: "ഹി.", hi: "हि." }[session.lang] || "AH";
+    const era = { en: "AH", ar: "هـ", ur: "ھ", ml: "ഹി.", hi: "हि.", ta: "ஹி.", bn: "হি.", id: "H", tr: "H" }[session.lang] || "AH";
     return `${nf.format(h.day)} ${names[h.month - 1]} ${nf.format(h.year)} ${era}`;
   },
   fasts(key) {

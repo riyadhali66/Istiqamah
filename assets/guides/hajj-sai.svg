@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Sa'i between Safa and Marwah — 7 laps">
+  <rect x="2" y="2" width="236" height="156" rx="16" fill="#F6F4EF" stroke="#1B5A49" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g fill="none" stroke="#1B5A49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Safa hill (left) -->
+    <path d="M26 120 Q52 68 78 120 Z" fill="#E3EFEA"/>
+    <!-- Marwah hill (right) -->
+    <path d="M162 120 Q188 68 214 120 Z" fill="#E3EFEA"/>
+    <!-- Path between hills -->
+    <line x1="78" y1="120" x2="162" y2="120"/>
+    <!-- Green-light brisk-walk zone in center -->
+    <rect x="104" y="106" width="32" height="14" rx="3" fill="#1B5A49" fill-opacity="0.18" stroke="#1B5A49"/>
+    <!-- Back-and-forth arrows -->
+    <path d="M84 82 L156 82" stroke="#926B28"/>
+    <path d="M150 77 L157 82 L150 87" stroke="#926B28"/>
+    <path d="M156 96 L84 96" stroke="#926B28" stroke-dasharray="4 3"/>
+    <path d="M90 91 L83 96 L90 101" stroke="#926B28"/>
+    <text x="52" y="138" text-anchor="middle" fill="#1B5A49" stroke="none" font-family="sans-serif" font-size="10" font-weight="600">SAFA</text>
+    <text x="188" y="138" text-anchor="middle" fill="#1B5A49" stroke="none" font-family="sans-serif" font-size="10" font-weight="600">MARWAH</text>
+    <text x="120" y="64" text-anchor="middle" fill="#926B28" stroke="none" font-family="sans-serif" font-size="11" font-weight="700">7×</text>
+    
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Standing at Arafat — Jabal al-Rahmah">
+  <rect x="2" y="2" width="236" height="156" rx="16" fill="#F6F4EF" stroke="#1B5A49" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g fill="none" stroke="#1B5A49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Sun with soft rays -->
+    <circle cx="180" cy="40" r="12" fill="#E3EFEA" stroke="#926B28"/>
+    <path d="M180 20 L180 24 M180 56 L180 60 M160 40 L164 40 M196 40 L200 40" stroke="#926B28"/>
+    <!-- Jabal al-Rahmah hill -->
+    <path d="M30 132 Q115 58 206 132 Z" fill="#E3EFEA"/>
+    <!-- Summit pillar marker -->
+    <rect x="115" y="72" width="6" height="18" rx="1" fill="#1B5A49"/>
+    <!-- Subtle dua hands lines at foreground -->
+    <path d="M94 124 C98 114 108 114 114 122 M142 124 C138 114 128 114 122 122" stroke="#926B28"/>
+    
+  </g>
+</svg>

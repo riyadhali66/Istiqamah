@@ -1,6 +1,6 @@
 // Keep route state in memory. No notes, searches or worship records go into browser history.
-import { session } from "./session.js?v=2.24.0";
-import { toast } from "./utils.js?v=2.24.0";
+import { session } from "./session.js?v=2.25.0";
+import { toast } from "./utils.js?v=2.25.0";
 
 let draw, current, armedUntil = 0, restoring = false;
 const stack = [];
@@ -31,6 +31,8 @@ const route = () => {
     const q = session.quran || {};
     r.quran = { view: q.view || "index", tab: q.tab || "surahs", s: q.s || 1, a: q.a || 1 };
   }
+  if (tool === "pray-guide") r.prayGuideTab = session.prayGuideTab || "wudu";
+  if (tool === "hajj-umrah") r.hajjGuideTab = session.hajjGuideTab || "umrah";
   return r;
 };
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);

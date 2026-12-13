@@ -1,20 +1,22 @@
-import { pomodoro, timerText } from "../reminders.js?v=2.24.0";
+import { pomodoro, timerText } from "../reminders.js?v=2.25.0";
 // Toolkit (2.15.0): one list of tools with their line icons, used by the Daily Toolkit grid
 // on Today and the Toolkit page. Ramadan is seasonal on Today: shown during Ramadan and the
 // three days before it (Hijri calendar, with the user's moon-sighting adjustment).
-import { esc } from "../utils.js?v=2.24.0";
-import { session } from "../session.js?v=2.24.0";
-import { t } from "../i18n.js?v=2.24.0";
-import { today, offsetDay } from "../dates.js?v=2.24.0";
-import { hijri } from "../faith.js?v=2.24.0";
-import { manzilCard } from "./manzil.js?v=2.24.0";
-import { ramadanHome } from "./ramadan.js?v=2.24.0";
-import { fridaySalawatCard, faithHome } from "./faith.js?v=2.24.0";
+import { esc } from "../utils.js?v=2.25.0";
+import { session } from "../session.js?v=2.25.0";
+import { t } from "../i18n.js?v=2.25.0";
+import { today, offsetDay } from "../dates.js?v=2.25.0";
+import { hijri } from "../faith.js?v=2.25.0";
+import { manzilCard } from "./manzil.js?v=2.25.0";
+import { ramadanHome } from "./ramadan.js?v=2.25.0";
+import { fridaySalawatCard, faithHome } from "./faith.js?v=2.25.0";
 
 export const TOOLS = [
   ["quran", "Quran", "book", { group: "worship", feature: 1 }],
   ["manzil", "Manzil", "shield", { group: "worship", feature: 5 }],
   ["tasbih", "Tasbih", "tasbih", { group: "worship", feature: 4 }],
+  ["pray-guide", "How to Pray", "pray-guide", { group: "worship", feature: 6 }],
+  ["hajj-umrah", "Hajj & Umrah", "kaaba", { group: "worship", feature: 7 }],
   ["qibla", "Qibla", "compass"],
   ["prayers", "Prayer log", "prayer", { group: "worship", label: "Prayers" }],
   ["duas", "Duas", "hands", { group: "worship", feature: 2 }],
@@ -68,7 +70,7 @@ const svg = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name
 
 function featureLink([id, name, ic, meta = {}]) {
   const label = meta.label || name;
-  const subtitle = { prayers:"Prayer times", quran:"114 Surahs", duas:"Situations", dhikr:"Adhkar", tasbih:"Counter", manzil:"Protection" }[id];
+  const subtitle = { prayers:"Prayer times", quran:"114 Surahs", duas:"Situations", dhikr:"Adhkar", tasbih:"Counter", manzil:"Protection", "pray-guide":"Wudu & Salah", "hajj-umrah":"Pilgrimage" }[id];
   const attrs = meta.attrs || `data-action="tool" data-id="${id}"`;
   return `<button class="tool-tile" ${attrs}><span class="tool-icon">${svg(ic)}</span><span class="tool-name">${t(label)}${subtitle ? `<small>${t(subtitle)}</small>` : ""}</span></button>`;
 }
@@ -82,7 +84,7 @@ export function featuresRow() {
 }
 
 export function quickJumpRow() {
-  const ids = ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "qada", "guide", "reminders", "sources"];
+  const ids = ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "pray-guide", "hajj-umrah", "qada", "guide", "reminders", "sources"];
   return `<section class="quick-jump-card" aria-label="${t("Features")}"><h2>${t("Features")}</h2>
     <div class="quick-jump-row">${ids.map(id => {
       const [, name, ic, meta] = TOOLS.find(row => row[0] === id);
@@ -93,7 +95,7 @@ export function quickJumpRow() {
 }
 
 export function moreHub() {
-  const primaryIds = ["prayers", "quran", "duas", "dhikr", "tasbih", "manzil"];
+  const primaryIds = ["prayers", "quran", "duas", "dhikr", "tasbih", "manzil", "pray-guide", "hajj-umrah"];
   const byId = Object.fromEntries(TOOLS.map((item) => [item[0], item]));
   const primary = primaryIds.map((id) => byId[id]).filter(Boolean);
   const prefs = toolPrefs();
@@ -170,7 +172,7 @@ function sheetHtml() {
 }
 function redraw(d, focusSel) { d.innerHTML = sheetHtml(); if (focusSel) d.querySelector(focusSel)?.focus(); }
 export async function openOrganiser() {
-  const { openDialog } = await import("./core.js?v=2.24.0");
+  const { openDialog } = await import("./core.js?v=2.25.0");
   draft = toolPrefs();
   let d = document.querySelector("#organise-sheet");
   if (!d) {
@@ -203,7 +205,7 @@ async function onSheetClick(e) {
   if (e.target.closest("[data-org-reset]")) { draft = { density: "3x3", order: ORGANISABLE.map(([x]) => x), pinned: ["manzil"], hidden: [] }; return redraw(d); }
   if (e.target.closest("[data-org-save]")) {
     saveToolPrefs(draft); d.close();
-    const { render } = await import("./core.js?v=2.24.0");
+    const { render } = await import("./core.js?v=2.25.0");
     render(); document.querySelector("#daily-toolkit")?.scrollIntoView({ block: "start" });
   }
 }

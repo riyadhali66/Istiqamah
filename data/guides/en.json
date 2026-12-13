@@ -1,0 +1,196 @@
+{
+  "wudu-1": {
+    "title": "Intention & Bismillah",
+    "body": "Make the intention (niyyah) in your heart to perform wudu, then say Bismillah.",
+    "tip": "Intention is in the heart; there is no spoken formula to recite."
+  },
+  "wudu-2": {
+    "title": "Wash Both Hands",
+    "body": "Wash both hands up to the wrists three times, cleaning between the fingers."
+  },
+  "wudu-3": {
+    "title": "Rinse Mouth & Nose",
+    "body": "Rinse the mouth thoroughly and sniff water into the nostrils, blowing it out gently three times."
+  },
+  "wudu-4": {
+    "title": "Wash the Face",
+    "body": "Wash the entire face three times from the hairline to the chin and from ear to ear."
+  },
+  "wudu-5": {
+    "title": "Wash Arms to Elbows",
+    "body": "Wash the right arm from the fingertips up to and including the elbow three times, then repeat with the left arm."
+  },
+  "wudu-6": {
+    "title": "Wipe Head & Ears",
+    "body": "Wipe the head once with wet hands from the forehead to the nape and back, then wipe the inside and back of both ears once."
+  },
+  "wudu-7": {
+    "title": "Wash Feet to Ankles",
+    "body": "Wash the right foot up to and including the ankle three times, cleaning between the toes, then repeat with the left foot."
+  },
+  "wudu-8": {
+    "title": "Supplication After Wudu",
+    "body": "Recite the Shahadah after completing wudu. Praying two sunnah rak'ahs after wudu is also recommended."
+  },
+  "salah-1": {
+    "title": "Face the Qibla & Intention",
+    "body": "Stand facing the Qibla with feet naturally spaced. Make the intention in your heart for the specific prayer without speaking it aloud. Place a sutrah (barrier) ahead when praying alone."
+  },
+  "salah-2": {
+    "title": "Takbiratul Ihram",
+    "body": "Raise both hands with fingers comfortably relaxed to the level of the shoulders or ears and say Allahu Akbar."
+  },
+  "salah-3": {
+    "title": "Qiyam — Hand Placement & Recitation",
+    "body": "Place the right hand over the back of the left hand, wrist, and forearm on the chest, looking toward the place of sujood. Recite an opening supplication (Istiftah), seek refuge from Shaytan, say Bismillah quietly, recite Surah Al-Fatihah, say Amin, and recite another portion of the Quran."
+  },
+  "salah-4": {
+    "title": "Ruku (Bowing)",
+    "body": "Say Allahu Akbar while raising the hands to shoulder level, then bow with a flat, level back. Grasp the knees firmly with fingers spread and elbows away from the sides. Recite the tasbih calmly."
+  },
+  "salah-5": {
+    "title": "I'tidal (Rising from Ruku)",
+    "body": "Rise straight up while raising the hands and saying Sami'allahu liman hamidah. Stand upright calmly with arms relaxed at the sides and recite the praise."
+  },
+  "salah-6": {
+    "title": "First Sujood (Prostration)",
+    "body": "Say Allahu Akbar and descend into prostration, placing the hands down before the knees. Ground seven body parts: forehead and nose together, both palms (fingers joined, facing Qibla, beside shoulders or ears), both knees, and the toes of both feet upright facing Qibla. Keep forearms lifted off the floor."
+  },
+  "salah-7": {
+    "title": "Jalsah (Sitting Between Prostrations)",
+    "body": "Say Allahu Akbar and sit calmly on the flattened left foot with the right foot upright (iftirash), hands resting on the thighs or knees. Recite the supplication for forgiveness."
+  },
+  "salah-8": {
+    "title": "Second Sujood",
+    "body": "Say Allahu Akbar and perform the second prostration in the same manner. On odd rak'ahs (1st or 3rd), pause briefly seated (jalsatul-istirahah) before rising with hands supporting on the floor."
+  },
+  "salah-9": {
+    "title": "First Tashahhud",
+    "body": "After the second rak'ah, sit in iftirash. Rest the left palm flat on the left knee, curl the right fingers and point the right index finger toward the Qibla from the start of Tashahhud, fixing your gaze on it. Recite At-Tahiyyat."
+  },
+  "salah-10": {
+    "title": "Final Tashahhud & Salawat",
+    "body": "In 2-rak'ah prayers sit in iftirash; in 3- or 4-rak'ah prayers sit in tawarruk (left hip on the floor, left foot tucked under the right shin, right foot upright). Recite Tashahhud, Salawat upon the Prophet, and seek refuge from the four trials before Tasleem."
+  },
+  "salah-11": {
+    "title": "Tasleem (Ending the Prayer)",
+    "body": "Turn the head smoothly to the right until the cheek is visible from behind and say As-salamu 'alaykum wa rahmatullah, then turn to the left and repeat without nodding or lifting the hands."
+  },
+  "dua-wudu": {
+    "title": "After Wudu",
+    "meaning": "I bear witness that there is no deity worthy of worship except Allah alone, without partner, and I bear witness that Muhammad is His servant and Messenger."
+  },
+  "dua-istiftah-fard": {
+    "title": "Opening Supplication (Fard Preference)",
+    "meaning": "O Allah, distance me from my sins as You have distanced the east from the west. O Allah, purify me of sins as a white garment is purified of dirt. O Allah, wash away my sins with water, snow, and hail."
+  },
+  "dua-istiftah-sunnah": {
+    "title": "Opening Supplication (Sunnah Preference)",
+    "meaning": "I have turned my face purely toward Him who originated the heavens and the earth, submitting as a Muslim, and I am not of the polytheists. Indeed my prayer, my sacrifice, my living, and my dying are for Allah, Lord of the worlds. He has no partner; with that I was commanded, and I am of the Muslims."
+  },
+  "dua-istiftah-short": {
+    "title": "Opening Supplication (Short)",
+    "meaning": "Glory be to You, O Allah, and praise be to You. Blessed is Your Name, exalted is Your Majesty, and there is no deity besides You."
+  },
+  "dua-ruku": {
+    "title": "In Ruku (Bowing)",
+    "meaning": "Glory be to my Lord, the Most Great. — Glory be to You, O Allah our Lord, and praise be to You; O Allah, forgive me."
+  },
+  "dua-itidal": {
+    "title": "Standing After Ruku (I'tidal)",
+    "meaning": "Our Lord, to You belongs all praise — filling the heavens, filling the earth, and filling whatever else You will."
+  },
+  "dua-sujood": {
+    "title": "In Sujood (Prostration)",
+    "meaning": "Glory be to my Lord, the Most High. — Glory be to You, O Allah our Lord, and praise be to You; O Allah, forgive me."
+  },
+  "dua-jalsah": {
+    "title": "Between the Two Prostrations",
+    "meaning": "My Lord, forgive me, have mercy on me, mend my shortcomings, elevate me, provide for me, guide me, and grant me well-being."
+  },
+  "dua-tashahhud": {
+    "title": "Tashahhud",
+    "meaning": "All greetings, blessings, prayers, and good deeds belong to Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no deity except Allah, and I bear witness that Muhammad is the Messenger of Allah."
+  },
+  "dua-before-tasleem": {
+    "title": "Protection Before Tasleem",
+    "meaning": "O Allah, I seek refuge in You from the punishment of Hellfire, from the punishment of the grave, from the trials of life and death, and from the trial of the False Messiah (Dajjal)."
+  },
+  "umrah-1": {
+    "title": "Ihram & Miqat",
+    "body": "At the Miqat, bathe (ghusl), apply perfume to the body only, and put on clean white unstitched garments (men) or modest everyday attire without face veil or gloves (women). Make the intention for Umrah and recite the Talbiyah until reaching the Kaaba.",
+    "tip": "Avoid Ihram prohibitions: stitched clothing (men), perfume, covering the head (men), cutting hair/nails, hunting, and marital relations."
+  },
+  "umrah-2": {
+    "title": "Tawaf (7 Counter-Clockwise Circuits)",
+    "body": "Ensure you have wudu. Men uncover the right shoulder (idtiba'). Begin at the Black Stone saying Bismillahi wallahu Akbar and walk counter-clockwise with the Kaaba on your left for 7 circuits. Men walk briskly (raml) in the first 3 circuits if space allows. Between Rukn al-Yamani and the Black Stone, recite Rabbana atina fid-dunya hasanah..."
+  },
+  "umrah-3": {
+    "title": "Two Rak'ahs at Maqam Ibrahim & Zamzam",
+    "body": "Cover both shoulders and pray 2 rak'ahs behind Maqam Ibrahim (or anywhere in Masjid al-Haram), reciting Surah Al-Kafirun in the first and Surah Al-Ikhlas in the second. Drink Zamzam water afterward."
+  },
+  "umrah-4": {
+    "title": "Sa'i Between Safa & Marwah (7 Laps)",
+    "body": "Approach Safa reciting the verse of Safa and Marwah, ascend and face the Qibla to praise Allah and make dua three times. Walk to Marwah (lap 1) and repeat. Men jog lightly between the green markers. Complete 7 laps, finishing at Marwah."
+  },
+  "umrah-5": {
+    "title": "Halq or Taqsir (Shaving or Trimming Hair)",
+    "body": "Men shave the head (halq) or trim hair evenly across the entire head (taqsir); women trim a fingertip's length from the ends. With this, Umrah is complete and Ihram prohibitions end."
+  },
+  "hajj-day-8": {
+    "title": "8th Dhul Hijjah — Yawm al-Tarwiyah (Mina)",
+    "body": "Enter Ihram for Hajj in the forenoon, recite Talbiyah, and travel to Mina. Pray Dhuhr, Asr, Maghrib, Isha, and Fajr in Mina — shortening 4-rak'ah prayers to 2 without combining them — and stay overnight."
+  },
+  "hajj-day-9-arafat": {
+    "title": "9th Dhul Hijjah — Day of Arafat",
+    "body": "After sunrise, proceed from Mina to Arafat. Listen to the khutbah, pray Dhuhr and Asr shortened and combined at Dhuhr time, and devote the afternoon until sunset to heartfelt dua, repentance, and remembrance of Allah."
+  },
+  "hajj-day-9-muzdalifah": {
+    "title": "Night of 10th Dhul Hijjah — Muzdalifah",
+    "body": "Leave Arafat after sunset calmly for Muzdalifah. Pray Maghrib and Isha combined and shortened upon arrival, rest overnight, pray Fajr at its earliest time, and make extended dua at Mash'ar al-Haram before departing before sunrise."
+  },
+  "hajj-day-10": {
+    "title": "10th Dhul Hijjah — Yawm al-Nahr (Eid Day)",
+    "body": "1. Stone Jamarat al-Aqabah (Kubra) with 7 chickpea-sized pebbles one by one, saying Allahu Akbar (stop Talbiyah). 2. Offer Qurbani (for Tamattu' and Qiran). 3. Shave or trim hair (first tahallul). 4. Perform Tawaf al-Ifadah and Hajj Sa'i. 5. Return to Mina for the night."
+  },
+  "hajj-day-11-13": {
+    "title": "11th–13th Dhul Hijjah — Ayyam al-Tashreeq",
+    "body": "After Dhuhr each day, stone all three Jamarat in order (7 pebbles each): Jamarat al-Ula (step aside and make dua facing Qibla), Jamarat al-Wusta (step aside and make dua), then Jamarat al-Kubra (depart without pausing). Those leaving early may depart Mina before Maghrib on the 12th."
+  },
+  "hajj-wada": {
+    "title": "Tawaf al-Wada (Farewell Tawaf)",
+    "body": "Before leaving Makkah, perform the Farewell Tawaf (7 circuits around the Kaaba) as the final obligatory act of Hajj, then depart without undue delay."
+  },
+  "hdua-talbiyah": {
+    "title": "Talbiyah",
+    "meaning": "Here I am at Your service, O Allah, here I am. Here I am, You have no partner, here I am. Truly all praise, grace, and dominion belong to You; You have no partner."
+  },
+  "hdua-kaaba": {
+    "title": "Upon Seeing the Kaaba",
+    "meaning": "O Allah, You are Peace and from You comes peace; keep us alive, our Lord, in peace."
+  },
+  "hdua-yamani": {
+    "title": "Between Rukn al-Yamani & the Black Stone",
+    "meaning": "Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire."
+  },
+  "hdua-maqam": {
+    "title": "Approaching Maqam Ibrahim",
+    "meaning": "And take the standing place of Ibrahim as a place of prayer."
+  },
+  "hdua-safa-approach": {
+    "title": "Approaching Safa",
+    "meaning": "Indeed, Safa and Marwah are among the symbols of Allah. So whoever makes Hajj to the House or performs Umrah, there is no blame upon him for walking between them. And whoever volunteers good — indeed, Allah is Appreciative and Knowing. — I begin with what Allah began with."
+  },
+  "hdua-safa-top": {
+    "title": "Upon Safa & Marwah (3 Times)",
+    "meaning": "There is no deity except Allah, and Allah is the Greatest. There is no deity except Allah alone, without partner; to Him belongs dominion and praise, and He has power over all things. There is no deity except Allah alone; He fulfilled His promise, aided His servant, and defeated the confederates alone."
+  },
+  "hdua-green-lights": {
+    "title": "Between the Green Markers in Sa'i",
+    "meaning": "My Lord, forgive and have mercy; truly You are the Most Mighty, the Most Noble."
+  },
+  "hdua-arafat": {
+    "title": "Best Supplication on the Day of Arafat",
+    "meaning": "There is no deity except Allah alone, without partner; to Him belongs dominion and praise, He gives life and causes death, and He has power over all things."
+  }
+}
