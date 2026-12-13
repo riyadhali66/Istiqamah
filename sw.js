@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-27-0";
+const CACHE = "istiqamah-v2-27-0-itidal";
 const SHELL = [
   "./",
   "./index.html",
@@ -137,6 +137,7 @@ const SHELL = [
   "./assets/guides-3d/night.webp",
   "./assets/guides-3d/prostration.webp",
   "./assets/guides-3d/seated.webp",
+  "./assets/guides-3d/itidal.webp",
   "./assets/guides-3d/standing.webp",
   "./assets/guides-3d/takbir.webp",
   "./assets/guides-3d/wash.webp",

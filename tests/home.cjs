@@ -367,7 +367,7 @@ async function check(label, fn) {
     const catalogs = ["en", "ar", "ur", "ml", "hi", "ta", "bn", "id", "tr"].map((lang) => JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`)));
     for (const catalog of catalogs) assert.deepEqual(Object.keys(catalog).sort(), Object.keys(catalogs[0]).sort());
     assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.27.0"]));
-    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-27-0")));
+    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-27-0-itidal")));
     await context.setOffline(true);
     await page.reload();
     await feature("duas");
