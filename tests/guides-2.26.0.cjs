@@ -58,6 +58,11 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
     await p.reload();
     await p.waitForSelector('.quick-jump-row');
     await context.setOffline(true);
+    assert(await p.evaluate(async () => {
+      const cache = await caches.open('istiqamah-v2-27-0-itidal');
+      return (await cache.match('./assets/guides-3d/itidal.webp'))?.ok &&
+        (await cache.match('./assets/guides-3d/standing.webp'))?.ok;
+    }), 'Both Salah poses are precached');
     const shot = name => p.screenshot({path:output+'/'+name+'.png',animations:'disabled'});
     for (const key of Object.keys(guides)) {
       const tile = p.locator('.quick-jump-btn[data-feature="'+key+'"]');
@@ -115,6 +120,18 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
       for (const key of Object.keys(guides)) {
         await p.locator('.worship-bento [data-id="'+key+'"]').click();
         await p.waitForSelector('.book-pills');
+        if (key === 'salah') {
+          // Check Qiyam, Rising & I’tidal, then return to folded hands while offline.
+          for (const [index, pose] of [[1,'standing'], [5,'itidal'], [2,'standing']]) {
+            await p.locator(`.book-pills [data-topic="${index}"]`).click();
+            const art = p.locator(`[data-chapter="${index}"] .book-art`);
+            assert.equal(await art.getAttribute('src'), `assets/guides-3d/${pose}.webp`, lang);
+            await art.evaluate(img => img.decode());
+            assert(await art.isVisible(), lang + ' ' + pose);
+            if (pose === 'itidal' && lang === 'en') await p.screenshot({path:'docs/screenshots/release-2.27.0/itidal.png', animations:'disabled'});
+          }
+          console.log('PASS offline Qiyam and I’tidal images', lang);
+        }
         const content = await p.evaluate(()=>{
           const all=[];
           for (const button of document.querySelectorAll('.book-pills button')) {

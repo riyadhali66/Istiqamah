@@ -12,7 +12,7 @@ const books = {
   salah: {
     title: "Salah — Form & Duas",
     labels: ["Takbir", "Hand Folding", "Opening Duas (1–3)", "Fatihah & Quran", "Ruku'", "Rising & I'tidal", "Sujud (7 Limbs)", "Between Sujuds", "Jilsat al-Istiraha", "First Tashahhud", "Final Tashahhud", "Salam (Taslim)", "Important Notes"],
-    images: "takbir standing standing book bow standing prostration seated seated seated seated seated book"
+    images: "takbir standing standing book bow itidal prostration seated seated seated seated seated book"
   },
   umrah: {
     title: "Umrah — Sunnah Form & Duas",
