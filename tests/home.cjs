@@ -27,7 +27,7 @@ async function check(label, fn) {
   const page = await context.newPage(), errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await context.route((url) => url.origin !== base, (route) => route.abort());
-  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.27.0", "seen"));
+  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.27.1", "seen"));
   await page.clock.setFixedTime(new Date("2026-12-09T06:05:00+04:00"));
   await page.goto(base);
   await page.waitForFunction(() => !!window.Istiqamah);
@@ -72,7 +72,17 @@ async function check(label, fn) {
     assert.deepEqual(cards, ["sky", "quick-jump-card", "daily-actions"]);
     assert.match(await page.locator(".sky-stats").innerText(), /Today's score[\s\S]*Day streak[\s\S]*Intentions done/);
     assert.deepEqual(await page.locator(".quick-jump-btn").evaluateAll((tiles) => tiles.map((tile) => tile.dataset.feature)),
-      ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "wudu", "salah", "umrah", "hajj", "qada", "guide", "reminders", "sources"]);
+      ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "qibla", "wudu", "salah", "umrah", "hajj", "qada", "guide", "reminders", "sources"]);
+    // 2.27.1: Qibla sits between Prayers and Wudu, with the Worship tile's icon, styling and route.
+    const qibla = page.locator('.quick-jump-btn[data-feature="qibla"]');
+    assert.equal(await qibla.locator("use").getAttribute("href"), "#feature-qibla");
+    const look = (el) => { const c = getComputedStyle(el), i = getComputedStyle(el.querySelector(".feature-art")); return [c.width, c.height, c.borderRadius, i.backgroundColor, i.borderRadius]; };
+    assert.deepEqual(await qibla.evaluate(look), await page.locator('.quick-jump-btn[data-feature="prayers"]').evaluate(look));
+    await qibla.scrollIntoViewIfNeeded();
+    await qibla.click();
+    await page.locator("#qibla-card").waitFor();
+    await page.locator('.dock-pill [data-id="today"]').click();
+    await page.locator(".quick-jump-card").waitFor();
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 844 });
       assert(await page.locator(".quick-jump-btn").evaluateAll((chips) => chips.every((chip) => chip.offsetWidth >= 44 && chip.offsetHeight >= 44)));
@@ -183,7 +193,7 @@ async function check(label, fn) {
     await home(); // cached: shows at once, no lookup
     assert.equal(await page.locator("#loc-capsule .loc-place").innerText(), "Al Ain City");
     assert.doesNotMatch(await page.locator(".dash-hero").innerText(), /\d+\.\d{2}, \d+\.\d{2}/);
-    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.27.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
+    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.27.1")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
     assert.equal(nearest, null, "nothing within 40 km gives no name");
     await page.evaluate(() => { Istiqamah.state.profile.city = "My Town"; Istiqamah.storage.save(); });
     await home();
@@ -366,8 +376,8 @@ async function check(label, fn) {
   await check("all five catalogs match, and the new worker serves the worship views offline", async () => {
     const catalogs = ["en", "ar", "ur", "ml", "hi", "ta", "bn", "id", "tr"].map((lang) => JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`)));
     for (const catalog of catalogs) assert.deepEqual(Object.keys(catalog).sort(), Object.keys(catalogs[0]).sort());
-    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.27.0"]));
-    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-27-0")));
+    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.27.1"]));
+    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-27-1")));
     await context.setOffline(true);
     await page.reload();
     await feature("duas");
@@ -375,8 +385,8 @@ async function check(label, fn) {
     await page.locator('[data-rabbana="2:127"]').waitFor();
     await page.setViewportSize({ width: 320, height: 844 });
     await page.evaluate(async () => {
-      const { loadTranslations } = await import("./js/i18n.js?v=2.27.0");
-      const { session } = await import("./js/session.js?v=2.27.0");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.27.1");
+      const { session } = await import("./js/session.js?v=2.27.1");
       await loadTranslations("ar");
       session.lang = "ar";
       session.state.settings.theme = "dark";
