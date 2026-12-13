@@ -1,11 +1,11 @@
 // Phase 4 (2.3.0) cards: next good deed, weekly review, personalize more,
 // share hub and feedback links.
-import { session } from "../session.js?v=2.25.0";
-import { t } from "../i18n.js?v=2.25.0";
-import { esc } from "../utils.js?v=2.25.0";
-import { today } from "../dates.js?v=2.25.0";
-import { modal } from "./core.js?v=2.25.0";
-import { wizardTitles } from "./onboarding.js?v=2.25.0";
+import { session } from "../session.js?v=2.25.1";
+import { t } from "../i18n.js?v=2.25.1";
+import { esc, icon } from "../utils.js?v=2.25.1";
+import { today } from "../dates.js?v=2.25.1";
+import { modal } from "./core.js?v=2.25.1";
+import { wizardTitles } from "./onboarding.js?v=2.25.1";
 import {
   nextDeed,
   reviewDue,
@@ -16,7 +16,7 @@ import {
   feedbackLinks,
   whatsappLink,
   inviteText,
-} from "../growth.js?v=2.25.0";
+} from "../growth.js?v=2.25.1";
 
 // Rough time a deed takes, shown as a small tag (habits with minutes use their target).
 const DURATION = { "adhkar-am": 10, "adhkar-pm": 10, quran: 10, gratitude: 3, "two-min": 2, "phone-off": 1, connect: 5, expenses: 5, "no-spend": 1, top3: 15, homework: 20, tahajjud: 15 };
@@ -55,8 +55,32 @@ export function personalizeCard() {
   return `<section class="card" id="personalize-more"><div class="cardhead"><div><span class="eyebrow">${t("Personalize more")}</span><h2>${t("Make the plan fit your life")}</h2></div><button class="iconbtn" data-growth-action="personalize-hide" aria-label="${t("Hide this card")}">×</button></div><p class="muted">${t("Answer one short section at a time. New habits are added; nothing you set up is removed.")}</p><div class="row wrap">${steps.map((s) => `<button class="btn secondary" data-growth-action="personalize" data-step="${s}">${t(wizardTitles[s])}</button>`).join("")}</div></section>`;
 }
 
+export const CONTACT_EMAIL = "contact@istiqamah.app";
+
+const AUTHOR_NOTE_PARAGRAPHS = [
+  "Alhamdulillah, I am deeply grateful and happy to be a Muslim by the grace of Allah. I hold an indescribable gratitude and respect for my parents who taught me, my teachers (Ustads), and the scholars sharing beneficial knowledge on YouTube. Even though I was born a Muslim, my life was filled with many inconsistencies and struggles—which led me to wish for a tool like this to help bring positive change and discipline into my daily life. What I originally built for my own personal need, I am now sharing in the hope that it benefits everyone.",
+  "Because this app deals with Islamic knowledge, if any mistake or oversight has crept in due to lack of knowledge, helping correct it is a shared responsibility for all of us—please let me know, and I am always ready to fix it. The content here was researched from authentic books and online sources; I have credited as many sources as possible, and I sincerely ask forgiveness if any credit was unintentionally missed.",
+  "While many Islamic apps exist online, most are filled with advertisements or charge fees. In my view, sharing religious knowledge is a collective duty for Muslims, and there is no need to charge money for it. For that reason, I cover every expense out of my own pocket—may Allah accept this and preserve it as a continuous, righteous Sadaqah (Sadaqah Jariyah). Because of this pure intention, I have chosen not to display my name or personal details.",
+  "If you have suggestions, corrections, or anything you would like added, please send an email to the contact address listed in Contacts, and I will gladly include it. If even one person finds guidance or improves their life through this humble effort, that is my greatest hope. May Allah bless us all to walk upon the straight path and grant us happiness, peace, and success in this world and the Hereafter, and may He accept this effort from us. Ameen.",
+];
+
+export function authorsNoteCard(id = "authors-note") {
+  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Istiqamah — Correction or Suggestion")}`;
+  return `<section class="card authors-note-card" id="${esc(id)}" aria-labelledby="${esc(id)}-title">
+    <div class="cardhead">
+      <div class="authors-note-head">${icon("heart")}<h2 id="${esc(id)}-title">${t("Author's Note")}</h2></div>
+    </div>
+    <div class="authors-note-body">
+      ${AUTHOR_NOTE_PARAGRAPHS.map((p) => `<p>${t(p)}</p>`).join("")}
+    </div>
+    <div class="authors-note-foot">
+      <a class="btn secondary authors-note-btn" href="${mailto}">${t("Send Correction or Suggestion ✉")}</a>
+    </div>
+  </section>`;
+}
+
 export function feedbackHtml() {
-  return `<div class="feedback-links"><a class="linkbtn" href="${feedbackLinks.idea}" target="_blank" rel="noopener noreferrer">${t("Send feedback or an idea")} ↗</a><a class="linkbtn" href="${feedbackLinks.content}" target="_blank" rel="noopener noreferrer">${t("Report a content mistake")} ↗</a><a class="linkbtn" href="${feedbackLinks.bug}" target="_blank" rel="noopener noreferrer">${t("Report a bug")} ↗</a><small class="subtle">${t("Opens GitHub. A free GitHub account is needed to post.")}</small></div>`;
+  return `<div class="feedback-links"><a class="linkbtn" href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Istiqamah — Correction or Suggestion")}">${t("Send Correction or Suggestion ✉")}</a><a class="linkbtn" href="${feedbackLinks.idea}" target="_blank" rel="noopener noreferrer">${t("Send feedback or an idea")} ↗</a><a class="linkbtn" href="${feedbackLinks.content}" target="_blank" rel="noopener noreferrer">${t("Report a content mistake")} ↗</a><a class="linkbtn" href="${feedbackLinks.bug}" target="_blank" rel="noopener noreferrer">${t("Report a bug")} ↗</a><small class="subtle">${t("Opens GitHub. A free GitHub account is needed to post.")}</small></div>`;
 }
 
 export function shareHub() {

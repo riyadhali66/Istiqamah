@@ -63,7 +63,7 @@ module.exports=async({browser,check})=>{
    assert.equal(await page.evaluate(()=>Istiqamah.validate(Istiqamah.state)),true);
    const id=after.adhkarPrefs.selected;
    if(label==='B'){assert(after.adhkarPrefs.favorites.includes(id));assert.equal(after.days[Object.keys(old.days).sort().at(-1)].adhkarCounts[id],7);assert.equal(after.ramadanConfig.completion.pages,100);assert(Object.values(after.days).some(d=>d.ramadanV3?.paused));}
-   await page.waitForFunction(async()=>!(await caches.keys()).some(k=>k!=='istiqamah-v2-25-0'&&k.startsWith('istiqamah-')));
+   await page.waitForFunction(async()=>!(await caches.keys()).some(k=>k!=='istiqamah-v2-25-1'&&k.startsWith('istiqamah-')));
    await context.setOffline(true);await page.reload();await page.waitForFunction(()=>window.Istiqamah?.state.schemaVersion===4&&SOURCE_DATA.adhkar.length===50);
    assert.equal(await page.evaluate(()=>Istiqamah.state.profile.name),'Upgrade '+label);
    assert.deepEqual(errors,[]);

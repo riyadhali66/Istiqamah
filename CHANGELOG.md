@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.25.1 — Concluding Author's Note card across all 9 languages
+
+- Add a cleanly styled, anonymous **Author's Note** card at the bottom of **Home (`Today`)** and inside **Settings → About & Credits**, faithfully translated across all 9 languages (`en`, `ar`, `ur`, `ml`, `hi`, `ta`, `bn`, `id`, `tr`) with LTR & RTL support and Light/Dark Refined Emerald styling.
+- Include a one-tap **Send Correction or Suggestion ✉** (`mailto:`) action button with zero personal identifying details.
+- Refresh the offline service worker cache (`istiqamah-v2-25-1`) and add automated anonymity, 9-language parity, and layout checks.
+
 ## 2.25.0 — Illustrated How to Pray & Hajj/Umrah guides, Worship 3D cards, compact Settings, 9 languages
 
 - Add sanitized, step-by-step **How to Pray** (Wudu, Salah postures, Daily Fard Rak'ah summary, essential supplications) and **Hajj & Umrah** (Umrah steps, Hajj day-by-day 8th–13th Dhul Hijjah + Tawaf al-Wada, ritual supplications) offline guides with interactive checklists and zero book metadata.

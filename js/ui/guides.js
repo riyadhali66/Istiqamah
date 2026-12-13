@@ -1,9 +1,9 @@
-import { session } from "../session.js?v=2.25.0";
-import { t } from "../i18n.js?v=2.25.0";
-import { esc, icon } from "../utils.js?v=2.25.0";
-import { WUDU_STEPS, SALAH_STEPS, FARD_RAKAH_SUMMARY, SALAH_DUAS } from "../data/pray-guide.js?v=2.25.0";
-import { UMRAH_STEPS, HAJJ_DAYS, HAJJ_DUAS } from "../data/hajj-umrah.js?v=2.25.0";
-import { render } from "./core.js?v=2.25.0";
+import { session } from "../session.js?v=2.25.1";
+import { t } from "../i18n.js?v=2.25.1";
+import { esc, icon } from "../utils.js?v=2.25.1";
+import { WUDU_STEPS, SALAH_STEPS, FARD_RAKAH_SUMMARY, SALAH_DUAS } from "../data/pray-guide.js?v=2.25.1";
+import { UMRAH_STEPS, HAJJ_DAYS, HAJJ_DUAS } from "../data/hajj-umrah.js?v=2.25.1";
+import { render } from "./core.js?v=2.25.1";
 
 const CHECK_KEY = "istiqamah.guideChecks.v1";
 const packs = new Map();
@@ -28,7 +28,7 @@ function ensurePack(lang) {
   if (packs.has(code)) return packs.get(code);
   if (pendingLang !== code) {
     pendingLang = code;
-    fetch(new URL(`../../data/guides/${code}.json?v=2.25.0`, import.meta.url))
+    fetch(new URL(`../../data/guides/${code}.json?v=2.25.1`, import.meta.url))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("Guide pack unavailable"))))
       .then((json) => {
         packs.set(code, json);
@@ -67,7 +67,7 @@ function stepCard(item, pack, checks, badgeLabel) {
         <h3>${esc(c.title)}</h3>
       </div>
     </div>
-    ${item.svg ? `<figure class="guide-illus"><img src="${esc(item.svg)}?v=2.25.0" alt="${esc(c.title)}" width="240" height="160"></figure>` : ""}
+    ${item.svg ? `<figure class="guide-illus"><img src="${esc(item.svg)}?v=2.25.1" alt="${esc(c.title)}" width="240" height="160"></figure>` : ""}
     ${c.body ? `<p class="guide-body">${esc(c.body)}</p>` : ""}
     ${c.tip ? `<p class="guide-tip subtle">${esc(c.tip)}</p>` : ""}
     ${item.ar ? `<div class="guide-dua-box"><p class="quote" lang="ar" dir="rtl">${esc(item.ar)}</p>${item.translit ? `<p class="guide-translit subtle">${esc(item.translit)}</p>` : ""}</div>` : ""}

@@ -3497,6 +3497,70 @@ html[data-theme="dark"] .guide-dua-card h3 { color: #9FD6BC; }
   :lang(ta) .sidebar .dock-pill .navbtn > span,
   :lang(bn) .sidebar .dock-pill .navbtn > span { font-size: 8.5px; letter-spacing: -0.02em; }
 }
+
+/* 2.25.1 — Concluding Author's Note card (Refined Emerald, LTR & RTL) */
+.authors-note-card {
+  border-radius: 18px;
+  border-inline-start: 3px solid var(--warm-gold);
+  background: var(--card);
+  display: grid;
+  gap: 10px;
+}
+html[data-theme="dark"] .authors-note-card {
+  background: #10211B;
+  border-color: rgba(159, 214, 188, 0.16);
+  border-inline-start-color: var(--warm-gold);
+}
+.authors-note-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.authors-note-head .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--warm-gold);
+  flex: none;
+}
+.authors-note-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--emerald);
+}
+html[data-theme="dark"] .authors-note-head h2 {
+  color: #9FD6BC;
+}
+.authors-note-body {
+  display: grid;
+  gap: 10px;
+}
+.authors-note-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.authors-note-foot {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+}
+.authors-note-btn {
+  min-height: 44px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#sources .authors-note-card {
+  margin: 12px 0;
+  background: var(--tint);
+}
+html[data-theme="dark"] #sources .authors-note-card {
+  background: #0D1C17;
+}
 @media (prefers-reduced-motion: reduce) {
   .view-arrival, details[data-panel][open] > section { animation:fade-in 150ms var(--ease) !important; }
   .category-tile:active, .tool-tile:active, .quick-jump-btn:active { transform:none; }

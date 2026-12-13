@@ -34,7 +34,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
   for (const lang of LANGS) {
     const cat = JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`, 'utf8'));
     assert.deepEqual(Object.keys(cat).sort(), enUiKeys, `UI catalog key parity failed for ${lang}`);
-    assert(cat["What's new in 2.25.0"], `Missing 2.25.0 release note title in ${lang}`);
+    assert(cat["What's new in 2.25.1"], `Missing 2.25.0 release note title in ${lang}`);
   }
   console.log('PASS 1: All 9 UI i18n catalogs have 100% key parity (' + enUiKeys.length + ' keys each)');
 
@@ -74,7 +74,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.25.0', 'seen'));
+    await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.25.1', 'seen'));
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !!window.Istiqamah);
     await page.locator('[data-action="skip-wizard"]').click();
@@ -162,23 +162,66 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     await page.locator('[data-panel="language"]:not([open])').waitFor();
     console.log('PASS 7: Compact Settings rows (13), 9-language picker, and Back navigation verified');
 
-    // 8. Check all 9 languages render without horizontal overflow on Worship, Settings, How to Pray
+    // 8. Check Author's Note card on Today & Settings -> About & Credits across all 9 languages (zero personal identity leaks)
+    const IDENTITY_LEAKS = [/\briyadh\b/i, /\briyadhali/i];
+    const P1_KEY = "Alhamdulillah, I am deeply grateful and happy to be a Muslim by the grace of Allah. I hold an indescribable gratitude and respect for my parents who taught me, my teachers (Ustads), and the scholars sharing beneficial knowledge on YouTube. Even though I was born a Muslim, my life was filled with many inconsistencies and struggles—which led me to wish for a tool like this to help bring positive change and discipline into my daily life. What I originally built for my own personal need, I am now sharing in the hope that it benefits everyone.";
+    for (const lang of LANGS) {
+      const cat = JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`, 'utf8'));
+      const noteText = [cat["Author's Note"], cat[P1_KEY], cat["Send Correction or Suggestion ✉"]].join('\n');
+      assert(noteText.length > 200, `Author's Note text present in ${lang}`);
+      for (const rx of IDENTITY_LEAKS) assert(!rx.test(noteText), `Personal identity leaked in ${lang} Author's Note`);
+    }
+    await page.locator('.dock-pill [data-action="nav"][data-id="today"]').click();
+    await page.locator('#authors-note-home').waitFor();
+    const homeNoteBtn = page.locator('#authors-note-home a.authors-note-btn');
+    assert.match(await homeNoteBtn.getAttribute('href'), /^mailto:contact@istiqamah\.app\?/);
+    assert((await homeNoteBtn.boundingBox()).height >= 44, 'Author Note contact button >= 44px');
+    const homeNoteText = await page.locator('#authors-note-home').innerText();
+    assert(homeNoteText.includes('Alhamdulillah, I am deeply grateful'), 'Full English Author Note rendered');
+    for (const rx of IDENTITY_LEAKS) assert(!rx.test(homeNoteText), 'No personal identity in Home Author Note');
+    const shots251 = path.resolve('docs/screenshots/release-2.25.1');
+    fs.mkdirSync(shots251, { recursive: true });
+    await page.locator('#authors-note-home').scrollIntoViewIfNeeded();
+    await page.screenshot({ animations: 'disabled', path: path.join(shots251, 'authors-note-home.png') });
+
+    await page.locator('.dock-pill [data-action="nav"][data-id="settings"]').click();
+    await page.locator('[data-panel="about"] > summary').click();
+    await page.locator('#authors-note-about').waitFor();
+    assert.match(await page.locator('#authors-note-about a.authors-note-btn').getAttribute('href'), /^mailto:contact@istiqamah\.app\?/);
+
+    // 9. Check all 9 languages render without horizontal overflow on Today (with Author's Note) and How to Pray
     for (const lang of LANGS) {
       await page.evaluate(async (l) => {
-        const { session } = await import('./js/session.js?v=2.25.0');
-        const { loadTranslations } = await import('./js/i18n.js?v=2.25.0');
+        const { session } = await import('./js/session.js?v=2.25.1');
+        const { loadTranslations } = await import('./js/i18n.js?v=2.25.1');
         session.lang = session.state.profile.language = l;
+        session.state.settings.theme = l === 'ar' ? 'dark' : 'light';
         await loadTranslations(l);
-        session.page = 'tools';
-        session.tool = 'pray-guide';
+        session.page = 'today';
         Istiqamah.render();
       }, lang);
       await page.waitForTimeout(80);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-      assert.equal(overflow, false, `Horizontal overflow in ${lang} on How to Pray`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Horizontal overflow in ${lang} on Today`);
+      if (lang === 'ar') {
+        assert((await page.locator('#authors-note-home').innerText()).includes('الحمد لله'), 'Arabic Author Note rendered');
+        await page.locator('#authors-note-home').scrollIntoViewIfNeeded();
+        await page.screenshot({ animations: 'disabled', path: path.join(shots251, 'authors-note-home-ar-dark.png') });
+      }
+      await page.evaluate(() => {
+        Istiqamah.state.settings.theme = 'light';
+        Istiqamah.render();
+      });
+      await page.evaluate(async () => {
+        const { session } = await import('./js/session.js?v=2.25.1');
+        session.page = 'tools';
+        session.tool = 'pray-guide';
+        Istiqamah.render();
+      });
+      await page.waitForTimeout(60);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Horizontal overflow in ${lang} on How to Pray`);
     }
     assert.deepEqual(errors, [], `Runtime errors: ${errors.join('; ')}`);
-    console.log('PASS 8: All 9 languages render cleanly at 390px with zero overflow and zero runtime errors');
+    console.log('PASS 8: Author Note card (Home & Settings), zero identity leaks, and all 9 languages verified at 390px');
   } finally {
     await browser.close();
     server.kill();

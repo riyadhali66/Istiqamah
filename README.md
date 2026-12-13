@@ -1,8 +1,10 @@
-# Istiqamah 2.25.0
+# Istiqamah 2.25.1
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam, Hindi, Tamil, Bengali, Indonesian and Turkish; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.25.1** • Added the anonymous **Author's Note** card at the bottom of **Today** and in **Settings → About & Credits** across all 9 languages with a one-tap correction/suggestion email button.
 
 **New in 2.25.0** • Step-by-step **How to Pray** (Wudu, Salah postures, Daily Fard Rak'ah summary, supplications) and **Hajj & Umrah** guides with 19 minimal Refined Emerald SVG illustrations and interactive checklists. Every card in **Worship** now uses the 3D tactile elevated icon badge, **Settings** uses compact single-line drill-down rows wired to Back navigation, and the app expands to **9 languages** (adding Tamil, Bengali, Indonesian, and Turkish).
 
