@@ -5,7 +5,7 @@ const { navClick } = require('./nav-helper.cjs');
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8769', server = spawn('python3', ['-m', 'http.server', '8769', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 const shots = path.resolve('docs/screenshots/release-2.21.1');
-const V = '?v=2.23.0';
+const V = '?v=2.24.0';
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Phase 4 ${++n}: ${name}`); };
 const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) });
@@ -15,7 +15,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', acceptDownloads: true });
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.23.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.24.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Sunday 13 December 2026, 16:00 Dubai: after Asr.
@@ -72,13 +72,14 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
     await page.locator('[data-growth-action="personalize-hide"]').click();
     assert.equal(await page.locator('#personalize-more').count(), 0);
     // A full redo is not "quick" and shows 8 steps.
-    await nav('settings'); await page.locator('[data-action="onboarding"]').click();
+    await nav('settings'); await page.locator('[data-panel="personal"] summary').first().click(); await page.locator('[data-action="onboarding"]').click();
     assert.match(await page.locator('.wizard-step').innerText(), /1 \/ 8/);
     await page.keyboard.press('Escape');
   });
 
   await check('next good deed: current prayer first, then remembrance, then the plan; prayer button logs on time', async () => {
     await refresh();
+    await nav('progress');
     assert.match(await page.locator('#next-deed h2').innerText(), /Pray Asr/);
     await page.locator('#next-deed [data-growth-action="deed-prayer"]').click();
     assert.deepEqual(await page.evaluate(() => [Istiqamah.getDay().values['prayer-Asr'], Istiqamah.getDay().prayerStatus.Asr]), [1, 'on-time']);
@@ -90,7 +91,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
     const morning = await g(`a.getDay().snapshot.push({id:'adhkar-am',label:'Morning adhkar',category:'Faith',target:1,unit:'',weight:1});const d=a.getDay();for(const p of ['Fajr'])d.values['prayer-'+p]=1;return m.nextDeed(Date.parse('2026-12-13T09:00:00+04:00'))`);
     assert.equal(morning.id, 'adhkar-am');
     // Completing a habit from the card.
-    await refresh();
+    await refresh(); await nav('progress');
     const id = await page.locator('#next-deed [data-growth-action="deed-done"]').getAttribute('data-id');
     await page.locator('#next-deed [data-growth-action="deed-done"]').click();
     const h = await page.evaluate(id => [Istiqamah.getDay().values[id], Istiqamah.getDay().snapshot.find(h => h.id === id).target], id);
@@ -228,7 +229,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
       await nav('today');
       for (const sel of ['#next-deed', '#weekly-review', '#personalize-more']) if (await page.locator(sel).count()) { const t = await page.locator(sel + ' .eyebrow').first().innerText(); assert(t.trim().length > 0); }
       if (['en', 'ar'].includes(lang)) await page.screenshot({ path: path.join(shots, `today-${lang}-${theme}.png`) });
-      if (lang !== 'en') assert.notEqual((await page.locator('#next-deed .eyebrow').innerText()).toUpperCase(), 'NEXT GOOD DEED', `${lang} translated`);
+      if (lang !== 'en' && await page.locator('#next-deed').count()) assert.notEqual((await page.locator('#next-deed .eyebrow').innerText()).toUpperCase(), 'NEXT GOOD DEED', `${lang} translated`);
     }
     await page.evaluate(async V => { const { session } = await import('./js/session.js' + V); session.state.profile.language = 'en'; session.lang = 'en'; session.state.settings.theme = 'light'; Istiqamah.storage.save(); }, V);
   });

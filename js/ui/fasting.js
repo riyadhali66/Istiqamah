@@ -1,9 +1,9 @@
-import { dateObj, offsetDay, today } from "../dates.js?v=2.23.0";
-import { hijriService } from "../hijri.js?v=2.23.0";
-import { ramadanService } from "../ramadan.js?v=2.23.0";
-import { monthKeys } from "../records.js?v=2.23.0";
-import { session } from "../session.js?v=2.23.0";
-import { t } from "../i18n.js?v=2.23.0";
+import { dateObj, offsetDay, today } from "../dates.js?v=2.24.0";
+import { hijriService } from "../hijri.js?v=2.24.0";
+import { ramadanService } from "../ramadan.js?v=2.24.0";
+import { monthKeys } from "../records.js?v=2.24.0";
+import { session } from "../session.js?v=2.24.0";
+import { t } from "../i18n.js?v=2.24.0";
 
 function view_fasting() {
   let tomorrow = offsetDay(today(), 1),
@@ -40,7 +40,7 @@ export function fastQadaCard() {
 <div><label for="fast-qada-year">${t("Hijri year")}</label><input id="fast-qada-year" name="year" type="number" min="1300" max="${current || 1700}" value="${current || ""}" required></div>
 <div><label for="fast-qada-count">${t("Past missed fasts")}</label><input id="fast-qada-count" name="added" type="number" min="0" max="30" value="${rows.find((row) => row.year === current)?.added ?? 0}" required></div>
 <p class="full subtle">${t("Set the number of past missed fasts in addition to any days recorded in the Ramadan tracker.")}</p>
-<div class="row wrap"><button class="btn">${t("Save")}</button><button type="button" class="btn secondary" data-faith-action="fast-missed">+1 ${t("Missed")}</button></div></form></section>`;
+<div class="row wrap"><button type="submit" class="btn">${t("Save")}</button><button type="button" class="btn secondary" data-faith-action="fast-missed">+1 ${t("Missed")}</button></div></form></section>`;
 }
 
 export { view_fasting };

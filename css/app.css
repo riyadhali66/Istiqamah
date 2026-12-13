@@ -1917,9 +1917,6 @@ dialog { border-radius: var(--r-card); border: 1px solid var(--hair); background
 @keyframes burst { from { opacity: 1; transform: translate(0, 0) scale(1); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4); } }
 @keyframes sheet-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-.page-enter #main > * > .card, .page-enter #main > .card, .page-enter #main > .grid > .stack > .card, .page-enter #main > .grid > .card, .page-enter .sky { animation: rise 0.42s var(--ease) both; }
-.page-enter #main .card:nth-of-type(2) { animation-delay: 45ms; } .page-enter #main .card:nth-of-type(3) { animation-delay: 90ms; }
-.page-enter #main .card:nth-of-type(4) { animation-delay: 135ms; } .page-enter #main .card:nth-of-type(n + 5) { animation-delay: 180ms; }
 .btn, .tab, .iconbtn, .navbtn, .check, .seg-btn, .linkbtn { transition: transform 0.15s var(--ease), background-color 0.2s, color 0.2s; }
 .btn:active, .tab:active, .iconbtn:active, .navbtn:active, .check:active, .seg-btn:active { transform: scale(0.95); }
 .just-done { animation: pop 0.35s var(--spring) both; }
@@ -1931,14 +1928,14 @@ dialog { border-radius: var(--r-card); border: 1px solid var(--hair); background
 .burst-dot { position: fixed; z-index: 1000; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; animation: burst 0.7s var(--ease) forwards; }
 .roll { display: inline-flex; vertical-align: bottom; }
 .roll-col { display: inline-block; height: 1.15em; overflow: hidden; line-height: 1.15; }
-.roll-col > span { display: block; transition: transform 0.55s var(--ease); }
+.roll-col > span { display: block; transition: transform 280ms var(--ease); }
 dialog[open] { animation: sheet-in 0.26s var(--ease) both; transform-origin: var(--ox, 50%) var(--oy, 50%); }
 dialog.dragging { animation: none; transition: none; }
 dialog.settle { transition: transform 0.3s var(--spring); }
 .skeleton { border-radius: var(--r-tile); background: linear-gradient(90deg, var(--soft) 0%, color-mix(in srgb, var(--soft) 40%, var(--card)) 50%, var(--soft) 100%); background-size: 200% 100%; animation: shimmer 1.4s var(--ease) infinite; }
 .skel-line { height: 14px; margin: 10px 0; } .skel-line.short { width: 60%; } .skel-block { height: 64px; margin: 12px 0; }
 @media (prefers-reduced-motion: reduce) {
-  .page-enter #main *, .just-done, .shake, .burst-dot, .morph-ghost, dialog[open], .skeleton { animation: none !important; }
+  .just-done, .shake, .burst-dot, .morph-ghost, dialog[open], .skeleton { animation: none !important; }
   .roll-col > span, .nav-indicator, .btn, .tab, .navbtn { transition: none !important; }
 }
 
@@ -2109,7 +2106,7 @@ dialog.dhikr-modal::backdrop { background: rgba(0,0,0,.6); }
   --gold: #8A5A12; --goldfill: #D9A43B; --goldsoft: #FBF1DE;
   --emerald-900: #0F3A2E; --emerald-800: #1B5A49; --ivory: #F2EFE8;
   --r-card: 24px; --r-tile: 16px; --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1); --spring: var(--ease); --t-fast: 180ms; --t-mid: 240ms; --t-spring: 380ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); --spring: var(--ease); --t-fast: 180ms; --t-mid: 240ms; --t-spring: 280ms;
 }
 /* Spring { stiffness: 320, damping: 30, mass: 0.9 } sampled over its 380 ms settle time. */
 @supports (transition-timing-function: linear(0, 1)) {
@@ -2325,13 +2322,6 @@ details[open]:not(.fold-card):not(.fold-inline):not(.credits-fold) > summary::af
 .sk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
 /* Staggered entrance: 35 ms steps, capped at 210 ms */
-.page-enter .dash > * { animation: rise var(--t-spring) var(--ease) both; }
-.page-enter .dash > :nth-child(2) { animation-delay: 35ms; } .page-enter .dash > :nth-child(3) { animation-delay: 70ms; }
-.page-enter .dash > :nth-child(4) { animation-delay: 105ms; } .page-enter .dash > :nth-child(5) { animation-delay: 140ms; }
-.page-enter .dash > :nth-child(6) { animation-delay: 175ms; } .page-enter .dash > :nth-child(n + 7) { animation-delay: 210ms; }
-.page-enter .prayer-chip { animation: rise var(--t-mid) var(--ease) both; }
-.page-enter .prayer-chip:nth-child(2) { animation-delay: 35ms; } .page-enter .prayer-chip:nth-child(3) { animation-delay: 70ms; }
-.page-enter .prayer-chip:nth-child(4) { animation-delay: 105ms; } .page-enter .prayer-chip:nth-child(5) { animation-delay: 140ms; }
 dialog[open] { animation-duration: var(--t-mid); }
 .roll-col > span { transition: transform var(--t-spring) var(--spring); }
 
@@ -2339,7 +2329,7 @@ dialog[open] { animation-duration: var(--t-mid); }
   .dash *, .dash, .quick-menu, .morph-ghost, dialog[open], .sk, .deed-enter, .drop .icon, .water-card, .time-dot, .score-ring, .loc-capsule .icon { animation: none !important; }
   .dash *, .quick-menu, .sidebar .navbtn, .nav-indicator, .btn, .chip, .pillbtn, .prayer-chip, .roll-col > span { transition: opacity 150ms ease !important; }
   .quick-menu { transform: none !important; }
-  .page-enter .dash > * { animation: fade-in 150ms ease both !important; }
+
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -2961,12 +2951,12 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
 @media (max-width: 850px) {
   .topbar, [data-page] .topbar { position: sticky; top: 0; z-index: 15; height: calc(64px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top);
-    margin-inline: -17px; padding-inline: 17px; transition: background-color 200ms var(--ease), border-color 200ms var(--ease); border-bottom: 1px solid transparent; }
+    margin-inline: -17px; padding-inline: 17px; transition: background-color 200ms var(--ease), border-color 200ms var(--ease); border-bottom: 0; }
   .topbar.scrolled { background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border-bottom-color: var(--line); }
   /* Today keeps its white header text, so its scrolled bar takes the emerald chrome colour. */
   [data-page="today"] .topbar.scrolled { background: color-mix(in srgb, var(--chrome) 88%, transparent); border-bottom-color: rgba(255, 255, 255, 0.08); }
-  .sidebar { inset: auto 0 0 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--card) 88%, transparent);
-    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+  .sidebar { inset: auto 12px calc(10px + env(safe-area-inset-bottom)) 12px; padding: 0; background: color-mix(in srgb, var(--card) 88%, transparent);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: var(--pill); box-shadow: 0 4px 16px rgb(15 58 46 / 8%); }
   .sidebar .dock-pill { background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .navbtn { min-height: 48px; min-width: 44px; }
   main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
@@ -3089,7 +3079,6 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
 .prayer-chip.next { border-color: var(--line); background: var(--soft); }
 .prayer-chip.now { border-color: var(--accent); background: var(--goldsoft); box-shadow: inset 0 0 0 1px var(--accent); }
 .prayer-chip.now .chip-name, .prayer-chip.now time { color: var(--accent); font-weight: 700; }
-.hero-divider { border: 0; border-top: 1px solid var(--line); margin: 12px 0 2px; }
 .hero-all { font-weight: 600; }
 [dir="rtl"] .flip-rtl { display: inline-block; transform: scaleX(-1); }
 .dash-hero > .sky-stats { margin-top: 12px; color: var(--ink); background: color-mix(in srgb, var(--card) 92%, transparent);
@@ -3151,7 +3140,6 @@ html[data-sky="maghrib"] { --sky-top: #192238; } html[data-sky="isha"] { --sky-t
 .dash-hero .prayer-chip.done .chip-tick .icon, .dash-hero .prayer-chip.pending .chip-tick .icon { opacity: 1; }
 .dash-hero .prayer-chip.now.done { border-color: var(--glass-gold); }
 .dash-hero .prayer-chip time { font-size: 12px; white-space: nowrap; }
-.dash-hero .hero-divider { border-top-color: var(--glass-line); margin: 8px 0 0; }
 .dash-hero .hero-all { color: var(--glass-gold); min-height: var(--tap); }
 /* Slim habit strip: one row, numbers 18px, one-word labels. */
 .dash-hero > .sky-stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 14px; margin-top: 10px; gap: 0; border-radius: 18px; }
@@ -3196,7 +3184,7 @@ html[data-sky="maghrib"] { --sky-top: #192238; } html[data-sky="isha"] { --sky-t
   .sidebar .dock-pill .navbtn { flex-direction: column; gap: 2px; height: 54px; }
   .sidebar .dock-pill .navbtn > span { display: block; position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: nowrap; font-size: 12px; line-height: 1.4; }
   .sidebar .dock-pill .navbtn .icon { width: 21px; height: 21px; }
-  .sidebar .nav-indicator { border-radius: 18px; }
+  .sidebar .nav-indicator { border-radius: var(--pill); }
   :lang(ml) .sidebar .dock-pill .navbtn > span { font-size: 10px; }
 }
 .dash { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -3252,3 +3240,125 @@ html[data-sky="maghrib"] { --sky-top: #192238; } html[data-sky="isha"] { --sky-t
 #jumuah-card { scroll-margin-top: 84px; }
 .daily-situation summary { min-height: 44px; cursor: pointer; align-content: center; }
 .daily-situation #situation-dua { border: 0; padding-inline: 0; box-shadow: none; }
+
+/* 2.24 — compact Refined Emerald controls and reading surfaces */
+:root { --emerald:#1B5A49; --forest:#0F3A2E; --warm-gold:#926B28; --radius:18px; }
+html[data-theme=light] body { background-color:#F6F4EF; }
+html[data-theme=dark] body { background-color:#0B1612; }
+#main .card:not(.hero-card,.sky-stats), #main .habit-card, #main .daily-dhikr { border-radius:18px; padding:12px 14px; box-shadow:none; }
+#main .icon { stroke-width:1.5; }
+#main h2 { font-size:17px; font-weight:500; line-height:1.35; }
+#main .cardhead { gap:8px; margin-block-end:10px; flex-wrap:wrap; }
+#main .page-heading h1 { font-size:26px; }
+#main .sky .hero-card { border-radius:20px; padding:14px 16px 4px; }
+#main .hero-card .greeting { font-size:20px; margin:0 0 14px; }
+.dash-hero .hero-meta { gap:6px; }
+.dash-hero .hero-card .now-time { font-size:clamp(32px,9.5vw,44px); font-weight:400; letter-spacing:-.03em; }
+.dash-hero .hero-card .hero-top { gap:10px; align-items:start; }
+.dash-hero .hero-card .next-line { line-height:1.5; }
+.check-strip { display:flex; align-items:center; gap:6px; color:white; font-size:14px; margin-top:8px; }
+.check-strip span { flex:1; }
+.check-strip .pillbtn { padding:6px 10px; min-height:44px; color:white; background:rgba(0,0,0,.18); border-color:var(--glass-line); }
+.check-strip [data-value=prayed] { background:#F6F4EF; color:#0F3A2E; }
+.day-choice { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+.day-choice input { width:auto; }
+.prayer-checks .chip-tick { opacity:1; border:1.5px solid var(--green); }
+.prayer-checks .prayer-chip:not(.done,.pending) .chip-tick .icon { opacity:0; }
+.prayer-checks .prayer-chip time { white-space:nowrap; font-size:12px; }
+.dash .quick-jump-card { min-width:0; padding:0; }
+.quick-jump-row { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:var(--line) transparent; gap:10px; padding:10px 4px 12px; }
+.quick-jump-btn { flex:0 0 68px; min-width:0; scroll-snap-align:start; gap:8px; border-radius:18px; transition:transform var(--t-fast) var(--ease); }
+.quick-jump-btn .icon { width:60px; height:60px; padding:16px; border-radius:18px; color:#fff; background:linear-gradient(#307761,#1B5A49 55%,#0F3A2E); box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 0 rgba(0,0,0,.30), 0 6px 14px rgba(15,58,46,.28); }
+.quick-jump-btn:active { transform:translateY(2px) scale(.97); }
+.quick-jump-btn span { max-width:100%; line-height:1.35; }
+.quick-intentions { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.quick-intentions .quick-check { flex:1; min-width:0; min-height:44px; padding:0; border:0; }
+.quick-intentions .quick-check span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.quick-intentions .quick-check strong { background:var(--tint); padding:8px; border-radius:14px; }
+.quick-intentions .linkbtn { min-width:44px; min-height:44px; }
+.daily-actions { gap:10px; }
+#main .worship-hub { gap:12px; }
+.worship-hub .worship-bento .tool-tile, .category-tile { width:100%; display:flex; align-items:center; justify-content:flex-start; gap:9px; padding:12px 14px; border-radius:18px; text-align:start; min-height:68px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; cursor:pointer; }
+.worship-bento .tool-icon { width:32px; height:32px; flex:none; border-radius:12px; }
+.worship-bento .tool-name { min-width:0; font-size:15px; font-weight:500; overflow-wrap:anywhere; }
+.worship-bento small { display:block; font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+.utility-shelf .tool-tile, .worship-hub .more-grid .tool-tile { min-height:70px; border-radius:16px; padding:10px 6px; gap:4px; }
+.worship-hub .tool-icon .icon { width:21px; height:21px; }
+.category-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.category-tile { height:72px; font-size:14px; font-weight:500; line-height:1.25; overflow-wrap:anywhere; touch-action:manipulation; }
+.category-tile .icon { width:23px; height:23px; color:var(--green); flex:none; pointer-events:none; }
+.category-tile[aria-pressed=true] { color:#fff; background:var(--emerald); border-color:var(--emerald); }
+.category-tile[aria-pressed=true] .icon { color:inherit; }
+:lang(ml) .category-tile, :lang(hi) .category-tile { font-size:12px; height:84px; padding-inline:9px; }
+#duas-browse [id^=duas-] { scroll-margin-top:80px; }
+#duas-view, #dhikr-view { gap:10px; }
+#duas-view > .category-grid { margin-bottom:0; }
+#dhikr-entries .counted-reading :is(.quote,.source,.subtle,p,summary) { color:#fff; }
+.counted-reading .dd-bar { gap:8px; padding:6px; flex-wrap:wrap; }
+.dd-bar output { margin-inline-end:auto; }
+.counted-reading .dd-bar .btn { background:#F6F4EF; color:#0F3A2E; }
+.reading-highlight { outline:2px solid var(--goldfill); outline-offset:4px; border-radius:12px; background:rgba(217,164,59,.16); }
+.settings-menu, .consistency-folder { background:var(--card); border:1px solid var(--line); border-radius:18px; margin:0 0 14px; }
+.settings-menu details + details { border-top:1px solid var(--line); }
+details[data-panel] > summary { list-style:none; display:flex; align-items:center; gap:10px; cursor:pointer; color:var(--ink); min-height:54px; padding:10px 14px; font-weight:600; }
+details[data-panel] > summary::-webkit-details-marker { display:none; }
+details[data-panel] > summary .icon { color:var(--green); flex:none; width:20px; height:20px; }
+details[data-panel] > summary .icon:last-child { margin-inline-start:auto; }
+details[data-panel][open] > summary .icon:last-child { transform:rotate(90deg); }
+[dir=rtl] details[data-panel]:not([open]) > summary .icon:last-child { transform:rotate(180deg); }
+.settings-menu summary span { font-size:14px; }
+.settings-menu summary small { margin-inline-start:auto; max-width:32%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.settings-menu details summary small + .icon { margin-inline-start:0; }
+.settings-menu details > .card { border:0; background:var(--soft); }
+#main .consistency-folder > .card { margin:8px; }
+[data-page=progress] .statgrid:not(.review-stats) { gap:0; background:var(--tint); border-radius:18px; overflow:hidden; }
+#main .statgrid:not(.review-stats) .card { background:transparent; border:0; padding:10px 14px; }
+.statgrid:not(.review-stats) .card strong { font-size:24px; color:var(--green); }
+.statgrid:not(.review-stats) .card:not(:last-child) small { display:none; }
+.week-bars i { height:32px; }
+.quran-card .habit-foot, .reading-steps { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.reading-steps .pillbtn { min-width:44px; min-height:44px; font-size:13px; padding:6px 10px; }
+#main .qada-progress-card .card { padding:6px 0; }
+#main .qada-row { gap:0; padding-block:6px; }
+.qada-row .row { margin:0; gap:4px; }
+.qada-row .row input { width:56px; padding:4px; }
+.qada-row .btn, #fast-qada-card .btn { font-size:12px; padding:6px 9px; min-height:44px; }
+#fast-qada-card .saved { color:#fff; background:#1B5A49; }
+#fast-qada-card .formgrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+#fast-qada-card .formgrid .row { grid-column:1/-1; }
+.checkin-card .mood-orbs { margin-block:6px; }
+.checkin-card #stress { margin-block:0; }
+@media (max-width:390px) {
+ .worship-hub .worship-bento .tool-tile { padding-inline:10px; gap:7px; }
+ .worship-bento .tool-name { font-size:14px; }
+}
+
+#main details[data-panel] > summary::after { content:none; }
+.dash-hero .hero-card .hero-top { border-bottom:0; margin-bottom:0; }
+#duas-view:has(#duas-browse[hidden]) [data-faith-action="dua-group"] { display:none; }
+
+/* Leave the prayer controls on solid sky, fading only the space underneath. */
+.sky.dash-hero {
+  padding-block-end:44px;
+  margin-block-end:0;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 36px), transparent);
+  mask-image:linear-gradient(#000 calc(100% - 36px), transparent);
+}
+.dash-hero .hero-card .next-line { text-wrap:balance; }
+.dash-hero .hero-all { display:inline-flex; align-items:center; gap:4px; }
+#main .quick-jump-card .cardhead { margin-block-end:0; }
+.quick-jump-row { scroll-padding-inline:4px; padding-bottom:6px; }
+.quick-jump-btn span, details[data-panel] > summary { font-weight:500; }
+#main :is(.quick-check strong,.pillbtn,.guide-pill) { border-radius:var(--pill); }
+#main h1:lang(en) { font-weight:400; letter-spacing:-.03em; }
+#main .statgrid strong { font-weight:400; font-variant-numeric:tabular-nums; }
+.view-arrival { animation:rise var(--t-mid) var(--ease) var(--delay) backwards; }
+.category-tile, .tool-tile, details[data-panel] summary .icon:last-child {
+  transition:transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+.category-tile:active, .tool-tile:active { transform:scale(.97); }
+details[data-panel][open] > section { animation:rise 200ms var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .view-arrival, details[data-panel][open] > section { animation:fade-in 150ms var(--ease) !important; }
+  .category-tile:active, .tool-tile:active, .quick-jump-btn:active { transform:none; }
+}

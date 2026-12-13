@@ -1,10 +1,10 @@
-import { session } from "./session.js?v=2.23.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.23.0";
-import { timezone } from "./config.js?v=2.23.0";
-import { $, toast } from "./utils.js?v=2.23.0";
-import { t } from "./i18n.js?v=2.23.0";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.23.0";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.23.0";
+import { session } from "./session.js?v=2.24.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.24.0";
+import { timezone } from "./config.js?v=2.24.0";
+import { $, toast } from "./utils.js?v=2.24.0";
+import { t } from "./i18n.js?v=2.24.0";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.24.0";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.24.0";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 
@@ -141,8 +141,11 @@ const prayerService = {
         if (time.textContent !== text) time.textContent = text;
         time.hidden = !phase.date;
       }
+    }
+    if ($("#prayer-checks") && session.selectedDate === today()) {
+      const phase = this.phase();
       // 2.21.1: gold marks the prayer whose time it is now; "next" stays for screen readers' context only.
-      sky.querySelectorAll(".prayer-slot").forEach((chip) => {
+      document.querySelectorAll("#prayer-checks .prayer-slot").forEach((chip) => {
         chip.classList.toggle("next", chip.dataset.id === "prayer-" + p?.name);
         const now = chip.dataset.id === "prayer-" + phase.name;
         chip.classList.toggle("now", now);

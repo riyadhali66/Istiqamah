@@ -14,7 +14,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', permissions: ['geolocation'], geolocation: { latitude: 24.2075, longitude: 55.7447 } });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.23.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.24.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-09T09:30:00+04:00') });
@@ -65,17 +65,18 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   await check('location: step-by-step status while finding coordinates and calculating times', async () => {
     await page.evaluate(() => {
       const real = navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
-      navigator.geolocation.getCurrentPosition = (ok, bad, o) => setTimeout(() => ok({ coords: { latitude: 24.2075, longitude: 55.7447 } }), 300);
+      navigator.geolocation.getCurrentPosition = ok => { window.resolveLocation = () => ok({ coords: { latitude: 24.2075, longitude: 55.7447 } }); };
     });
     await page.locator('[data-dash="locate"]').click();
     assert.equal(await page.locator('#loc-status').innerText(), 'Finding coordinates…');
-    await page.waitForFunction(() => document.querySelector('#loc-status')?.textContent === 'Calculating prayer times…');
+    assert.equal(await page.evaluate(() => { resolveLocation(); return document.querySelector('#loc-status').textContent; }), 'Calculating prayer times…');
     await page.waitForFunction(() => !!document.querySelector('#sky-next'));
     assert.match(await page.locator('#sky-next').innerText(), /^(Fajr|Dhuhr|Asr|Maghrib|Isha) at \d/);
     assert.match(await page.locator('.next-line').innerText(), /left$/);
   });
 
   await check('next good deed: emerald focal card, gold pill, time badge, white Mark done, duration tag', async () => {
+    await page.locator('.sky-stats').click();
     const card = page.locator('#next-deed');
     assert.match(await card.locator('.gold-pill').innerText(), /Next good deed/);
     assert(await card.locator('.time-badge').count());
@@ -85,16 +86,20 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   });
 
   await check('daily prayers: one card, 0/5 badge, five 44px+ chips with instant optimistic fill', async () => {
-    const chips = page.locator('#prayers-card .prayer-chip');
+    await page.locator('.dock [data-id="today"]').click();
+    await page.locator('.hero-all').click();
+    await page.locator('#prayer-checks').waitFor();
+    const chips = page.locator('#prayer-checks .prayer-chip');
     assert.equal(await chips.count(), 5);
-    assert.match(await page.locator('#prayers-card .badge').innerText(), /0\/5 completed/);
+    assert.match(await page.locator('#prayer-checks .badge').innerText(), /0\/5 completed/);
     for (const b of await chips.all()) { const r = await b.boundingBox(); assert(r.height >= 44 && r.width >= 44, JSON.stringify(r)); }
     const fajr = page.locator('.prayer-chip[data-id="prayer-Fajr"]');
     await fajr.dispatchEvent('pointerdown');
     assert.match(await fajr.getAttribute('class'), /pending/, 'fill shows before the save');
     await fajr.click();
     await page.waitForFunction(() => document.querySelector('.prayer-chip[data-id="prayer-Fajr"]').classList.contains('done'));
-    assert.match(await page.locator('#prayers-card .badge').innerText(), /1\/5/);
+    assert.match(await page.locator('#prayer-checks .badge').innerText(), /1\/5/);
+    await page.locator('.dock [data-id="today"]').click();
     assert.equal(await page.locator('.dash-hero > .sky-stats').evaluate((el) => el.classList.contains('rose')), true, 'score ring pulses when the score rises');
   });
 
@@ -165,6 +170,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
 
   await check('daily rhythm: prayer windows, the current one glows, habits open their screen, "+ Anchor a habit" moves a habit', async () => {
     await page.locator('.dock [data-id="progress"]').click();
+    await page.locator('[data-panel="consistency"] > summary').click();
     await page.locator('#daily-rhythm').waitFor();
     const now = page.locator('#daily-rhythm .rhythm-window.now');
     assert.equal(await now.count(), 1);
@@ -186,6 +192,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     await page.locator('.dock [data-id="tools"]').click();
     await page.locator('#more-hub .worship-bento').waitFor();
     await page.locator('.dock [data-id="progress"]').click();
+    await page.locator('[data-panel="consistency"] > summary').click();
     await page.locator('#daily-rhythm').waitFor();
   });
 
@@ -229,12 +236,12 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     const [color, background] = await hero.locator('.prayer-card').evaluate((el) => {
       const sky = getComputedStyle(el.closest('.dash-hero')).getPropertyValue('--sky-end').trim();
       const [r, g, b] = sky.match(/\w\w/g).map((h) => Math.round(parseInt(h, 16) * 0.91 + 255 * 0.09));
-      return [getComputedStyle(el.querySelector('h2')).color, `rgb(${r}, ${g}, ${b})`];
+      return [getComputedStyle(el.querySelector('h1')).color, `rgb(${r}, ${g}, ${b})`];
     });
     assert(contrast(color, background) >= 4.5, `${color} on ${background}`);
     await page.screenshot({ path: path.join(shots, 'today-dark-en.png') });
     await page.locator('[data-action="theme"]').click();
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.23.0'), { loadTranslations } = await import('./js/i18n.js?v=2.23.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.24.0'), { loadTranslations } = await import('./js/i18n.js?v=2.24.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     assert.match(await page.locator('.hero-meta .date-text b').innerText(), /جمادى الآخرة .* هـ/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); assert(!overflow, 'no sideways scroll');
     await page.screenshot({ path: path.join(shots, 'today-ar.png'), fullPage: false });

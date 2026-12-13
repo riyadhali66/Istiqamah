@@ -1,6 +1,6 @@
-import { isNative,shareBackup } from "./native-platform.js?v=2.23.0";
-import { t } from "./i18n.js?v=2.23.0";
-import { session } from "./session.js?v=2.23.0";
+import { isNative,shareBackup } from "./native-platform.js?v=2.24.0";
+import { t } from "./i18n.js?v=2.24.0";
+import { session } from "./session.js?v=2.24.0";
 
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)],
@@ -23,11 +23,11 @@ function uid() {
     ? crypto.randomUUID()
     : "id" + Date.now() + Math.random().toString(36).slice(2);
 }
-function toast(message) {
+function toast(message, duration = 4200) {
   $("#toast").textContent = t(message);
   $("#toast").classList.remove("hide");
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => $("#toast").classList.add("hide"), 4200);
+  toast.timer = setTimeout(() => $("#toast").classList.add("hide"), duration);
 }
 function money(n) {
   return new Intl.NumberFormat(session.lang, {

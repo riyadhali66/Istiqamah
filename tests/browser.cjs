@@ -54,7 +54,7 @@ async function tool(page, id) {
     args: ["--no-sandbox"],
   });
   const createContext=browser.newContext.bind(browser);
-  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.23.0','seen'));return c;};
+  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.24.0','seen'));return c;};
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     acceptDownloads: true,
@@ -166,6 +166,7 @@ async function tool(page, id) {
   await check(
     "weighted score, one-tap check-in, partial targets, and maximum score",
     async () => {
+      await page.locator(".hero-all").click();
       await page
         .locator('[data-action="check"][data-id="prayer-Fajr"]')
         .click();
@@ -227,6 +228,7 @@ async function tool(page, id) {
         100,
       );
       await nav(page, "today");
+      await page.locator(".hero-all").click();
       assert(
         await page
           .locator('[data-action="check"][data-id="prayer-Fajr"]')
@@ -248,6 +250,7 @@ async function tool(page, id) {
     "habit editing keeps previous day snapshots and escapes custom text",
     async () => {
       await nav(page, "settings");
+      await page.locator('[data-panel="habits"] > summary').click();
       const form = page.locator("#habit-form");
       await form.locator('[name="label"]').fill("<img src=x onerror=alert(1)>");
       await form.locator('[name="target"]').fill("2");
@@ -418,7 +421,7 @@ async function tool(page, id) {
       await page.evaluate(async () => {
         Istiqamah.adhkarLibrary.entries.splice(0,Infinity,...window.savedCounterEntries);
         SOURCE_DATA.adhkar = await (
-          await fetch("data/adhkar.json?v=2.23.0")
+          await fetch("data/adhkar.json?v=2.24.0")
         ).json();
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.storage.save();
@@ -520,6 +523,7 @@ async function tool(page, id) {
           window.printCalled = true;
         };
       });
+      await page.locator('[data-panel="consistency"] > summary').click();
       await page.locator('[data-action="print"]').click();
       assert.equal(await page.evaluate(() => window.printCalled), true);
       assert.equal(await page.locator("#print-area .print-page").count(), 2);
@@ -539,6 +543,7 @@ async function tool(page, id) {
     async () => {
       for (let language of ["ar", "ur", "ml", "hi"]) {
         await nav(page, "settings");
+        await page.locator('[data-panel="personal"] > summary').click();
         await page.locator('[data-profile="language"]').selectOption(language);
         await page.waitForFunction(
           (language) => document.documentElement.lang === language,
@@ -559,7 +564,8 @@ async function tool(page, id) {
         );
       }
       await nav(page, "settings");
-      await page.locator('[data-profile="language"]').selectOption("en");
+      await page.locator('[data-panel="personal"] > summary').click();
+        await page.locator('[data-profile="language"]').selectOption("en");
       await page.locator("#theme-select").selectOption("dark");
       assert.equal(
         await page.locator("html").getAttribute("data-theme"),
@@ -649,6 +655,8 @@ async function tool(page, id) {
       await ready(page);
       assert.equal(await page.title(), "Istiqamah — Steadfast habits. Prophetic rhythm.");
       await nav(page, "today");
+      await page.locator(".hero-all").click();
+      await page.locator("#prayer-checks").waitFor();
       assert.equal(await page.locator(".prayer-slot").count(), 5);
       const cached = await page.evaluate(async () => {
         const r = await fetch("data/quran.json");
@@ -660,6 +668,7 @@ async function tool(page, id) {
         .click();
       await page.reload();
       await ready(page);
+      await page.locator(".hero-all").click();
       assert(
         await page
           .locator('[data-action="check"][data-id="prayer-Isha"]')

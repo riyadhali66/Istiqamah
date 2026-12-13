@@ -1,15 +1,15 @@
-import { pomodoro, timerText } from "../reminders.js?v=2.23.0";
+import { pomodoro, timerText } from "../reminders.js?v=2.24.0";
 // Toolkit (2.15.0): one list of tools with their line icons, used by the Daily Toolkit grid
 // on Today and the Toolkit page. Ramadan is seasonal on Today: shown during Ramadan and the
 // three days before it (Hijri calendar, with the user's moon-sighting adjustment).
-import { esc } from "../utils.js?v=2.23.0";
-import { session } from "../session.js?v=2.23.0";
-import { t } from "../i18n.js?v=2.23.0";
-import { today, offsetDay } from "../dates.js?v=2.23.0";
-import { hijri } from "../faith.js?v=2.23.0";
-import { manzilCard } from "./manzil.js?v=2.23.0";
-import { ramadanHome } from "./ramadan.js?v=2.23.0";
-import { fridaySalawatCard, faithHome } from "./faith.js?v=2.23.0";
+import { esc } from "../utils.js?v=2.24.0";
+import { session } from "../session.js?v=2.24.0";
+import { t } from "../i18n.js?v=2.24.0";
+import { today, offsetDay } from "../dates.js?v=2.24.0";
+import { hijri } from "../faith.js?v=2.24.0";
+import { manzilCard } from "./manzil.js?v=2.24.0";
+import { ramadanHome } from "./ramadan.js?v=2.24.0";
+import { fridaySalawatCard, faithHome } from "./faith.js?v=2.24.0";
 
 export const TOOLS = [
   ["quran", "Quran", "book", { group: "worship", feature: 1 }],
@@ -68,8 +68,9 @@ const svg = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name
 
 function featureLink([id, name, ic, meta = {}]) {
   const label = meta.label || name;
+  const subtitle = { prayers:"Prayer times", quran:"114 Surahs", duas:"Situations", dhikr:"Adhkar", tasbih:"Counter", manzil:"Protection" }[id];
   const attrs = meta.attrs || `data-action="tool" data-id="${id}"`;
-  return `<button class="tool-tile" ${attrs}><span class="tool-icon">${svg(ic)}</span><span class="tool-name">${t(label)}</span></button>`;
+  return `<button class="tool-tile" ${attrs}><span class="tool-icon">${svg(ic)}</span><span class="tool-name">${t(label)}${subtitle ? `<small>${t(subtitle)}</small>` : ""}</span></button>`;
 }
 
 export function featuresRow() {
@@ -81,14 +82,14 @@ export function featuresRow() {
 }
 
 export function quickJumpRow() {
-  const items = [
-    ["quran", "Quran", "book"],
-    ["duas", "Duas", "hands"],
-    ["dhikr", "Dhikr", "sprig"],
-    ["tasbih", "Tasbih", "tasbih"],
-    ["manzil", "Manzil", "shield"],
-  ];
-  return `<section class="card quick-jump-card" aria-label="${t("Worship")}"><div class="cardhead"><h2>${t("Features")}</h2><button class="pillbtn" data-dash="tool" data-id="more">${t("More")} <span class="flip-rtl">›</span></button></div><div class="quick-jump-row">${items.map(([id, label, ic]) => `<button class="quick-jump-btn" data-dash="tool" data-id="${id}">${svg(ic)}<span>${t(label)}</span></button>`).join("")}</div></section>`;
+  const ids = ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "qada", "guide", "reminders", "sources"];
+  return `<section class="quick-jump-card" aria-label="${t("Features")}"><h2>${t("Features")}</h2>
+    <div class="quick-jump-row">${ids.map(id => {
+      const [, name, ic, meta] = TOOLS.find(row => row[0] === id);
+      const attrs = id === "qada" ? 'data-action="nav" data-id="progress" data-anchor="progress-qada"' :
+        meta?.attrs || `data-dash="tool" data-id="${id}"`;
+      return `<button class="quick-jump-btn" data-feature="${id}" ${attrs}>${svg(ic)}<span>${t(meta?.label || name)}</span></button>`;
+    }).join("")}</div></section>`;
 }
 
 export function moreHub() {
@@ -169,7 +170,7 @@ function sheetHtml() {
 }
 function redraw(d, focusSel) { d.innerHTML = sheetHtml(); if (focusSel) d.querySelector(focusSel)?.focus(); }
 export async function openOrganiser() {
-  const { openDialog } = await import("./core.js?v=2.23.0");
+  const { openDialog } = await import("./core.js?v=2.24.0");
   draft = toolPrefs();
   let d = document.querySelector("#organise-sheet");
   if (!d) {
@@ -202,7 +203,7 @@ async function onSheetClick(e) {
   if (e.target.closest("[data-org-reset]")) { draft = { density: "3x3", order: ORGANISABLE.map(([x]) => x), pinned: ["manzil"], hidden: [] }; return redraw(d); }
   if (e.target.closest("[data-org-save]")) {
     saveToolPrefs(draft); d.close();
-    const { render } = await import("./core.js?v=2.23.0");
+    const { render } = await import("./core.js?v=2.24.0");
     render(); document.querySelector("#daily-toolkit")?.scrollIntoView({ block: "start" });
   }
 }
