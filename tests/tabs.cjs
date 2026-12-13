@@ -13,7 +13,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     if (await fetch(url).then((r) => r.ok).catch(() => false)) break;
     await new Promise((r) => setTimeout(r, 100));
   }
-  fs.mkdirSync('docs/screenshots/release-2.22.0', { recursive: true });
+  fs.mkdirSync('docs/screenshots/release-2.23.0', { recursive: true });
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || undefined,
     channel: process.env.CHROMIUM_PATH ? undefined : 'msedge',
@@ -24,7 +24,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
     const page = await context.newPage();
     await context.addInitScript(() => {
-      localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen');
+      localStorage.setItem('istiqamah.releaseSeen.2.23.0', 'seen');
     });
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !!window.Istiqamah);
@@ -51,17 +51,30 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     const skyStatsText = await page.locator('.dash-hero > .sky-stats').textContent();
     assert(/0.*d/.test(skyStatsText), `streak shows 0d (got: ${skyStatsText})`);
     assert.strictEqual(await page.locator('.quick-jump-btn').count(), 5, '5 quick-jump buttons');
-    await page.screenshot({ path: 'docs/screenshots/release-2.22.0/tab-today.png' });
+    await page.screenshot({ path: 'docs/screenshots/release-2.23.0/tab-today.png' });
 
-    // 3. Contextual card switches between next deed and qada
+    // 3. Keep intentions, feeling and next deed available with or without debt.
     const hadDeed = (await page.locator('.deed-card').count()) > 0;
     assert(hadDeed, 'next good deed shown when no qada pending');
-    await page.locator('[data-action="nav"][data-id="progress"]').click();
+    assert(await page.locator('.daily-link[data-anchor="progress-qada"]').isVisible());
+    const first = page.locator('.quick-check').first();
+    await first.click();
+    assert.equal(await first.getAttribute('aria-pressed'), 'true');
+    await first.click();
+    await page.locator('.sky-stats').click();
     await page.locator('#owed-Fajr').fill('2');
     await page.locator('#owed-Fajr').dispatchEvent('change');
     await page.locator('.dock-pill [data-action="nav"][data-id="today"]').click();
     await page.locator('#qada-reminder').waitFor();
-    assert.strictEqual(await page.locator('.deed-card').count(), 0, 'deed card hidden when qada pending');
+    assert.strictEqual(await page.locator('.deed-card').count(), 1, 'deed remains when qada pending');
+
+    await page.locator('.quick-intentions').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 75));
+    await page.screenshot({ path: 'docs/screenshots/release-2.23.0/tab-today-scrolled.png' });
+    await page.locator('.daily-link[data-feeling]').evaluate(el => el.scrollIntoView({block: 'center'}));
+    await page.screenshot({ path: 'docs/screenshots/release-2.23.0/tab-heart.png' });
+    await page.locator('.daily-link[data-feeling]').click();
+    await page.locator('.feeling-sheet').waitFor();
+    await page.keyboard.press('Escape');
 
     // 4. Worship tab: 2-column Bento shelf + all tools reachable
     await page.locator('.dock-pill [data-action="nav"][data-id="tools"]').click();
@@ -70,12 +83,34 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     for (const id of ['quran', 'duas', 'dhikr', 'tasbih', 'manzil', 'qibla', 'prayers', 'calendar', 'hifz', 'fasting', 'ramadan', 'wealth', 'skills', 'words', 'library']) {
       assert.strictEqual(await page.locator(`#more-hub [data-action="tool"][data-id="${id}"]`).count(), 1, `tool ${id} reachable`);
     }
-    await page.screenshot({ path: 'docs/screenshots/release-2.22.0/tab-worship.png' });
+    await page.screenshot({ path: 'docs/screenshots/release-2.23.0/tab-worship.png' });
+
+    assert.equal(await page.locator('.utility-shelf button').count(), 3);
+    for (const tool of ['dhikr', 'duas']) {
+      await page.locator(`.worship-bento [data-id="${tool}"]`).click();
+      await page.locator('.guide-pill').waitFor();
+      await page.screenshot({ path: `docs/screenshots/release-2.23.0/tab-${tool}.png` });
+      await page.locator('.dock [data-id="tools"]').click();
+    }
 
     // 5. Progress tab: Daily intentions, score + streak, Qada tracker
     await page.locator('.dock-pill [data-action="nav"][data-id="progress"]').click();
     await page.locator('#progress-qada').waitFor();
-    await page.screenshot({ path: 'docs/screenshots/release-2.22.0/tab-progress.png' });
+    await page.screenshot({ path: 'docs/screenshots/release-2.23.0/tab-progress.png' });
+
+    assert.equal(await page.locator('.week-bars time').count(), 7);
+    await page.locator('[data-action="edit-plan"]').click();
+    await page.locator('#habit-form input[name="label"]').fill('Walk outdoors');
+    await page.locator('#habit-form button').click();
+    assert(await page.locator('[data-edit-habit][value="Walk outdoors"]').isVisible());
+    await page.locator('.plan-editor summary').click();
+    await page.locator('#fast-qada-year').fill('1447');
+    await page.locator('form [data-faith-action="fast-missed"]').click();
+    await page.locator('[data-faith-action="fast-missed"][data-year="1447"]').click();
+    await page.locator('[data-faith-action="fast-qada"][data-year="1447"][data-value="1"]').click();
+    const row = await page.evaluate(() => Istiqamah.ramadanService.fastingYears().find(r => r.year === 1447));
+    assert.deepStrictEqual([row.missed, row.paid, row.remaining, row.fasted], [2,1,1,0]);
+    assert([29,30].includes(row.length));
 
     // 6. Settings tab: all required sections
     await page.locator('.dock-pill [data-action="nav"][data-id="settings"]').click();
@@ -83,8 +118,46 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     assert.strictEqual(await page.locator('[data-profile="language"] option').count(), 5, '5 languages');
     assert.strictEqual(await page.locator('#theme-select').count(), 1, 'theme select');
     assert.strictEqual(await page.locator('#sources').count(), 1, 'sources section');
-    await page.screenshot({ path: 'docs/screenshots/release-2.22.0/tab-settings.png' });
+    await page.screenshot({ path: 'docs/screenshots/release-2.23.0/tab-settings.png' });
 
+    const issues = [];
+    for (const [width, height] of [[360,800], [390,844], [1280,900]]) {
+      await page.setViewportSize({ width, height });
+      for (const lang of ['en','ar','ur','ml','hi']) {
+        for (const theme of ['dark','light']) {
+          await page.evaluate(async ({lang,theme}) => {
+            const {session} = await import('./js/session.js?v=2.23.0');
+            const {loadTranslations} = await import('./js/i18n.js?v=2.23.0');
+            session.lang = session.state.profile.language = lang;
+            session.state.settings.theme = theme;
+            await loadTranslations(lang);
+          }, {lang,theme});
+          for (const name of ['today','tools','dhikr','duas','progress','settings']) {
+            const errors = await page.evaluate(async name => {
+              const {session} = await import('./js/session.js?v=2.23.0');
+              session.page = ['dhikr','duas'].includes(name) ? 'tools' : name;
+              session.tool = name === 'tools' ? 'more' : name;
+              Istiqamah.render();
+              scrollTo(0,0);
+              await document.fonts.ready;
+              const errors = [];
+              if (document.documentElement.scrollWidth > innerWidth) errors.push('page width');
+              for (const el of document.querySelectorAll('.dock .navbtn span, .quick-jump-btn, .prayer-chip time, .tool-name, .week-bars, .sky-stats, .hero-meta, .cardhead, .hero-top')) {
+                const r = el.getBoundingClientRect();
+                if (r.width && (r.left < -1 || r.right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 2 || (el.matches('.navbtn span') && (r.width < 5 || r.width > el.parentElement.clientWidth)))) errors.push(el.className || el.parentElement.className);
+              }
+              return [...new Set(errors)];
+            }, name);
+            if (lang === 'ar' && theme === 'dark' && width === 390 && ['today','tools'].includes(name)) {
+              await page.screenshot({ path: `docs/screenshots/release-2.23.0/tab-${name}-ar-dark.png` });
+            }
+            if (errors.length) issues.push([width,lang,theme,name,...errors]);
+          }
+        }
+      }
+    }
+    assert.deepStrictEqual(issues, []);
+    console.log('PASS 180 layout checks across six screens, three sizes, five languages and both themes');
     console.log('PASS tabs: 4-tab architecture, Worship Bento, Progress Qada+intentions, Settings 12h/24h');
   } finally {
     await browser.close();

@@ -1,3 +1,4 @@
+import { habitManager } from "./settings.js?v=2.23.0";
 import {
   categoryScore,
   dayHabits,
@@ -8,22 +9,36 @@ import {
   monthlyHabits,
   score,
   streak,
-} from "../records.js?v=2.22.0";
-import { habitsSection, checkinCard } from "./today.js?v=2.22.0";
-import { view_faith } from "./faith.js?v=2.22.0";
-import { feelingCard } from "./feeling.js?v=2.22.0";
-import { recoveryCard } from "./recovery.js?v=2.22.0";
-import { skillNudgeCard } from "./skills.js?v=2.22.0";
-import { rhythmCard } from "./rhythm.js?v=2.22.0";
-import { session } from "../session.js?v=2.22.0";
-import { t } from "../i18n.js?v=2.22.0";
-import { today } from "../dates.js?v=2.22.0";
-import { esc, money } from "../utils.js?v=2.22.0";
-import { CATEGORIES } from "../config.js?v=2.22.0";
-import { shareHub, reviewCard } from "./growth.js?v=2.22.0";
-import { dayStatus } from "../tracking.js?v=2.22.0";
+} from "../records.js?v=2.23.0";
+import { habitsSection, checkinCard } from "./today.js?v=2.23.0";
+import { view_faith } from "./faith.js?v=2.23.0";
+import { feelingCard, feelingHistory } from "./feeling.js?v=2.23.0";
+import { recoveryCard } from "./recovery.js?v=2.23.0";
+import { skillNudgeCard } from "./skills.js?v=2.23.0";
+import { rhythmCard } from "./rhythm.js?v=2.23.0";
+import { session } from "../session.js?v=2.23.0";
+import { t } from "../i18n.js?v=2.23.0";
+import { offsetDay, today } from "../dates.js?v=2.23.0";
+import { esc, money } from "../utils.js?v=2.23.0";
+import { CATEGORIES } from "../config.js?v=2.23.0";
+import { shareHub, reviewCard } from "./growth.js?v=2.23.0";
+import { dayStatus } from "../tracking.js?v=2.23.0";
 
 const dateLabel = (k) => new Intl.DateTimeFormat(session.lang === "ar" ? "ar-EG" : session.lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(k + "T12:00:00"));
+
+function weekOverview() {
+  const weekday = new Intl.DateTimeFormat(session.lang, { weekday: "short" });
+  const bars = Array.from({ length: 7 }, (_, i) => {
+    const key = offsetDay(session.selectedDate, i - 6);
+    const value = score(key);
+    return `<div><small>${session.state.days[key] ? value + "%" : "—"}</small>
+      <i><span style="height:${value}%"></span></i>
+      <time datetime="${key}">${weekday.format(new Date(key + "T12:00:00"))}</time></div>`;
+  });
+  return `<section class="card week-overview"><div class="cardhead"><h2>${t("Weekly rhythm")}</h2>
+    <span class="badge">${t("Best streak")} · ${maxStreak()}</span></div>
+    <div class="week-bars">${bars.join("")}</div></section>`;
+}
 
 function view_progress() {
   const keys = monthKeys(),
@@ -47,15 +62,17 @@ function view_progress() {
       "Your journey, at your pace.",
       `<div><label class="sr-only" for="month-picker">${t("Month")}</label><input id="month-picker" type="month" value="${session.month}" max="${today().slice(0, 7)}"></div>`,
     ) +
-    `<div class="statgrid"><section class="card"><span class="eyebrow">${t("Today's score")}</span><strong>${score(session.selectedDate)}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Monthly average")}</span><strong>${avg}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Days with check-ins")}</span><strong>${active.length}<span style="font-size:15px"> / ${eligible.length}</span></strong><small>${t("One small step, a little closer.")}</small></section><section class="card"><span class="eyebrow">${t("Milestones")}</span><strong>\u{1F525} ${streak()}</strong><small>${[7, 21, 40].map((n) => `${maxStreak() >= n ? "\u2726" : "\u25C7"} ${n}`).join(" \xB7 ")}</small></section></div>` +
-    recoveryCard() +
-    skillNudgeCard() +
-    reviewCard() +
+    `<div class="statgrid"><section class="card"><span class="eyebrow">${t("Today's score")}</span><strong>${score(session.selectedDate)}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Monthly average")}</span><strong>${avg}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Days with check-ins")}</span><strong>${active.length}<span style="font-size:15px"> / ${eligible.length}</span></strong><small>${t("One small step, a little closer.")}</small></section><section class="card"><span class="eyebrow">${t("Day streak")}</span><strong> ${streak()}</strong><small>${t("Milestones")} ${[7, 21, 40].map((n) => `${maxStreak() >= n ? "\u2726" : "\u25C7"} ${n}`).join(" \xB7 ")}</small></section></div>` +
+    weekOverview() +
     habitsSection(d, hs, restDone, restActive.length, session.state.profile) +
-    feelingCard() +
-    checkinCard(d) +
-    rhythmCard() +
+    `<details class="card plan-editor" ${document.querySelector(".plan-editor")?.open ? "open" : ""}>
+      <summary>${t("Manage habits")} · ${t("Add habit")}</summary>
+      ${habitManager()}
+      <button class="linkbtn" data-action="reset-plan">${t("Reset plan")}</button>
+    </details>` +
     `<section class="card qada-progress-card" id="progress-qada"><h2>${t("Qada tracker")}</h2>${view_faith("qada")}</section>` +
+    feelingCard() + checkinCard(d) + feelingHistory(keys) +
+    rhythmCard() + recoveryCard() + skillNudgeCard() + reviewCard() +
     `<section class="card"><div class="cardhead"><h2>${t("Your consistency map")}</h2><small>\u25CB \u2192 \u25CF</small></div><div class="heat-wrap"><table class="heatmap"><thead><tr><th>${t("Daily intentions")}</th>${keys.map((k, i) => `<th scope="col">${i + 1}</th>`).join("")}</tr></thead><tbody>${allHabits
       .map(
         (h) =>

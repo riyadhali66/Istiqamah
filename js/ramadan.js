@@ -1,9 +1,9 @@
-import { session } from "./session.js?v=2.22.0";
-import { today, offsetDay } from "./dates.js?v=2.22.0";
-import { hijriService } from "./hijri.js?v=2.22.0";
-import { prayerService } from "./prayer.js?v=2.22.0";
-import { storage } from "./storage.js?v=2.22.0";
-import { getDay } from "./records.js?v=2.22.0";
+import { session } from "./session.js?v=2.23.0";
+import { today, offsetDay } from "./dates.js?v=2.23.0";
+import { hijriService } from "./hijri.js?v=2.23.0";
+import { prayerService } from "./prayer.js?v=2.23.0";
+import { storage } from "./storage.js?v=2.23.0";
+import { getDay } from "./records.js?v=2.23.0";
 const span = (a, b) =>
   Math.round(
     (Date.parse(a + "T12:00:00Z") - Date.parse(b + "T12:00:00Z")) / 86400000,
@@ -169,6 +169,21 @@ export const ramadanService = {
       perPrayer: Math.max(remaining ? 1 : 0, Math.round(perDay / 5)),
       behind: read < (target / ctx.length) * Math.max(0, (ctx.day || 1) - 1),
     };
+  },
+  fastingYears() {
+    const years = new Map(this.qadaYears().map(row => [row.year, { ...row, fasted: 0 }]));
+    for (const { ramadanV3: day } of Object.values(session.state.days)) {
+      if (!day?.fasted || !day.season) continue;
+      const year = Number(day.season);
+      if (!years.has(year)) years.set(year, { year, added: 0, missed: 0, paid: 0, remaining: 0, fasted: 0 });
+      years.get(year).fasted++;
+    }
+    const ctx = this.context();
+    return [...years.values()].sort((a, b) => b.year - a.year).map(row => {
+      const year = row.year;
+      const length = !ctx.preview && ctx.season === year ? ctx.length : span(gregorian(year, 10), gregorian(year, 9));
+      return { ...row, length };
+    });
   },
   qadaYears() {
     const { qadaYears, qadaPaid } = session.state.ramadanConfig;
