@@ -78,7 +78,7 @@ async function check(label, fn) {
     assert.equal(await page.locator(".dash-hero h1").innerText(), "Assalamu Alaikum");
     assert.equal(await page.locator(".dash-hero #prayers-card .prayer-chip").count(), 5);
     const titleColor = await page.locator("#prayers-card > .cardhead h2").evaluate((el) => getComputedStyle(el).color);
-    assert.equal(titleColor, "rgb(255, 255, 255)"); // 2.23.0: white on the glass card
+    assert.equal(titleColor, "rgb(255, 255, 255)"); // 2.21.2: white on the glass card
     assert.match(await page.locator("#prayers-card .badge").innerText(), /0\/5 completed/);
     assert.match(await page.locator(".hero-meta .date-text").innerText(), /1448 AH[\s\S]*day/); // 2.21.1: Hijri date + weekday in the hero card
     assert(await page.locator("#sky-count").isVisible());
@@ -127,7 +127,7 @@ async function check(label, fn) {
     assert.equal(await page.locator('#prayers-card [data-id="prayer-Dhuhr"]').getAttribute("aria-current"), "time");
     assert.equal(await page.locator('#prayers-card [data-id="prayer-Asr"]').evaluate((e) => e.classList.contains("now")), false);
     const accent = await page.locator('#prayers-card [data-id="prayer-Dhuhr"]').evaluate((e) => getComputedStyle(e).borderColor);
-    assert.equal(accent, "rgb(226, 190, 120)"); // 2.23.0: light gold on the glass sky
+    assert.equal(accent, "rgb(226, 190, 120)"); // 2.21.2: light gold on the glass sky
     await goToPrayer("Asr", 60 * 1000);
     await page.waitForFunction(() => document.querySelector('#prayers-card [data-id="prayer-Asr"]')?.classList.contains("now"));
     assert.deepEqual(await gold(), ["prayer-Asr"]);
@@ -152,7 +152,7 @@ async function check(label, fn) {
     await goToPrayer("Isha", 1000); // leave the clock where the next checks expect it
   });
 
-  await check("2.23.0: a touch that becomes a scroll leaves no tick; empty circles are crisp rings", async () => {
+  await check("2.21.2: a touch that becomes a scroll leaves no tick; empty circles are crisp rings", async () => {
     await goToPrayer("Isha", 8 * 60 * 60 * 1000); // ~03:00, still Isha
     const isha = page.locator('#prayers-card [data-id="prayer-Isha"]');
     assert.equal(await isha.evaluate((e) => e.classList.contains("now")), true);
@@ -173,7 +173,7 @@ async function check(label, fn) {
     await goToPrayer("Isha", 1000);
   });
 
-  await check("2.23.0: times are 12-hour (\"6:47 pm\") by default; the Prayer times switch flips to 24h and back", async () => {
+  await check("2.21.2: times are 12-hour (\"6:47 pm\") by default; the Prayer times switch flips to 24h and back", async () => {
     await home();
     assert.match(await page.locator("#sky-current-time").innerText(), /^\d{1,2}:\d{2} pm$/);
     assert.match(await page.locator("#sky-next").innerText(), /^Fajr at \d{1,2}:\d{2} am$/);
@@ -191,7 +191,7 @@ async function check(label, fn) {
     assert.match(await page.locator("#sky-current-time").innerText(), /(am|pm)$/);
   });
 
-  await check("2.23.0: coordinates become a place name offline (24.22, 55.76 → Al Ain City); a typed city wins; never raw numbers", async () => {
+  await check("2.21.2: coordinates become a place name offline (24.22, 55.76 → Al Ain City); a typed city wins; never raw numbers", async () => {
     const saved = await page.evaluate(() => { const p = Istiqamah.state.profile, keep = { city: p.city, lat: p.lat, lon: p.lon }; Object.assign(p, { city: "", country: "", lat: 24.22, lon: 55.76 }); Istiqamah.storage.save(); localStorage.removeItem("istiqamah.placeName"); return keep; });
     await home();
     await page.waitForFunction(() => document.querySelector("#loc-capsule .loc-place")?.textContent === "Al Ain City");
@@ -208,7 +208,7 @@ async function check(label, fn) {
     await home();
   });
 
-  await check("2.23.0: one glass sky — clear top bar, translucent hero card and a slim one-row strip; Features above the fold", async () => {
+  await check("2.21.2: one glass sky — clear top bar, translucent hero card and a slim one-row strip; Features above the fold", async () => {
     const glass = await page.locator(".dash-hero #prayers-card").evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.backdropFilter]; });
     assert.equal(glass[0], "rgba(255, 255, 255, 0.09)"); assert.equal(glass[1], "rgb(255, 255, 255)"); assert.match(glass[2], /blur\(14px\)/);
     assert.equal(await page.locator(".topbar").evaluate((e) => getComputedStyle(e).backgroundColor), "rgba(0, 0, 0, 0)");

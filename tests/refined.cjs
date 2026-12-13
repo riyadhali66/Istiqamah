@@ -47,7 +47,7 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
     assert.match(m.viewport, /viewport-fit=cover/);
     assert.equal(m['mobile-web-app-capable'], 'yes'); assert.equal(m['apple-mobile-web-app-capable'], 'yes');
     assert.equal(m['apple-mobile-web-app-title'], 'Istiqamah'); assert.equal(m['apple-mobile-web-app-status-bar-style'], 'black-translucent');
-    // 2.23.0: on Today the status bar takes the sky's top colour.
+    // 2.21.2: on Today the status bar takes the sky's top colour.
     assert.equal(m['theme-color'], await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sky-top').trim()));
   });
 

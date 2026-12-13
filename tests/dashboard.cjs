@@ -44,7 +44,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   });
 
   await check('header: white brand on the prayer sky, muted habit summary, emerald status bar', async () => {
-    // 2.23.0: on Today the status bar follows the sky's top colour.
+    // 2.21.2: on Today the status bar follows the sky's top colour.
     assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sky-top').trim()));
     assert.equal(await page.locator('.topbar .mobile-brand').evaluate((el) => getComputedStyle(el).color), 'rgb(255, 255, 255)');
     const note = await page.locator('.sky-note').evaluate((el) => getComputedStyle(el).color);
@@ -225,7 +225,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     const gradient = await hero.evaluate((el) => getComputedStyle(el).backgroundImage);
     await page.locator('[data-action="theme"]').click();
     assert.equal(await hero.evaluate((el) => getComputedStyle(el).backgroundImage), gradient);
-    // 2.23.0: the card is 9% white glass over the sky; measure against the sky's brightest stop seen through it.
+    // 2.21.2: the card is 9% white glass over the sky; measure against the sky's brightest stop seen through it.
     const [color, background] = await hero.locator('.prayer-card').evaluate((el) => {
       const sky = getComputedStyle(el.closest('.dash-hero')).getPropertyValue('--sky-end').trim();
       const [r, g, b] = sky.match(/\w\w/g).map((h) => Math.round(parseInt(h, 16) * 0.91 + 255 * 0.09));

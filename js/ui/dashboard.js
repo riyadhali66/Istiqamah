@@ -74,7 +74,7 @@ document.addEventListener("pointerdown", (e) => {
   const chip = e.target.closest?.(".prayer-chip:not([disabled])");
   if (chip) chip.classList.add(chip.classList.contains("done") ? "pending-off" : "pending"); // optimistic fill
 }, true);
-// 2.23.0: a touch that turns into a scroll never becomes a tap; drop the optimistic fill so an
+// 2.21.2: a touch that turns into a scroll never becomes a tap; drop the optimistic fill so an
 // unprayed prayer never looks ticked. A real tap re-renders the chip, so a leftover class is stale.
 const clearPending = () => document.querySelectorAll(".prayer-chip.pending, .prayer-chip.pending-off").forEach((c) => c.classList.remove("pending", "pending-off"));
 document.addEventListener("pointercancel", clearPending, true);

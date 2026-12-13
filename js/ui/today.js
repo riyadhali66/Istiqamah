@@ -42,7 +42,7 @@ function locationButton(p, next, isToday) {
   if (!next) return `<button class="loc-capsule loc-card" data-dash="locate" id="loc-capsule">${icon("pin")}<span id="loc-status" class="loc-place">${t("Set your location")}</span></button>`;
   return `<button class="loc-capsule loc-card" data-action="prayer-times" id="loc-capsule" aria-label="${t("Your location")}: ${esc(placeName(p))} · ${t("Prayer times")}">${icon("pin")}<span class="loc-place">${esc(placeName(p))}</span></button>`;
 }
-// 2.23.0: never raw coordinates — the user's city, else the nearest GeoNames place (offline tile),
+// 2.21.2: never raw coordinates — the user's city, else the nearest GeoNames place (offline tile),
 // else "Current location" until the lookup answers.
 const placeName = (p) => p.city || cachedPlace(p.lat, p.lon) || p.country || t("Current location");
 function namePlaceLater(p) {
@@ -78,7 +78,7 @@ function habitSummary({ s, total, completed, encouragement }) {
   const ring = 2 * Math.PI * 17, prev = session.lastScore;
   const rose = prev != null && s > prev && session.lastScoreDate === session.selectedDate;
   session.lastScore = s; session.lastScoreDate = session.selectedDate;
-  return `<button type="button" data-action="nav" data-id="progress" aria-label="${t("Habit summary")} · ${t("Progress")}" class="card sky-stats ${rose ? "rose" : ""}">
+  return `<button type="button" data-action="nav" data-id="progress" class="card sky-stats ${rose ? "rose" : ""}"><span class="sr-only">${t("Progress")}:</span>
 <div class="stat-score"><div class="score-line"><svg class="score-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="bar" cx="20" cy="20" r="17" stroke-dasharray="${ring.toFixed(1)}" stroke-dashoffset="${(ring * (1 - s / 100)).toFixed(1)}"/></svg><b><bdi dir="ltr">${rollMarkup("score", nf(s))}%</bdi></b></div><span aria-hidden="true">${t("Score")}</span><span class="sr-only">${t("Today's score")}</span></div>
 <div><b><bdi dir="ltr">${rollMarkup("streak", nf(streak()))}${t("d")}</bdi></b><span aria-hidden="true">${t("Streak")}</span><span class="sr-only">${t("Day streak")}</span></div>
 <div><b><bdi dir="ltr">${rollMarkup("done", nf(completed))}/${nf(total)}</bdi></b><span aria-hidden="true">${t("Done")}</span><span class="sr-only">${t("Intentions done")}</span></div>
