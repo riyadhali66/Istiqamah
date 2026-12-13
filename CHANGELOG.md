@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.27.1 — Qibla on Today, upright I'tidal picture
+
+- Qibla joins the Today Features row between Prayers and Wudu, with the same icon, tile and route as in Worship.
+- Salah guide: Rising & I'tidal now shows an upright, arms-down picture (Qiyam keeps the folded-hands image).
+
 ## 2.27.0 — Pine Green & Champagne Gold
 
 - Warm alabaster background, a pine-green prayer card with a champagne-gold geometric watermark (one look for every prayer time, replacing the six time-of-day skies).
