@@ -141,6 +141,9 @@ document.addEventListener("click", async (e) => {
         render();
         const anchor = document.getElementById(el.dataset.anchor);
         if (anchor?.id === "sources") anchor.querySelector("details").open = true;
+        // 2.25.0: Settings sections live inside collapsed rows; open the row that holds the target.
+        const host = anchor?.closest("details[data-panel]");
+        if (host) { host.open = true; session.panel = host.dataset.panel; }
         anchor?.scrollIntoView({ block: "start" });
       } else {
         render();
@@ -188,11 +191,16 @@ document.addEventListener("click", async (e) => {
         window.scrollTo(0, 0);
       }
       break;
-    case "location":
+    case "location": {
       session.page = "settings";
+      await ensureView("settings");
       render();
-      $('#main [data-profile="city"]')?.focus();
+      // 2.25.0: the city field sits inside the collapsed "Prayer Times & Location" row; open it first.
+      const city = $('#main [data-profile="city"]'), host = city?.closest("details[data-panel]");
+      if (host) { host.open = true; session.panel = host.dataset.panel; }
+      city?.focus();
       break;
+    }
     case "settings-geolocate":
       geolocate("settings");
       break;

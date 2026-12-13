@@ -1,5 +1,6 @@
 'use strict';
 const { navClick } = require('./nav-helper.cjs');
+const openPanel = async (page, id) => { const d = page.locator(`details[data-panel="${id}"]`); if (!(await d.evaluate((e) => e.open))) await d.locator(':scope > summary').click(); };
 // 2.6.0 Skills coach: offline plans, daily practice as a habit, follow-ups, and the
 // optional AI coach (Worker guardrails, minimal payload, opt-in UI).
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
@@ -256,6 +257,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     await page.locator('[data-recovery-action="dismiss"]').click();
     assert.equal(await page.locator('#recovery').count(), 0);
     await nav('settings');
+    await openPanel(page, 'about'); // 2.25.0: Settings sections sit inside collapsed rows
     assert.equal(await page.locator('.credits-body a').first().isVisible(), false, 'credits hidden by default');
     await page.locator('.credits-fold > summary').click();
     assert.equal(await page.locator('.credits-body a').first().isVisible(), true);

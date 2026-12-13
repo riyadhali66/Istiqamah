@@ -1,5 +1,6 @@
 'use strict';
 const { navClick } = require('./nav-helper.cjs');
+const openPanel = async (page, id) => { const d = page.locator(`details[data-panel="${id}"]`); if (!(await d.evaluate((e) => e.open))) await d.locator(':scope > summary').click(); };
 // 2.2.0 Phase 3: Qibla, prayer log and qada, hifz, Jumu'ah, Dhul-Hijjah and
 // events calendar, situation duas, high-latitude rule, schema 4 migration.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
@@ -304,6 +305,7 @@ const V = '?v=2.25.0';
 
   await check('backups include Phase 3 records and restore them', async () => {
     await nav('settings');
+    await openPanel(page, 'privacy'); // 2.25.0: Settings sections sit inside collapsed rows
     const dl = page.waitForEvent('download');
     await page.locator('[data-action="backup"]').first().click();
     const data = JSON.parse(fs.readFileSync(await (await dl).path(), 'utf8'));

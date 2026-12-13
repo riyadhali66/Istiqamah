@@ -7,6 +7,7 @@
 //   jumuah  → Jumu'ah (Al-Kahf, last hour) and the Friday salawat reminder
 // On Android they are scheduled by the app; in a browser, reminders only work while it is open.
 import { session } from "../session.js?v=2.25.0";
+import { ensureView } from "./views.js?v=2.25.0";
 import { t } from "../i18n.js?v=2.25.0";
 import { toast } from "../utils.js?v=2.25.0";
 import { storage } from "../storage.js?v=2.25.0";
@@ -92,7 +93,19 @@ function onClick(e) {
   const d = e.currentTarget, a = e.target.closest?.("[data-rem]")?.dataset.rem;
   if (e.target === d || a === "close") return d.close();
   if (a === "save") return save(d);
-  if (a === "settings") { d.close(); session.page = "settings"; render(); document.querySelector("#native-status, #reminder-settings")?.scrollIntoView({ block: "start" }); }
+  if (a === "settings") return openReminderSettings(d);
+}
+
+// 2.25.0: Settings loads lazily and its sections sit inside collapsed rows, so wait for the
+// view, then open the row that holds the reminder settings before scrolling to it.
+async function openReminderSettings(d) {
+  d.close(); session.page = "settings";
+  await ensureView("settings");
+  render();
+  const target = document.querySelector("#native-status, #reminder-settings");
+  const host = target?.closest("details[data-panel]");
+  if (host) { host.open = true; session.panel = host.dataset.panel; }
+  target?.scrollIntoView({ block: "start" });
 }
 
 document.addEventListener("click", (e) => { if (e.target.closest?.("[data-reminders-open]")) { e.preventDefault(); openReminders(); } });

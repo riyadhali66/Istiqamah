@@ -78,11 +78,13 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
     await navClick(page, 'tools');
     await page.locator('#daily-toolkit [data-toolkit="edit"]').click();
     const d = page.locator('#organise-sheet[open]'); await d.waitFor(); await settled(d); // let the sheet finish sliding up
-    assert.equal(await d.locator('.org-row').count(), 13);
+    assert.equal(await d.locator('.org-row').count(), 15); // 2.25.0: + How to Pray, Hajj & Umrah
     await d.locator('[data-org="qibla"] [data-org-hide]').click();
     await d.locator('[data-org="fasting"] [data-org-pin]').click();
+    const order = async () => d.locator('.org-row').evaluateAll((rows) => rows.map((r) => r.dataset.org));
+    const wordsAt = (await order()).indexOf('words');
     await d.locator('[data-org="words"] [data-org-drag]').focus(); await page.keyboard.press('ArrowUp');
-    assert.equal(await d.locator('.org-row').nth(11).getAttribute('data-org'), 'words'); // Quran (2.21.0) is the 13th tool
+    assert.equal((await order()).indexOf('words'), wordsAt - 1, 'ArrowUp moves the tool up one place'); // 2.25.0: position-independent (15 tools)
     await d.locator('[data-org="wealth"]').scrollIntoViewIfNeeded();
     const h = await d.locator('[data-org="wealth"] [data-org-drag]').boundingBox(), target = await d.locator('[data-org="skills"]').boundingBox();
     await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2); await page.mouse.down();

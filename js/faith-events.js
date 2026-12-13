@@ -233,6 +233,8 @@ let watchdog = 0, received = false;
 async function startCompass() {
   const Ctor = window.DeviceOrientationEvent;
   if (!Ctor) return setStatus("No compass sensor found. Use the bearing with any compass.");
+  // 2.25.0: answer the tap at once; a permission prompt (iPhone, newer Chromium) can take a moment.
+  setStatus("Hold your phone flat and turn slowly.");
   // iPhone asks for permission. Some browsers expose requestPermission but
   // throw instead of answering: only an explicit "denied" stops the compass.
   if (typeof Ctor.requestPermission === "function") {

@@ -7,6 +7,8 @@
 - Apply the 3D tactile elevated emerald icon-badge design to every card in the **Worship** tab and add **How to Pray** and **Hajj & Umrah** to both the Worship Bento grid and the Home horizontal 3D Features carousel, wired into Back-button history.
 - Convert all oversized inline **Settings** cards into clean, compact grouped single-line drill-down rows (`Prayer & Preferences`, `Worship & Reminders`, `Data & App`) with value previews and Back-button support.
 - Expand UI and guide localization from 5 to **9 languages**: English, Arabic, Urdu, Malayalam, Hindi, Tamil (`தமிழ்`), Bengali (`বাংলা`), Indonesian (`Bahasa Indonesia`), and Turkish (`Türkçe`), with full offline service worker caching (`istiqamah-v2-25-0`).
+- Fix links into Settings: "Set location" (Qibla), "Open reminder settings" and other jumps now open the collapsed row that holds the target instead of landing on a hidden section.
+- Qibla: "Start live compass" answers the tap at once, before any permission prompt.
 
 ## 2.24.0 — Daily tools and navigation
 

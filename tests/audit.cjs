@@ -1,6 +1,7 @@
 'use strict';
 // 2.11.0: fixes from the app pages audit (10 Dec 2026).
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
+const openPanel = async (page, id) => { const d = page.locator(`details[data-panel="${id}"]`); if (!(await d.evaluate((e) => e.open))) await d.locator(':scope > summary').click(); };
 const { navClick } = require('./nav-helper.cjs');
 const base = 'http://127.0.0.1:8777', server = spawn('python3', ['-m', 'http.server', '8777', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 const shots = path.resolve('docs/screenshots/release-2.21.1');
@@ -99,6 +100,7 @@ async function fresh(time, { lang } = {}) {
 
   await check('Settings: friendly prayer method names (stored value unchanged) and habit-specific control names', async () => {
     await navClick(page, 'settings');
+    await openPanel(page, 'prayer-times'); // 2.25.0: Settings sections sit inside collapsed rows
     const sel = page.locator('select[data-profile="method"]');
     assert.equal(await sel.inputValue(), await page.evaluate(() => Istiqamah.state.profile.method));
     const texts = await sel.locator('option').allInnerTexts();
@@ -141,6 +143,7 @@ async function fresh(time, { lang } = {}) {
   await check('Arabic and keyboard: friendly labels translate, RTL holds, no sideways scroll', async () => {
     await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.25.0'), { loadTranslations } = await import('./js/i18n.js?v=2.25.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     await navClick(page, 'settings');
+    await openPanel(page, 'prayer-times');
     assert((await page.locator('select[data-profile="method"] option').allInnerTexts()).includes('رابطة العالم الإسلامي'));
     assert.match(await page.locator('[data-action="remove-habit"][data-id="quran"]').getAttribute('aria-label'), /^حذف|^إزالة|: /);
     await navClick(page, 'reflections');

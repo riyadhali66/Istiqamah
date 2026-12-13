@@ -1,5 +1,6 @@
 'use strict';
 const { navClick } = require('./nav-helper.cjs');
+const openPanel = async (page, id) => { const d = page.locator(`details[data-panel="${id}"]`); if (!(await d.evaluate((e) => e.open))) await d.locator(':scope > summary').click(); };
 // 2.3.0 Phase 4A: quick setup and "Personalize more", next good deed, weekly
 // review, share images, invites, accountability summary and feedback links.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
@@ -46,6 +47,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
   await check('Personalize more: one section at a time, adds habits without removing any, Skip never regenerates', async () => {
     await refresh();
     await nav('settings');
+    await openPanel(page, 'personal'); // 2.25.0: Settings sections sit inside collapsed rows
     await page.locator('[data-growth-action="personalize"]').first().waitFor();
     const sections = await page.locator('[data-growth-action="personalize"]').allInnerTexts();
     assert.deepEqual(sections, ['Life situation', 'What gets in the way?', 'Your faith journey', 'Your daily rhythm', 'Money, privately']);

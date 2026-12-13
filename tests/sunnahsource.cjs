@@ -1,5 +1,6 @@
 'use strict';
 const { navClick } = require('./nav-helper.cjs');
+const openPanel = async (page, id) => { const d = page.locator(`details[data-panel="${id}"]`); if (!(await d.evaluate((e) => e.open))) await d.locator(':scope > summary').click(); };
 // 2.4.0: optional SunnahSource online library. Worker proxy (key stays server-side),
 // response normalization, opt-in UI, caching, errors, languages and layout.
 // Fixtures are synthetic placeholders: no Quran, hadith or dua text is reproduced here.
@@ -230,6 +231,7 @@ function fixture(endpoint, q) {
   await check('settings toggle turns it off, clears saved copies, and keeps every personal record unchanged', async () => {
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah);
     await nav('settings');
+    await openPanel(page, 'library'); // 2.25.0: Settings sections sit inside collapsed rows
     const toggle = page.locator('[data-library-toggle]');
     assert.equal(await toggle.isChecked(), true);
     await toggle.uncheck();
