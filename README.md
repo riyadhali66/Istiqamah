@@ -1,12 +1,14 @@
-# Istiqamah 2.25.0
+# Istiqamah 2.26.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam, Hindi, Tamil, Bengali, Indonesian and Turkish; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
 
-**New in 2.25.0** • Step-by-step **How to Pray** (Wudu, Salah postures, Daily Fard Rak'ah summary, supplications) and **Hajj & Umrah** guides with 19 minimal Refined Emerald SVG illustrations and interactive checklists. Every card in **Worship** now uses the 3D tactile elevated icon badge, **Settings** uses compact single-line drill-down rows wired to Back navigation, and the app expands to **9 languages** (adding Tamil, Bengali, Indonesian, and Turkish).
+**New in 2.26.0** • Today and Worship open four illustrated readers for Wudu, Salah, Umrah, and Hajj with selected supplications. Choose a topic in the sticky strip, use Previous and Next, or browse All in Wudu and Salah. Checkmarks stay on this device. Open the evidence panels for references. The illustrative scenes are separate from the supplied text.
 
-[Worship 3D](docs/screenshots/release-2.25.0/worship-3d.png) · [Settings Compact](docs/screenshots/release-2.25.0/settings-compact.png) · [How to Pray](docs/screenshots/release-2.25.0/how-to-pray-wudu.png) · [Hajj & Umrah](docs/screenshots/release-2.25.0/hajj-umrah.png)
+[Worship](docs/screenshots/release-2.26.0/worship.png) · [Wudu](docs/screenshots/release-2.26.0/wudu.png) · [Salah](docs/screenshots/release-2.26.0/salah.png) · [Umrah](docs/screenshots/release-2.26.0/umrah.png) · [Hajj](docs/screenshots/release-2.26.0/hajj.png)
+
+Run `node tools/parse-full-book-9lang.mjs` to rebuild `data/guides-v2` from `namaskaram_and_hajj_umra_full_book_9_languages.txt`. The parser pins the source digest and uses a separate line index for each edition. Review the boundaries before changing editions. The web build ships the nine packs and twelve WebP illustrations. `npm run test:guides` checks reproducibility, exact reconstruction, offline rendering, topic navigation and mobile screenshots. Transliteration and glossary coverage follow each edition. Fidelity checks do not authenticate religious references.
 
 **New in 2.24.0** • Swipe through ten tools on Today. Open Prayers to choose a date or check all five prayers. Progress puts the charts inside Consistency & Rhythm. The Quran shortcuts add pages to the existing daily record. The +1 Juz shortcut estimates 20 pages, adjustable with the stepper.
 

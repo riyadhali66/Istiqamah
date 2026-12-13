@@ -24,7 +24,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
     const page = await context.newPage();
     await context.addInitScript(() => {
-      localStorage.setItem('istiqamah.releaseSeen.2.25.0', 'seen');
+      localStorage.setItem('istiqamah.releaseSeen.2.26.0', 'seen');
     });
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !!window.Istiqamah);
@@ -50,7 +50,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     assert.strictEqual(await page.locator('.dash-hero > .sky-stats').count(), 1, 'slim habit strip inside hero');
     const skyStatsText = await page.locator('.dash-hero > .sky-stats').textContent();
     assert(/0.*d/.test(skyStatsText), `streak shows 0d (got: ${skyStatsText})`);
-    assert.strictEqual(await page.locator('.quick-jump-btn').count(), 12, 'twelve feature tiles');
+    assert.strictEqual(await page.locator('.quick-jump-btn').count(), 14, 'fourteen feature tiles');
     const rail = page.locator('.quick-jump-row');
     assert(await rail.evaluate(el => el.scrollWidth > el.clientWidth && getComputedStyle(el).scrollSnapType === 'x mandatory'));
     for (const icon of await rail.locator('svg').all()) {
@@ -83,7 +83,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     // 4. Worship tab: 2-column Bento shelf + all tools reachable
     await page.locator('.dock-pill [data-action="nav"][data-id="tools"]').click();
     await page.locator('.worship-bento').waitFor();
-    assert.strictEqual(await page.locator('.worship-bento li').count(), 8, '8 primary Bento items');
+    assert.strictEqual(await page.locator('.worship-bento li').count(), 10, '10 primary Bento items');
     const motion = () => page.locator('.worship-bento > li').evaluateAll(items => items.map(item => {
       const style = getComputedStyle(item);
       return [style.animationName, style.animationDuration, style.animationDelay];
@@ -92,7 +92,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const animation = await motion();
     assert(animation.every(([name, time]) => name === 'rise' && time === '0.24s'));
-    assert.deepEqual(animation.map(([, , delay]) => Math.round(parseFloat(delay) * 1000)), [0,35,70,105,140,175,210,210]);
+    assert.deepEqual(animation.map(([, , delay]) => Math.round(parseFloat(delay) * 1000)), [0,35,70,105,140,175,210,210,210,210]);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const id of ['quran', 'duas', 'dhikr', 'tasbih', 'manzil', 'qibla', 'prayers', 'calendar', 'hifz', 'fasting', 'ramadan', 'wealth', 'skills', 'words', 'library']) {
       assert.strictEqual(await page.locator(`#more-hub [data-action="tool"][data-id="${id}"]`).count(), 1, `tool ${id} reachable`);
@@ -197,15 +197,15 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
       for (const lang of ['en','ar','ur','ml','hi','ta','bn','id','tr']) {
         for (const theme of ['dark','light']) {
           await page.evaluate(async ({lang,theme}) => {
-            const {session} = await import('./js/session.js?v=2.25.0');
-            const {loadTranslations} = await import('./js/i18n.js?v=2.25.0');
+            const {session} = await import('./js/session.js?v=2.26.0');
+            const {loadTranslations} = await import('./js/i18n.js?v=2.26.0');
             session.lang = session.state.profile.language = lang;
             session.state.settings.theme = theme;
             await loadTranslations(lang);
           }, {lang,theme});
           for (const name of ['today','tools','dhikr','duas','progress','settings']) {
             const errors = await page.evaluate(async name => {
-              const {session} = await import('./js/session.js?v=2.25.0');
+              const {session} = await import('./js/session.js?v=2.26.0');
               session.page = ['dhikr','duas'].includes(name) ? 'tools' : name;
               session.tool = name === 'tools' ? 'more' : name;
               Istiqamah.render();

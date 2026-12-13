@@ -1,6 +1,6 @@
 {
   "name": "istiqamah",
-  "version": "2.25.0",
+  "version": "2.26.0",
   "private": true,
   "description": "A local-first Muslim life companion",
   "scripts": {
@@ -34,7 +34,7 @@
     "test:quran": "node tests/quran.cjs",
     "test:home": "node tests/home.cjs",
     "test:tabs": "node tests/tabs.cjs",
-    "test:guides": "node tests/guides-2.25.0.cjs"
+    "test:guides": "node tests/guides-2.26.0.cjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.0",

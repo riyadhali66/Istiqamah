@@ -1,6 +1,6 @@
 // Keep route state in memory. No notes, searches or worship records go into browser history.
-import { session } from "./session.js?v=2.25.0";
-import { toast } from "./utils.js?v=2.25.0";
+import { session } from "./session.js?v=2.26.0";
+import { toast } from "./utils.js?v=2.26.0";
 
 let draw, current, armedUntil = 0, restoring = false;
 const stack = [];
@@ -19,6 +19,7 @@ const route = () => {
   if (page === "reflections") r.adhkarTab = session.adhkarTab;
   if (page !== "tools") return r;
   r.tool = tool || "more";
+  if (["wudu", "salah", "umrah", "hajj"].includes(tool)) r.bookTopic = session.bookTopic ?? 0;
   if (tool === "dhikr") {
     r.dhikrCategory = session.dhikrCategory || "morning";
     r.dhikrSelected = !!session.dhikrSelected;
@@ -31,8 +32,6 @@ const route = () => {
     const q = session.quran || {};
     r.quran = { view: q.view || "index", tab: q.tab || "surahs", s: q.s || 1, a: q.a || 1 };
   }
-  if (tool === "pray-guide") r.prayGuideTab = session.prayGuideTab || "wudu";
-  if (tool === "hajj-umrah") r.hajjGuideTab = session.hajjGuideTab || "umrah";
   return r;
 };
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
@@ -41,6 +40,7 @@ export function recordRoute(render) {
   if (!session.state?.onboarded || restoring) return;
   draw = render;
   if (current && current.page !== session.page) session.panel = null;
+  if (current?.tool !== session.tool || current?.page !== session.page) session.bookTopic = 0;
   const next = route();
   if (same(current, next)) return;
   armedUntil = 0;

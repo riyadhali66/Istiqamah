@@ -100,7 +100,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.25.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.26.0', 'seen'));
   const bodies = []; let aiMode = 'ok';
   await context.route(/\/api\/coach/, async (route) => {
     const b = JSON.parse(route.request().postData() || '{}'); bodies.push(b);
@@ -257,7 +257,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     await page.locator('[data-recovery-action="dismiss"]').click();
     assert.equal(await page.locator('#recovery').count(), 0);
     await nav('settings');
-    await openPanel(page, 'about'); // 2.25.0: Settings sections sit inside collapsed rows
+    await openPanel(page, 'about'); // 2.26.0: Settings sections sit inside collapsed rows
     assert.equal(await page.locator('.credits-body a').first().isVisible(), false, 'credits hidden by default');
     await page.locator('.credits-fold > summary').click();
     assert.equal(await page.locator('.credits-body a').first().isVisible(), true);

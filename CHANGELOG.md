@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.26.0 — Full-book guides
+
+- Replace the two introductory guides with four separate Today and Worship destinations. Choose among 42 topics per language and use Back to revisit earlier selections.
+- Preserve the supplied nine-language book with reproducible UTF-8 packs, expandable references, glossary rows, copying and local completion checks.
+- Bundle twelve 3D illustrations and all nine editions in the offline shell and Android web build. Add source reconstruction and offline Playwright tests.
+
 ## 2.25.0 — Illustrated How to Pray & Hajj/Umrah guides, Worship 3D cards, compact Settings, 9 languages
 
 - Add sanitized, step-by-step **How to Pray** (Wudu, Salah postures, Daily Fard Rak'ah summary, essential supplications) and **Hajj & Umrah** (Umrah steps, Hajj day-by-day 8th–13th Dhul Hijjah + Tawaf al-Wada, ritual supplications) offline guides with interactive checklists and zero book metadata.
