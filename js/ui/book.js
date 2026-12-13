@@ -1,7 +1,7 @@
-import { session } from "../session.js?v=2.27.0";
-import { t } from "../i18n.js?v=2.27.0";
-import { esc, toast } from "../utils.js?v=2.27.0";
-import { render } from "./core.js?v=2.27.0";
+import { session } from "../session.js?v=2.27.1";
+import { t } from "../i18n.js?v=2.27.1";
+import { esc, toast } from "../utils.js?v=2.27.1";
+import { render } from "./core.js?v=2.27.1";
 
 const books = {
   wudu: {
@@ -12,7 +12,7 @@ const books = {
   salah: {
     title: "Salah — Form & Duas",
     labels: ["Takbir", "Hand Folding", "Opening Duas (1–3)", "Fatihah & Quran", "Ruku'", "Rising & I'tidal", "Sujud (7 Limbs)", "Between Sujuds", "Jilsat al-Istiraha", "First Tashahhud", "Final Tashahhud", "Salam (Taslim)", "Important Notes"],
-    images: "takbir standing standing book bow standing prostration seated seated seated seated seated book"
+    images: "takbir standing standing book bow itidal prostration seated seated seated seated seated book"
   },
   umrah: {
     title: "Umrah — Sunnah Form & Duas",
@@ -37,7 +37,7 @@ async function load(lang) {
   if (pending.has(lang)) return;
   pending.add(lang);
   try {
-    const response = await fetch(new URL(`../../data/guides-v2/${lang}.json?v=2.27.0`, import.meta.url));
+    const response = await fetch(new URL(`../../data/guides-v2/${lang}.json?v=2.27.1`, import.meta.url));
     if (!response.ok) throw Error();
     const pack = await response.json();
     if (pack.language !== lang) throw Error();

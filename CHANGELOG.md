@@ -1,9 +1,13 @@
 # Changelog
 
-## 2.27.0 — Compact Progress, Pine Green & Champagne Gold
+## 2.27.1 — Compact Progress, Qibla on Today, upright I'tidal picture
 
 - Progress shows daily habits, prayer and fast balances, mood and stress together. Open individual rows for plans, Qada entries, feeling history, monthly goals and sharing. Back returns to the overview.
 - Feedback and credits remain in Settings. All nine languages use the same saved records.
+- Qibla joins the Today Features row between Prayers and Wudu, with the same icon, tile and route as in Worship.
+- Salah guide: Rising & I'tidal now shows an upright, arms-down picture (Qiyam keeps the folded-hands image).
+
+## 2.27.0 — Pine Green & Champagne Gold
 
 - Warm alabaster background, a pine-green prayer card with a champagne-gold geometric watermark (one look for every prayer time, replacing the six time-of-day skies).
 - New unboxed stepped-arch crescent logo; 26 two-tone feature icons on sage squircle tiles; white floating dock with pine-green active tabs.
