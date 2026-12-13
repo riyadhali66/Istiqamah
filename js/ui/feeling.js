@@ -1,18 +1,18 @@
 // Feeling check-in (2.8.0): a card on Today and a three-step sheet.
 // Step 1 feeling + intensity, step 2 reason (optional), step 3 a bundled verse and a
 // bundled dhikr. The check-in is saved on this device before the guidance is shown.
-import { session } from "../session.js?v=2.22.0";
-import { storage } from "../storage.js?v=2.22.0";
-import { getDay } from "../records.js?v=2.22.0";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.22.0";
-import { today } from "../dates.js?v=2.22.0";
-import { t } from "../i18n.js?v=2.22.0";
-import { $, esc } from "../utils.js?v=2.22.0";
-import { render, modal } from "./core.js?v=2.22.0";
-import { quranMeta, loadQuranMeta } from "../faith.js?v=2.22.0";
-import { EMOTIONS, REASONS, emotionById, reasonById, guidanceFor, versesFor, refLabel } from "../feeling-model.js?v=2.22.0";
-import { speakButton, stop } from "../read-aloud.js?v=2.22.0";
-import { translationBlock, translationToggle } from "../translation-pref.js?v=2.22.0";
+import { session } from "../session.js?v=2.23.0";
+import { storage } from "../storage.js?v=2.23.0";
+import { getDay } from "../records.js?v=2.23.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.23.0";
+import { today } from "../dates.js?v=2.23.0";
+import { t } from "../i18n.js?v=2.23.0";
+import { $, esc } from "../utils.js?v=2.23.0";
+import { render, modal } from "./core.js?v=2.23.0";
+import { quranMeta, loadQuranMeta } from "../faith.js?v=2.23.0";
+import { EMOTIONS, REASONS, emotionById, reasonById, guidanceFor, versesFor, refLabel } from "../feeling-model.js?v=2.23.0";
+import { speakButton, stop } from "../read-aloud.js?v=2.23.0";
+import { translationBlock, translationToggle } from "../translation-pref.js?v=2.23.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang).format(n);
 const draft = () => (session.feelingDraft ??= { step: 1, emotion: null, intensity: 50, reason: null, note: "" });
@@ -98,3 +98,12 @@ document.addEventListener("input", (e) => {
   } else if (e.target.id === "feeling-note") draft().note = e.target.value;
 });
 document.addEventListener("close", (e) => { if (e.target.id === "modal") e.target.classList.remove("feeling-modal"); }, true);
+
+export function feelingHistory(keys) {
+  const rows = keys.slice().reverse().map(key => {
+    const f = session.state.days[key]?.feeling;
+    const emotion = f && emotionById(f.emotion);
+    return emotion ? `<li><time datetime="${key}">${key}</time> · ${esc(t(emotion.label))} · ${nf(f.intensity)}%</li>` : "";
+  }).join("");
+  return rows ? `<details class="card"><summary>${t("Feeling history")} · ${session.month}</summary><ul>${rows}</ul></details>` : "";
+}

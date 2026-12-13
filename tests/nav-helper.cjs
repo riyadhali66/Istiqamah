@@ -1,5 +1,5 @@
 'use strict';
-// 2.22.0: 4-tab dock (Today, Worship/tools, Progress, Settings) — no floating FAB/quick-menu.
+// 2.23.0: 4-tab dock (Today, Worship/tools, Progress, Settings) — no floating FAB/quick-menu.
 // If a destination (e.g. reflections) lives inside Worship, open Worship first.
 module.exports.navClick = async (page, id) => {
   const direct = page.locator(`[data-action="nav"][data-id="${id}"]:visible`);

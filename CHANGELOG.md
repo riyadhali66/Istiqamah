@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.23.0 — Daily checks and worship navigation
+
+- Show four dock labels and a distinct mosque icon. Group the dates beside the prayer countdown.
+- Keep three quick intentions, the next deed, missed prayers and fasts, and the Feeling check-in available together on Today.
+- Open Prayers, Qibla, Adab, reminders and sources from Worship. Restore the focus timer and the missing compact toolkit links.
+- Add a rolling seven-day chart, best streak, inline plan editing, monthly Feeling history and per-year Ramadan totals to Progress. Only recorded fasts count as fasted.
+- Update the five language catalogs, boot entry and offline cache. Keep the existing storage schema and bundled religious content.
+- Add a real 2.22.0 upgrade case and mobile, desktop, RTL and dark theme layout checks.
+
 ## 2.22.0 — Organized 4-tab architecture
 
 - **4 equal bottom tabs (no floating gear/FAB):** Today, Worship, Progress, Settings. Same labels in the wide-screen sidebar.

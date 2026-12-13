@@ -15,7 +15,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
   await context.grantPermissions(['notifications', 'clipboard-read', 'clipboard-write'], { origin: base });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
   await context.addInitScript(() => {
-    localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.23.0', 'seen');
     // A fake speech recogniser: no audio leaves the test.
     window.__spoke = 0;
     window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__spoke++; setTimeout(() => { this.onresult?.({ results: [[{ transcript: 'travel' }]] }); this.onend?.(); }, 20); } };
@@ -63,9 +63,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
 
   await check('fasting reminders: evening before Monday/Thursday (slot 35) and before the White Days (slot 36)', async () => {
     const r = await page.evaluate(async () => {
-      const { faithProviders, hijri } = await import('./js/faith.js?v=2.22.0');
-      const { zonedDate } = await import('./js/schedule.js?v=2.22.0');
-      const { offsetDay } = await import('./js/dates.js?v=2.22.0');
+      const { faithProviders, hijri } = await import('./js/faith.js?v=2.23.0');
+      const { zonedDate } = await import('./js/schedule.js?v=2.23.0');
+      const { offsetDay } = await import('./js/dates.js?v=2.23.0');
       const p = faithProviders({ timeOnDate: zonedDate });
       const slots = (k) => p.flatMap((f) => f(k)).map((x) => x.slot);
       let k12 = '2026-12-01'; while (hijri(k12).day !== 12) k12 = offsetDay(k12, 1);
@@ -94,7 +94,11 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
     await page.waitForFunction(() => !document.querySelector('#organise-sheet[open]') && !!document.querySelector('#daily-toolkit .tool-grid.density-2x2'));
     const ids = await page.$$eval('#daily-toolkit .tool-tile', (els) => els.map((e) => e.dataset.id));
     assert.equal(ids[0], 'fasting', 'pinned first (after the Manzil feature card)');
-    assert(!ids.includes('qibla'), 'hidden from Today');
+    assert(!ids.includes('qibla'), 'hidden from the organized grid');
+    await page.fill('#more-search', 'Qibla');
+    assert(await page.locator('.search-hidden [data-id="qibla"]').isVisible());
+    await page.fill('#more-search', '');
+    assert(!(await page.locator('.search-hidden [data-id="qibla"]').isVisible()));
     assert(ids.indexOf('wealth') < ids.indexOf('skills'), 'dragged above Skills');
     assert(await page.locator('#daily-toolkit .tool-grid.density-2x2').count());
     await page.locator('#daily-toolkit').screenshot({ path: path.join(shots, 'toolkit-2x2.png') });
@@ -108,8 +112,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
     await page.locator('#organise-sheet[open]').waitFor(); await page.waitForTimeout(450);
     await page.locator('#organise-sheet [data-org-density="pills"]').click(); await page.locator('#organise-sheet [data-org-save]').click();
     await page.locator('#daily-toolkit .tool-pills').waitFor();
-    assert.equal(await page.locator('#daily-toolkit .tool-pill').count(), 8, '9 secondary tools minus hidden Qibla');
-    assert.equal(await page.locator('#manzil-card').count(), 0, 'compact pills: Manzil is a pill too');
+    assert.equal(await page.locator('#daily-toolkit .tool-pill').count(), 10, 'seven visible secondary tools plus Ramadan, Reflections and Qada');
+    for (const id of ['ramadan','reflections','progress']) assert(await page.locator(`.tool-pill[data-id="${id}"]`).isVisible());
+    assert.equal(await page.locator('#manzil-card').count(), 0, 'compact pills omit the pinned card');
     await page.locator('#daily-toolkit [data-toolkit="edit"]').click(); await page.locator('#organise-sheet[open]').waitFor(); await page.waitForTimeout(450); await page.locator('#organise-sheet [data-org-reset]').click(); await page.locator('#organise-sheet [data-org-save]').click();
     await page.locator('#manzil-card').waitFor();
   });

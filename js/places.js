@@ -1,4 +1,4 @@
-// 2.22.0: a place name for the location badge, offline. GeoNames places (CC BY 4.0) are split
+// 2.23.0: a place name for the location badge, offline. GeoNames places (CC BY 4.0) are split
 // into 10° tiles under data/places/; only the tile around the user is loaded (the Gulf tiles are
 // precached by the service worker). The answer is remembered on this device per coordinate.
 const KEY = "istiqamah.placeName";

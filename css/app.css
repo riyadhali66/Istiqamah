@@ -3189,3 +3189,66 @@ html[data-sky="maghrib"] { --sky-top: #192238; } html[data-sky="isha"] { --sky-t
 .worship-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
 .worship-bento .tool-tile { width: 100%; min-height: 64px; }
 .qada-progress-card .card { border: 0; padding: 0; box-shadow: none; background: transparent; }
+
+/* 2.23.0 — visible navigation, quick checks and weekly history */
+.sidebar .navbtn .icon, .worship-hub .tool-icon .icon { stroke-width: 1.5; }
+@media (max-width: 900px) {
+  .sidebar .dock-pill .navbtn { flex-direction: column; gap: 2px; height: 54px; }
+  .sidebar .dock-pill .navbtn > span { display: block; position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: nowrap; font-size: 12px; line-height: 1.4; }
+  .sidebar .dock-pill .navbtn .icon { width: 21px; height: 21px; }
+  .sidebar .nav-indicator { border-radius: 18px; }
+  :lang(ml) .sidebar .dock-pill .navbtn > span { font-size: 10px; }
+}
+.dash { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.dash-hero .hero-top { flex-wrap: nowrap; }
+.dash-hero .hero-meta { max-width: 49%; justify-items: end; text-align: end; gap: 0; }
+.dash-hero .hero-meta .date-pill { justify-self: end; max-width: 100%; margin: 0; }
+.dash-hero .hero-meta .date-pill input { width: 100%; padding-inline: 5px; font-size: 12px; }
+.dash-hero > .sky-stats { width: 100%; cursor: pointer; padding: 6px 4px; font-family: inherit; min-height: 52px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.dash-hero > .sky-stats > div { flex-direction: column; gap: 0; padding: 0; }
+.dash-hero > .sky-stats > div > span { line-height: 1.4; white-space: normal; }
+.quick-jump-card .cardhead { margin-bottom: 4px; }
+.quick-jump-card .pillbtn { min-height: 44px; gap: 6px; }
+.quick-jump-btn { border: 0; padding: 0; background: transparent; justify-content: start; overflow-wrap: anywhere; }
+.quick-jump-btn .icon { width: 46px; height: 46px; padding: 11px; border-radius: 15px; background: var(--strong); color: var(--on-strong); }
+.daily-actions, .worship-context { display: grid; gap: 12px; grid-template-columns: minmax(0,1fr); }
+#prayer-checkin:empty, .filtering .worship-context, .filtering #manzil-card { display: none; }
+.quick-intentions .cardhead { margin: 0; }
+.quick-check, .daily-link { display: flex; width: 100%; align-items: center; text-align: start; gap: 10px; font: inherit; color: var(--ink); cursor: pointer; min-height: 48px; }
+.quick-check { background: transparent; border: 0; border-top: 1px solid var(--line); padding: 6px 0; font-size: 14px; justify-content: space-between; overflow-wrap: anywhere; }
+.quick-check strong { color: var(--green); font-size: 13px; flex-shrink: 0; max-width: 48%; }
+.quick-check[aria-pressed=true] strong { background: var(--tint); padding: 5px 10px; border-radius: var(--pill); }
+.daily-link { padding: 14px 18px; font-weight: 600; }
+.daily-link .icon { flex: none; color: var(--green); }
+.daily-link span { margin-inline-start: auto; }
+.daily-actions .deed-card { padding: 16px; }
+.daily-actions .deed-card h2 { font-size: 19px; }
+.utility-shelf { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.utility-shelf, .worship-hub .tool-pills { list-style: none; padding: 0; margin: 0; }
+.worship-bento .tool-tile, .utility-shelf .tool-tile { width: 100%; height: 100%; min-height: 96px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); padding: 12px 5px; gap: 6px; }
+.worship-bento .tool-name { font-size: 16px; }
+.utility-shelf .tool-tile { background: var(--tint); }
+.utility-shelf .tool-name { font-size: 13px; overflow-wrap: anywhere; }
+.week-bars { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; text-align: center; font-size: 12px; overflow-wrap: anywhere; }
+.week-bars i { display: flex; align-items: end; height: 54px; width: 16px; background: var(--soft); border-radius: 8px; margin: 6px auto; }
+.week-bars span { width: 100%; border-radius: inherit; background: var(--green); }
+#habit-manager, #habit-form, #intentions, #progress-qada, #sources, #prayer-settings { scroll-margin-top: 84px; }
+@media (min-width: 1000px) {
+  .daily-actions { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+  #prayer-checkin { grid-column: 1 / -1; }
+}
+[data-page="progress"] .statgrid:not(.review-stats) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+[data-page="progress"] .statgrid .eyebrow { font-size: 12px; letter-spacing: normal; }
+@media(max-width: 740px) {
+  [data-page="progress"] .statgrid:not(.review-stats) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  [data-page="progress"] .statgrid .card { padding: 12px; }
+}
+.standalone-tool, .tool-head-actions { flex-wrap: wrap; }
+.tool-head-actions { min-width: 0; }
+.standalone-tool .guide-pill { max-width: 100%; white-space: normal; }
+.plan-editor { scroll-margin-top: 86px; }
+.plan-editor #habit-manager { border: none; box-shadow: none; padding-inline: 0; }
+.plan-editor summary { cursor: pointer; min-height: 44px; align-content: center; }
+#jumuah-card { scroll-margin-top: 84px; }
+.daily-situation summary { min-height: 44px; cursor: pointer; align-content: center; }
+.daily-situation #situation-dua { border: 0; padding-inline: 0; box-shadow: none; }

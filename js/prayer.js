@@ -1,10 +1,10 @@
-import { session } from "./session.js?v=2.22.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.22.0";
-import { timezone } from "./config.js?v=2.22.0";
-import { $, toast } from "./utils.js?v=2.22.0";
-import { t } from "./i18n.js?v=2.22.0";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.22.0";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.22.0";
+import { session } from "./session.js?v=2.23.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.23.0";
+import { timezone } from "./config.js?v=2.23.0";
+import { $, toast } from "./utils.js?v=2.23.0";
+import { t } from "./i18n.js?v=2.23.0";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.23.0";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.23.0";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 
@@ -66,7 +66,7 @@ const prayerService = {
     const a = this.calculate(key).find((p) => p.name === name)?.date;
     return a ? new Date(+a + (offsets?.[name] ?? 0) * 60000) : null;
   },
-  // 2.22.0: 12-hour by default ("6:47 pm"); "24h" in localStorage istiqamah.timeFormat keeps "18:47".
+  // 2.23.0: 12-hour by default ("6:47 pm"); "24h" in localStorage istiqamah.timeFormat keeps "18:47".
   format(date) {
     const h12 = timeFormat() === "12h";
     const parts = new Intl.DateTimeFormat(session.lang, {
@@ -129,7 +129,7 @@ const prayerService = {
     if (sky && session.selectedDate === today()) {
       const phase = this.phase();
       sky.dataset.sky = phase.name.toLowerCase();
-      document.documentElement.dataset.sky = sky.dataset.sky; // 2.22.0: header bar and status bar follow the sky
+      document.documentElement.dataset.sky = sky.dataset.sky; // 2.23.0: header bar and status bar follow the sky
       const current = $("#sky-current");
       if (current) {
         const text = t("Now") + " · " + t(phase.name);

@@ -1,14 +1,15 @@
+import { pomodoro, timerText } from "../reminders.js?v=2.23.0";
 // Toolkit (2.15.0): one list of tools with their line icons, used by the Daily Toolkit grid
 // on Today and the Toolkit page. Ramadan is seasonal on Today: shown during Ramadan and the
 // three days before it (Hijri calendar, with the user's moon-sighting adjustment).
-import { esc } from "../utils.js?v=2.22.0";
-import { session } from "../session.js?v=2.22.0";
-import { t } from "../i18n.js?v=2.22.0";
-import { today, offsetDay } from "../dates.js?v=2.22.0";
-import { hijri } from "../faith.js?v=2.22.0";
-import { manzilCard } from "./manzil.js?v=2.22.0";
-import { ramadanHome } from "./ramadan.js?v=2.22.0";
-import { fridaySalawatCard, faithHome } from "./faith.js?v=2.22.0";
+import { esc } from "../utils.js?v=2.23.0";
+import { session } from "../session.js?v=2.23.0";
+import { t } from "../i18n.js?v=2.23.0";
+import { today, offsetDay } from "../dates.js?v=2.23.0";
+import { hijri } from "../faith.js?v=2.23.0";
+import { manzilCard } from "./manzil.js?v=2.23.0";
+import { ramadanHome } from "./ramadan.js?v=2.23.0";
+import { fridaySalawatCard, faithHome } from "./faith.js?v=2.23.0";
 
 export const TOOLS = [
   ["quran", "Quran", "book", { group: "worship", feature: 1 }],
@@ -26,8 +27,8 @@ export const TOOLS = [
   ["words", "Word log", "words"],
   ["dhikr", "Dhikr", "sprig", { group: "worship", feature: 3, hub: true }],
   ["qada", "Qada tracker", "calendar", { group: "utility", hub: true }],
-  ["progress", "Habit dashboard", "trend", { group: "utility", hub: true, attrs: 'data-action="nav" data-id="progress"' }],
-  ["reminders", "Reminders", "bell", { group: "utility", hub: true, attrs: "data-reminders-open" }],
+  ["progress", "Habit dashboard", "trend", { group: "utility", hub: true, attrs: 'data-action="nav" data-id="progress" data-anchor="progress-qada"' }],
+  ["reminders", "Smart Reminders", "bell", { group: "utility", hub: true, attrs: "data-reminders-open" }],
   ["guide", "Adab & guides", "book", { group: "utility", hub: true, attrs: 'data-faith-action="guide"' }],
   ["sources", "Sources", "library", { group: "utility", hub: true, attrs: 'data-action="nav" data-id="settings" data-anchor="sources"' }],
 ];
@@ -87,38 +88,43 @@ export function quickJumpRow() {
     ["tasbih", "Tasbih", "tasbih"],
     ["manzil", "Manzil", "shield"],
   ];
-  return `<section class="card quick-jump-card" aria-label="${t("Worship")}"><div class="quick-jump-row">${items.map(([id, label, ic]) => `<button class="quick-jump-btn" data-dash="tool" data-id="${id}">${svg(ic)}<span>${t(label)}</span></button>`).join("")}</div></section>`;
+  return `<section class="card quick-jump-card" aria-label="${t("Worship")}"><div class="cardhead"><h2>${t("Features")}</h2><button class="pillbtn" data-dash="tool" data-id="more">${t("More")} <span class="flip-rtl">›</span></button></div><div class="quick-jump-row">${items.map(([id, label, ic]) => `<button class="quick-jump-btn" data-dash="tool" data-id="${id}">${svg(ic)}<span>${t(label)}</span></button>`).join("")}</div></section>`;
 }
 
 export function moreHub() {
-  const primaryIds = ["quran", "duas", "dhikr", "tasbih", "manzil", "guide"];
+  const primaryIds = ["prayers", "quran", "duas", "dhikr", "tasbih", "manzil"];
   const byId = Object.fromEntries(TOOLS.map((item) => [item[0], item]));
   const primary = primaryIds.map((id) => byId[id]).filter(Boolean);
   const prefs = toolPrefs();
-  const list = arranged({ includeHidden: false }).filter(([id]) => !primaryIds.includes(id));
+  const secondary = arranged({ includeHidden: true }).filter(([id]) => !primaryIds.includes(id));
+  const list = secondary.filter(([id]) => !prefs.hidden.includes(id));
+  const hidden = secondary.filter(([id]) => prefs.hidden.includes(id));
   const feature = prefs.density !== "pills" && prefs.pinned.includes("manzil") && !prefs.hidden.includes("manzil");
-  const visible = list;
+
   const extras = [
     RAMADAN,
     ["reflections", "Reflections", "journal", { attrs: 'data-action="nav" data-id="reflections"' }],
-    ["qada", "Qada tracker", "calendar", { attrs: 'data-action="nav" data-id="progress"' }],
+    ["qada", "Qada tracker", "calendar", { attrs: 'data-action="nav" data-id="progress" data-anchor="progress-qada"' }],
     ...(session.state.profile.kids > 0 ? [KIDS] : []),
   ];
   const pill = ([id, name, ic, meta = {}]) => `<button class="tool-pill" ${meta.attrs || `data-action="tool" data-id="${id}"`}>${svg(ic)}<span>${t(meta.label || name)}</span></button>`;
-  const body = prefs.density === "pills"
-    ? `<div class="tool-pills">${list.map(pill).join("")}</div>`
-    : `<ul class="tool-grid density-${prefs.density} more-grid">${visible
-      .map((item) => `<li data-feature-names="${esc([item[0], item[1], item[3]?.label, t(item[3]?.label || item[1])].filter(Boolean).join(" "))}">${featureLink(item)}</li>`)
-      .join("")}${extras
-      .map((item) => `<li data-feature-names="${esc([item[0], item[1], item[3]?.label, t(item[3]?.label || item[1])].filter(Boolean).join(" "))}">${featureLink(item)}</li>`)
-      .join("")}</ul>`;
+  const tile = (item, compact = false) => {
+    const [id, label, , meta] = item;
+    const names = [id, label, meta?.label, t(meta?.label || label)].filter(Boolean).join(" ");
+    return `<li data-feature-names="${esc(names)}">${compact ? pill(item) : featureLink(item)}</li>`;
+  };
+  const compact = prefs.density === "pills";
+  const body = `<ul class="${compact ? "tool-pills" : "tool-grid density-" + prefs.density + " more-grid"}">${[...list, ...extras].map(item => tile(item, compact)).join("")}</ul>`;
   return `<section id="more-hub" class="stack worship-hub"><div class="cardhead"><h1>${t("Worship")}</h1></div>
-${ramadanHome()}${fridaySalawatCard()}${faithHome()}
+
 <label for="more-search" class="sr-only">${t("Search features")}</label><input type="search" id="more-search" placeholder="${t("Search features")}" autocomplete="off">
-<section class="card more-group" aria-label="${t("Worship")}"><ul class="worship-bento">${primary
-    .map((item) => `<li data-feature-names="${esc([item[0], item[1], item[3]?.label, t(item[3]?.label || item[1])].filter(Boolean).join(" "))}">${featureLink(item)}</li>`)
-    .join("")}</ul></section>
+<section class="more-group"><ul class="worship-bento">${primary.map(item => tile(item)).join("")}</ul></section>
+<section class="more-group"><ul class="utility-shelf">${["guide", "reminders", "sources"].map(id => tile(byId[id])).join("")}</ul></section>
 <section class="card more-group toolkit-card" id="daily-toolkit"><div class="cardhead"><h2>${t("More tools")}</h2><button class="linkbtn" data-toolkit="edit" aria-haspopup="dialog">${t("Edit")}</button></div>${feature ? manzilCard() : ""}${body}</section>
+${hidden.length ? `<section class="more-group search-hidden" hidden><ul class="worship-bento">${hidden.map(item => tile(item)).join("")}</ul></section>` : ""}
+<section class="card more-group"><div class="row between wrap" data-feature-names="timer ${t("Focus timer")}"><h2>${t("Focus timer")}</h2><strong id="pomodoro-time">${timerText()}</strong>
+<button class="btn" data-action="timer">${t(pomodoro.running ? "Pause" : "Start")}</button><button class="linkbtn" data-action="timer-reset">${t("Reset")}</button></div></section>
+<div class="worship-context">${ramadanHome()}${fridaySalawatCard()}${faithHome()}</div>
 <p class="muted" id="more-empty" role="status" hidden>${t("No matching features")}</p></section>`;
 }
 
@@ -126,10 +132,11 @@ document.addEventListener("input", (event) => {
   if (event.target.id !== "more-search") return;
   const root = event.target.closest("#more-hub");
   const query = event.target.value.trim().toLocaleLowerCase(session.lang);
+  root.classList.toggle("filtering", !!query);
   root.querySelectorAll(".more-group").forEach((group) => {
     const items = [...group.querySelectorAll("[data-feature-names]")];
     for (const item of items) item.hidden = !item.dataset.featureNames.toLocaleLowerCase(session.lang).includes(query);
-    group.hidden = items.every((item) => item.hidden);
+    group.hidden = (!query && group.classList.contains("search-hidden")) || items.every((item) => item.hidden);
   });
   root.querySelector("#more-empty").hidden = !!root.querySelector(".more-group:not([hidden])");
 });
@@ -162,7 +169,7 @@ function sheetHtml() {
 }
 function redraw(d, focusSel) { d.innerHTML = sheetHtml(); if (focusSel) d.querySelector(focusSel)?.focus(); }
 export async function openOrganiser() {
-  const { openDialog } = await import("./core.js?v=2.22.0");
+  const { openDialog } = await import("./core.js?v=2.23.0");
   draft = toolPrefs();
   let d = document.querySelector("#organise-sheet");
   if (!d) {
@@ -195,7 +202,7 @@ async function onSheetClick(e) {
   if (e.target.closest("[data-org-reset]")) { draft = { density: "3x3", order: ORGANISABLE.map(([x]) => x), pinned: ["manzil"], hidden: [] }; return redraw(d); }
   if (e.target.closest("[data-org-save]")) {
     saveToolPrefs(draft); d.close();
-    const { render } = await import("./core.js?v=2.22.0");
+    const { render } = await import("./core.js?v=2.23.0");
     render(); document.querySelector("#daily-toolkit")?.scrollIntoView({ block: "start" });
   }
 }

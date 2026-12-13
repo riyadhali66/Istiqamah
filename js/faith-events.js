@@ -1,16 +1,16 @@
 // Event wiring for the Phase 3 screens. Kept apart from app.js so each
 // feature can be reviewed on its own.
-import { session } from "./session.js?v=2.22.0";
-import { today } from "./dates.js?v=2.22.0";
-import { render } from "./ui/core.js?v=2.22.0";
-import { toast } from "./utils.js?v=2.22.0";
-import { t } from "./i18n.js?v=2.22.0";
-import { adhkarLibrary } from "./adhkar-library.js?v=2.22.0";
-import { ramadanService } from "./ramadan.js?v=2.22.0";
-import { prayerService, setTimeFormat } from "./prayer.js?v=2.22.0";
-import { chooseDhikrCategory, openAdabGuide, openQadaLog } from "./ui/faith.js?v=2.22.0";
-import { storage } from "./storage.js?v=2.22.0";
-import { turnAngle } from "./faith-model.js?v=2.22.0";
+import { session } from "./session.js?v=2.23.0";
+import { today } from "./dates.js?v=2.23.0";
+import { render } from "./ui/core.js?v=2.23.0";
+import { toast } from "./utils.js?v=2.23.0";
+import { t } from "./i18n.js?v=2.23.0";
+import { adhkarLibrary } from "./adhkar-library.js?v=2.23.0";
+import { ramadanService } from "./ramadan.js?v=2.23.0";
+import { prayerService, setTimeFormat } from "./prayer.js?v=2.23.0";
+import { chooseDhikrCategory, openAdabGuide, openQadaLog } from "./ui/faith.js?v=2.23.0";
+import { storage } from "./storage.js?v=2.23.0";
+import { turnAngle } from "./faith-model.js?v=2.23.0";
 import {
   faith,
   setPrayerStatus,
@@ -32,7 +32,7 @@ import {
   setIqama,
   setAdjustment,
   exportEvents,
-} from "./faith.js?v=2.22.0";
+} from "./faith.js?v=2.23.0";
 
 export function deliverPrayerNotification(data) {
   if (!trackNotificationPrayer(data)) return;
@@ -74,6 +74,11 @@ document.addEventListener("click", (e) => {
       return done(setOwed(prayer, faith().qada.owed[prayer] + 1));
     case "make-up":
       return completeQada(makeUp(prayer, 1));
+    case "fast-missed": {
+      const year = +(el.dataset.year || el.form.elements.year.value);
+      const row = ramadanService.qadaYears().find(item => item.year === year);
+      return done(ramadanService.editFastQada(year, { added: (row?.added || 0) + 1 }));
+    }
     case "fast-qada":
       return completeQada(ramadanService.editFastQada(+el.dataset.year, { delta: +value }));
     case "make-up-undo":
