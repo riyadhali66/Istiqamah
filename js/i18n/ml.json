@@ -1346,5 +1346,14 @@
   "On": "ഓൺ",
   "Swipe through tools, count any dhikr and log reading from Progress. Back returns one step at a time.": "ഉപകരണങ്ങൾ കാണാൻ സ്വൈപ്പ് ചെയ്യുക. ദിക്ർ എണ്ണാം, പുരോഗതിയിൽ വായന രേഖപ്പെടുത്താം. ബാക്ക് അമർത്തിയാൽ ഒരു പടി പിന്നിലേക്ക് പോകാം.",
   "What's new in 2.24.0": "2.24.0-ൽ പുതിയത്",
-  "Protection": "സംരക്ഷണം"
+  "Protection": "സംരക്ഷണം",
+  "What's new in 2.25.0": "2.25.0-ൽ പുതിയത്",
+  "Tamil, Bengali, Indonesian and Turkish are now available offline. Choose your language in Settings.": "തമിഴ്, ബംഗാളി, ഇന്തോനേഷ്യൻ, ടർക്കിഷ് എന്നിവ ഇനി ഓഫ്‌ലൈനിലും ലഭ്യമാണ്. ക്രമീകരണങ്ങളിൽ ഭാഷ തിരഞ്ഞെടുക്കുക.",
+  "Regenerate habits from your answers? Your history, debts, and words will be kept.": "നിങ്ങളുടെ ഉത്തരങ്ങളിൽ നിന്ന് ശീലങ്ങൾ പുനഃസൃഷ്ടിക്കണോ? മുൻകാല ചരിത്രവും കടങ്ങളും വാക്കുകളും സുരക്ഷിതമായി നിലനിൽക്കും.",
+  "The five prayers count as one habit group, with five separate check-ins.": "അഞ്ച് നമസ്കാരങ്ങൾ അഞ്ച് പ്രത്യേക ചെക്ക്-ഇന്നുകളോടെ ഒരു ശീല ഗ്രൂപ്പായി കണക്കാക്കപ്പെടുന്നു.",
+  "Use one currency for all amounts. Estimate assumes one lunar year of ownership.": "എല്ലാ തുകകൾക്കും ഒരേ കറൻസി ഉപയോഗിക്കുക. കണക്കുകൂട്ടൽ ഒരു ചാന്ദ്ര വർഷത്തെ ഉടമസ്ഥത അനുമാനിക്കുന്നു.",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "ആപ്പ് തുറന്നിരിക്കുമ്പോൾ ഓർമ്മപ്പെടുത്തലുകൾ പ്രവർത്തിക്കും. സിസ്റ്റത്തിനായി കലണ്ടർ കയറ്റുമതി ചെയ്യുക. ശബ്ദത്തിന് ആദ്യം തൊടേണ്ടി വന്നേക്കാം. ആദ്യം നിശ്ശബ്ദമാണ്.",
+  "Open over HTTPS. Android: Install app from the browser menu. iPhone: Safari → Share → Add to Home Screen. Open once online to save the offline app.": "HTTPS വഴി തുറക്കുക. ആൻഡ്രോയിഡ്: ബ്രൗസർ മെനുവിൽ നിന്ന് ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക. ഐഫോൺ: സഫാരി → ഷെയർ → ഹോം സ്ക്രീനിലേക്ക് ചേർക്കുക. ഓഫ്‌ലൈൻ ആപ്പ് സംരക്ഷിക്കാൻ ഒരിക്കൽ ഓൺലൈനായി തുറക്കുക.",
+  "Past records keep their original habits. Changes apply to today and future days.": "പഴയ രേഖകളിലെ ശീലങ്ങൾ മാറില്ല. മാറ്റങ്ങൾ ഇന്നു മുതൽ ബാധകം.",
+  "Local moon-sighting announcements may differ by a day. These are optional fasting suggestions.": "പ്രാദേശിക മാസപ്പിറവി അറിയിപ്പിൽ ഒരു ദിവസത്തെ വ്യത്യാസം വരാം. ഇവ ഐച്ഛിക നോമ്പിനുള്ള നിർദേശങ്ങളാണ്."
 }

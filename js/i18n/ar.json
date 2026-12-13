@@ -1346,5 +1346,14 @@
   "On": "مفعّل",
   "Swipe through tools, count any dhikr and log reading from Progress. Back returns one step at a time.": "مرّر لاستعراض الأدوات وعدّ الأذكار وسجّل القراءة من التقدم. زر الرجوع يعيدك خطوة واحدة.",
   "What's new in 2.24.0": "ما الجديد في 2.24.0",
-  "Protection": "الحماية"
+  "Protection": "الحماية",
+  "What's new in 2.25.0": "الجديد في 2.25.0",
+  "Tamil, Bengali, Indonesian and Turkish are now available offline. Choose your language in Settings.": "تتوفر الآن التاميلية والبنغالية والإندونيسية والتركية دون اتصال. اختر لغتك في الإعدادات.",
+  "Regenerate habits from your answers? Your history, debts, and words will be kept.": "هل تريد إعادة إنشاء العادات من إجاباتك؟ سيبقى السجل السابق والديون والكلمات محفوظًا.",
+  "The five prayers count as one habit group, with five separate check-ins.": "الصلوات الخمس مجموعة عادة واحدة، بخمس خانات منفصلة.",
+  "Use one currency for all amounts. Estimate assumes one lunar year of ownership.": "استخدم العملة نفسها لجميع المبالغ. التقدير يفترض مرور حول قمري.",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "التذكيرات تعمل أثناء فتح التطبيق فقط. استخدم التقويم لتذكيرات النظام.",
+  "Open over HTTPS. Android: Install app from the browser menu. iPhone: Safari → Share → Add to Home Screen. Open once online to save the offline app.": "افتح التطبيق عبر HTTPS. في أندرويد: تثبيت التطبيق. في سفاري: مشاركة ← إضافة إلى الشاشة الرئيسية.",
+  "Past records keep their original habits. Changes apply to today and future days.": "تُحفظ الأيام السابقة كما هي. التغييرات تطبق على اليوم والأيام القادمة.",
+  "Local moon-sighting announcements may differ by a day. These are optional fasting suggestions.": "قد تختلف الرؤية المحلية بيوم. لا تُعد اقتراحات الصيام إلزامية."
 }

@@ -3362,3 +3362,18 @@ details[data-panel][open] > section { animation:rise 200ms var(--ease); }
   .view-arrival, details[data-panel][open] > section { animation:fade-in 150ms var(--ease) !important; }
   .category-tile:active, .tool-tile:active, .quick-jump-btn:active { transform:none; }
 }
+
+/* System script faces keep the interface offline and preserve Arabic reading fonts. */
+html:lang(ta) body { font-family:"Noto Sans Tamil", "Tamil Sangam MN", Latha, sans-serif; }
+html:lang(bn) body { font-family:"Noto Sans Bengali", "Kohinoor Bangla", Vrinda, sans-serif; }
+html:is(:lang(ta),:lang(bn)) body { line-height:1.65; }
+html:is(:lang(ta),:lang(bn),:lang(id),:lang(tr)) :is(.category-tile,.tool-name,.quick-jump-btn span,.navbtn span,.settings-menu summary span) {
+  line-height:1.5;
+  letter-spacing:normal;
+}
+html:is(:lang(ta),:lang(bn)) .category-tile { height:88px; font-size:13px; padding:8px; }
+html:is(:lang(ta),:lang(bn)) .worship-bento .tool-name { font-size:13px; }
+html:is(:lang(ta),:lang(bn)) .quick-jump-btn { flex-basis:82px; }
+@media (max-width:850px) {
+  html:lang(ta) .sidebar .dock-pill .navbtn > span { font-size:11px; }
+}

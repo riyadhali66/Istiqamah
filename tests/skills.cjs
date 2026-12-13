@@ -50,6 +50,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   await check('worker: coach guardrails, minimal request shape, safe parsing, and errors', async () => {
     const ok = { mode: 'next', lang: 'en', skill: { name: 'MQL5', type: 'coding', level: 'some', minutes: 30, milestones: [{ title: 'Set up your tools', done: true }, { title: 'Build a tiny project', done: false }] } };
     assert(coach.validRequest(ok));
+    for (const lang of require("./catalog-helper.cjs").locales) assert(coach.validRequest({ ...ok, lang }), lang);
     assert(!coach.validRequest({ ...ok, mode: 'chat' }));
     assert(!coach.validRequest({ ...ok, question: 'x' }), 'question only for ask');
     assert(!coach.validRequest({ ...ok, mode: 'ask' }), 'ask needs a question');
@@ -99,7 +100,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.24.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.25.0', 'seen'));
   const bodies = []; let aiMode = 'ok';
   await context.route(/\/api\/coach/, async (route) => {
     const b = JSON.parse(route.request().postData() || '{}'); bodies.push(b);
@@ -261,9 +262,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     assert.equal(await page.locator('.credits-body a').first().isVisible(), true);
   });
 
-  await check('Skills fits 390px in all five languages, both themes; no runtime errors', async () => {
+  await check('Skills fits 390px in all nine languages, both themes; no runtime errors', async () => {
     await openSkills(); await page.locator('#skill-name').fill('Spoken Arabic'); await page.locator('[data-skill-action="create"]').click();
-    for (const [lang, theme] of [['en', 'dark'], ['ar', 'light'], ['ur', 'dark'], ['ml', 'light'], ['hi', 'light']]) {
+    for (const [lang, theme] of [['en', 'dark'], ['ar', 'light'], ['ur', 'dark'], ['ml', 'light'], ['hi', 'light'], ['ta','dark'], ['bn','light'], ['id','dark'], ['tr','light']]) {
       await page.evaluate(([l, th]) => { Istiqamah.state.profile.language = l; Istiqamah.state.settings.theme = th; Istiqamah.storage.save(); }, [lang, theme]);
       await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await openSkills();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, lang);

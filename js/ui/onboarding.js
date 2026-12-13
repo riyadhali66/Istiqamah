@@ -1,19 +1,19 @@
-import { session } from "../session.js?v=2.24.0";
-import { t } from "../i18n.js?v=2.24.0";
-import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.24.0";
-import { linkLabels, locationFields, options, render } from "./core.js?v=2.24.0";
+import { session } from "../session.js?v=2.25.0";
+import { t, languageCodes, languageNames } from "../i18n.js?v=2.25.0";
+import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.25.0";
+import { linkLabels, locationFields, options, render } from "./core.js?v=2.25.0";
 import {
   CATEGORIES,
   CITY,
   METHODS,
   STRUGGLES,
   timezone,
-} from "../config.js?v=2.24.0";
-import { today } from "../dates.js?v=2.24.0";
-import { engine } from "../engine.js?v=2.24.0";
-import { save, syncTodayHabits } from "../records.js?v=2.24.0";
-import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.24.0";
-import { createSkill } from "../skills.js?v=2.24.0";
+} from "../config.js?v=2.25.0";
+import { today } from "../dates.js?v=2.25.0";
+import { engine } from "../engine.js?v=2.25.0";
+import { save, syncTodayHabits } from "../records.js?v=2.25.0";
+import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.25.0";
+import { createSkill } from "../skills.js?v=2.25.0";
 
 const wizardTitles = [
   "About you",
@@ -115,7 +115,7 @@ function renderWizard() {
   let body = "";
   switch (session.wizardStep) {
     case 0:
-      body = `<div class="formgrid">${field("name", "Name", "text", session.draft, 'maxlength="80" autocomplete="given-name"')}${selectField("age", "Age range", ["", "Under 18", "18\u201324", "25\u201334", "35\u201344", "45\u201354", "55\u201364", "65+"], ["Prefer not to say", "Under 18", "18\u201324", "25\u201334", "35\u201344", "45\u201354", "55\u201364", "65+"])}${selectField("gender", "Gender", ["", "Female", "Male"], ["Prefer not to say", "Female", "Male"])}${selectField("language", "Language", ["en", "ar", "ur", "ml", "hi"], ["English", "\u0627\u0644\u0639\u0631\u0628\u064A\u0629", "\u0627\u0631\u062F\u0648", "മലയാളം", "हिन्दी"])}</div>${locationFields(session.draft, "draft")}<button class="linkbtn" data-action="geolocate">${t("Use my location")} \u2192</button><p class="subtle">${t("Location is used only for local prayer calculations.")}</p>`;
+      body = `<div class="formgrid">${field("name", "Name", "text", session.draft, 'maxlength="80" autocomplete="given-name"')}${selectField("age", "Age range", ["", "Under 18", "18\u201324", "25\u201334", "35\u201344", "45\u201354", "55\u201364", "65+"], ["Prefer not to say", "Under 18", "18\u201324", "25\u201334", "35\u201344", "45\u201354", "55\u201364", "65+"])}${selectField("gender", "Gender", ["", "Female", "Male"], ["Prefer not to say", "Female", "Male"])}${selectField("language", "Language", languageCodes, languageNames)}</div>${locationFields(session.draft, "draft")}<button class="linkbtn" data-action="geolocate">${t("Use my location")} \u2192</button><p class="subtle">${t("Location is used only for local prayer calculations.")}</p>`;
       break;
     case 1:
       body = `<div class="formgrid">${selectField("marital", "Marital status", ["Single", "Married"])}${selectField("work", "Work type", ["Employee", "Business owner", "Freelancer", "Student", "Job seeker", "Homemaker", "Retired"])}${field("kids", "Number of children", "number", session.draft, 'min="0" max="15"')}${field("childNames", "Children\u2019s names and ages", "text", session.draft, 'maxlength="500" placeholder="Amina:7, Yusuf:10"')}${field("workStart", "Work starts", "time")}${field("workEnd", "Work ends", "time")}</div>`;
@@ -143,7 +143,7 @@ function renderWizard() {
               `<button class="choice ${session.draft.commitment === v ? "selected" : ""}" data-action="commitment" data-id="${v}" aria-pressed="${session.draft.commitment === v}"><h3>${["\u{1F331}", "\u{1F33F}", "\u{1F333}"][i]} ${t(v)}</h3><p>${t(["3\u20135 habits \xB7 build your foundation", "8\u201312 habits \xB7 make room to grow", "15+ habits \xB7 a fuller daily rhythm"][i])}</p></button>`,
           )
           .join("") +
-        `<p class="subtle">${session.lang === "ar" ? "\u0627\u0644\u0635\u0644\u0648\u0627\u062A \u0627\u0644\u062E\u0645\u0633 \u0645\u062C\u0645\u0648\u0639\u0629 \u0639\u0627\u062F\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0628\u062E\u0645\u0633 \u062E\u0627\u0646\u0627\u062A \u0645\u0646\u0641\u0635\u0644\u0629." : session.lang === "ur" ? "\u067E\u0627\u0646\u0686 \u0646\u0645\u0627\u0632\u06CC\u06BA \u0627\u06CC\u06A9 \u0639\u0627\u062F\u062A \u06A9\u0627 \u06AF\u0631\u0648\u067E \u06C1\u06CC\u06BA\u060C \u062C\u0646 \u06A9\u06D2 \u067E\u0627\u0646\u0686 \u0627\u0644\u06AF \u062E\u0627\u0646\u06D2 \u06C1\u06CC\u06BA\u06D4" : session.lang === "ml" ? "അഞ്ച് നമസ്കാരങ്ങൾ അഞ്ച് പ്രത്യേക ചെക്ക്-ഇന്നുകളോടെ ഒരു ശീല ഗ്രൂപ്പായി കണക്കാക്കപ്പെടുന്നു." : session.lang === "hi" ? "पांचों नमाज़ों को एक आदत समूह माना जाता है, जिसमें पांच अलग-अलग चेक-इन होते हैं।" : "The five prayers count as one habit group, with five separate check-ins."}</p>`;
+        `<p class="subtle">${t("The five prayers count as one habit group, with five separate check-ins.")}</p>`;
       break;
   }
   $("#wizard").innerHTML =

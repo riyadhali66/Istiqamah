@@ -59,7 +59,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Quran ${++n}: 
 
   await check('offline: cache v2-21-0 holds the reader and all four data files; hashes recorded; sources credited', async () => {
     const sw = fs.readFileSync('sw.js', 'utf8'), assets = fs.readFileSync('ASSET-SHA256.txt', 'utf8'), notes = fs.readFileSync('SOURCE-NOTICES.md', 'utf8');
-    assert.match(sw, /istiqamah-v2-24-0/);
+    assert.match(sw, /istiqamah-v2-25-0/);
     for (const f of ['surahs.json', 'juzs.json', 'quran-uthmani.json', 'quran-en.json']) {
       assert(sw.includes(`./data/quran/${f}`), f); assert(assets.includes(`${sha(`data/quran/${f}`)}  data/quran/${f}`), `hash ${f}`);
     }
@@ -67,10 +67,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Quran ${++n}: 
     assert.match(notes, /tanzil\.net/); assert.match(notes, /data\/quran\/quran-en\.json/);
   });
 
-  await check('all 5 languages share identical keys, including the Quran words', async () => {
-    const keys = (l) => Object.keys(json(`js/i18n/${l}.json`)).sort();
-    for (const l of ['ar', 'ur', 'ml', 'hi']) assert.deepEqual(keys(l), keys('en'), l);
-    for (const k of ['Quran', 'Continue Reading', 'Surahs', 'Juz', 'Bookmarks', 'Mark as Read', 'Arabic text', 'English translation', "What's new in 2.21.0"]) assert(keys('en').includes(k), k);
+  await check('all 9 languages share identical keys, including the Quran words', async () => {
+    const files = require('./catalog-helper.cjs').checkCatalogs();
+    for (const k of ['Quran', 'Continue Reading', 'Surahs', 'Juz', 'Bookmarks', 'Mark as Read', 'Arabic text', 'English translation', "What's new in 2.21.0"]) assert(files.every(f => f[k]), k);
   });
 
   for (let i = 0; i < 50; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 100)); }
@@ -78,7 +77,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Quran ${++n}: 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.24.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.25.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);

@@ -1346,5 +1346,14 @@
   "On": "चालू",
   "Swipe through tools, count any dhikr and log reading from Progress. Back returns one step at a time.": "टूल देखने के लिए स्वाइप करें, ज़िक्र गिनें और प्रगति में पढ़ाई दर्ज करें। वापस दबाने पर एक कदम पीछे जाएँ।",
   "What's new in 2.24.0": "2.24.0 में नया क्या है",
-  "Protection": "सुरक्षा"
+  "Protection": "सुरक्षा",
+  "What's new in 2.25.0": "2.25.0 में नया क्या है",
+  "Tamil, Bengali, Indonesian and Turkish are now available offline. Choose your language in Settings.": "तमिल, बांग्ला, इंडोनेशियाई और तुर्की अब ऑफ़लाइन उपलब्ध हैं। सेटिंग्स में अपनी भाषा चुनें।",
+  "Regenerate habits from your answers? Your history, debts, and words will be kept.": "क्या आप अपने उत्तरों से आदतें फिर से बनाना चाहते हैं? आपका इतिहास, क़र्ज़ और शब्द सुरक्षित रहेंगे।",
+  "The five prayers count as one habit group, with five separate check-ins.": "पांचों नमाज़ों को एक आदत समूह माना जाता है, जिसमें पांच अलग-अलग चेक-इन होते हैं।",
+  "Use one currency for all amounts. Estimate assumes one lunar year of ownership.": "सभी राशियों के लिए एक ही मुद्रा का उपयोग करें। अनुमान एक चंद्र वर्ष के स्वामित्व को मानता है।",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "ऐप खुला होने पर रिमाइंडर काम करते हैं। सिस्टम के लिए कैलेंडर निर्यात करें। आवाज़ के लिए पहले टैप करना पड़ सकता है। शुरुआत में आवाज़ बंद है।",
+  "Open over HTTPS. Android: Install app from the browser menu. iPhone: Safari → Share → Add to Home Screen. Open once online to save the offline app.": "HTTPS पर खोलें। एंड्रॉइड: ब्राउज़र मेनू से ऐप इंस्टॉल करें। आईफ़ोन: सफ़ारी → शेयर → होम स्क्रीन पर जोड़ें। ऑफ़लाइन ऐप सहेजने के लिए एक बार ऑनलाइन खोलें।",
+  "Past records keep their original habits. Changes apply to today and future days.": "पुराने रिकॉर्ड की आदतें वही रहेंगी। बदलाव आज से लागू होंगे।",
+  "Local moon-sighting announcements may differ by a day. These are optional fasting suggestions.": "स्थानीय चाँद दिखने की घोषणा में एक दिन का अंतर हो सकता है। ये वैकल्पिक रोज़ों के सुझाव हैं।"
 }

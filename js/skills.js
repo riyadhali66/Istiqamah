@@ -1,9 +1,9 @@
 // Skills coach: state changes, Today integration and the optional AI coach client.
-import { session } from "./session.js?v=2.24.0";
-import { today, offsetDay } from "./dates.js?v=2.24.0";
-import { getDay, save, syncTodayHabits } from "./records.js?v=2.24.0";
-import { PROXY_ORIGIN } from "./online-config.js?v=2.24.0";
-import { skillsDefaults, newSkill, habitId, progress, followUp, cleanLines, MINUTES } from "./skills-model.js?v=2.24.0";
+import { session } from "./session.js?v=2.25.0";
+import { today, offsetDay } from "./dates.js?v=2.25.0";
+import { getDay, save, syncTodayHabits } from "./records.js?v=2.25.0";
+import { PROXY_ORIGIN } from "./online-config.js?v=2.25.0";
+import { skillsDefaults, newSkill, habitId, progress, followUp, cleanLines, MINUTES } from "./skills-model.js?v=2.25.0";
 
 export const skills = () => session.state.skills || skillsDefaults(); // reading never writes
 const forWrite = () => (session.state.skills ??= skillsDefaults());
@@ -115,7 +115,7 @@ export function coachBase(loc = globalThis.location, native = !!globalThis.Capac
 // Only these fields leave the device: no name, no records, no "why".
 export function coachPayload(s, mode, question, lang) {
   return {
-    mode, lang: ["en", "ar", "ur", "ml", "hi", "bn", "id", "tr", "fr"].includes(lang) ? lang : "en",
+    mode, lang: ["en", "ar", "ur", "ml", "hi", "ta", "bn", "id", "tr", "fr"].includes(lang) ? lang : "en",
     skill: { name: s.name, type: s.type, level: s.level, minutes: s.minutes, milestones: s.milestones.map((m) => ({ title: m.title, done: m.done })) },
     ...(mode === "ask" ? { question: String(question || "").trim().slice(0, 300) } : {}),
   };

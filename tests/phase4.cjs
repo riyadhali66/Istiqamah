@@ -5,7 +5,7 @@ const { navClick } = require('./nav-helper.cjs');
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8769', server = spawn('python3', ['-m', 'http.server', '8769', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 const shots = path.resolve('docs/screenshots/release-2.21.1');
-const V = '?v=2.24.0';
+const V = '?v=2.25.0';
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Phase 4 ${++n}: ${name}`); };
 const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) });
@@ -15,7 +15,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', acceptDownloads: true });
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.24.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.25.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Sunday 13 December 2026, 16:00 Dubai: after Asr.
@@ -217,9 +217,9 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
     assert.equal(r.encoding, undefined); assert(r.png); assert.equal(r.dir, 'CACHE'); assert.deepEqual(r.files, ['file:///cache/x.png']);
   });
 
-  await check('five languages and both themes fit 390px: Today cards, share hub and quick setup', async () => {
+  await check('nine languages and both themes fit 390px: Today cards, share hub and quick setup', async () => {
     await page.evaluate(() => { Istiqamah.state.faith.qada.owed.Fajr = 0; Istiqamah.state.settings.growth = { quick: true, personalized: [], personalizeHidden: false, reviewSeen: '' }; Istiqamah.storage.save(); });
-    for (const lang of ['en', 'ar', 'ur', 'ml', 'hi']) for (const theme of ['light', 'dark']) {
+    for (const lang of ['en', 'ar', 'ur', "ml", "hi", "ta", "bn", "id", "tr"]) for (const theme of ['light', 'dark']) {
       await page.evaluate(async ({ lang, theme, V }) => { const { session } = await import('./js/session.js' + V), { loadTranslations } = await import('./js/i18n.js' + V); await loadTranslations(lang); session.state.profile.language = lang; session.lang = lang; session.state.settings.theme = theme; Istiqamah.storage.save(); }, { lang, theme, V });
       for (const id of ['today', 'progress']) {
         await nav(id); await page.waitForTimeout(40);

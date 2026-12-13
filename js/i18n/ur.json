@@ -1346,5 +1346,14 @@
   "On": "فعال",
   "Swipe through tools, count any dhikr and log reading from Progress. Back returns one step at a time.": "اوزار دیکھنے کے لیے سوائپ کریں، ذکر گنیں اور پیش رفت میں مطالعہ درج کریں۔ واپس دبانے پر ایک قدم پیچھے جائیں۔",
   "What's new in 2.24.0": "2.24.0 میں نیا کیا ہے",
-  "Protection": "حفاظت"
+  "Protection": "حفاظت",
+  "What's new in 2.25.0": "2.25.0 میں نیا کیا ہے؟",
+  "Tamil, Bengali, Indonesian and Turkish are now available offline. Choose your language in Settings.": "تمل، بنگالی، انڈونیشی اور ترکی اب آف لائن دستیاب ہیں۔ ترتیبات میں اپنی زبان منتخب کریں۔",
+  "Regenerate habits from your answers? Your history, debts, and words will be kept.": "اپنے جوابات سے عادات دوبارہ بنائیں؟ سابقہ ریکارڈ، قرض اور الفاظ محفوظ رہیں گے۔",
+  "The five prayers count as one habit group, with five separate check-ins.": "پانچ نمازیں ایک عادت کا گروپ ہیں، جن کے پانچ الگ خانے ہیں۔",
+  "Use one currency for all amounts. Estimate assumes one lunar year of ownership.": "تمام رقوم ایک ہی کرنسی میں درج کریں۔ تخمینہ ایک قمری سال گزرنے کا فرض کرتا ہے۔",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "یاد دہانیاں صرف ایپ کھلی ہونے پر کام کرتی ہیں۔ نظام کی یاد دہانیوں کے لیے کیلنڈر استعمال کریں۔",
+  "Open over HTTPS. Android: Install app from the browser menu. iPhone: Safari → Share → Add to Home Screen. Open once online to save the offline app.": "HTTPS پر کھولیں۔ اینڈرائیڈ: ایپ انسٹال کریں۔ سفاری: شیئر ← ہوم اسکرین میں شامل کریں۔",
+  "Past records keep their original habits. Changes apply to today and future days.": "پچھلے دنوں کا ریکارڈ محفوظ رہتا ہے۔ تبدیلیاں آج اور آئندہ کے لیے ہیں۔",
+  "Local moon-sighting announcements may differ by a day. These are optional fasting suggestions.": "مقامی چاند کے اعلان میں ایک دن فرق ہو سکتا ہے۔ یہ نفلی روزوں کی تجاویز ہیں۔"
 }

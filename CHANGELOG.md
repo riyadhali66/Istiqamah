@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.25.0 — Nine interface languages
+
+- Add Tamil, Bengali, Indonesian and Turkish to setup, Settings, saved profiles and offline startup.
+- Localize Hijri month names, speech input locales and update notices. Keep reading translations separate from interface languages.
+- Check catalog keys, placeholders, offline language switching and responsive layouts across all nine locales.
+
 ## 2.24.0 — Daily tools and navigation
 
 - Move date selection and all five prayer checks into Prayers. Keep one check-in, a short intention row and ten swipeable shortcuts on Today.

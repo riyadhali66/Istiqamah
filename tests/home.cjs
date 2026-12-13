@@ -27,7 +27,7 @@ async function check(label, fn) {
   const page = await context.newPage(), errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await context.route((url) => url.origin !== base, (route) => route.abort());
-  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.24.0", "seen"));
+  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.25.0", "seen"));
   await page.clock.setFixedTime(new Date("2026-12-09T06:05:00+04:00"));
   await page.goto(base);
   await page.waitForFunction(() => !!window.Istiqamah);
@@ -194,7 +194,7 @@ async function check(label, fn) {
     await home(); // cached: shows at once, no lookup
     assert.equal(await page.locator("#loc-capsule .loc-place").innerText(), "Al Ain City");
     assert.doesNotMatch(await page.locator(".dash-hero").innerText(), /\d+\.\d{2}, \d+\.\d{2}/);
-    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.24.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
+    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.25.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
     assert.equal(nearest, null, "nothing within 40 km gives no name");
     await page.evaluate(() => { Istiqamah.state.profile.city = "My Town"; Istiqamah.storage.save(); });
     await home();
@@ -374,20 +374,43 @@ async function check(label, fn) {
     assert.equal(new URL(page.url()).search, "");
   });
 
-  await check("all five catalogs match, and the new worker serves the worship views offline", async () => {
-    const catalogs = ["en", "ar", "ur", "ml", "hi"].map((lang) => JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`)));
-    for (const catalog of catalogs) assert.deepEqual(Object.keys(catalog).sort(), Object.keys(catalogs[0]).sort());
-    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.24.0"]));
-    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-24-0")));
+  await check("all nine catalogs match, and the new worker serves the worship views offline", async () => {
+    const catalogs = require("./catalog-helper.cjs").checkCatalogs();
+    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.25.0"]));
+    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-25-0")));
+    await page.setViewportSize({ width: 390, height: 844 });
     await context.setOffline(true);
     await page.reload();
+    const names = ["English", "العربية", "اردو", "മലയാളം", "हिन्दी", "தமிழ்", "বাংলা", "Bahasa Indonesia", "Türkçe"];
+    for (const code of ["ta", "bn", "id", "tr", "en"]) {
+      await page.locator('.dock [data-id="settings"]').click();
+      await page.locator('[data-panel="personal"] > summary').click();
+      const picker = page.locator('[data-profile="language"]');
+      assert.deepEqual(await picker.locator("option").allTextContents(), names);
+      await picker.selectOption(code);
+      await page.waitForFunction(lang => document.documentElement.lang === lang, code);
+      await page.reload();
+      await page.locator(".dash-hero").waitFor();
+      assert.equal(await page.locator("html").getAttribute("lang"), code);
+      assert.equal(await page.locator("html").getAttribute("dir"), "ltr");
+      const dict = JSON.parse(fs.readFileSync(`js/i18n/${code}.json`));
+      assert.deepEqual(await page.locator(".dock .navbtn span").allTextContents(),
+        ["Today", "Worship", "Progress", "Settings"].map(key => dict[key]));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+      assert.equal(await page.evaluate(() => Istiqamah.validate(Istiqamah.state)), true);
+      if (code !== "en") {
+        const dir = "docs/screenshots/release-2.25.0";
+        fs.mkdirSync(dir, { recursive: true });
+        await page.screenshot({ animations: "disabled", path: `${dir}/today-${code}.png` });
+      }
+    }
     await feature("duas");
     await page.getByRole("button", { name: "Rabbana duas" }).click();
     await page.locator('[data-rabbana="2:127"]').waitFor();
     await page.setViewportSize({ width: 320, height: 844 });
     await page.evaluate(async () => {
-      const { loadTranslations } = await import("./js/i18n.js?v=2.24.0");
-      const { session } = await import("./js/session.js?v=2.24.0");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.25.0");
+      const { session } = await import("./js/session.js?v=2.25.0");
       await loadTranslations("ar");
       session.lang = "ar";
       session.state.settings.theme = "dark";

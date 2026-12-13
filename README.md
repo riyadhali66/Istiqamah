@@ -1,8 +1,12 @@
-# Istiqamah 2.24.0
+# Istiqamah 2.25.0
 
-A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
+A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam, Hindi, Tamil, Bengali, Indonesian and Turkish; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.25.0** • Select தமிழ், বাংলা, Bahasa Indonesia or Türkçe during setup or under Settings → Your personal information → Language. All nine interfaces are cached for offline use. The available translations of readings still depend on the licensed source. Tamil and Bengali use locally installed system fonts.
+
+[Mobile language previews](docs/screenshots/release-2.25.0)
 
 **New in 2.24.0** • Swipe through ten tools on Today. Open Prayers to choose a date or check all five prayers. Progress puts the charts inside Consistency & Rhythm. The Quran shortcuts add pages to the existing daily record. The +1 Juz shortcut estimates 20 pages, adjustable with the stepper.
 
@@ -91,7 +95,7 @@ A GitHub branch push or pull request is not a live-site deployment. Merge and yo
 
 Download the signed APK from [GitHub Releases](https://github.com/riyadhali66/Istiqamah/releases) once a maintainer publishes a version tag. Android may require allowing installation from your browser/files app. Check the release checksum. PR debug APKs are available as GitHub Actions artifacts after a PR build; they use a different certificate from production. **Export a backup before uninstalling or changing build types.** You can also keep using the web/PWA version.
 
-What works: the complete offline app, same schema 3 records and backups, optional seven-day prayer/habit/Ramadan notifications, per-prayer switches and before-prayer offsets, optional exact alarms with fallback, Android share-sheet plain/encrypted exports and file-picker imports, external-browser links, native back navigation, five languages/RTL and dark mode. Website data requires an explicit backup import. System-default notification sound only; no unlicensed audio/font is bundled. Sensor availability depends on the device; the Qibla compass falls back to the bearing when no sensor is available. 2.2.0 adds Jumu'ah and Dhul-Hijjah reminders that can be switched off in the Islamic calendar tab.
+What works: the complete offline app, same schema 3 records and backups, optional seven-day prayer/habit/Ramadan notifications, per-prayer switches and before-prayer offsets, optional exact alarms with fallback, Android share-sheet plain/encrypted exports and file-picker imports, external-browser links, native back navigation, nine languages/RTL and dark mode. Website data requires an explicit backup import. System-default notification sound only; no unlicensed audio/font is bundled. Sensor availability depends on the device; the Qibla compass falls back to the bearing when no sensor is available. 2.2.0 adds Jumu'ah and Dhul-Hijjah reminders that can be switched off in the Islamic calendar tab.
 
 [Android build, signing, install and phone checklist](docs/ANDROID.md) · [Store listing/privacy/Data safety drafts](docs/play-store/LISTING.md) · [Privacy policy](privacy.html).
 

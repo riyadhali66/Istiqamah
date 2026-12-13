@@ -13,7 +13,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.24.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.25.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
@@ -86,7 +86,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
   });
 
   await check('every language has the new sidebar words', async () => {
-    const files = ['en', 'ar', 'ur', 'ml', 'hi'].map((l) => JSON.parse(fs.readFileSync(`js/i18n/${l}.json`, 'utf8')));
+    const files = require('./catalog-helper.cjs').checkCatalogs();
     for (const k of ['Dunya & Akhirah', 'Works offline', 'Device-only', "What's new in 2.18.0"]) assert(files.every((f) => typeof f[k] === 'string' && f[k]), k);
   });
 

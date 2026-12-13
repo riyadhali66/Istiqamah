@@ -1,5 +1,5 @@
-import { contentService } from "./content.js?v=2.24.0";
-import { session } from "./session.js?v=2.24.0";
+import { contentService } from "./content.js?v=2.25.0";
+import { session } from "./session.js?v=2.25.0";
 
 const quranService = {
   daily: () => contentService.daily("quran"),
@@ -13,6 +13,7 @@ const quranService = {
       hi: "hin-muhammadfarooq",
       ml: "mal-abdulhameedhaid",
     }[session.lang];
+    if (!edition) return; // UI languages do not imply a licensed reading edition.
     const p = await contentService.cacheFetch(
       `https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/${edition}/${v.chapter}/${v.verse}.json`,
     );
