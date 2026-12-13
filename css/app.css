@@ -3523,3 +3523,8 @@ details.progress-detail > summary {
 .progress-detail[open] { border: none; }
 .progress-detail[open] > summary { justify-content: space-between; }
 .progress-detail[open] .detail-back { display: inline; text-decoration: underline; }
+
+/* 2.28.1: "<prayer> since <start>" under the live clock */
+.now-since { margin: 2px 0 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.dash-hero .hero-card .now-since { color: var(--glass-muted); }
+.now-since[hidden] { display: none; }

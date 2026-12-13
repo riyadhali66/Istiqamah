@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.28.1 — Live clock on the prayer card
+
+- The big number on the Today prayer card is now the live clock (12h/24h as set). Under it, "Isha since 6:47 pm" says when the current prayer began; before, the start time stood alone and read like a wrong clock.
+
 ## 2.28.0 — Compact Progress
 
 - Progress shows daily habits, prayer and fast balances, mood and stress together. Open individual rows for plans, Qada entries, feeling history, monthly goals and sharing. Back returns to the overview.

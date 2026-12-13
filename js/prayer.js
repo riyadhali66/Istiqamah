@@ -1,10 +1,10 @@
-import { session } from "./session.js?v=2.28.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.28.0";
-import { timezone } from "./config.js?v=2.28.0";
-import { $, toast } from "./utils.js?v=2.28.0";
-import { t } from "./i18n.js?v=2.28.0";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.28.0";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.28.0";
+import { session } from "./session.js?v=2.28.1";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.28.1";
+import { timezone } from "./config.js?v=2.28.1";
+import { $, toast } from "./utils.js?v=2.28.1";
+import { t } from "./i18n.js?v=2.28.1";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.28.1";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.28.1";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 
@@ -135,11 +135,17 @@ const prayerService = {
         const text = t("Now") + " · " + t(phase.name);
         if (current.textContent !== text) current.textContent = text;
       }
+      // 2.28.1: live clock, plus "<prayer> since <start>" underneath.
       const time = $("#sky-current-time");
       if (time) {
-        const text = phase.date ? this.format(phase.date) : "";
+        const text = this.format(new Date());
         if (time.textContent !== text) time.textContent = text;
-        time.hidden = !phase.date;
+      }
+      const since = $("#sky-since");
+      if (since) {
+        const text = phase.date ? t("{prayer} since {time}").replace("{prayer}", t(phase.name)).replace("{time}", this.format(phase.date)) : "";
+        if (since.textContent !== text) since.textContent = text;
+        since.hidden = !phase.date;
       }
     }
     if ($("#prayer-checks") && session.selectedDate === today()) {
