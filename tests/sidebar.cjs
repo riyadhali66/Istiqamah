@@ -13,7 +13,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.26.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.27.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
@@ -25,9 +25,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
   const side = page.locator('#sidebar');
   const setLang = (lang, theme) => page.evaluate(async ({ lang, theme }) => { Istiqamah.state.profile.language = lang; Istiqamah.state.settings.theme = theme; Istiqamah.storage.save(); }, { lang, theme });
 
-  await check('brand: pillars mark in an emerald tile, name, tagline and the Arabic + "Dunya & Akhirah" line', async () => {
-    assert.equal(await side.locator('.side-logo svg rect').count(), 5);
-    assert.equal(await side.locator('.side-logo svg circle').count(), 1);
+  await check('brand: unboxed stepped arch, name, tagline and the Arabic + "Dunya & Akhirah" line', async () => {
+    assert.equal(await side.locator('.side-logo img').getAttribute('src'), 'icon.svg');
+    assert.equal(await side.locator('.side-logo').evaluate(el=>getComputedStyle(el).backgroundImage), 'none');
     const tile = await side.locator('.side-logo').boundingBox();
     assert(tile.width === 56 && tile.height === 56, JSON.stringify(tile));
     assert.equal(await side.locator('.brand-info b').innerText(), 'Istiqamah');
@@ -46,7 +46,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
     const active = side.locator('.navbtn.active');
     assert.equal(await active.count(), 1); assert.equal(await active.getAttribute('aria-current'), 'page');
     const cs = await active.evaluate((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.color, s.borderRadius]; });
-    assert.equal(cs[0], 'rgb(27, 90, 73)'); assert.equal(cs[1], 'rgb(255, 255, 255)'); assert(parseFloat(cs[2]) >= 24);
+    assert.equal(cs[0], 'rgb(23, 77, 56)'); assert.equal(cs[1], 'rgb(255, 255, 255)'); assert(parseFloat(cs[2]) >= 24);
     for (const b of await side.locator('.dock .navbtn').all()) assert((await b.boundingBox()).height >= 44);
     await side.locator('.navbtn[data-id="progress"]').click();
     await page.waitForFunction(() => document.querySelector('#sidebar .navbtn.active')?.dataset.id === 'progress');

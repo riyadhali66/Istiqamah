@@ -14,7 +14,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', permissions: ['geolocation'], geolocation: { latitude: 24.2075, longitude: 55.7447 } });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.26.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.27.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-09T09:30:00+04:00') });
@@ -43,14 +43,14 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     assert.match(fallback, /Jumada al-Thani 1448 AH/);
   });
 
-  await check('header: white brand on the prayer sky, muted habit summary, emerald status bar', async () => {
+  await check('header: pine brand on alabaster, muted habit summary, alabaster status bar', async () => {
     // 2.21.2: on Today the status bar follows the sky's top colour.
     assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sky-top').trim()));
-    assert.equal(await page.locator('.topbar .mobile-brand').evaluate((el) => getComputedStyle(el).color), 'rgb(255, 255, 255)');
+    assert.equal(await page.locator('.topbar .mobile-brand').evaluate((el) => getComputedStyle(el).color), 'rgb(14, 51, 37)');
     const note = await page.locator('.sky-note').evaluate((el) => getComputedStyle(el).color);
     assert(contrast(note, 'rgb(255, 255, 255)') >= 4.5, 'summary copy on the card surface');
     assert(contrast('rgb(255, 255, 255)', 'rgb(15, 58, 46)') >= 4.5);
-    assert.equal(await page.locator('.topbar .logo-mark img').getAttribute('src'), 'brand-mark.png');
+    assert.equal(await page.locator('.topbar .logo-mark img').getAttribute('src'), 'icon.svg');
   });
 
   await check('hero: one location capsule followed by a three-column habit summary', async () => {
@@ -228,20 +228,17 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   });
 
   await check('dark mode and Arabic: prayer sky stays readable, RTL layout holds', async () => {
-    const hero = page.locator('.dash-hero');
+    const hero = page.locator('#prayers-card');
     const gradient = await hero.evaluate((el) => getComputedStyle(el).backgroundImage);
     await page.locator('[data-action="theme"]').click();
     assert.equal(await hero.evaluate((el) => getComputedStyle(el).backgroundImage), gradient);
-    // 2.21.2: the card is 9% white glass over the sky; measure against the sky's brightest stop seen through it.
-    const [color, background] = await hero.locator('.prayer-card').evaluate((el) => {
-      const sky = getComputedStyle(el.closest('.dash-hero')).getPropertyValue('--sky-end').trim();
-      const [r, g, b] = sky.match(/\w\w/g).map((h) => Math.round(parseInt(h, 16) * 0.91 + 255 * 0.09));
-      return [getComputedStyle(el.querySelector('h1')).color, `rgb(${r}, ${g}, ${b})`];
-    });
+    const color = await hero.locator('h1').evaluate(el => getComputedStyle(el).color);
+    const background = 'rgb(23, 77, 56)'; // Lighter pine stop
+    assert(gradient.includes(background));
     assert(contrast(color, background) >= 4.5, `${color} on ${background}`);
     await page.screenshot({ path: path.join(shots, 'today-dark-en.png') });
     await page.locator('[data-action="theme"]').click();
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.26.0'), { loadTranslations } = await import('./js/i18n.js?v=2.26.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.27.0'), { loadTranslations } = await import('./js/i18n.js?v=2.27.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     assert.match(await page.locator('.hero-meta .date-text b').innerText(), /جمادى الآخرة .* هـ/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); assert(!overflow, 'no sideways scroll');
     await page.screenshot({ path: path.join(shots, 'today-ar.png'), fullPage: false });

@@ -4,25 +4,25 @@
   "webDir": "www",
   "android": {
     "allowMixedContent": false,
-    "backgroundColor": "#184f40"
+    "backgroundColor": "#F6F5EE"
   },
   "plugins": {
     "SplashScreen": {
       "launchAutoHide": false,
-      "backgroundColor": "#184f40",
+      "backgroundColor": "#F6F5EE",
       "showSpinner": false
     },
     "StatusBar": {
-      "backgroundColor": "#184f40",
-      "style": "DARK",
+      "backgroundColor": "#F6F5EE",
+      "style": "LIGHT",
       "overlaysWebView": false
     },
     "LocalNotifications": {
       "smallIcon": "ic_stat_prayer",
-      "iconColor": "#184f40"
+      "iconColor": "#174D38"
     },
     "SystemBars": {
-      "style": "DARK",
+      "style": "LIGHT",
       "insetsHandling": "native"
     }
   }

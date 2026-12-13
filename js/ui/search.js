@@ -3,15 +3,15 @@
 // and your habits and skills. Tapping a result opens it.
 // Voice input uses the browser's own speech recognition, which may send audio to its provider
 // (for Chrome: Google). It is off until the person agrees once; nothing is recorded by the app.
-import { session } from "../session.js?v=2.26.0";
-import { t } from "../i18n.js?v=2.26.0";
-import { esc } from "../utils.js?v=2.26.0";
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.26.0";
-import { situations } from "../faith.js?v=2.26.0";
-import { translationOf } from "../translation-pref.js?v=2.26.0";
-import { openDialog, render } from "./core.js?v=2.26.0";
-import { loadManzil } from "./manzil.js?v=2.26.0";
-import { goToHabit } from "./goto.js?v=2.26.0";
+import { session } from "../session.js?v=2.27.0";
+import { t } from "../i18n.js?v=2.27.0";
+import { esc, featureIcon } from "../utils.js?v=2.27.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.27.0";
+import { situations } from "../faith.js?v=2.27.0";
+import { translationOf } from "../translation-pref.js?v=2.27.0";
+import { openDialog, render } from "./core.js?v=2.27.0";
+import { loadManzil } from "./manzil.js?v=2.27.0";
+import { goToHabit } from "./goto.js?v=2.27.0";
 
 const norm = (s) => String(s || "").normalize("NFKD").replace(/[ً-ٰٟۖ-ۭـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLocaleLowerCase();
 const VOICE_OK = "istiqamah.voiceSearchOk";
@@ -51,7 +51,7 @@ function results(q) {
   if (!list.length) return `<p class="srch-empty" role="status">${t("Nothing found. Try another word.")}</p>`;
   return Object.keys(GROUP).map((k) => {
     const items = list.filter((r) => r.kind === k).slice(0, k === "dhikr" ? 8 : 5);
-    return items.length ? `<h3 class="srch-group">${t(GROUP[k])}</h3><ul class="srch-list">${items.map((r) => `<li><button type="button" class="srch-item" data-srch-kind="${r.kind}" data-srch-id="${esc(r.id)}"><span class="srch-icon">${svg(r.icon)}</span><span class="srch-text"><b>${esc(r.title)}</b><small ${r.ar ? 'lang="ar" dir="rtl"' : ""}>${esc(r.sub)}</small></span></button></li>`).join("")}</ul>` : "";
+    return items.length ? `<h3 class="srch-group">${t(GROUP[k])}</h3><ul class="srch-list">${items.map((r) => `<li><button type="button" class="srch-item" data-srch-kind="${r.kind}" data-srch-id="${esc(r.id)}"><span class="srch-icon">${k === "habit" ? svg(r.icon) : featureIcon(({ situation:"duas", skill:"skills" })[k] || k)}</span><span class="srch-text"><b>${esc(r.title)}</b><small ${r.ar ? 'lang="ar" dir="rtl"' : ""}>${esc(r.sub)}</small></span></button></li>`).join("")}</ul>` : "";
   }).join("") + `<p class="sr-only" role="status">${list.length} ${t("results")}</p>`;
 }
 
@@ -73,7 +73,7 @@ export function openSearch() {
 
 async function go(kind, id) {
   document.querySelector("#search-sheet")?.close();
-  if (kind === "dhikr") { const { openDhikr } = await import("./dhikr-modal.js?v=2.26.0"); return openDhikr(id); }
+  if (kind === "dhikr") { const { openDhikr } = await import("./dhikr-modal.js?v=2.27.0"); return openDhikr(id); }
   if (kind === "situation") {
     session.page = "tools"; session.tool = "duas"; render();
     const el = document.querySelector(`#duas-${id}`) || document.querySelector("#search-duas");

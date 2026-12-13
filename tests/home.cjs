@@ -27,7 +27,7 @@ async function check(label, fn) {
   const page = await context.newPage(), errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await context.route((url) => url.origin !== base, (route) => route.abort());
-  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.26.0", "seen"));
+  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.27.0", "seen"));
   await page.clock.setFixedTime(new Date("2026-12-09T06:05:00+04:00"));
   await page.goto(base);
   await page.waitForFunction(() => !!window.Istiqamah);
@@ -46,7 +46,7 @@ async function check(label, fn) {
     await page.waitForFunction((phase) => document.querySelector(".dash-hero")?.dataset.sky === phase, name.toLowerCase());
   };
 
-  await check("clock fallback and live adhan/sunrise phases use the six gradients", async () => {
+  await check("clock fallback and live adhan/sunrise phases use the pine gradient", async () => {
     assert.equal(await page.locator(".dash-hero").getAttribute("data-sky"), "sunrise");
     await page.evaluate(() => {
       const app = Istiqamah;
@@ -54,24 +54,13 @@ async function check(label, fn) {
       if (!app.storage.save()) throw new Error("Could not save test location");
       app.render();
     });
-    const phases = [
-      ["Fajr", "rgb(84, 48, 38)", "rgb(115, 68, 51)"],
-      ["Sunrise", "rgb(92, 54, 40)", "rgb(122, 75, 54)"],
-      ["Dhuhr", "rgb(27, 67, 88)", "rgb(46, 92, 115)"],
-      ["Asr", "rgb(36, 73, 87)", "rgb(74, 86, 72)"],
-      ["Maghrib", "rgb(25, 34, 56)", "rgb(74, 51, 59)"],
-      ["Isha", "rgb(15, 23, 38)", "rgb(32, 46, 69)"],
-    ];
-    for (const [phase, start, end] of phases) {
+    for (const phase of ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]) {
       await goToPrayer(phase, 1000);
       assert.equal(await page.locator("#sky-current").innerText(), `Now · ${phase}`);
-      const image = await page.locator(".dash-hero").evaluate((el) => getComputedStyle(el).backgroundImage);
-      assert(image.includes(start) && image.includes(end), image);
+      const image = await page.locator("#prayers-card").evaluate(el => getComputedStyle(el).backgroundImage);
+      assert(image.includes("rgb(23, 77, 56)") && image.includes("rgb(14, 51, 37)"), image);
     }
-    assert.deepEqual(await page.locator(".dash-hero").evaluate((el) => {
-      const orb = getComputedStyle(el, "::after");
-      return [orb.filter, orb.opacity];
-    }), ["blur(56px)", "0.2"]);
+    assert.equal(await page.locator("#prayers-card").evaluate(el => getComputedStyle(el, "::before").opacity), "0.1");
   });
 
   await check("Today places the prayer card before habits, features and the next good deed", async () => {
@@ -194,7 +183,7 @@ async function check(label, fn) {
     await home(); // cached: shows at once, no lookup
     assert.equal(await page.locator("#loc-capsule .loc-place").innerText(), "Al Ain City");
     assert.doesNotMatch(await page.locator(".dash-hero").innerText(), /\d+\.\d{2}, \d+\.\d{2}/);
-    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.26.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
+    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.27.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
     assert.equal(nearest, null, "nothing within 40 km gives no name");
     await page.evaluate(() => { Istiqamah.state.profile.city = "My Town"; Istiqamah.storage.save(); });
     await home();
@@ -203,10 +192,10 @@ async function check(label, fn) {
     await home();
   });
 
-  await check("2.21.2: one glass sky — clear top bar, translucent hero card and a slim one-row strip; Features above the fold", async () => {
-    const glass = await page.locator(".dash-hero #prayers-card").evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.backdropFilter]; });
-    assert.equal(glass[0], "rgba(255, 255, 255, 0.09)"); assert.equal(glass[1], "rgb(255, 255, 255)"); assert.match(glass[2], /blur\(14px\)/);
-    assert.equal(await page.locator(".topbar").evaluate((e) => getComputedStyle(e).backgroundColor), "rgba(0, 0, 0, 0)");
+  await check("2.21.2: alabaster top bar, pine hero card and a slim one-row strip; Features above the fold", async () => {
+    const glass = await page.locator(".dash-hero #prayers-card").evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundImage, c.color, c.backdropFilter]; });
+    assert(glass[0].includes("linear-gradient")); assert.equal(glass[1], "rgb(255, 255, 255)"); assert.match(glass[2], /blur\(14px\)/);
+    assert.equal(await page.locator(".topbar").evaluate((e) => getComputedStyle(e).backgroundColor), "rgb(246, 245, 238)");
     const strip = page.locator(".dash-hero > .sky-stats");
     assert((await strip.boundingBox()).height <= 64, "slim strip");
     assert.deepEqual((await strip.locator("> div > span[aria-hidden]").allInnerTexts()), ["Score", "Streak", "Done"]);
@@ -377,8 +366,8 @@ async function check(label, fn) {
   await check("all five catalogs match, and the new worker serves the worship views offline", async () => {
     const catalogs = ["en", "ar", "ur", "ml", "hi", "ta", "bn", "id", "tr"].map((lang) => JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`)));
     for (const catalog of catalogs) assert.deepEqual(Object.keys(catalog).sort(), Object.keys(catalogs[0]).sort());
-    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.26.0"]));
-    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-26-0")));
+    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.27.0"]));
+    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-27-0")));
     await context.setOffline(true);
     await page.reload();
     await feature("duas");
@@ -386,8 +375,8 @@ async function check(label, fn) {
     await page.locator('[data-rabbana="2:127"]').waitFor();
     await page.setViewportSize({ width: 320, height: 844 });
     await page.evaluate(async () => {
-      const { loadTranslations } = await import("./js/i18n.js?v=2.26.0");
-      const { session } = await import("./js/session.js?v=2.26.0");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.27.0");
+      const { session } = await import("./js/session.js?v=2.27.0");
       await loadTranslations("ar");
       session.lang = "ar";
       session.state.settings.theme = "dark";

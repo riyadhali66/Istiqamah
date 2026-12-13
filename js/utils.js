@@ -1,6 +1,6 @@
-import { isNative,shareBackup } from "./native-platform.js?v=2.26.0";
-import { t } from "./i18n.js?v=2.26.0";
-import { session } from "./session.js?v=2.26.0";
+import { isNative,shareBackup } from "./native-platform.js?v=2.27.0";
+import { t } from "./i18n.js?v=2.27.0";
+import { session } from "./session.js?v=2.27.0";
 
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)],
@@ -16,6 +16,7 @@ const $ = (s) => document.querySelector(s),
           "'": "&#39;",
         })[c],
     );
+export const featureIcon = id => `<svg class="icon feature-art" aria-hidden="true"><use href="#feature-${id}"/></svg>`;
 const icon = (n) =>
   `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function uid() {

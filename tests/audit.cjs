@@ -11,7 +11,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Audit ${++n}: 
 async function fresh(time, { lang } = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.26.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.27.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date(time) });
@@ -100,7 +100,7 @@ async function fresh(time, { lang } = {}) {
 
   await check('Settings: friendly prayer method names (stored value unchanged) and habit-specific control names', async () => {
     await navClick(page, 'settings');
-    await openPanel(page, 'prayer-times'); // 2.26.0: Settings sections sit inside collapsed rows
+    await openPanel(page, 'prayer-times'); // 2.25.0: Settings sections sit inside collapsed rows
     const sel = page.locator('select[data-profile="method"]');
     assert.equal(await sel.inputValue(), await page.evaluate(() => Istiqamah.state.profile.method));
     const texts = await sel.locator('option').allInnerTexts();
@@ -141,7 +141,7 @@ async function fresh(time, { lang } = {}) {
   });
 
   await check('Arabic and keyboard: friendly labels translate, RTL holds, no sideways scroll', async () => {
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.26.0'), { loadTranslations } = await import('./js/i18n.js?v=2.26.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.27.0'), { loadTranslations } = await import('./js/i18n.js?v=2.27.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     await navClick(page, 'settings');
     await openPanel(page, 'prayer-times');
     assert((await page.locator('select[data-profile="method"] option').allInnerTexts()).includes('رابطة العالم الإسلامي'));

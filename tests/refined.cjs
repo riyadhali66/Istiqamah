@@ -14,7 +14,7 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.26.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.27.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
@@ -38,11 +38,11 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
 
   await check('Refined Emerald tokens: canvas, ink, primary, hairline and card radius', async () => {
     const v = await page.evaluate(() => { const c = getComputedStyle(document.documentElement); return ['--bg', '--ink', '--primary', '--line', '--r-card', '--chrome'].map((k) => c.getPropertyValue(k).trim()); });
-    assert.deepEqual(v, ['#F6F4EF', '#10231C', '#1B5A49', '#E4DFD4', '22px', '#0F3A2E']);
-    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), rgb('F6F4EF'));
+    assert.deepEqual(v, ['#F6F5EE', '#10231C', '#174D38', '#DCE3DC', '22px', '#F6F5EE']);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), rgb('F6F5EE'));
   });
 
-  await check('phone meta: viewport-fit=cover, standalone web-app tags, theme-colour #0F3A2E', async () => {
+  await check('phone meta: viewport-fit=cover, standalone web-app tags, theme-colour #F6F5EE', async () => {
     const m = await page.evaluate(() => Object.fromEntries(['viewport', 'mobile-web-app-capable', 'apple-mobile-web-app-capable', 'apple-mobile-web-app-title', 'apple-mobile-web-app-status-bar-style', 'theme-color'].map((k) => [k, document.querySelector(`meta[name="${k}"]`)?.content])));
     assert.match(m.viewport, /viewport-fit=cover/);
     assert.equal(m['mobile-web-app-capable'], 'yes'); assert.equal(m['apple-mobile-web-app-capable'], 'yes');
@@ -55,12 +55,12 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
     const bar = page.locator('#sidebar'), box = await bar.boundingBox();
     assert(Math.round(box.x) === 12 && Math.round(box.width) === 366 && Math.abs(box.y + box.height - 834) <= 1, JSON.stringify(box));
     const s = await bar.evaluate((e) => { const c = getComputedStyle(e); return [c.backdropFilter, c.borderTopWidth, c.borderTopColor]; });
-    assert.match(s[0], /blur\(18px\)/); assert.equal(s[1], '1px'); assert.equal(s[2], rgb('E4DFD4'));
+    assert.match(s[0], /blur\(18px\)/); assert.equal(s[1], '1px'); assert.equal(s[2], rgb('E2E5DC'));
     for (const b of await bar.locator('.navbtn').all()) { const r = await b.boundingBox(); assert(r.height >= 44 && r.width >= 44, JSON.stringify(r)); }
-    assert.equal(await bar.locator('.dock-pill').evaluate((e) => getComputedStyle(e).backgroundColor), 'rgba(0, 0, 0, 0)');
+    assert.equal(await bar.locator('.dock-pill').evaluate((e) => getComputedStyle(e).backgroundColor), rgb('FDFDFB'));
   });
 
-  await check('header: sticky, frosts after 8px of scroll and clears at the top again (Today keeps white text on emerald)', async () => {
+  await check('header: sticky, frosts after 8px of scroll and clears at the top again (Today keeps dark pine on alabaster)', async () => {
     const top = page.locator('.topbar');
     assert.equal(await top.evaluate((e) => getComputedStyle(e).position), 'sticky');
     assert.equal(await top.evaluate((e) => e.classList.contains('scrolled')), false);
@@ -68,7 +68,7 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
     await page.waitForTimeout(260);
     const r = await top.boundingBox(); assert(Math.abs(r.y) <= 1, `header stays on top (${r.y})`);
     const st = await top.evaluate((e) => { const c = getComputedStyle(e); return [c.backdropFilter, c.color, c.backgroundColor]; });
-    assert.match(st[0], /blur\(16px\)/); assert.equal(st[1], 'rgb(255, 255, 255)'); assert.notEqual(st[2], 'rgba(0, 0, 0, 0)');
+    assert.match(st[0], /blur\(16px\)/); assert.equal(st[1], 'rgb(16, 35, 28)'); assert.notEqual(st[2], 'rgba(0, 0, 0, 0)');
     await page.screenshot({ path: path.join(shots, 'phone-today-scrolled.png') });
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForFunction(() => !document.querySelector('.topbar').classList.contains('scrolled'));
   });
@@ -97,7 +97,7 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
     await page.locator('#sidebar .navbtn[data-id="progress"]').click();
     await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === '#10291F');
     await page.evaluate(() => { Istiqamah.state.settings.theme = 'light'; Istiqamah.storage.save(); document.documentElement.dataset.theme = 'light'; });
-    await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === '#0F3A2E');
+    await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === '#F6F5EE');
     await page.locator('#sidebar .navbtn[data-id="today"]').click();
     await page.waitForFunction(() => document.documentElement.dataset.page === 'today');
   });
@@ -128,7 +128,7 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
   await check('wide screens keep the 2.18.0 sidebar, now in the new primary', async () => {
     await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(500);
     const s = await page.locator('#sidebar').boundingBox(); assert.equal(Math.round(s.width), 300);
-    assert.equal(await page.locator('#sidebar .navbtn.active').evaluate((e) => getComputedStyle(e).backgroundColor), rgb('1B5A49'));
+    assert.equal(await page.locator('#sidebar .navbtn.active').evaluate((e) => getComputedStyle(e).backgroundColor), rgb('174D38'));
     assert.equal(await page.locator('.topbar').evaluate((e) => getComputedStyle(e).position) === 'sticky', false);
     assert.deepEqual(errors, []);
   });

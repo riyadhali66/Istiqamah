@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0F3A2E" />
+    <meta name="theme-color" content="#F6F5EE" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Istiqamah" />
@@ -12,8 +12,8 @@
       name="description"
       content="A private, prayer-anchored companion for small, consistent steps in every part of life."
     />
-    <link rel="preload" href="vendor/adhan.js?v=2.26.0" as="script" />
-    <link rel="preload" href="vendor/arabic-core.js?v=2.26.0" as="script" />
+    <link rel="preload" href="vendor/adhan.js?v=2.27.0" as="script" />
+    <link rel="preload" href="vendor/arabic-core.js?v=2.27.0" as="script" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="icon-192.png" />
@@ -31,39 +31,65 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="modulepreload" href="js/app.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/storage.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/i18n.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/config.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/ui/core.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/ui/onboarding.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/dates.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/records.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/session.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/utils.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/engine.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/prayer.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/hijri.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/content.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/quran.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/hadith.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/adhkar.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/schedule.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/reminders.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/offline.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/snapshots.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/ui/views.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/ui/today.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/ui/shell.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/ui/top.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/ui/heading.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/ui/footer.js?v=2.26.0" />
-    <link rel="modulepreload" href="js/ui/charts.js?v=2.26.0" />
-    <link rel="stylesheet" href="css/app.css?v=2.26.0" />
+    <link rel="modulepreload" href="js/app.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/storage.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/i18n.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/config.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/ui/core.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/ui/onboarding.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/dates.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/records.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/session.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/utils.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/engine.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/prayer.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/hijri.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/content.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/quran.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/hadith.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/adhkar.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/schedule.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/reminders.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/offline.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/snapshots.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/ui/views.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/ui/today.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/ui/shell.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/ui/top.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/ui/heading.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/ui/footer.js?v=2.27.0" />
+    <link rel="modulepreload" href="js/ui/charts.js?v=2.27.0" />
+    <link rel="stylesheet" href="css/app.css?v=2.27.0" />
   </head>
   <body>
     <svg aria-hidden="true" style="display: none">
       <defs>
+        <symbol id="feature-quran" viewBox="0 0 32 32"><path d="M16 9Q10 5 3 6v14q7-1 13 3 6-4 13-3V6q-7-1-13 3v14M4 22l20 7M28 22 8 29"/><path stroke="#C9A961" d="M7 10q3 0 6 2m-6 2q3 0 6 2m6-4q3-2 6-2m-6 6q3-2 6-2"/></symbol>
+        <symbol id="feature-duas" viewBox="0 0 32 32"><path d="M5 26l6-4 4 5-4 3M9 23l-5-6-1-7q2-1 3 2l1 3m3 4-3-4q1-2 3 0l4 4 1 7M27 26l-6-4-4 5 4 3m2-7 5-6 1-7q-2-1-3 2l-1 3m-3 4 3-4q-1-2-3 0l-4 4-1 7"/><path stroke="#C9A961" d="M16 2q.5 5 4 5-3.5 0-4 5-.5-5-4-5 3.5 0 4-5M9 5v3M7.5 6.5h3M23 5v3m-1.5-1.5h3"/></symbol>
+        <symbol id="feature-dhikr" viewBox="0 0 32 32"><path d="M20.35 13.00a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M19.46 16.90a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M16.96 20.04a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M13.35 21.77a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M9.35 21.77a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M5.74 20.04a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M3.24 16.90a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M2.35 13.00a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M3.24 9.10a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M5.74 5.96a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M9.35 4.23a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M13.35 4.23a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M16.96 5.96a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0M19.46 9.10a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0-3.3 0"/><path stroke="#C9A961" d="M19 20l3 3m-1 1 2-2 6 4-4 4-4-6m1-1 5 5M26 4v6m-3-3h6"/></symbol>
+        <symbol id="feature-tasbih" viewBox="0 0 32 32"><path d="M10 8V6q0-3 3-3h6q3 0 3 3v2M10 24v2q0 3 3 3h6q3 0 3-3v-2M10 8h12q4 0 4 4v7q0 6-6 6h-8q-6 0-6-6v-7q0-4 4-4ZM10 11h12v5H10Z"/><path stroke="#C9A961" d="M13.5 20.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M22 19h.4M17 13.5h2"/></symbol>
+        <symbol id="feature-manzil" viewBox="0 0 32 32"><path d="M16 2Q11 6 4 6v8q0 10 12 16 12-6 12-16V6Q21 6 16 2ZM10 22v-6q0-4 6-8 6 4 6 8v6"/><path stroke="#C9A961" d="M17 13a3.6 3.6 0 1 0 3 5 4 4 0 0 1-3-5ZM13 23h6"/></symbol>
+        <symbol id="feature-prayers" viewBox="0 0 32 32"><path d="M3 28h26M6 28V14H3l3-7 3 7H6M11 28V16q-1-5 7-10 8 5 7 10v12M11 17h14M15 28v-5a3 3 0 0 1 6 0v5"/><path stroke="#C9A961" d="M18 3v3M3 18h6M11 14h14"/></symbol>
+        <symbol id="feature-qibla" viewBox="0 0 32 32"><path d="M3 16a13 13 0 1 0 26 0 13 13 0 1 0-26 0M9 23l4-10 10-4-4 10Z"/><path stroke="#C9A961" d="M13 13l6 6M16 3v3m0 20v3M3 16h3m20 0h3"/></symbol>
+        <symbol id="feature-calendar" viewBox="0 0 32 32"><path d="M6 6h20q3 0 3 3v16q0 3-3 3H6q-3 0-3-3V9q0-3 3-3ZM3 12h26M10 3v6m12-6v6"/><path stroke="#C9A961" d="M16 15a5 5 0 1 0 5 6 5 5 0 0 1-5-6Z"/></symbol>
+        <symbol id="feature-skills" viewBox="0 0 32 32"><path d="M2 11l14-7 14 7-14 7ZM7 14v8q9 7 18 0v-8"/><path stroke="#C9A961" d="M16 11l12 5v8m-1 2h2"/></symbol>
+        <symbol id="feature-hifz" viewBox="0 0 32 32"><path d="M6 5h20v23H6q-3-2 0-5h20M5 5v20"/><path stroke="#C9A961" d="M14 5v13l4-3 4 3V5M9 10h2"/></symbol>
+        <symbol id="feature-fasting" viewBox="0 0 32 32"><path d="M3 19h26M5 22h22M10 26h12M8 19a8 8 0 0 1 16 0"/><path stroke="#C9A961" d="M16 3v4M5 8l3 3m19-3-3 3M2 14l2 1m26-1-2 1"/></symbol>
+        <symbol id="feature-wealth" viewBox="0 0 32 32"><path d="M28 11V9H6a2 2 0 0 1 0-4h17v4M4 7v17q0 3 3 3h21v-6M29 14h-7a3.5 3.5 0 0 0 0 7h7Z"/><path stroke="#C9A961" d="M23 17.5h1M8 13h6"/></symbol>
+        <symbol id="feature-library" viewBox="0 0 32 32"><path d="M4 5h5v22H4Zm8 0h5v22h-5Zm7 2 5-1 5 20-5 1Z"/><path stroke="#C9A961" d="M5 10h3m5 0h3M5 23h3m5 0h3m6-12 3-1"/></symbol>
+        <symbol id="feature-words" viewBox="0 0 32 32"><path d="M5 28 8 18 23 3l6 6-15 15ZM8 18l6 6M20 6l6 6"/><path stroke="#C9A961" d="M15 28h14M11 19l10-10"/></symbol>
+        <symbol id="feature-ramadan" viewBox="0 0 32 32"><path d="M7 12h18L22 8 16 5l-6 3ZM9 12l1 12h12l1-12M7 27h18l-3-3H10ZM16 2v3"/><path stroke="#C9A961" d="M16 14q-6 8 0 8t0-8ZM4 5v4M2 7h4m21 9v4m-2-2h4"/></symbol>
+        <symbol id="feature-reflections" viewBox="0 0 32 32"><path d="M6 4h20v24H6ZM4 9h4m-4 7h4m-4 7h4"/><path stroke="#C9A961" d="M17 21l-5-5c-3-5 3-7 5-3 2-4 8-2 5 3Z"/></symbol>
+        <symbol id="feature-qada" viewBox="0 0 32 32"><path d="M14 28A12 12 0 1 1 27 12M15 9v7l4 2"/><path stroke="#C9A961" d="M17 24l4 4 8-10"/></symbol>
+        <symbol id="feature-guide" viewBox="0 0 32 32"><path d="M3 7q7-2 13 2 6-4 13-2v18q-7-2-13 2-6-4-13-2ZM16 9v18"/><path stroke="#C9A961" d="M20 7v11l3-2 3 2V6M7 12l5 1m-5 4 5 1"/></symbol>
+        <symbol id="feature-reminders" viewBox="0 0 32 32"><path d="M5 24h22l-3-5v-6a8 8 0 0 0-16 0v6ZM16 3v2M13 27q3 4 6 0"/><path stroke="#C9A961" d="M3 12q0-4 3-7m23 7q0-4-3-7M16 10v6"/></symbol>
+        <symbol id="feature-sources" viewBox="0 0 32 32"><path d="M7 3h12l7 7v19H7ZM19 3v8h7M11 21h10m-10 4h7"/><path stroke="#C9A961" d="M12 12v5l3-2m3-1v4l3-2"/></symbol>
+        <symbol id="feature-wudu" viewBox="0 0 32 32"><path d="M16 2Q5 15 5 19a11 11 0 0 0 22 0Q27 15 16 2Z"/><path stroke="#C9A961" d="M10 19a6 6 0 0 0 6 6M26 4v6m-3-3h6"/></symbol>
+        <symbol id="feature-salah" viewBox="0 0 32 32"><path d="M6 5h20v22H6ZM10 27V16q0-4 6-7 6 3 6 7v11M8 2v3m16-3v3M8 27v3m16-3v3"/><path stroke="#C9A961" d="M10 23h12M16 14v5m-2-2.5h4"/></symbol>
+        <symbol id="feature-umrah" viewBox="0 0 32 32"><path d="M3 8l13-5 13 5v16l-13 5-13-5ZM3 8l13 5 13-5M16 13v16"/><path stroke="#C9A961" d="M3 12l13 5 13-5M21 27v-7l4-2v7"/></symbol>
+        <symbol id="feature-hajj" viewBox="0 0 32 32"><path d="M2 26 16 5l14 21ZM10 26l6-12 6 12M16 3v3"/><path stroke="#C9A961" d="M7 18h5m8 0h5M25 3v6m-3-3h6"/></symbol>
+        <symbol id="feature-kids" viewBox="0 0 32 32"><path d="M9 13a4 4 0 1 0 0-8 4 4 0 1 0 0 8M2 26v-3a7 7 0 0 1 14 0v3m1 0a6 6 0 0 1 12 0"/><path stroke="#C9A961" d="M23 18a3 3 0 1 0 0-6 3 3 0 1 0 0 6M21 3v5m-2.5-2.5h5"/></symbol>
+        <symbol id="feature-progress" viewBox="0 0 32 32"><path d="M4 4v23h24M10 22v-5m6 5v-8m6 8V11"/><path stroke="#C9A961" d="M8 13l6-5 4 1 8-6m-5 0h5v5"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="4" />
           <path
@@ -165,7 +191,7 @@
       </defs>
     </svg>
     <section id="app-update" class="release-banner" role="status" hidden><span>A new version of Istiqamah is ready — Update now</span> <button class="btn" type="button">Update now</button></section>
-    <section id="boot-wait" hidden><h1>Istiqamah 2.26.0</h1><p id="boot-wait-text">Keep this page open while the update is cached. Your saved records are unchanged.</p></section>
+    <section id="boot-wait" hidden><h1>Istiqamah 2.27.0</h1><p id="boot-wait-text">Keep this page open while the update is cached. Your saved records are unchanged.</p></section>
     <section id="boot-recovery" class="card" hidden><h1>Istiqamah recovery</h1><p id="boot-error"></p><button id="boot-export" type="button">Download my data backup</button> <button id="boot-restore" type="button">Restore yesterday’s copy</button><p>Export your records first. Restoring keeps an original-bytes backup. No records are sent anywhere.</p></section>
     <aside class="sidebar" id="sidebar"></aside>
     <main id="main"><div class="skeleton-dash" aria-hidden="true"><div class="sk-hero"><i class="sk sk-pill"></i><i class="sk sk-line w60"></i><i class="sk sk-line w40"></i><i class="sk sk-stats"></i></div><i class="sk sk-card tall"></i><div class="sk-grid"><i class="sk sk-card"></i><i class="sk sk-card"></i></div><i class="sk sk-card"></i></div></main>
@@ -174,8 +200,8 @@
     <dialog id="dhikr" class="dhikr-modal" aria-labelledby="dhikr-title"></dialog>
     <div id="print-area" class="print-only"></div>
     <div id="toast" class="toast hide" role="status"></div>
-    <script defer src="vendor/adhan.js?v=2.26.0"></script>
-    <script defer src="vendor/arabic-core.js?v=2.26.0"></script>
-    <script defer src="js/boot-2.26.0.js?v=2.26.0"></script>
+    <script defer src="vendor/adhan.js?v=2.27.0"></script>
+    <script defer src="vendor/arabic-core.js?v=2.27.0"></script>
+    <script defer src="js/boot-2.27.0.js?v=2.27.0"></script>
   </body>
 </html>
