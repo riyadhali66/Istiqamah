@@ -4,7 +4,7 @@
 import { ALLOWED_ORIGINS } from "./proxy.js";
 
 export const MODEL = "@cf/meta/llama-3.1-8b-instruct";
-const LANGS = { en: "English", ar: "Arabic", ur: "Urdu", ml: "Malayalam", hi: "Hindi", bn: "Bengali", id: "Indonesian", tr: "Turkish", fr: "French" };
+const LANGS = { en: "English", ar: "Arabic", ur: "Urdu", ml: "Malayalam", hi: "Hindi", ta: "Tamil", bn: "Bengali", id: "Indonesian", tr: "Turkish", fr: "French" };
 const TYPES = ["language", "coding", "trading", "design", "quran", "general"];
 const MODES = ["plan", "next", "ask"];
 
