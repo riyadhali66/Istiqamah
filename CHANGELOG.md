@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.27.0 — Pine Green & Champagne Gold
+
+- Warm alabaster background, a pine-green prayer card with a champagne-gold geometric watermark (one look for every prayer time, replacing the six time-of-day skies).
+- New unboxed stepped-arch crescent logo; 26 two-tone feature icons on sage squircle tiles; white floating dock with pine-green active tabs.
+- Android launcher, splash and status-bar colours updated to match.
+- No saved data, Quran, hadith, adhkar, dua or guide text changed.
+
 ## 2.26.0 — Full-book guides
 
 - Replace the two introductory guides with four separate Today and Worship destinations. Choose among 42 topics per language and use Back to revisit earlier selections.

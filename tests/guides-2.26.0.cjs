@@ -50,7 +50,7 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
     const p = await context.newPage();
     const errors = [];
     p.on('pageerror', e => errors.push(e.message));
-    await p.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.26.0','seen'));
+    await p.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.27.0','seen'));
     await p.goto('http://127.0.0.1:8816');
     await p.locator('[data-action="skip-wizard"]').click();
     await p.locator('[data-action="finish-wizard"]').click();
@@ -93,7 +93,7 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
       assert((await p.locator('.book-pills').boundingBox()).y < 100);
       await pill(i+1).click();
       await p.waitForSelector('[data-chapter="'+(i+1)+'"]');
-      await p.evaluate(async () => (await import('./js/navigation.js?v=2.26.0')).navigateBack());
+      await p.evaluate(async () => (await import('./js/navigation.js?v=2.27.0')).navigateBack());
       await p.waitForSelector('[data-chapter="'+i+'"]');
       assert(await p.locator('article header [data-book-check]').isChecked());
       if (key === 'wudu') assert(await p.locator('.wash-step input').first().isChecked());
@@ -104,8 +104,8 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
     }
     for (const lang of langs) {
       await p.evaluate(async lang=>{
-        const {session}=await import('./js/session.js?v=2.26.0');
-        const {loadTranslations}=await import('./js/i18n.js?v=2.26.0');
+        const {session}=await import('./js/session.js?v=2.27.0');
+        const {loadTranslations}=await import('./js/i18n.js?v=2.27.0');
         await loadTranslations(lang);
         session.lang=lang;
         session.state.profile.language=lang;

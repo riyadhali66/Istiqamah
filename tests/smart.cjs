@@ -15,7 +15,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
   await context.grantPermissions(['notifications', 'clipboard-read', 'clipboard-write'], { origin: base });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
   await context.addInitScript(() => {
-    localStorage.setItem('istiqamah.releaseSeen.2.26.0', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.27.0', 'seen');
     // A fake speech recogniser: no audio leaves the test.
     window.__spoke = 0;
     window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__spoke++; setTimeout(() => { this.onresult?.({ results: [[{ transcript: 'travel' }]] }); this.onend?.(); }, 20); } };
@@ -63,9 +63,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
 
   await check('fasting reminders: evening before Monday/Thursday (slot 35) and before the White Days (slot 36)', async () => {
     const r = await page.evaluate(async () => {
-      const { faithProviders, hijri } = await import('./js/faith.js?v=2.26.0');
-      const { zonedDate } = await import('./js/schedule.js?v=2.26.0');
-      const { offsetDay } = await import('./js/dates.js?v=2.26.0');
+      const { faithProviders, hijri } = await import('./js/faith.js?v=2.27.0');
+      const { zonedDate } = await import('./js/schedule.js?v=2.27.0');
+      const { offsetDay } = await import('./js/dates.js?v=2.27.0');
       const p = faithProviders({ timeOnDate: zonedDate });
       const slots = (k) => p.flatMap((f) => f(k)).map((x) => x.slot);
       let k12 = '2026-12-01'; while (hijri(k12).day !== 12) k12 = offsetDay(k12, 1);
@@ -84,7 +84,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Smart ${++n}: 
     const order = async () => d.locator('.org-row').evaluateAll((rows) => rows.map((r) => r.dataset.org));
     const wordsAt = (await order()).indexOf('words');
     await d.locator('[data-org="words"] [data-org-drag]').focus(); await page.keyboard.press('ArrowUp');
-    assert.equal((await order()).indexOf('words'), wordsAt - 1, 'ArrowUp moves the tool up one place'); // 2.26.0: position-independent (15 tools)
+    assert.equal((await order()).indexOf('words'), wordsAt - 1, 'ArrowUp moves the tool up one place'); // 2.25.0: position-independent (15 tools)
     await d.locator('[data-org="wealth"]').scrollIntoViewIfNeeded();
     const h = await d.locator('[data-org="wealth"] [data-org-drag]').boundingBox(), target = await d.locator('[data-org="skills"]').boundingBox();
     await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2); await page.mouse.down();

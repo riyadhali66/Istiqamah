@@ -1,8 +1,10 @@
-# Istiqamah 2.26.0
+# Istiqamah 2.27.0
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam, Hindi, Tamil, Bengali, Indonesian and Turkish; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.27.0** • A calmer Pine Green & Champagne Gold look: warm alabaster, a pine-green prayer card with a champagne-gold watermark, a stepped-arch crescent logo and two-tone feature icons.
 
 **New in 2.26.0** • Today and Worship open four illustrated readers for Wudu, Salah, Umrah, and Hajj with selected supplications. Choose a topic in the sticky strip, use Previous and Next, or browse All in Wudu and Salah. Checkmarks stay on this device. Open the evidence panels for references. The illustrative scenes are separate from the supplied text.
 
