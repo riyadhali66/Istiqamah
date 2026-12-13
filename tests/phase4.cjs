@@ -82,6 +82,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
   await check('next good deed: current prayer first, then remembrance, then the plan; prayer button logs on time', async () => {
     await refresh();
     await nav('progress');
+    await page.locator('[data-panel="daily-habits"] > summary').click();
     assert.match(await page.locator('#next-deed h2').innerText(), /Pray Asr/);
     await page.locator('#next-deed [data-growth-action="deed-prayer"]').click();
     assert.deepEqual(await page.evaluate(() => [Istiqamah.getDay().values['prayer-Asr'], Istiqamah.getDay().prayerStatus.Asr]), [1, 'on-time']);
@@ -94,6 +95,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
     assert.equal(morning.id, 'adhkar-am');
     // Completing a habit from the card.
     await refresh(); await nav('progress');
+    await page.locator('[data-panel="daily-habits"] > summary').click();
     const id = await page.locator('#next-deed [data-growth-action="deed-done"]').getAttribute('data-id');
     await page.locator('#next-deed [data-growth-action="deed-done"]').click();
     const h = await page.evaluate(id => [Istiqamah.getDay().values[id], Istiqamah.getDay().snapshot.find(h => h.id === id).target], id);
@@ -116,6 +118,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
     });
     await refresh();
     await nav('progress');
+    await page.locator('[data-panel="monthly-review"] > summary').click();
     const card = page.locator('#weekly-review');
     assert.equal(await card.count(), 1);
     const s = await g('return m.weekSummary()');
@@ -135,6 +138,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
   await check('share images: 1080×1350 PNG, only the card content and app link, never the person\'s name', async () => {
     await page.evaluate(() => { navigator.canShare = () => false; window.__texts = []; const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...r) { window.__texts.push(String(t)); return f.call(this, t, ...r); }; });
     await nav('progress');
+    await page.locator('[data-panel="accountability"] > summary').click();
     for (const kind of ['streak', 'verse']) {
       await page.evaluate(() => { window.__texts = []; });
       const dl = page.waitForEvent('download');
@@ -157,6 +161,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
 
   await check('invite a friend: Web Share when available, clipboard otherwise; WhatsApp link carries the text', async () => {
     await nav('progress');
+    await page.locator('[data-panel="accountability"] > summary').click();
     const wa = await page.locator('#share-hub a[href^="https://wa.me/"]').getAttribute('href');
     assert(decodeURIComponent(wa.split('text=')[1]).includes('https://riyadhali66.github.io/Istiqamah/'));
     await page.locator('[data-growth-action="invite"]').click();
@@ -171,6 +176,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
   await check('accountability summary: editable, no missed prayers or private trackers, edits flow to Share and WhatsApp', async () => {
     await page.evaluate(() => { const a = Istiqamah; a.getDay(a.offsetDay(a.today(), -1)).prayerStatus = { Fajr: 'on-time', Isha: 'missed' }; a.state.faith.qada.owed.Fajr = 9; a.storage.save(); });
     await nav('progress');
+    await page.locator('[data-panel="accountability"] > summary').click();
     await page.locator('#share-hub [data-growth-action="partner"]').click();
     const text = await page.locator('#partner-text').inputValue();
     assert.match(text, /My Istiqamah week/); assert.match(text, /Average daily score: \d+%/); assert.match(text, /Prayers logged on time: 1/);
@@ -185,10 +191,11 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
     await page.keyboard.press('Escape');
   });
 
-  await check('feedback buttons open the matching GitHub issue templates (Settings and Progress)', async () => {
+  await check('feedback buttons open the matching GitHub issue templates (Settings only)', async () => {
     for (const where of ['settings', 'progress']) {
       await nav(where);
       const links = await page.locator('.feedback-links a').evaluateAll(a => a.map(x => x.href));
+      if (where === "progress") { assert.deepEqual(links, []); continue; }
       assert.deepEqual(links, ['https://github.com/riyadhali66/Istiqamah/issues/new?template=feature_request.md', 'https://github.com/riyadhali66/Istiqamah/issues/new?template=religious_content.md', 'https://github.com/riyadhali66/Istiqamah/issues/new?template=bug_report.md']);
     }
     const templates = fs.readdirSync(path.resolve('.github/ISSUE_TEMPLATE'));

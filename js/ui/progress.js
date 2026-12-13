@@ -11,7 +11,12 @@ import {
   streak,
 } from "../records.js?v=2.27.0";
 import { habitsSection, checkinCard } from "./today.js?v=2.27.0";
-import { view_faith } from "./faith.js?v=2.27.0";
+import { faith, qadaTotals } from "../faith.js?v=2.27.0";
+import { ramadanService } from "../ramadan.js?v=2.27.0";
+import { render } from "./core.js?v=2.27.0";
+import { navigateBack } from "../navigation.js?v=2.27.0";
+import { fastQadaCard } from "./fasting.js?v=2.27.0";
+import { prayerQadaCard } from "./faith.js?v=2.27.0";
 import { feelingCard, feelingHistory } from "./feeling.js?v=2.27.0";
 import { recoveryCard } from "./recovery.js?v=2.27.0";
 import { skillNudgeCard } from "./skills.js?v=2.27.0";
@@ -40,6 +45,41 @@ function weekOverview() {
     <div class="week-bars">${bars.join("")}</div></section>`;
 }
 
+// The same panel routes as Settings, with one full-width editor at a time.
+function detail(id, label, body, summary = "") {
+  return `<details class="progress-detail" data-panel="${id}" ${session.panel === id ? "open" : ""}>
+    <summary><span>${label}${summary ? `<small>${summary}</small>` : ""}</span>
+      <span class="detail-back">${t("Back")}</span>${icon("chevron")}</summary>
+    <div class="stack">${body}</div></details>`;
+}
+
+document.addEventListener("click", event => {
+  const row = event.target.closest(".progress-detail > summary");
+  if (!row) return;
+  event.preventDefault();
+  if (row.parentElement.open) return navigateBack();
+  // Record the overview position before a shorter detail view can clamp scrollY.
+  session.panel = row.parentElement.dataset.panel;
+  render();
+  window.scrollTo({ top: 0, behavior: "instant" });
+  document.querySelector(".progress-detail[open] > summary")?.focus({ preventScroll: true });
+});
+
+function qadaSummary() {
+  const { left } = qadaTotals();
+  const target = faith().qada.target;
+  const years = ramadanService.fastingYears();
+  const { season, length } = ramadanService.context();
+  const year = years.find(row => row.remaining) || years[0] ||
+    { year: season, remaining: 0, fasted: 0, length };
+  const prayers = left ? t("{count} owed · Target {target}/day")
+    .replace("{count}", left).replace("{target}", target) : t("Nothing owed");
+  const fasts = `${year.year} ${t("AH")} · ${year.remaining} ${t("left")} · <bdi>${year.fasted}/${year.length}</bdi>`;
+  return `<section class="card progress-group" id="progress-qada"><h2>${t("Qada tracker")}</h2>
+    ${detail("prayer-qada", t("Missed prayers (qada)"), prayerQadaCard(), prayers)}
+    ${detail("fast-qada", t("Missed Ramadan fasts"), fastQadaCard(), fasts)}</section>`;
+}
+
 function view_progress() {
   const keys = monthKeys(),
     active = keys.filter(
@@ -57,7 +97,7 @@ function view_progress() {
   const restActive = activeHabits.filter((h) => !h.id.startsWith("prayer-"));
   const restDone = restActive.filter((h) => (d.values[h.id] || 0) >= h.target).length;
   return (
-    this.heading(
+    '<div class="progress-body">' + this.heading(
       t("Monthly overview"),
       "Your journey, at your pace.",
       `<div><label class="sr-only" for="month-picker">${t("Month")}</label><input id="month-picker" type="month" value="${session.month}" max="${today().slice(0, 7)}"></div>`,
@@ -108,16 +148,30 @@ function view_progress() {
     ).join(
       "",
     )}</div><div class="grid"><section class="card"><div class="cardhead"><h2>${t("Daily score")}</h2></div><div class="chartbox"><canvas id="score-chart" role="img" aria-label="${t("Daily score")}"></canvas></div></section><section class="card"><div class="cardhead"><h2>${t("Category balance")}</h2></div><div class="chartbox"><canvas id="radar-chart" role="img" aria-label="${t("Category balance")}"></canvas></div></section><section class="card full"><div class="cardhead"><h2>${t("Mood & sleep")}</h2></div><div class="chartbox"><canvas id="mood-chart" role="img" aria-label="${t("Mood & sleep")}"></canvas></div></section></div></details>` +
-    habitsSection(d, hs, restDone, restActive.length, session.state.profile) +
-    `<details class="card plan-editor" data-panel="plan" ${session.panel === "plan" ? "open" : ""}>
-      <summary>${t("Manage habits")} · ${t("Add habit")}</summary>
-      ${habitManager()}
-      <button class="linkbtn" data-action="reset-plan">${t("Reset plan")}</button>
-    </details>` +
-    `<section class="card qada-progress-card" id="progress-qada"><h2>${t("Qada tracker")}</h2>${view_faith("qada")}</section>` +
-    feelingCard() + checkinCard(d) + feelingHistory(keys) +
-    deedCard() + recoveryCard() + skillNudgeCard() + reviewCard() +
-    `${this.review()}${shareHub()}`
+    `<section class="card progress-group">
+      <div class="row between wrap"><h2>${t("Daily habits")}</h2>
+      <small>${t("{done} / {total} completed today").replace("{done}", restDone).replace("{total}", restActive.length)}</small></div>
+      <progress value="${restDone}" max="${restActive.length || 1}" aria-label="${t("Daily habits")}"></progress>
+      ${detail("daily-habits", t("Manage habits & Edit plan"),
+        habitsSection(d, hs, restDone, restActive.length, session.state.profile) +
+        `<details class="card plan-editor" ${session.planOpen ? "open" : ""}>
+          <summary>${t("Manage habits")} · ${t("Add habit")}</summary>
+          ${habitManager()}
+          <button class="linkbtn" data-action="reset-plan">${t("Reset plan")}</button>
+        </details>` + deedCard() + recoveryCard() + skillNudgeCard())}
+    </section>` +
+    qadaSummary() +
+    checkinCard(d, feelingCard(), detail("feeling-history",
+      `${t("Feeling history")} · <bdi>${session.month}</bdi>`, feelingHistory(keys))) +
+    `<section class="card progress-group">
+      ${detail("monthly-review", t("Monthly Review & Next Month’s Goals"), this.review() + reviewCard())}
+      ${detail("accountability", t("Share Streak, Verse & Weekly Summary"), shareHub())}
+    </section></div>`
   );
 }
+
+document.addEventListener("toggle", ({ target }) => {
+  if (target.isConnected && target.matches(".plan-editor")) session.planOpen = target.open;
+}, true);
+
 export { view_progress };

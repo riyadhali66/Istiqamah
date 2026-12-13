@@ -90,7 +90,8 @@ async function fresh(time, { lang } = {}) {
     await page.waitForFunction(() => /Prayed Fajr with the family/.test(document.querySelector('#your-writing').innerText));
     assert.equal(await page.evaluate(() => Istiqamah.getDay('2026-12-10').journal.well), 'Prayed Fajr with the family');
     await navClick(page, 'progress');
-    assert.equal(await page.locator('.journal-fold').getAttribute('open'), '', 'the fold opens when there is writing');
+    assert.equal(await page.locator('.journal-fold').getAttribute('open'), null);
+    await page.locator('.journal-fold summary').click();
     assert.equal(await page.locator('#journal-well').inputValue(), 'Prayed Fajr with the family');
     await page.locator('#journal-well').fill('Edited on Today');
     await navClick(page, 'reflections');

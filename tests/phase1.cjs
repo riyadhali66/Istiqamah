@@ -98,6 +98,7 @@ module.exports = async function ({ browser, base, check, seed }) {
         );
         assert.equal(await page.locator("#wizard").isVisible(), false);
         await settings(page);
+        await page.locator('[data-panel="privacy"] > summary').click();
         assert(
           await page
             .locator('[data-action="export-original"]')

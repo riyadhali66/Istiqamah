@@ -67,6 +67,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     await first.click();
     assert(await page.evaluate(id => Istiqamah.getDay().values[id] > 0, habit));
     await page.locator('.sky-stats').click();
+    await page.locator('[data-panel="prayer-qada"] > summary').click();
     await page.locator('#owed-Fajr').fill('2');
     await page.locator('#owed-Fajr').dispatchEvent('change');
     await page.locator('.dock-pill [data-action="nav"][data-id="today"]').click();
@@ -141,11 +142,43 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     await page.locator('#progress-qada').waitFor();
     await page.screenshot({ animations:'disabled', path: 'docs/screenshots/release-2.24.0/tab-progress.png' });
 
+    // Same wizard defaults and 390 × 844 viewport as main at 8d473ef.
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    console.log(`Progress height: ${height}px (was 5277px)`);
+    assert(height < 5277 * 0.4 && height <= 2 * 844);
+    assert.equal(await page.locator('#main footer, #main .feedback-links').count(), 0);
+    for (const [id, control] of Object.entries({
+      'daily-habits': '#intentions',
+      'prayer-qada': '#qada-target',
+      'fast-qada': '#fast-qada-year',
+      'feeling-history': '.stack',
+      'monthly-review': '[data-review="wins"]',
+      accountability: '[data-growth-action="partner"]',
+    })) {
+      const panel = page.locator(`[data-panel="${id}"]`);
+      const row = panel.locator('> summary');
+      await row.evaluate(el => el.scrollIntoView({ block: 'center' }));
+      const position = await page.evaluate(() => scrollY);
+      await row.click();
+      await panel.locator(control).first().waitFor();
+      assert.equal(await page.locator('.progress-detail[open]').count(), 1);
+      assert.equal(await page.locator('.week-bars').isVisible(), false);
+      assert.equal(await page.evaluate(() => scrollY), 0);
+      if (id === 'feeling-history') await row.click();
+      else await back();
+      await page.locator('.week-bars').waitFor();
+      assert.equal(await page.evaluate(() => scrollY), position, id);
+      assert.equal(await page.locator('.progress-detail[open]').count(), 0);
+    }
+
+
+    assert.match(await page.locator('[data-panel="prayer-qada"] > summary').innerText(), /2 owed/);
     assert.equal(await page.locator('.week-bars time').count(), 7);
     await page.locator('[data-panel="consistency"] > summary').click();
     assert(await page.locator('.heatmap').first().isVisible());
     await back();
     await page.locator('[data-panel="consistency"]:not([open])').waitFor();
+    await page.locator('[data-panel="daily-habits"] > summary').click();
     const pages = () => page.evaluate(() => Istiqamah.getDay().values.quran || 0);
     const initial = await pages();
     for (const label of ['+1 Page','+5 Pages','+10 Pages','+1 Juz','−','+']) {
@@ -157,6 +190,9 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     await page.locator('#habit-form button').click();
     assert(await page.locator('[data-edit-habit][value="Walk outdoors"]').isVisible());
     await page.locator('.plan-editor summary').click();
+    await page.goBack();
+    await page.locator('#progress-qada').waitFor();
+    await page.locator('[data-panel="fast-qada"] > summary').click();
     await page.locator('#fast-qada-year').fill('1447');
     await page.locator('form [data-faith-action="fast-missed"]').click();
     await page.locator('[data-faith-action="fast-missed"][data-year="1447"]').click();
@@ -172,6 +208,9 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     assert.equal(await page.locator('#toast').innerText(), 'Saved');
     await page.locator('#fast-qada-count').fill('3');
     assert.equal(await save.innerText(), 'Save');
+    await back();
+    await page.locator('#progress-qada').waitFor();
+    assert.match(await page.locator('[data-panel="fast-qada"] > summary').innerText(), /1447 AH · 1 left · 0\/(29|30)/);
 
     // 6. Settings tab: all required sections
     await page.locator('.dock-pill [data-action="nav"][data-id="settings"]').click();
@@ -228,7 +267,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
       }
     }
     assert.deepStrictEqual(issues, []);
-    console.log('PASS 180 layout checks across six screens, three sizes, five languages and both themes');
+    console.log('PASS 324 layout checks across six screens, three sizes, nine languages and both themes');
     console.log('PASS tabs: 4-tab architecture, Worship Bento, Progress Qada+intentions, Settings 12h/24h');
   } finally {
     await browser.close();

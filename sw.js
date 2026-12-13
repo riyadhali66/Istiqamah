@@ -118,7 +118,7 @@ const SHELL = [
   "./js/dhikr-feedback.js",
   "./js/tracking.js",
   "./js/ui/onboarding.js",
-  "./js/ui/progress.js",
+  "./js/ui/progress.js", // Compact Progress panels share the offline shell.
   "./js/ui/ramadan.js",
   "./js/ui/reflections.js",
   "./js/ui/review.js",

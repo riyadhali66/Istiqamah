@@ -21,7 +21,8 @@ const draft = () => (session.feelingDraft ??= { step: 1, emotion: null, intensit
 export function feelingCard() {
   const f = getDay(today()).feeling;
   const e = f && emotionById(f.emotion);
-  return `<section class="card feeling-card" id="feeling-card"><span class="feel-aura" aria-hidden="true"><i></i><i></i><i></i></span><div class="feeling-row"><div><h2 class="dual"><span>${t("Feeling")}</span> <span class="muted">${t(e ? "today" : "right now?")}</span></h2>${e ? `<p class="feeling-now"><span>${esc(t(e.label))}</span> <bdi dir="ltr">${nf(f.intensity)}%</bdi></p><div class="feeling-bar" aria-hidden="true"><span style="width:${f.intensity}%"></span></div>` : `<p class="muted">${t("Check in and get a verse and a dhikr for how you feel.")}</p>`}</div><button class="btn ${e ? "secondary" : ""}" data-feeling="open">${t(e ? "Update" : "Check in")}</button></div></section>`;
+  return `<div class="feeling-row" id="feeling-card"><span class="feel-aura" aria-hidden="true"><i></i><i></i><i></i></span><div>${e ? `<p class="feeling-now"><span>${esc(t(e.label))}</span> <bdi dir="ltr">${nf(f.intensity)}%</bdi></p><div class="feeling-bar" aria-hidden="true"><span style="width:${f.intensity}%"></span></div>` : t("How are you feeling?")}</div>
+    <button class="linkbtn" data-feeling="open">${t(e ? "Update" : "Check in")}</button></div>`;
 }
 
 // ---- Sheet ----
@@ -105,5 +106,5 @@ export function feelingHistory(keys) {
     const emotion = f && emotionById(f.emotion);
     return emotion ? `<li><time datetime="${key}">${key}</time> · ${esc(t(emotion.label))} · ${nf(f.intensity)}%</li>` : "";
   }).join("");
-  return rows ? `<details class="card"><summary>${t("Feeling history")} · ${session.month}</summary><ul>${rows}</ul></details>` : "";
+  return rows ? `<ul>${rows}</ul>` : t("No record");
 }

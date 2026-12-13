@@ -13,6 +13,8 @@ export async function goToHabit(id) {
   await ensureView(session.page);
   render();
   const el = document.querySelector(target);
+  const panel = el?.closest(".progress-detail");
+  if (panel) panel.open = true;
   el?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   if (el && target.startsWith("[data-habit-card")) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200); }
 }

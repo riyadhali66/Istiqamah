@@ -1421,5 +1421,13 @@
   "Special Occasions": "Özel günler ve durumlar",
   "Janazah & Graves": "Cenaze ve kabirler",
   "What's new in 2.27.0": "2.27.0 sürümünde yenilikler",
-  "A calmer new look: warm alabaster, a pine-green prayer card with a champagne-gold pattern, a new crescent-arch logo and two-tone feature icons.": "Daha sakin yeni bir görünüm: sıcak kaymaktaşı zemin, şampanya altını desenli çam yeşili namaz kartı, hilal ve kemerli yeni logo ve iki tonlu özellik simgeleri."
+  "A calmer new look: warm alabaster, a pine-green prayer card with a champagne-gold pattern, a new crescent-arch logo and two-tone feature icons.": "Daha sakin yeni bir görünüm: sıcak kaymaktaşı zemin, şampanya altını desenli çam yeşili namaz kartı, hilal ve kemerli yeni logo ve iki tonlu özellik simgeleri.",
+  "Daily habits": "Günlük alışkanlıklar",
+  "{done} / {total} completed today": "Bugün {done} / {total} tamamlandı",
+  "Manage habits & Edit plan": "Alışkanlıkları yönet ve planı düzenle",
+  "{count} owed · Target {target}/day": "{count} borç · Günlük hedef {target}",
+  "Wellbeing & reflection": "İyi oluş ve öz değerlendirme",
+  "Monthly Review & Next Month’s Goals": "Aylık değerlendirme ve gelecek ayın hedefleri",
+  "Share Streak, Verse & Weekly Summary": "Seriyi, ayeti ve haftalık özeti paylaş",
+  "Progress now puts habits, Qada and wellbeing at a glance. Open a row to edit, review or share.": "İlerleme sekmesinde artık alışkanlıklarınızı, kazalarınızı ve ruh hâlinizi bir bakışta görebilirsiniz. Düzenlemek, incelemek veya paylaşmak için ilgili satıra dokunun."
 }

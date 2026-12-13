@@ -68,7 +68,7 @@ function render() {
       ? `<div class="notice">${t("Saved records need recovery. They have not been overwritten.")} <button class="linkbtn" data-action="export-original">${t("Export original saved data")}</button><button class="linkbtn" data-action="nav" data-id="settings">${t("Settings")}</button></div>`
       : "") +
     ui[session.page]() +
-    ui.footer();
+    (session.page === "progress" ? "" : ui.footer());
   linkLabels($("#main"));
   // Mark only newly mounted sections. A quick second tap must not replay the entrance.
   if (entering) {

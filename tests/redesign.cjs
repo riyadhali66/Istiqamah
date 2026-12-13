@@ -50,8 +50,11 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Redesign ${++n
 
   await check('intentions: every card is full width; mood orbs reveal their label when chosen', async () => {
     await navClick(page, 'progress');
+    await page.locator('[data-panel="daily-habits"] > summary').click();
     const w = await page.$$eval('#intentions .habit-card', (els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
     assert(w.length >= 3 && w.every((x) => x === w[0]), w.join(','));
+    await page.goBack();
+    await page.locator('#progress-qada').waitFor();
     const orbs = page.locator('.mood-orbs .mood-orb');
     assert.equal(await orbs.count(), 5);
     assert.deepEqual(await orbs.evaluateAll((b) => b.map((x) => x.getAttribute('aria-label'))), ['Heavy', 'Low', 'Steady', 'Calm', 'Grateful']);

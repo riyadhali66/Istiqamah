@@ -1421,5 +1421,13 @@
   "Special Occasions": "বিশেষ উপলক্ষ",
   "Janazah & Graves": "জানাজা ও কবর",
   "What's new in 2.27.0": "2.27.0-এ নতুন কী",
-  "A calmer new look: warm alabaster, a pine-green prayer card with a champagne-gold pattern, a new crescent-arch logo and two-tone feature icons.": "আরও শান্ত নতুন রূপ: উষ্ণ অ্যালাবাস্টার পটভূমি, শ্যাম্পেন সোনালি নকশাসহ পাইন-সবুজ নামাজ কার্ড, অর্ধচন্দ্র ও খিলানের নতুন লোগো এবং দুই রঙের ফিচার আইকন।"
+  "A calmer new look: warm alabaster, a pine-green prayer card with a champagne-gold pattern, a new crescent-arch logo and two-tone feature icons.": "আরও শান্ত নতুন রূপ: উষ্ণ অ্যালাবাস্টার পটভূমি, শ্যাম্পেন সোনালি নকশাসহ পাইন-সবুজ নামাজ কার্ড, অর্ধচন্দ্র ও খিলানের নতুন লোগো এবং দুই রঙের ফিচার আইকন।",
+  "Daily habits": "দৈনিক অভ্যাস",
+  "{done} / {total} completed today": "আজ {total}টির মধ্যে {done}টি সম্পন্ন",
+  "Manage habits & Edit plan": "অভ্যাস ও পরিকল্পনা সম্পাদনা করুন",
+  "{count} owed · Target {target}/day": "বাকি {count} · দৈনিক লক্ষ্য {target}",
+  "Wellbeing & reflection": "সুস্থতা ও আত্মপর্যালোচনা",
+  "Monthly Review & Next Month’s Goals": "মাসিক পর্যালোচনা ও আগামী মাসের লক্ষ্য",
+  "Share Streak, Verse & Weekly Summary": "ধারাবাহিকতা, আয়াত ও সাপ্তাহিক সারাংশ শেয়ার করুন",
+  "Progress now puts habits, Qada and wellbeing at a glance. Open a row to edit, review or share.": "অগ্রগতিতে এখন অভ্যাস, কাজা ও সুস্থতা এক নজরে দেখুন। সম্পাদনা, পর্যালোচনা বা শেয়ার করতে সংশ্লিষ্ট সারিতে চাপুন।"
 }

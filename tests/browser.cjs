@@ -222,6 +222,7 @@ async function tool(page, id) {
   await check(
     "prayer pauses exclude weights and protect prayer streaks",
     async () => {
+      await page.locator('[data-panel="daily-habits"] > summary').click();
       await page.locator("#pause-faith").check();
       assert.equal(
         await page.evaluate(() => Istiqamah.score(Istiqamah.today())),
@@ -243,6 +244,7 @@ async function tool(page, id) {
       });
       assert.equal(streak, 1);
       await nav(page, "progress");
+      await page.locator('[data-panel="daily-habits"] > summary').click();
       await page.locator("#pause-faith").uncheck();
     },
   );
@@ -521,7 +523,10 @@ async function tool(page, id) {
         await page.locator(".heatmap thead th").count(),
         daysInMonth + 1,
       );
+      await page.locator('[data-panel="monthly-review"] > summary').click();
       await page.locator('[data-review="wins"]').fill("Consistent small steps");
+      await page.goBack();
+      await page.locator("#progress-qada").waitFor();
       await page.evaluate(() => {
         window.print = () => {
           window.printCalled = true;

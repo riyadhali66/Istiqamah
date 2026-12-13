@@ -77,6 +77,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
 
   await check('next good deed: emerald focal card, gold pill, time badge, white Mark done, duration tag', async () => {
     await page.locator('.sky-stats').click();
+    await page.locator('[data-panel="daily-habits"] > summary').click();
     const card = page.locator('#next-deed');
     assert.match(await card.locator('.gold-pill').innerText(), /Next good deed/);
     assert(await card.locator('.time-badge').count());
@@ -106,6 +107,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   await check('habits: Quran progress bar and page badge; no strikethrough on completed habits', async () => {
     await page.locator('.dock [data-id="progress"]').click();
     await page.locator('#progress-qada').waitFor();
+    await page.locator('[data-panel="daily-habits"] > summary').click();
     const q = page.locator('[data-habit-card="quran"]');
     assert(await q.locator('.page-badge .icon').count());
     assert.equal(await q.locator('.mini-progress').evaluate((el) => getComputedStyle(el).height), '5px');
@@ -140,6 +142,8 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   });
 
   await check('reflection: no resize handles, gentle distinct placeholders, chevrons instead of ▶', async () => {
+    await page.goBack();
+    await page.locator('#progress-qada').waitFor();
     await page.locator('.journal-fold summary').click();
     for (const ta of await page.locator('.journal-grid textarea').all()) {
       assert.equal(await ta.evaluate((el) => getComputedStyle(el).resize), 'none');

@@ -236,7 +236,11 @@ async function check(label, fn) {
     assert.deepEqual(await hub.locator("li:visible").allTextContents(), ["Qada tracker"]);
     await hub.getByRole("button", { name: "Qada tracker" }).click();
     await page.locator('#progress-qada').waitFor();
+    await page.locator('[data-panel="prayer-qada"] > summary').click();
     await page.locator('#qada-card [data-prayer="Fajr"][data-faith-action="add-past-prayer"]').click();
+    await page.goBack();
+    await page.locator('#progress-qada').waitFor();
+    await page.locator('[data-panel="fast-qada"] > summary').click();
     const fasting = page.locator("#fast-qada-card");
     await fasting.locator("#fast-qada-year").fill("1447");
     await fasting.locator("#fast-qada-count").fill("3");
@@ -247,6 +251,7 @@ async function check(label, fn) {
     ]);
     await home();
     await page.locator("#qada-reminder").getByRole("button", { name: "Manage" }).click();
+    await page.locator('[data-panel="fast-qada"] > summary').click();
     await fasting.getByText(/1447 AH/).waitFor();
   });
 
