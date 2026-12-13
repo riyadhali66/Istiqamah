@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.21.2 — Glass sky, 12-hour times, place names
+
+- **One sky from the top edge:**
+  - The top bar is clear over Today. When you scroll it frosts in the current sky colour, not emerald, and the phone's status-bar colour follows the sky.
+  - The hero card and the habit summary are translucent glass (`rgba(255,255,255,.09)`, blur 14px, white text) instead of solid white blocks.
+- **Slim habit strip:** one row, 18px numbers, labels Score / Streak / Done (full names kept for screen readers). The Features row is now above the fold on a 390×844 phone.
+- **Hero card:**
+  - The day picker sits under the countdown, and "How did you pray?" moved to its own card below Features.
+  - Empty prayer circles are crisp rings. Gold marks the current prayer.
+  - **Bug fix:** touching a prayer to scroll left it looking ticked. It no longer does.
+- **12-hour time by default** ("6:47 pm") for prayer, iqama, sunrise and countdown times. A 12h / 24h switch on Prayer times is saved on this device (`istiqamah.timeFormat`).
+- **Place names instead of coordinates:**
+  - **Data:** GeoNames places (CC BY 4.0, 170,055 places) in 10° tiles under `data/places/`, built by `tools/build-places.py` from `lutangar/cities.json@16010a1`. The Gulf tiles are precached.
+  - **Lookup:** the nearest place within 40 km is shown, for example "Al Ain City" for 24.22, 55.76. It's remembered on this device; "Current location" shows until the lookup answers. A city you typed always wins.
+- **Tests:** `tests/home.cjs` adds checks for 12-hour times, place lookup, the slim strip, the glass sky and the stuck-tick fix. Older suites read times in either format. Upgrade test from 2.21.1.
+
 ## 2.21.1 — One hero card
 
 - **Today's hero is one card** on the prayer sky:

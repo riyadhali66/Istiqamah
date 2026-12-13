@@ -2,12 +2,12 @@
 // sheet, the inspiration carousel, optimistic prayer chips, water pours and the quick-tools
 // menu. Everything that changes data still goes through the app's own handlers and saves
 // before any motion runs.
-import { session } from "../session.js?v=2.21.1";
-import { t } from "../i18n.js?v=2.21.1";
-import { $, esc, toast } from "../utils.js?v=2.21.1";
-import { getDay, logHabit, dayHabits } from "../records.js?v=2.21.1";
-import { storage } from "../storage.js?v=2.21.1";
-import { render, modal, reducedMotion } from "./core.js?v=2.21.1";
+import { session } from "../session.js?v=2.21.2";
+import { t } from "../i18n.js?v=2.21.2";
+import { $, esc, toast } from "../utils.js?v=2.21.2";
+import { getDay, logHabit, dayHabits } from "../records.js?v=2.21.2";
+import { storage } from "../storage.js?v=2.21.2";
+import { render, modal, reducedMotion } from "./core.js?v=2.21.2";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? 0 : ms));
 
@@ -74,6 +74,11 @@ document.addEventListener("pointerdown", (e) => {
   const chip = e.target.closest?.(".prayer-chip:not([disabled])");
   if (chip) chip.classList.add(chip.classList.contains("done") ? "pending-off" : "pending"); // optimistic fill
 }, true);
+// 2.21.2: a touch that turns into a scroll never becomes a tap; drop the optimistic fill so an
+// unprayed prayer never looks ticked. A real tap re-renders the chip, so a leftover class is stale.
+const clearPending = () => document.querySelectorAll(".prayer-chip.pending, .prayer-chip.pending-off").forEach((c) => c.classList.remove("pending", "pending-off"));
+document.addEventListener("pointercancel", clearPending, true);
+document.addEventListener("pointerup", () => setTimeout(clearPending, 700), true);
 document.addEventListener("click", (e) => {
   const water = e.target.closest?.('[data-action="water"]');
   if (water) { const d = getDay(); session.waterPrev = { id: water.dataset.id, val: d.values[water.dataset.id] || 0 }; }

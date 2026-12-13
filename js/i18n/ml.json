@@ -1305,5 +1305,11 @@
   "What's new in 2.21.1": "2.21.1-ൽ പുതിയത്",
   "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.": "ഇന്ന് ഒറ്റ കാർഡിൽ: ഇപ്പോഴത്തെ നമസ്കാരം, കൗണ്ട്ഡൗൺ, സ്ഥലം, തീയതി എന്നിവ അഞ്ച് നമസ്കാരങ്ങൾക്കൊപ്പം; സമയമായ നമസ്കാരം ഇനി സ്വർണ്ണ നിറത്തിൽ. ദിക്റും ദുആകളും മുകളിൽ നിന്ന് ആദാബ് ഗൈഡ് തുറക്കും.",
   "{prayer} at {time}": "{prayer} {time}-ന്",
-  "Guide / Adab": "ഗൈഡ് / ആദാബ്"
+  "Guide / Adab": "ഗൈഡ് / ആദാബ്",
+  "Current location": "നിലവിലെ സ്ഥലം",
+  "What's new in 2.21.2": "2.21.2-ൽ പുതിയത്",
+  "Time format": "സമയ ഫോർമാറ്റ്",
+  "Score": "സ്കോർ",
+  "Today is one sky now: glass cards, a slim score strip and your Features above the fold. Times show as 6:47 pm (switch to 24h on Prayer times), your location shows a place name instead of coordinates, and a prayer you only touched while scrolling no longer looks ticked.": "ഇന്ന് ഇനി ഒറ്റ ആകാശം: ഗ്ലാസ് കാർഡുകൾ, നേർത്ത സ്കോർ സ്ട്രിപ്പ്, സ്ക്രോൾ ചെയ്യാതെ ഫീച്ചറുകൾ. സമയം 12 മണിക്കൂർ രീതിയിൽ (നമസ്കാര സമയങ്ങളിൽ 24 മണിക്കൂറിലേക്ക് മാറ്റാം), സ്ഥലം കോർഡിനേറ്റുകൾക്ക് പകരം സ്ഥലപ്പേരോടെ, സ്ക്രോൾ ചെയ്യുമ്പോൾ മാത്രം തൊട്ട നമസ്കാരം ഇനി പൂർത്തിയായതായി കാണില്ല.",
+  "Place names": "സ്ഥലപ്പേരുകൾ"
 }

@@ -3083,8 +3083,8 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
 .dash-hero .hero-meta .loc-capsule .icon { width: 16px; height: 16px; }
 .dash-hero .hero-meta .date-text b { display: block; color: var(--ink); font-size: 14px; }
 .dash-hero .hero-meta .date-text small { display: block; color: var(--muted); font-size: 12px; opacity: 1; }
-.dash-hero .hero-meta .date-pill { padding: 0; border: 0; background: none; }
-.dash-hero .hero-meta .date-pill input { min-height: 44px; padding: 4px 10px; border-radius: var(--pill); border: 1px solid var(--line);
+.dash-hero .hero-top .date-pill { padding: 0; border: 0; background: none; }
+.dash-hero .hero-top .date-pill input { min-height: 44px; padding: 4px 10px; border-radius: var(--pill); border: 1px solid var(--line);
   background: var(--soft); color: var(--ink); font: inherit; font-size: 13px; }
 .prayer-chip.next { border-color: var(--line); background: var(--soft); }
 .prayer-chip.now { border-color: var(--accent); background: var(--goldsoft); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -3106,3 +3106,72 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
 .sky.dash-hero .hero-meta .loc-capsule .loc-place { color: var(--green); font-size: 15px; font-weight: 600; }
 .sky.dash-hero .hero-meta .loc-capsule .icon { color: var(--accent); }
 .hero-all .flip-rtl { margin-inline-start: 4px; }
+
+/* ==== 2.21.2: day picker under the countdown; a prayed "now" prayer stays green with a gold edge ==== */
+.dash-hero .hero-top .date-pill { justify-self: start; margin-top: 8px; }
+.prayer-chip.now.done, .prayer-chip.now.pending { background: var(--green); color: var(--on-strong); border-color: var(--accent); }
+.prayer-chip.now.done .chip-name, .prayer-chip.now.done time, .prayer-chip.now.pending .chip-name, .prayer-chip.now.pending time { color: inherit; }
+
+/* ==== 2.21.2: one sky from the top edge, frosted-glass hero card + slim habit strip ==== */
+html[data-sky="fajr"] { --sky-top: #543026; } html[data-sky="sunrise"] { --sky-top: #5C3628; }
+html[data-sky="dhuhr"] { --sky-top: #1B4358; } html[data-sky="asr"] { --sky-top: #244957; }
+html[data-sky="maghrib"] { --sky-top: #192238; } html[data-sky="isha"] { --sky-top: #0F1726; }
+[data-page="today"] .topbar.scrolled, [data-page="today"] .topbar { background: transparent; border-bottom-color: transparent; }
+[data-page="today"] .topbar.scrolled { background: color-mix(in srgb, var(--sky-top, var(--chrome)) 82%, transparent); border-bottom-color: rgba(255, 255, 255, .08); }
+.dash-hero { --glass: rgba(255, 255, 255, .09); --glass-line: rgba(255, 255, 255, .16); --glass-ink: #FFFFFF; --glass-muted: rgba(255, 255, 255, .72); --glass-gold: #E2BE78; }
+.dash-hero .hero-card, .dash-hero > .sky-stats { background: var(--glass); border: 1px solid var(--glass-line); color: var(--glass-ink);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); box-shadow: none; }
+.dash-hero .hero-card h2, .dash-hero .hero-card h2 span, .dash-hero .hero-card .now-time, .dash-hero .hero-card .now-past,
+.dash-hero .hero-card .next-line #sky-next, .dash-hero .next-line .sky-count, .dash-hero .hero-meta .date-text b { color: var(--glass-ink); }
+.dash-hero .hero-card .muted, .dash-hero .hero-card .subtle, .dash-hero .hero-card small, .dash-hero .next-line, .dash-hero .hero-meta .date-text small,
+.dash-hero .hero-card .sunrise-line { color: var(--glass-muted); }
+.dash-hero .now-badge { background: rgba(226, 190, 120, .18); color: var(--glass-gold); }
+.dash-hero .now-badge::before { background: var(--glass-gold); }
+.dash-hero .now-time { font-size: clamp(28px, 8vw, 34px); }
+.hero-top { border-bottom-color: var(--glass-line); padding-block-end: 10px; margin-block-end: 8px; align-items: flex-start; }
+.sky.dash-hero .hero-meta .loc-capsule { background: rgba(255, 255, 255, .12); border: 1px solid var(--glass-line); border-radius: var(--pill); padding: 0 12px; min-height: 36px; }
+.sky.dash-hero .hero-meta .loc-capsule .loc-place { color: var(--glass-ink); font-size: 14px; }
+.sky.dash-hero .hero-meta .loc-capsule .icon { color: var(--glass-gold); }
+.dash-hero .hero-top .date-pill input { background: rgba(255, 255, 255, .1); border-color: var(--glass-line); color: var(--glass-ink); color-scheme: dark; min-height: 40px; font-size: 13px; }
+.dash-hero .hero-top .date-pill { margin-top: 6px; }
+.dash-hero .hero-card .badge { background: rgba(255, 255, 255, .12); color: var(--glass-ink); border-color: var(--glass-line); }
+.dash-hero .hero-card .cardhead { margin-block-end: 8px; }
+.dash-hero .prayer-chip { background: rgba(255, 255, 255, .06); border: 1px solid var(--glass-line); color: var(--glass-ink); }
+.dash-hero .prayer-chip time { color: var(--glass-muted); }
+.dash-hero .prayer-chip .chip-iqama { color: var(--glass-gold); }
+.dash-hero .prayer-chip .chip-tick { opacity: 1; border: 1.5px solid rgba(255, 255, 255, .78); background: none; }
+.dash-hero .prayer-chip .chip-tick .icon { opacity: 0; }
+.dash-hero .prayer-chip.next { border-color: rgba(255, 255, 255, .38); background: rgba(255, 255, 255, .08); }
+.dash-hero .prayer-chip.now { border-color: var(--glass-gold); background: rgba(226, 190, 120, .16); box-shadow: inset 0 0 0 1px var(--glass-gold); }
+.dash-hero .prayer-chip.now .chip-name, .dash-hero .prayer-chip.now time { color: var(--glass-gold); }
+.dash-hero .prayer-chip.now .chip-tick { border-color: var(--glass-gold); }
+.dash-hero .prayer-chip.done, .dash-hero .prayer-chip.pending { background: #1B5A49; border-color: #7FCBA8; color: #FFFFFF; }
+.dash-hero .prayer-chip.done .chip-name, .dash-hero .prayer-chip.done time, .dash-hero .prayer-chip.pending .chip-name, .dash-hero .prayer-chip.pending time { color: #FFFFFF; }
+.dash-hero .prayer-chip.done .chip-tick, .dash-hero .prayer-chip.pending .chip-tick { border-color: transparent; background: rgba(255, 255, 255, .22); }
+.dash-hero .prayer-chip.done .chip-tick .icon, .dash-hero .prayer-chip.pending .chip-tick .icon { opacity: 1; }
+.dash-hero .prayer-chip.now.done { border-color: var(--glass-gold); }
+.dash-hero .prayer-chip time { font-size: 12px; white-space: nowrap; }
+.dash-hero .hero-divider { border-top-color: var(--glass-line); margin: 8px 0 0; }
+.dash-hero .hero-all { color: var(--glass-gold); min-height: var(--tap); }
+/* Slim habit strip: one row, numbers 18px, one-word labels. */
+.dash-hero > .sky-stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 14px; margin-top: 10px; gap: 0; border-radius: 18px; }
+.dash-hero > .sky-stats > div { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; border: 0; min-height: 0; }
+.dash-hero > .sky-stats > div + div { border-inline-start: 1px solid var(--glass-line); }
+.dash-hero > .sky-stats b, .dash-hero > .sky-stats b * { font-size: 18px; font-weight: 600; letter-spacing: 0; line-height: 1.2; color: var(--glass-ink); }
+.dash-hero > .sky-stats > div > span { font-size: 12px; color: var(--glass-muted); white-space: nowrap; }
+.dash-hero > .sky-stats .score-line { display: flex; align-items: center; gap: 4px; }
+.dash-hero > .sky-stats .score-ring { width: 18px; height: 18px; }
+.dash-hero > .sky-stats .score-ring circle { stroke: rgba(255, 255, 255, .25); }
+.dash-hero > .sky-stats .score-ring .bar { stroke: var(--glass-gold); }
+.time-format { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--pill); background: var(--soft); border: 1px solid var(--line); }
+.time-format button { min-height: 36px; min-width: 48px; padding: 0 12px; border: 0; border-radius: var(--pill); background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.time-format button.active { background: var(--strong); color: var(--on-strong); }
+.prayer-log-card .prayer-log { margin: 0; }
+/* Keep Features above the fold on a ~390×844 phone: the method/madhab line lives on Prayer times. */
+.dash-hero .hero-card > small.subtle { display: none; }
+.dash-hero .greeting { margin-block: 4px 10px; }
+.dash-hero .hero-card { padding-block: 14px 6px; }
+.dash-hero .hero-card .sunrise-line { margin-block: 8px 0; }
+.dash-hero .prayer-chip { padding-block: 6px; }
+.place-credit { display: block; margin-top: 8px; } .place-credit a { color: var(--green); }
+.sky.dash-hero .hero-meta .loc-capsule { min-height: 44px; } .dash-hero .hero-top .date-pill input { min-height: 44px; }

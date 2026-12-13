@@ -1305,5 +1305,11 @@
   "What's new in 2.21.1": "ما الجديد في 2.21.1",
   "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.": "اليوم في بطاقة واحدة: الصلاة الحالية والعدّ التنازلي والموقع والتاريخ مع صلواتك الخمس، واللون الذهبي يميّز الصلاة التي حان وقتها. ويفتح الذكر والأدعية دليل الآداب من أعلى الصفحة.",
   "{prayer} at {time}": "{prayer} الساعة {time}",
-  "Guide / Adab": "الدليل / الآداب"
+  "Guide / Adab": "الدليل / الآداب",
+  "Current location": "الموقع الحالي",
+  "What's new in 2.21.2": "ما الجديد في 2.21.2",
+  "Time format": "تنسيق الوقت",
+  "Score": "النتيجة",
+  "Today is one sky now: glass cards, a slim score strip and your Features above the fold. Times show as 6:47 pm (switch to 24h on Prayer times), your location shows a place name instead of coordinates, and a prayer you only touched while scrolling no longer looks ticked.": "صار اليوم سماءً واحدة: بطاقات زجاجية وشريط نتيجة نحيف وميزاتك ظاهرة دون تمرير. تظهر الأوقات بنظام 12 ساعة (يمكنك التبديل إلى 24 ساعة في أوقات الصلاة)، ويظهر موقعك باسم المكان بدل الإحداثيات، والصلاة التي لمستها أثناء التمرير فقط لم تعد تبدو مُنجزة.",
+  "Place names": "أسماء الأماكن"
 }

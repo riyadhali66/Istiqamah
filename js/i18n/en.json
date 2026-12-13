@@ -1305,5 +1305,11 @@
   "What's new in 2.21.1": "What's new in 2.21.1",
   "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.": "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.",
   "{prayer} at {time}": "{prayer} at {time}",
-  "Guide / Adab": "Guide / Adab"
+  "Guide / Adab": "Guide / Adab",
+  "Current location": "Current location",
+  "What's new in 2.21.2": "What's new in 2.21.2",
+  "Time format": "Time format",
+  "Score": "Score",
+  "Today is one sky now: glass cards, a slim score strip and your Features above the fold. Times show as 6:47 pm (switch to 24h on Prayer times), your location shows a place name instead of coordinates, and a prayer you only touched while scrolling no longer looks ticked.": "Today is one sky now: glass cards, a slim score strip and your Features above the fold. Times show as 6:47 pm (switch to 24h on Prayer times), your location shows a place name instead of coordinates, and a prayer you only touched while scrolling no longer looks ticked.",
+  "Place names": "Place names"
 }

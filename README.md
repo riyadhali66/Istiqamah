@@ -1,8 +1,10 @@
-# Istiqamah 2.21.1
+# Istiqamah 2.21.2
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam and Hindi; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.21.2:** one glass sky on Today with a slim score strip and Features above the fold; 12-hour times (24h optional); place names instead of coordinates, offline (GeoNames, CC BY 4.0).
 
 **New in 2.21.1:** Today shows the current prayer, countdown, location, date and your five prayers in one card; gold marks the prayer whose time it is; Dhikr and Duas open the Adab guide from their header.
 

@@ -1305,5 +1305,11 @@
   "What's new in 2.21.1": "2.21.1 میں نیا کیا ہے",
   "Today in one card: the current prayer, countdown, location and date sit with your five prayers, and gold now marks the prayer whose time it is. Dhikr and Duas open the Adab guide from their header.": "آج ایک کارڈ میں: موجودہ نماز، الٹی گنتی، مقام اور تاریخ آپ کی پانچ نمازوں کے ساتھ، اور سنہرا رنگ اب اس نماز کو نمایاں کرتا ہے جس کا وقت ہے۔ ذکر اور دعائیں اوپر سے آداب کی رہنمائی کھولتے ہیں۔",
   "{prayer} at {time}": "{prayer} {time} بجے",
-  "Guide / Adab": "رہنمائی / آداب"
+  "Guide / Adab": "رہنمائی / آداب",
+  "Current location": "موجودہ مقام",
+  "What's new in 2.21.2": "2.21.2 میں نیا کیا ہے",
+  "Time format": "وقت کا انداز",
+  "Score": "اسکور",
+  "Today is one sky now: glass cards, a slim score strip and your Features above the fold. Times show as 6:47 pm (switch to 24h on Prayer times), your location shows a place name instead of coordinates, and a prayer you only touched while scrolling no longer looks ticked.": "آج اب ایک ہی آسمان ہے: شیشے جیسے کارڈ، پتلی اسکور پٹی اور آپ کی خصوصیات بغیر اسکرول کے۔ اوقات 12 گھنٹے میں دکھتے ہیں (نماز کے اوقات میں 24 گھنٹے پر بدلیں)، آپ کا مقام کوآرڈینیٹس کے بجائے جگہ کے نام سے دکھتا ہے، اور اسکرول کرتے ہوئے صرف چھوئی گئی نماز اب مکمل نظر نہیں آتی۔",
+  "Place names": "جگہوں کے نام"
 }

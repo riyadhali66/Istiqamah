@@ -1,8 +1,8 @@
-import { session } from "../session.js?v=2.21.1";
-import { t } from "../i18n.js?v=2.21.1";
-import { moreHub, toolkitTabs } from "./toolkit.js?v=2.21.1";
-import { view_manzil } from "./manzil.js?v=2.21.1";
-import { view_quran } from "./quran.js?v=2.21.1";
+import { session } from "../session.js?v=2.21.2";
+import { t } from "../i18n.js?v=2.21.2";
+import { moreHub, toolkitTabs } from "./toolkit.js?v=2.21.2";
+import { view_manzil } from "./manzil.js?v=2.21.2";
+import { view_quran } from "./quran.js?v=2.21.2";
 
 function view_tools() {
   if (session.tool === "more") return moreHub();

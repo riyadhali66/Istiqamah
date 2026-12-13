@@ -1,10 +1,10 @@
-import { session } from "./session.js?v=2.21.1";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.21.1";
-import { timezone } from "./config.js?v=2.21.1";
-import { $, toast } from "./utils.js?v=2.21.1";
-import { t } from "./i18n.js?v=2.21.1";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.21.1";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.21.1";
+import { session } from "./session.js?v=2.21.2";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.21.2";
+import { timezone } from "./config.js?v=2.21.2";
+import { $, toast } from "./utils.js?v=2.21.2";
+import { t } from "./i18n.js?v=2.21.2";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.21.2";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.21.2";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 
@@ -18,6 +18,10 @@ export function prayerPhase(prayers, sunrise, now = Date.now(), previousIsha = n
     +phase.date <= now && (!current.date || phase.date > current.date) ? phase : current,
     { name: "Isha", date: previousIsha });
 }
+
+export const TIME_FORMAT_KEY = "istiqamah.timeFormat";
+export function timeFormat() { try { return localStorage.getItem(TIME_FORMAT_KEY) === "24h" ? "24h" : "12h"; } catch { return "12h"; } }
+export function setTimeFormat(v) { try { localStorage.setItem(TIME_FORMAT_KEY, v === "24h" ? "24h" : "12h"); } catch { /* private mode: stays 12h */ } }
 
 const prayerService = {
   // One adhan.js PrayerTimes per day: prayers, sunrise and (2.14.0) iqama come from it.
@@ -62,13 +66,16 @@ const prayerService = {
     const a = this.calculate(key).find((p) => p.name === name)?.date;
     return a ? new Date(+a + (offsets?.[name] ?? 0) * 60000) : null;
   },
+  // 2.21.2: 12-hour by default ("6:47 pm"); "24h" in localStorage istiqamah.timeFormat keeps "18:47".
   format(date) {
-    return new Intl.DateTimeFormat(session.lang, {
-      hour: "2-digit",
+    const h12 = timeFormat() === "12h";
+    const parts = new Intl.DateTimeFormat(session.lang, {
+      hour: h12 ? "numeric" : "2-digit",
       minute: "2-digit",
-      hour12: false,
+      hour12: h12,
       timeZone: session.state.profile.tz || timezone(),
-    }).format(date);
+    }).formatToParts(date);
+    return parts.map((x) => (x.type === "dayPeriod" && /^[A-Za-z.\s]+$/.test(x.value) ? x.value.replace(/\./g, "").toLowerCase() : x.value)).join("").replace(/\u202f/g, " ");
   },
   phase(key = today(), now = Date.now(), prayers = this.calculate(key), sunrise = this.sunrise(key)) {
     if (key !== today()) return { name: "Isha" };
@@ -122,6 +129,7 @@ const prayerService = {
     if (sky && session.selectedDate === today()) {
       const phase = this.phase();
       sky.dataset.sky = phase.name.toLowerCase();
+      document.documentElement.dataset.sky = sky.dataset.sky; // 2.21.2: header bar and status bar follow the sky
       const current = $("#sky-current");
       if (current) {
         const text = t("Now") + " · " + t(phase.name);

@@ -14,7 +14,7 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.1', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
@@ -47,7 +47,8 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
     assert.match(m.viewport, /viewport-fit=cover/);
     assert.equal(m['mobile-web-app-capable'], 'yes'); assert.equal(m['apple-mobile-web-app-capable'], 'yes');
     assert.equal(m['apple-mobile-web-app-title'], 'Istiqamah'); assert.equal(m['apple-mobile-web-app-status-bar-style'], 'black-translucent');
-    assert.equal(m['theme-color'], '#0F3A2E');
+    // 2.21.2: on Today the status bar takes the sky's top colour.
+    assert.equal(m['theme-color'], await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sky-top').trim()));
   });
 
   await check('tab bar: full width on the bottom edge, frosted, hairline on top, 44px+ targets', async () => {
@@ -84,15 +85,21 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
     await page.evaluate(() => scrollTo(0, 0));
   });
 
-  await check('dark theme: dark tokens apply and theme-colour follows to #10291F', async () => {
+  await check('dark theme: dark tokens apply; theme-colour is the sky on Today and #10291F elsewhere', async () => {
+    const sky = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sky-top').trim());
+    const meta = () => page.evaluate(() => document.querySelector('meta[name="theme-color"]').content);
     await page.evaluate(() => { Istiqamah.state.settings.theme = 'dark'; Istiqamah.storage.save(); document.documentElement.dataset.theme = 'dark'; });
-    await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === '#10291F');
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), rgb('0B1612'));
     await page.reload(); await page.waitForFunction(() => !!document.querySelector('.topbar'));
-    assert.equal(await page.evaluate(() => document.querySelector('meta[name="theme-color"]').content), '#10291F');
+    await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === getComputedStyle(document.documentElement).getPropertyValue('--sky-top').trim());
+    assert.equal(await meta(), await sky());
     await page.screenshot({ path: path.join(shots, 'phone-today-dark.png') });
+    await page.locator('#sidebar .navbtn[data-id="progress"]').click();
+    await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === '#10291F');
     await page.evaluate(() => { Istiqamah.state.settings.theme = 'light'; Istiqamah.storage.save(); document.documentElement.dataset.theme = 'light'; });
     await page.waitForFunction(() => document.querySelector('meta[name="theme-color"]').content === '#0F3A2E');
+    await page.locator('#sidebar .navbtn[data-id="today"]').click();
+    await page.waitForFunction(() => document.documentElement.dataset.page === 'today');
   });
 
   await check('a window (reminders) slides up as a sheet; pick sheets and the dhikr counter keep their own layout', async () => {
