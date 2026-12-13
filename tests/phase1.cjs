@@ -47,7 +47,7 @@ module.exports = async function ({ browser, base, check, seed }) {
       for (const key of Object.keys(legacy))
         assert.deepEqual(result.state[key], legacy[key]);
       const migrated = await page.evaluate(async () => {
-        const { migrate } = await import("./js/storage.js?v=2.24.0");
+        const { migrate } = await import("./js/storage.js?v=2.25.0");
         const first = migrate(Istiqamah.state);
         return JSON.stringify(first) === JSON.stringify(migrate(first));
       });
@@ -145,6 +145,7 @@ module.exports = async function ({ browser, base, check, seed }) {
     async () => {
       const { context, page, errors } = await open(legacy);
       await settings(page);
+      await page.locator('[data-panel="privacy"] > summary').click();
       await page.locator('[data-action="encrypted-backup"]').click();
       await page
         .locator("#export-passphrase")
@@ -162,7 +163,7 @@ module.exports = async function ({ browser, base, check, seed }) {
       assert(!text.includes("profile"));
       const result = await page.evaluate(async (env) => {
         const { decryptBackup, encryptBackup } =
-          await import("./js/backup-crypto.js?v=2.24.0");
+          await import("./js/backup-crypto.js?v=2.25.0");
         let wrong = false,
           tampered = false,
           bounds = false;
@@ -236,7 +237,7 @@ module.exports = async function ({ browser, base, check, seed }) {
     async () => {
       const { context, page } = await open(legacy);
       await page.evaluate(async () => {
-        const { snapshots } = await import("./js/snapshots.js?v=2.24.0");
+        const { snapshots } = await import("./js/snapshots.js?v=2.25.0");
         await Istiqamah.storage.snapshot();
         for (let i = 9; i >= 1; i--) {
           const date = Istiqamah.offsetDay(Istiqamah.today(), -i),
@@ -252,6 +253,7 @@ module.exports = async function ({ browser, base, check, seed }) {
         7,
       );
       await settings(page);
+      await page.locator('[data-panel="privacy"] > summary').click();
       await page.locator('[data-action="restore-days"]').click();
       await page.locator('[data-action="choose-snapshot"]').nth(1).click();
       assert.equal(
@@ -279,7 +281,7 @@ module.exports = async function ({ browser, base, check, seed }) {
     async () => {
       const { context, page } = await open(legacy);
       const result = await page.evaluate(async () => {
-        const { snapshots } = await import("./js/snapshots.js?v=2.24.0");
+        const { snapshots } = await import("./js/snapshots.js?v=2.25.0");
         const old = snapshots.checkpoint;
         snapshots.checkpoint = async () => {
           throw Error("quota");
@@ -308,8 +310,7 @@ module.exports = async function ({ browser, base, check, seed }) {
     async () => {
       const { context, page, errors } = await open(legacy);
       await settings(page);
-      await page.locator('[data-panel="personal"] > summary').click();
-      const catalogs = ["en", "ar", "ur", "ml", "hi"].map((language) =>
+      const catalogs = ["en", "ar", "ur", "ml", "hi", "ta", "bn", "id", "tr"].map((language) =>
         JSON.parse(fs.readFileSync(`js/i18n/${language}.json`, "utf8")),
       );
       for (const catalog of catalogs)
@@ -317,7 +318,9 @@ module.exports = async function ({ browser, base, check, seed }) {
           Object.keys(catalog).sort(),
           Object.keys(catalogs[0]).sort(),
         );
-      for (const language of ["en", "ar", "ur", "ml", "hi"]) {
+      for (const language of ["en", "ar", "ur", "ml", "hi", "ta", "bn", "id", "tr"]) {
+        if (!(await page.locator('[data-panel="language"]').evaluate((d) => d.open)))
+          await page.locator('[data-panel="language"] > summary').click();
         await page.locator('[data-profile="language"]').selectOption(language);
         await page.waitForFunction(
           (language) => document.documentElement.lang === language,
@@ -329,6 +332,7 @@ module.exports = async function ({ browser, base, check, seed }) {
           ),
           false,
         );
+        await page.locator('[data-panel="privacy"] > summary').click();
         await page.locator('[data-action="encrypted-backup"]').click();
         assert.equal(
           await page.evaluate(

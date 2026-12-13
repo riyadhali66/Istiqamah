@@ -3358,6 +3358,145 @@ details[data-panel][open] > summary .icon:last-child { transform:rotate(90deg); 
 }
 .category-tile:active, .tool-tile:active { transform:scale(.97); }
 details[data-panel][open] > section { animation:rise 200ms var(--ease); }
+
+/* 2.25.0 — Worship 3D tactile icon badges, compact Settings rows, Guide views, 9-language scripts */
+.worship-hub .tool-icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(#307761, #1B5A49 55%, #0F3A2E);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 0 rgba(0, 0, 0, 0.30), 0 6px 14px rgba(15, 58, 46, 0.25);
+}
+.worship-hub .tool-icon .icon { width: 20px; height: 20px; color: #fff; }
+.worship-hub .worship-bento .tool-tile { padding: 12px 14px; gap: 11px; }
+.worship-hub .utility-shelf .tool-tile,
+.worship-hub .more-grid .tool-tile { padding: 12px 10px; gap: 8px; }
+.worship-hub .tool-tile { transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.worship-hub .tool-tile:active { transform: translateY(2px) scale(0.97); }
+.worship-hub .tool-tile:active .tool-icon {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 2px 6px rgba(15, 58, 46, 0.22);
+}
+
+.settings-groups { display: grid; gap: 14px; }
+.settings-group-title {
+  margin: 0 0 6px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.settings-groups .settings-menu { margin: 0; }
+.settings-groups details[data-panel] > summary { min-height: 50px; padding: 12px 14px; }
+.settings-groups details[data-panel] > section { margin: 0; border-radius: 0 0 18px 18px; }
+
+/* How to Pray & Hajj/Umrah interactive guide views */
+.guide-view { gap: 12px; }
+.guide-header h1 { margin: 0; font-size: 24px; font-weight: 500; }
+.guide-header p { margin: 2px 0 0; }
+.guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+}
+.guide-tab {
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.guide-tab.active {
+  background: var(--emerald);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(15, 58, 46, 0.22);
+}
+.guide-progress-card { display: grid; gap: 8px; }
+.guide-list { gap: 12px; }
+.guide-step { display: grid; gap: 10px; }
+.guide-step.done { border-color: rgba(27, 90, 73, 0.42); }
+.guide-step-head { display: flex; align-items: flex-start; gap: 10px; }
+.guide-step-titles { min-width: 0; flex: 1; }
+.guide-step-titles h3 { margin: 2px 0 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.guide-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--warm-gold);
+  letter-spacing: 0.02em;
+}
+.guide-illus {
+  margin: 0;
+  padding: 6px;
+  border-radius: 14px;
+  background: #F6F4EF;
+  border: 1px solid rgba(27, 90, 73, 0.16);
+  display: flex;
+  justify-content: center;
+}
+.guide-illus img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  border-radius: 10px;
+}
+.guide-body { margin: 0; line-height: 1.6; font-size: 14.5px; }
+.guide-tip {
+  margin: 0;
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--warm-gold);
+  background: var(--tint);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.guide-dua-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+.guide-dua-box .quote, .guide-dua-card .quote { margin: 0; font-size: 20px; line-height: 1.9; }
+.guide-translit { margin: 0; font-size: 13px; line-height: 1.5; font-style: italic; }
+.guide-meaning { margin: 0; font-size: 14px; line-height: 1.55; }
+.guide-dua-card { display: grid; gap: 8px; }
+.guide-dua-card h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--emerald); }
+html[data-theme="dark"] .guide-dua-card h3 { color: #9FD6BC; }
+.guide-rakah-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.guide-rakah-table th, .guide-rakah-table td {
+  padding: 8px 6px;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+}
+.guide-rakah-table th { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+/* 9-language script font fallbacks & compact sizing for Indic scripts */
+:lang(ta) { font-family: "Inter", "Noto Sans Tamil", "Nirmala UI", "Latha", system-ui, sans-serif; }
+:lang(bn) { font-family: "Inter", "Noto Sans Bengali", "Nirmala UI", "Vrinda", system-ui, sans-serif; }
+:lang(ta) .category-tile, :lang(bn) .category-tile { font-size: 12px; height: 84px; padding-inline: 9px; }
+@media (max-width: 700px) {
+  :lang(ml) .sidebar .dock-pill .navbtn > span,
+  :lang(ta) .sidebar .dock-pill .navbtn > span,
+  :lang(bn) .sidebar .dock-pill .navbtn > span { font-size: 8.5px; letter-spacing: -0.02em; }
+}
 @media (prefers-reduced-motion: reduce) {
   .view-arrival, details[data-panel][open] > section { animation:fade-in 150ms var(--ease) !important; }
   .category-tile:active, .tool-tile:active, .quick-jump-btn:active { transform:none; }

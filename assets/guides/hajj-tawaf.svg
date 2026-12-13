@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Kaaba Tawaf — 7 counter-clockwise circuits">
+  <rect x="2" y="2" width="236" height="156" rx="16" fill="#F6F4EF" stroke="#1B5A49" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g fill="none" stroke="#1B5A49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Counter-clockwise circular path around Kaaba -->
+    <circle cx="120" cy="80" r="52" stroke="#926B28" stroke-dasharray="6 4"/>
+    <!-- Counter-clockwise arrowheads (top going left, bottom going right) -->
+    <path d="M126 23 L116 28 L126 33" stroke="#926B28"/>
+    <path d="M114 127 L124 132 L114 137" stroke="#926B28"/>
+    <!-- Minimalist Kaaba cube -->
+    <rect x="98" y="58" width="44" height="44" rx="3" fill="#1B5A49"/>
+    <!-- Gold Kiswah band -->
+    <line x1="98" y1="71" x2="142" y2="71" stroke="#926B28" stroke-width="3.5"/>
+    <!-- Black Stone corner marker (bottom-right) -->
+    <circle cx="142" cy="102" r="4" fill="#926B28" stroke="#F6F4EF" stroke-width="1.5"/>
+    <text x="196" y="42" text-anchor="middle" fill="#926B28" stroke="none" font-family="sans-serif" font-size="12" font-weight="700">7×</text>
+    
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Halq or Taqsir — Shaving or trimming hair">
+  <rect x="2" y="2" width="236" height="156" rx="16" fill="#F6F4EF" stroke="#1B5A49" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g fill="none" stroke="#1B5A49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Minimalist head arc -->
+    <path d="M84 114 C84 72 156 72 156 114" fill="#E3EFEA"/>
+    <path d="M78 114 L162 114" stroke-opacity="0.35"/>
+    <!-- Trim guide arc in gold -->
+    <path d="M90 68 C108 56 132 56 150 68" stroke="#926B28" stroke-dasharray="4 3"/>
+    <!-- Minimalist scissors icon -->
+    <circle cx="106" cy="36" r="6"/>
+    <circle cx="134" cy="36" r="6"/>
+    <path d="M111 40 L132 58 M129 40 L108 58" stroke="#926B28"/>
+    
+  </g>
+</svg>
