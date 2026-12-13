@@ -1,19 +1,19 @@
-import { session } from "../session.js?v=2.21.1";
-import { t } from "../i18n.js?v=2.21.1";
-import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.21.1";
-import { linkLabels, locationFields, options, render } from "./core.js?v=2.21.1";
+import { session } from "../session.js?v=2.21.2";
+import { t } from "../i18n.js?v=2.21.2";
+import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.21.2";
+import { linkLabels, locationFields, options, render } from "./core.js?v=2.21.2";
 import {
   CATEGORIES,
   CITY,
   METHODS,
   STRUGGLES,
   timezone,
-} from "../config.js?v=2.21.1";
-import { today } from "../dates.js?v=2.21.1";
-import { engine } from "../engine.js?v=2.21.1";
-import { save, syncTodayHabits } from "../records.js?v=2.21.1";
-import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.21.1";
-import { createSkill } from "../skills.js?v=2.21.1";
+} from "../config.js?v=2.21.2";
+import { today } from "../dates.js?v=2.21.2";
+import { engine } from "../engine.js?v=2.21.2";
+import { save, syncTodayHabits } from "../records.js?v=2.21.2";
+import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.21.2";
+import { createSkill } from "../skills.js?v=2.21.2";
 
 const wizardTitles = [
   "About you",
