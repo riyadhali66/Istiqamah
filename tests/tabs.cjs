@@ -56,7 +56,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     for (const icon of await rail.locator('svg').all()) {
       const size = await icon.boundingBox();
       assert(size.width >= 60 && size.width <= 64 && size.width === size.height);
-      assert(await icon.evaluate(el => getComputedStyle(el).boxShadow.includes('inset')));
+      assert(await icon.evaluate(el => getComputedStyle(el).backgroundColor === 'rgb(233, 239, 234)' && getComputedStyle(el).borderRadius === '16px' && getComputedStyle(el).borderColor === 'rgb(197, 209, 200)'));
     }
     await page.screenshot({ animations:'disabled', path: 'docs/screenshots/release-2.24.0/tab-today.png' });
 

@@ -16,6 +16,7 @@ const $ = (s) => document.querySelector(s),
           "'": "&#39;",
         })[c],
     );
+export const featureIcon = id => `<svg class="icon feature-art" aria-hidden="true"><use href="#feature-${id}"/></svg>`;
 const icon = (n) =>
   `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function uid() {

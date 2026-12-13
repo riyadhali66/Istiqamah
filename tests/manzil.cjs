@@ -43,7 +43,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Manzil ${++n}:
     await navClick(page, 'tools');
     const card = page.locator('#daily-toolkit #manzil-card');
     assert.match(await card.innerText(), /Manzil[\s\S]*Verses of protection & ruqyah[\s\S]*Not yet today[\s\S]*Recite →/);
-    assert.equal(await card.locator('.manzil-icon use').getAttribute('href'), '#i-shield');
+    assert.equal(await card.locator('.manzil-icon use').getAttribute('href'), '#feature-manzil');
     await card.scrollIntoViewIfNeeded(); await card.screenshot({ path: path.join(shots, 'manzil-card.png') });
   });
 

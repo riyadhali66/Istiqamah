@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-26-0";
+const CACHE = "istiqamah-v2-26-0-pine";
 const SHELL = [
   "./",
   "./index.html",

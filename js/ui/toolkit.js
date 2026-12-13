@@ -2,7 +2,7 @@ import { pomodoro, timerText } from "../reminders.js?v=2.26.0";
 // Toolkit (2.15.0): one list of tools with their line icons, used by the Daily Toolkit grid
 // on Today and the Toolkit page. Ramadan is seasonal on Today: shown during Ramadan and the
 // three days before it (Hijri calendar, with the user's moon-sighting adjustment).
-import { esc } from "../utils.js?v=2.26.0";
+import { esc, featureIcon } from "../utils.js?v=2.26.0";
 import { session } from "../session.js?v=2.26.0";
 import { t } from "../i18n.js?v=2.26.0";
 import { today, offsetDay } from "../dates.js?v=2.26.0";
@@ -74,7 +74,7 @@ function featureLink([id, name, ic, meta = {}]) {
   const label = meta.label || name;
   const subtitle = { prayers:"Prayer times", quran:"114 Surahs", duas:"Situations", dhikr:"Adhkar", tasbih:"Counter", manzil:"Protection" }[id];
   const attrs = meta.attrs || `data-action="tool" data-id="${id}"`;
-  return `<button class="tool-tile" ${attrs}><span class="tool-icon">${svg(ic)}</span><span class="tool-name">${t(label)}${subtitle ? `<small>${t(subtitle)}</small>` : ""}</span></button>`;
+  return `<button class="tool-tile" ${attrs}><span class="tool-icon">${featureIcon(id)}</span><span class="tool-name">${t(label)}${subtitle ? `<small>${t(subtitle)}</small>` : ""}</span></button>`;
 }
 
 export function featuresRow() {
@@ -92,7 +92,7 @@ export function quickJumpRow() {
       const [, name, ic, meta] = TOOLS.find(row => row[0] === id);
       const attrs = id === "qada" ? 'data-action="nav" data-id="progress" data-anchor="progress-qada"' :
         meta?.attrs || `data-dash="tool" data-id="${id}"`;
-      return `<button class="quick-jump-btn" aria-label="${esc(t(meta?.label || name))}" data-feature="${id}" ${attrs}>${svg(ic)}<span>${t(meta?.feature >= 6 ? id[0].toUpperCase() + id.slice(1) : meta?.label || name)}</span></button>`;
+      return `<button class="quick-jump-btn" aria-label="${esc(t(meta?.label || name))}" data-feature="${id}" ${attrs}>${featureIcon(id)}<span>${t(meta?.feature >= 6 ? id[0].toUpperCase() + id.slice(1) : meta?.label || name)}</span></button>`;
     }).join("")}</div></section>`;
 }
 
@@ -112,7 +112,7 @@ export function moreHub() {
     ["qada", "Qada tracker", "calendar", { attrs: 'data-action="nav" data-id="progress" data-anchor="progress-qada"' }],
     ...(session.state.profile.kids > 0 ? [KIDS] : []),
   ];
-  const pill = ([id, name, ic, meta = {}]) => `<button class="tool-pill" ${meta.attrs || `data-action="tool" data-id="${id}"`}>${svg(ic)}<span>${t(meta.label || name)}</span></button>`;
+  const pill = ([id, name, ic, meta = {}]) => `<button class="tool-pill" ${meta.attrs || `data-action="tool" data-id="${id}"`}>${featureIcon(id)}<span>${t(meta.label || name)}</span></button>`;
   const tile = (item, compact = false) => {
     const [id, label, , meta] = item;
     const names = [id, label, meta?.label, t(meta?.label || label)].filter(Boolean).join(" ");
@@ -151,18 +151,18 @@ export function toolkitGrid() {
   const feature = p.density !== "pills" && p.pinned.includes("manzil") && list.some(([id]) => id === "manzil");
   const tiles = list.filter(([id]) => !(feature && id === "manzil"));
   const body = p.density === "pills"
-    ? `<div class="tool-pills" role="list">${tiles.map(([id, label, ic]) => `<button role="listitem" class="tool-pill ${id === "ramadan" ? "seasonal" : ""}" data-dash="tool" data-id="${id}">${svg(ic)}<span>${t(label)}</span></button>`).join("")}</div>`
-    : `<div class="tool-grid density-${p.density}">${tiles.map(([id, label, ic]) => `<button class="tool-tile ${id === "ramadan" ? "seasonal" : ""} ${p.pinned.includes(id) ? "pinned" : ""}" data-dash="tool" data-id="${id}"><span class="tool-icon">${svg(ic)}</span><span class="tool-name">${t(label)}</span></button>`).join("")}</div>`;
+    ? `<div class="tool-pills" role="list">${tiles.map(([id, label, ic]) => `<button role="listitem" class="tool-pill ${id === "ramadan" ? "seasonal" : ""}" data-dash="tool" data-id="${id}">${featureIcon(id)}<span>${t(label)}</span></button>`).join("")}</div>`
+    : `<div class="tool-grid density-${p.density}">${tiles.map(([id, label, ic]) => `<button class="tool-tile ${id === "ramadan" ? "seasonal" : ""} ${p.pinned.includes(id) ? "pinned" : ""}" data-dash="tool" data-id="${id}"><span class="tool-icon">${featureIcon(id)}</span><span class="tool-name">${t(label)}</span></button>`).join("")}</div>`;
   return `<section class="card toolkit-card" id="daily-toolkit" aria-labelledby="toolkit-title"><div class="cardhead"><h2 class="dual" id="toolkit-title"><span>${t("Daily")}</span> <span class="muted">${t("toolkit")}</span></h2><div class="row"><button class="linkbtn" data-toolkit="edit" aria-haspopup="dialog">${t("Edit")}</button><button class="linkbtn" data-action="nav" data-id="tools">${t("All tools")}</button></div></div>${feature ? manzilCard() : ""}${body}${list.length ? "" : `<p class="muted">${t("All tools are hidden. Tap Edit to show some again.")}</p>`}</section>`;
 }
 export function toolkitTabs() {
-  return `<div class="tool-grid tool-tabs" role="navigation" aria-label="${t("Your toolkit")}">${toolList().map(([id, label, ic]) => `<button class="tool-tile ${session.tool === id ? "active" : ""}" data-action="tool" data-id="${id}" aria-pressed="${session.tool === id}" ${session.tool === id ? 'aria-current="true"' : ""}><span class="tool-icon">${svg(ic)}</span><span class="tool-name">${t(label)}</span></button>`).join("")}</div>`;
+  return `<div class="tool-grid tool-tabs" role="navigation" aria-label="${t("Your toolkit")}">${toolList().map(([id, label, ic]) => `<button class="tool-tile ${session.tool === id ? "active" : ""}" data-action="tool" data-id="${id}" aria-pressed="${session.tool === id}" ${session.tool === id ? 'aria-current="true"' : ""}><span class="tool-icon">${featureIcon(id)}</span><span class="tool-name">${t(label)}</span></button>`).join("")}</div>`;
 }
 
 // ---- "Organise your menu" sheet ----
 function rowHtml([id, label, ic], p) {
   const pin = p.pinned.includes(id), hide = p.hidden.includes(id);
-  return `<li class="org-row ${hide ? "is-hidden" : ""}" data-org="${id}"><button type="button" class="org-handle" data-org-drag aria-label="${t("Drag to reorder")}: ${t(label)}" aria-describedby="org-keys">⋮⋮</button><span class="tool-icon">${svg(ic)}</span><span class="org-name">${t(label)}</span><button type="button" class="org-toggle ${pin ? "on" : ""}" data-org-pin aria-pressed="${pin}" aria-label="${t("Pin")}: ${t(label)}" title="${t(pin ? "Pinned" : "Pin")}">${svg("pin")}</button><button type="button" class="org-toggle ${hide ? "on" : ""}" data-org-hide aria-pressed="${hide}" aria-label="${t("Hide")}: ${t(label)}" title="${t(hide ? "Hidden" : "Hide")}">${svg(hide ? "eye-off" : "eye")}</button></li>`;
+  return `<li class="org-row ${hide ? "is-hidden" : ""}" data-org="${id}"><button type="button" class="org-handle" data-org-drag aria-label="${t("Drag to reorder")}: ${t(label)}" aria-describedby="org-keys">⋮⋮</button><span class="tool-icon">${featureIcon(id)}</span><span class="org-name">${t(label)}</span><button type="button" class="org-toggle ${pin ? "on" : ""}" data-org-pin aria-pressed="${pin}" aria-label="${t("Pin")}: ${t(label)}" title="${t(pin ? "Pinned" : "Pin")}">${svg("pin")}</button><button type="button" class="org-toggle ${hide ? "on" : ""}" data-org-hide aria-pressed="${hide}" aria-label="${t("Hide")}: ${t(label)}" title="${t(hide ? "Hidden" : "Hide")}">${svg(hide ? "eye-off" : "eye")}</button></li>`;
 }
 let draft = null;
 function sheetHtml() {

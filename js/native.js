@@ -43,8 +43,8 @@ export async function initializeNative(){
    if (notification?.extra?.owner === 'istiqamah') deliverPrayerNotification(notification.extra);
  });
  window.IstiqamahExportText=shareBackup;
- await p.StatusBar.setBackgroundColor({color:'#092A1D'}).catch(()=>{});
- await p.StatusBar.setStyle({style:'DARK'}).catch(()=>{});
+ await p.StatusBar.setBackgroundColor({color:'#F6F5EE'}).catch(()=>{});
+ await p.StatusBar.setStyle({style:'LIGHT'}).catch(()=>{});
  await p.SplashScreen.hide().catch(()=>{});
  await p.App.addListener('appStateChange',({isActive})=>{if(isActive)rescheduleNative(true);});
  await p.App.addListener('backButton', () => navigateBack(() => p.App.exitApp()));

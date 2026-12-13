@@ -61,7 +61,7 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
     const shot = name => p.screenshot({path:output+'/'+name+'.png',animations:'disabled'});
     for (const key of Object.keys(guides)) {
       const tile = p.locator('.quick-jump-btn[data-feature="'+key+'"]');
-      assert(await tile.locator('svg').evaluate(el=>getComputedStyle(el).boxShadow.includes('inset')));
+      assert(await tile.locator('svg').evaluate(el=>getComputedStyle(el).backgroundColor === 'rgb(233, 239, 234)' && getComputedStyle(el).borderRadius === '16px' && getComputedStyle(el).borderColor === 'rgb(197, 209, 200)'));
       await tile.click();
       await p.waitForSelector('.book-reader [data-chapter="0"]');
       await p.goBack();
@@ -73,7 +73,7 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
     await shot('worship');
     for (const [key,i] of Object.entries({wudu:1,salah:9,umrah:4,hajj:4})) {
       const tile = p.locator('.worship-bento [data-id="'+key+'"]');
-      assert(await tile.locator('.tool-icon').evaluate(el=>getComputedStyle(el).boxShadow.includes('inset')));
+      assert(await tile.locator('.tool-icon').evaluate(el=>getComputedStyle(el).backgroundColor === 'rgb(233, 239, 234)' && getComputedStyle(el).borderRadius === '16px' && getComputedStyle(el).borderColor === 'rgb(197, 209, 200)'));
       await tile.click();
       const pill = n => p.locator('.book-pills [data-topic="'+n+'"]');
       await pill(i).click();

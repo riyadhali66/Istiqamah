@@ -5,7 +5,7 @@
 // "Mark Manzil completed" ticks a Manzil intention for today, so it counts in the score and streak.
 import { session } from "../session.js?v=2.26.0";
 import { t } from "../i18n.js?v=2.26.0";
-import { esc, icon, toast } from "../utils.js?v=2.26.0";
+import { esc, icon, featureIcon, toast } from "../utils.js?v=2.26.0";
 import { today } from "../dates.js?v=2.26.0";
 import { getDay, save, syncTodayHabits } from "../records.js?v=2.26.0";
 import { render, celebrate } from "./core.js?v=2.26.0";
@@ -38,7 +38,7 @@ export function setManzilDone(done) {
 // ---- Toolkit feature card (Today) ----
 export function manzilCard() {
   const done = manzilDone();
-  return `<article class="manzil-feature ${done ? "done" : ""}" id="manzil-card"><span class="manzil-icon">${icon("shield")}</span><div class="mf-text"><h3>${t("Manzil")}</h3><p>${t("Verses of protection & ruqyah")}</p></div><span class="mf-badge ${done ? "on" : ""}">${done ? `${icon("check")} ${t("Done today")}` : t("Not yet today")}</span><button class="mf-go" data-manzil="open">${t("Recite")} →</button></article>`;
+  return `<article class="manzil-feature ${done ? "done" : ""}" id="manzil-card"><span class="manzil-icon">${featureIcon("manzil")}</span><div class="mf-text"><h3>${t("Manzil")}</h3><p>${t("Verses of protection & ruqyah")}</p></div><span class="mf-badge ${done ? "on" : ""}">${done ? `${icon("check")} ${t("Done today")}` : t("Not yet today")}</span><button class="mf-go" data-manzil="open">${t("Recite")} →</button></article>`;
 }
 
 // ---- Reader ----
