@@ -7,13 +7,13 @@ const base = 'http://127.0.0.1:8768', server = spawn('python3', ['-m', 'http.ser
 const shots = path.resolve('docs/screenshots/release-2.21.1');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Phase 3 ${++n}: ${name}`); };
-const V = '?v=2.21.2';
+const V = '?v=2.22.0';
 (async () => {
   for (let i = 0; i < 50; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise(r => setTimeout(r, 100)); }
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', acceptDownloads: true });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Thursday 10 December 2026, morning (Dubai).
@@ -71,7 +71,7 @@ const V = '?v=2.21.2';
   });
 
   await check('prayer log: on time / late / missed set the prayer habit, toggle off, streaks skip paused days', async () => {
-    await nav('today');
+    await tool('prayers');
     await openLog();
     const btn = (p, v) => page.locator(`[data-faith-action="prayer-status"][data-prayer="${p}"][data-value="${v}"]`);
     await btn('Fajr', 'on-time').click();
@@ -94,7 +94,7 @@ const V = '?v=2.21.2';
   await check('qada: missed prayers feed the private tracker only when opted in, make-ups are capped and undoable', async () => {
     await tool('prayers');
     await page.locator('[data-faith="option"][data-field="qada.auto"]').check();
-    await nav('today'); await openLog();
+    await tool('prayers'); await openLog();
     await page.locator('[data-faith-action="prayer-status"][data-prayer="Isha"][data-value="missed"]').click();
     let q = await f('return structuredClone(m.faith().qada)');
     assert.equal(q.owed.Isha, 1); assert.equal(q.owed.Asr, 0, 'Asr was missed before opting in');
@@ -183,10 +183,10 @@ const V = '?v=2.21.2';
   });
 
   await check("Jumu'ah: shows from Thursday Maghrib to Friday Maghrib, stores on Friday, Al-Kahf capped at 12, references only", async () => {
-    await at('2026-12-10T12:00:00+04:00'); await nav('today');
+    await at('2026-12-10T12:00:00+04:00'); await nav('tools');
     assert.equal(await page.locator('#jumuah-card').count(), 0, 'Thursday before Maghrib');
     const maghrib = await page.evaluate(async V => +(await import('./js/prayer.js' + V)).prayerService.calculate('2026-12-10').find(p => p.name === 'Maghrib').date, V);
-    await at(new Date(maghrib + 60000).toISOString()); await nav('progress'); await nav('today');
+    await at(new Date(maghrib + 60000).toISOString()); await nav('progress'); await nav('tools');
     assert.equal(await page.locator('#jumuah-card').count(), 1, 'Thursday after Maghrib');
     await page.locator('#kahf-pages').fill('40'); await page.locator('#kahf-pages').dispatchEvent('change');
     await page.locator('[data-faith="jumuah"][data-field="salawat"]').check();
@@ -195,11 +195,11 @@ const V = '?v=2.21.2';
     const links = await page.locator('#jumuah-card a').evaluateAll(a => a.map(x => x.href));
     assert.deepEqual(links.sort(), ['https://sunnah.com/abudawud:1047', 'https://sunnah.com/abudawud:1048', 'https://sunnah.com/bukhari:877', 'https://sunnah.com/bukhari:881', 'https://sunnah.com/mishkat:2175'].sort());
     await page.locator('#jumuah-card').screenshot({ path: path.join(shots, 'jumuah-en-light.png') });
-    await at('2026-12-11T10:00:00+04:00'); await nav('progress'); await nav('today');
+    await at('2026-12-11T10:00:00+04:00'); await nav('progress'); await nav('tools');
     assert.equal(await page.locator('#jumuah-card').count(), 1, 'Friday morning');
     assert.equal(await page.locator('#kahf-pages').inputValue(), '12');
     const friMaghrib = await page.evaluate(async V => +(await import('./js/prayer.js' + V)).prayerService.calculate('2026-12-11').find(p => p.name === 'Maghrib').date, V);
-    await at(new Date(friMaghrib + 60000).toISOString()); await nav('progress'); await nav('today');
+    await at(new Date(friMaghrib + 60000).toISOString()); await nav('progress'); await nav('tools');
     assert.equal(await page.locator('#jumuah-card').count(), 0, 'Friday after Maghrib');
     assert.equal(await f('return m.setJumuah("2026-12-10","ghusl",true)'), false, 'only Friday records');
   });
@@ -210,12 +210,12 @@ const V = '?v=2.21.2';
     const ev = await f(`return ['2027-02-08','2027-03-09','2027-05-15','2027-05-16','2027-06-06'].map(k=>m.eventsOn(k).filter(e=>e.major).map(e=>e.id)[0])`);
     assert.deepEqual(ev, ['ramadan', 'eid-fitr', 'arafah', 'eid-adha', 'new-year']);
     assert(!(await f(`return m.eventsOn('2027-05-19').some(e=>e.id==='white')`)), '13 Dhul-Hijjah (Tashriq) is not a White Day');
-    await at('2027-05-14T09:00:00+04:00'); await nav('progress'); await nav('today');
+    await at('2027-05-14T09:00:00+04:00'); await nav('progress'); await nav('tools');
     assert.match(await page.locator('#dhul-hijjah-card').innerText(), /Tomorrow is the Day of Arafah/);
     await page.locator('[data-faith="dhul-hijjah"][data-field="fasted"]').check();
     assert.deepEqual(await page.evaluate(() => Istiqamah.state.days['2027-05-14'].dhulHijjah), { fasted: true });
     await page.locator('#dhul-hijjah-card').screenshot({ path: path.join(shots, 'dhul-hijjah-en-light.png') });
-    await at('2027-05-16T09:00:00+04:00'); await nav('progress'); await nav('today');
+    await at('2027-05-16T09:00:00+04:00'); await nav('progress'); await nav('tools');
     assert.equal(await page.locator('[data-faith="dhul-hijjah"][data-field="fasted"]').count(), 0, 'Eid: no fasting checkbox');
     assert.equal(await f('return m.setDhulHijjah("fasted",true)'), false);
     await f('return m.setAdjustment(1)');
@@ -243,7 +243,7 @@ const V = '?v=2.21.2';
 
   await check('situation duas: only licensed catalog entries, matched to onboarding struggles, hideable, open in Tasbih', async () => {
     await page.evaluate(() => { Istiqamah.state.profile.struggles = ['Stress / anxiety', 'Money problems', 'Loneliness']; Istiqamah.storage.save(); });
-    await nav('progress'); await nav('today');
+    await nav('progress'); await nav('tools');
     const card = page.locator('#situation-dua');
     assert.equal(await card.count(), 1);
     const shown = await card.locator('p.quote').innerText();
@@ -291,7 +291,7 @@ const V = '?v=2.21.2';
     // A real stored schema 3 record upgrades on load with its exact bytes kept.
     const c2 = await browser.newContext({ timezoneId: 'Asia/Dubai' }), p2 = await c2.newPage();
     const v3 = await page.evaluate(() => { const s = structuredClone(Istiqamah.state); s.schemaVersion = 3; delete s.faith; for (const d of Object.values(s.days)) { delete d.prayerStatus; delete d.qadaAuto; delete d.qadaMade; delete d.jumuah; delete d.dhulHijjah; delete d.hifz; } return JSON.stringify(s); });
-    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
+    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
     await p2.goto(base); await p2.waitForFunction(() => window.Istiqamah?.state.schemaVersion === 4);
     assert.equal(await p2.evaluate(() => localStorage.getItem('istiqamah.migration.v4')), v3);
     assert.equal(await p2.evaluate(() => JSON.parse(localStorage.getItem('istiqamah.v1')).schemaVersion), 4);

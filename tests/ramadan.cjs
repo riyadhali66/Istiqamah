@@ -30,12 +30,14 @@ module.exports = async ({ browser, base, check, seed }) => {
     );
     if (await page.locator('[data-action="ramadan-setup-skip"]').isVisible())
       await page.locator('[data-action="ramadan-setup-skip"]').click();
+    await navClick(page, "tools");
+    await page.locator("#more-hub").waitFor();
     return { context, page, errors };
   }
   async function setDate(page, date) {
     await page.clock.setFixedTime(new Date(date + "T08:00:00+04:00"));
     await page.evaluate(async () => {
-      const { session } = await import("./js/session.js?v=2.21.2");
+      const { session } = await import("./js/session.js?v=2.22.0");
       session.selectedDate = Istiqamah.today();
       Istiqamah.render();
     });
@@ -216,8 +218,11 @@ module.exports = async ({ browser, base, check, seed }) => {
     "historical Today date edits correct Ramadan records and qada without changing the real clock",
     async () => {
       const { context, page } = await open("2027-02-10");
+      await navClick(page, "today");
       await page.locator("#day-picker").fill("2027-02-09");
       await page.locator("#day-picker").dispatchEvent("change");
+      await navClick(page, "tools");
+      await page.locator("#more-hub").waitFor();
       await page.locator('[data-ramadan="notFasting"]').check();
       await page.locator('[data-ramadan="makeUpNeeded"]').check();
       assert.equal(
@@ -259,7 +264,7 @@ module.exports = async ({ browser, base, check, seed }) => {
       assert(await page.evaluate(() => window.printed));
       await setDate(page, "2027-03-09");
       await page
-        .locator('[data-action="nav"][data-id="today"]')
+        .locator('[data-action="nav"][data-id="tools"]')
         .first()
         .click();
       const event = page.waitForEvent("download");
@@ -346,7 +351,7 @@ module.exports = async ({ browser, base, check, seed }) => {
     async () => {
       const { context, page } = await open("2026-11-08");
       const result = await page.evaluate(async () => {
-        const { migrate } = await import("./js/storage.js?v=2.21.2");
+        const { migrate } = await import("./js/storage.js?v=2.22.0");
         return {
           state: Istiqamah.state,
           original: localStorage.getItem("istiqamah.migration.v4"),

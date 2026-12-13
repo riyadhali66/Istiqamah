@@ -6,7 +6,7 @@ const { navClick } = require('./nav-helper.cjs');
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8771', server = spawn('python3', ['-m', 'http.server', '8771', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 const shots = path.resolve('docs/screenshots/release-2.21.1');
-const V = '?v=2.21.2';
+const V = '?v=2.22.0';
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS SunnahSource ${++n}: ${name}`); };
 
@@ -34,9 +34,9 @@ function fixture(endpoint, q) {
 
 (async () => {
   // ---------- Worker and model (no browser) ----------
-  const worker = await import(path.resolve('worker/proxy.js'));
-  const entry = await import(path.resolve('worker/index.js'));
-  const model = await import(path.resolve('js/sunnahsource-model.js'));
+  const worker = await import(require('node:url').pathToFileURL(path.resolve('worker/proxy.js')).href);
+  const entry = await import(require('node:url').pathToFileURL(path.resolve('worker/index.js')).href);
+  const model = await import(require('node:url').pathToFileURL(path.resolve('js/sunnahsource-model.js')).href);
   const KEY = 'test-key-XYZ';
   const req = (p, origin) => new Request('https://istiqamah.example.workers.dev' + p, { headers: origin ? { Origin: origin } : {} });
   const env = { SUNNAHSOURCE_API_KEY: KEY };
@@ -118,7 +118,7 @@ function fixture(endpoint, q) {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen'));
   const calls = []; let mode = 'ok';
   await context.route(/\/api\/ss\//, async (route) => {
     const u = new URL(route.request().url()), ep = u.pathname.split('/api/ss/')[1];

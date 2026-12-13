@@ -10,7 +10,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Audit ${++n}: 
 async function fresh(time, { lang } = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date(time) });
@@ -24,7 +24,7 @@ async function fresh(time, { lang } = {}) {
 }
 
 (async () => {
-  const tr = await import(path.resolve('js/tracking.js'));
+  const tr = await import(require('node:url').pathToFileURL(path.resolve('js/tracking.js')).href);
   await check('date rule: upcoming, before tracking, no record and recorded are distinct; setup day never counts as missed', async () => {
     const state = { settings: { startedOn: '2026-12-09' }, days: { '2026-12-09': { values: { a: 0 } }, '2026-12-10': { values: {} } } };
     assert.equal(tr.dayStatus(state, '2026-12-11', '2026-12-10'), 'upcoming');
@@ -87,7 +87,7 @@ async function fresh(time, { lang } = {}) {
     await page.locator('#modal .btn[data-action="close-modal"]').click();
     await page.waitForFunction(() => /Prayed Fajr with the family/.test(document.querySelector('#your-writing').innerText));
     assert.equal(await page.evaluate(() => Istiqamah.getDay('2026-12-10').journal.well), 'Prayed Fajr with the family');
-    await navClick(page, 'today');
+    await navClick(page, 'progress');
     assert.equal(await page.locator('.journal-fold').getAttribute('open'), '', 'the fold opens when there is writing');
     assert.equal(await page.locator('#journal-well').inputValue(), 'Prayed Fajr with the family');
     await page.locator('#journal-well').fill('Edited on Today');
@@ -124,22 +124,21 @@ async function fresh(time, { lang } = {}) {
   });
 
   await check('Toolkit, Tasbih, Fasting and Prayer log: clear names and empty states', async () => {
-    assert.match(await page.locator('.page-heading h1').innerText(), /^Your toolkit$/);
-    assert.equal(await page.locator('#main .tool-tabs [data-id="qibla"]').getAttribute('aria-pressed'), 'true');
-    await page.locator('#main [data-action="tool"][data-id="tasbih"]').click();
+    const openTool = async (id) => { await navClick(page, 'tools'); await page.locator(`#more-hub [data-action="tool"][data-id="${id}"]`).click(); };
+    await openTool('tasbih');
     assert.equal(await page.locator('#tasbih-title').innerText(), 'Free counter');
-    await page.locator('#main [data-action="tool"][data-id="fasting"]').click();
+    await openTool('fasting');
     assert.equal(await page.locator('#month-picker').getAttribute('aria-label'), 'Fasting month');
     assert.equal(await page.getByLabel('Fasting month').count(), 1);
-    await page.locator('#main [data-action="tool"][data-id="prayers"]').click();
+    await openTool('prayers');
     assert.equal(await page.locator('#qada-card .badge').innerText(), 'Nothing owed');
     assert.equal(await page.locator('#qada-card .progress-track').count(), 0);
-    await page.locator('#main [data-action="tool"][data-id="library"]').click();
+    await openTool('library');
     assert.match(await page.locator('.third-party-note').innerText(), /Third-party content/);
   });
 
   await check('Arabic and keyboard: friendly labels translate, RTL holds, no sideways scroll', async () => {
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.21.2'), { loadTranslations } = await import('./js/i18n.js?v=2.21.2'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.22.0'), { loadTranslations } = await import('./js/i18n.js?v=2.22.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     await navClick(page, 'settings');
     assert((await page.locator('select[data-profile="method"] option').allInnerTexts()).includes('رابطة العالم الإسلامي'));
     assert.match(await page.locator('[data-action="remove-habit"][data-id="quran"]').getAttribute('aria-label'), /^حذف|^إزالة|: /);

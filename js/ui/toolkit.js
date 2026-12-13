@@ -1,12 +1,14 @@
 // Toolkit (2.15.0): one list of tools with their line icons, used by the Daily Toolkit grid
 // on Today and the Toolkit page. Ramadan is seasonal on Today: shown during Ramadan and the
 // three days before it (Hijri calendar, with the user's moon-sighting adjustment).
-import { esc } from "../utils.js?v=2.21.2";
-import { session } from "../session.js?v=2.21.2";
-import { t } from "../i18n.js?v=2.21.2";
-import { today, offsetDay } from "../dates.js?v=2.21.2";
-import { hijri } from "../faith.js?v=2.21.2";
-import { manzilCard } from "./manzil.js?v=2.21.2";
+import { esc } from "../utils.js?v=2.22.0";
+import { session } from "../session.js?v=2.22.0";
+import { t } from "../i18n.js?v=2.22.0";
+import { today, offsetDay } from "../dates.js?v=2.22.0";
+import { hijri } from "../faith.js?v=2.22.0";
+import { manzilCard } from "./manzil.js?v=2.22.0";
+import { ramadanHome } from "./ramadan.js?v=2.22.0";
+import { fridaySalawatCard, faithHome } from "./faith.js?v=2.22.0";
 
 export const TOOLS = [
   ["quran", "Quran", "book", { group: "worship", feature: 1 }],
@@ -65,7 +67,7 @@ const svg = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name
 
 function featureLink([id, name, ic, meta = {}]) {
   const label = meta.label || name;
-  const attrs = meta.attrs || `data-dash="tool" data-id="${id}"`;
+  const attrs = meta.attrs || `data-action="tool" data-id="${id}"`;
   return `<button class="tool-tile" ${attrs}><span class="tool-icon">${svg(ic)}</span><span class="tool-name">${t(label)}</span></button>`;
 }
 
@@ -77,13 +79,46 @@ export function featuresRow() {
 <div class="home-feature-grid">${items.map(featureLink).join("")}</div></section>`;
 }
 
+export function quickJumpRow() {
+  const items = [
+    ["quran", "Quran", "book"],
+    ["duas", "Duas", "hands"],
+    ["dhikr", "Dhikr", "sprig"],
+    ["tasbih", "Tasbih", "tasbih"],
+    ["manzil", "Manzil", "shield"],
+  ];
+  return `<section class="card quick-jump-card" aria-label="${t("Worship")}"><div class="quick-jump-row">${items.map(([id, label, ic]) => `<button class="quick-jump-btn" data-dash="tool" data-id="${id}">${svg(ic)}<span>${t(label)}</span></button>`).join("")}</div></section>`;
+}
+
 export function moreHub() {
-  const all = [...arranged({ includeHidden: true }), ...TOOLS.filter(([, , , meta]) => meta?.hub)];
-  const groups = [["worship", "Deen & Worship"], ["utility", "Habit & Utility"]];
-  return `<section id="more-hub" class="stack"><div class="cardhead"><h1>${t("More")}</h1><button class="linkbtn" data-action="tool" data-id="tasbih">${t("All tools")}</button></div>
+  const primaryIds = ["quran", "duas", "dhikr", "tasbih", "manzil", "guide"];
+  const byId = Object.fromEntries(TOOLS.map((item) => [item[0], item]));
+  const primary = primaryIds.map((id) => byId[id]).filter(Boolean);
+  const prefs = toolPrefs();
+  const list = arranged({ includeHidden: false }).filter(([id]) => !primaryIds.includes(id));
+  const feature = prefs.density !== "pills" && prefs.pinned.includes("manzil") && !prefs.hidden.includes("manzil");
+  const visible = list;
+  const extras = [
+    RAMADAN,
+    ["reflections", "Reflections", "journal", { attrs: 'data-action="nav" data-id="reflections"' }],
+    ["qada", "Qada tracker", "calendar", { attrs: 'data-action="nav" data-id="progress"' }],
+    ...(session.state.profile.kids > 0 ? [KIDS] : []),
+  ];
+  const pill = ([id, name, ic, meta = {}]) => `<button class="tool-pill" ${meta.attrs || `data-action="tool" data-id="${id}"`}>${svg(ic)}<span>${t(meta.label || name)}</span></button>`;
+  const body = prefs.density === "pills"
+    ? `<div class="tool-pills">${list.map(pill).join("")}</div>`
+    : `<ul class="tool-grid density-${prefs.density} more-grid">${visible
+      .map((item) => `<li data-feature-names="${esc([item[0], item[1], item[3]?.label, t(item[3]?.label || item[1])].filter(Boolean).join(" "))}">${featureLink(item)}</li>`)
+      .join("")}${extras
+      .map((item) => `<li data-feature-names="${esc([item[0], item[1], item[3]?.label, t(item[3]?.label || item[1])].filter(Boolean).join(" "))}">${featureLink(item)}</li>`)
+      .join("")}</ul>`;
+  return `<section id="more-hub" class="stack worship-hub"><div class="cardhead"><h1>${t("Worship")}</h1></div>
+${ramadanHome()}${fridaySalawatCard()}${faithHome()}
 <label for="more-search" class="sr-only">${t("Search features")}</label><input type="search" id="more-search" placeholder="${t("Search features")}" autocomplete="off">
-${groups.map(([group, title]) => `<section class="card more-group"><h2>${t(title)}</h2><ul class="more-grid">${all.filter(([, , , meta]) => meta?.group === group)
-    .map((item) => `<li data-feature-names="${esc([item[0], item[1], item[3].label, t(item[3].label || item[1]), title, t(title)].filter(Boolean).join(" "))}">${featureLink(item)}</li>`).join("")}</ul></section>`).join("")}
+<section class="card more-group" aria-label="${t("Worship")}"><ul class="worship-bento">${primary
+    .map((item) => `<li data-feature-names="${esc([item[0], item[1], item[3]?.label, t(item[3]?.label || item[1])].filter(Boolean).join(" "))}">${featureLink(item)}</li>`)
+    .join("")}</ul></section>
+<section class="card more-group toolkit-card" id="daily-toolkit"><div class="cardhead"><h2>${t("More tools")}</h2><button class="linkbtn" data-toolkit="edit" aria-haspopup="dialog">${t("Edit")}</button></div>${feature ? manzilCard() : ""}${body}</section>
 <p class="muted" id="more-empty" role="status" hidden>${t("No matching features")}</p></section>`;
 }
 
@@ -127,7 +162,7 @@ function sheetHtml() {
 }
 function redraw(d, focusSel) { d.innerHTML = sheetHtml(); if (focusSel) d.querySelector(focusSel)?.focus(); }
 export async function openOrganiser() {
-  const { openDialog } = await import("./core.js?v=2.21.2");
+  const { openDialog } = await import("./core.js?v=2.22.0");
   draft = toolPrefs();
   let d = document.querySelector("#organise-sheet");
   if (!d) {
@@ -160,7 +195,7 @@ async function onSheetClick(e) {
   if (e.target.closest("[data-org-reset]")) { draft = { density: "3x3", order: ORGANISABLE.map(([x]) => x), pinned: ["manzil"], hidden: [] }; return redraw(d); }
   if (e.target.closest("[data-org-save]")) {
     saveToolPrefs(draft); d.close();
-    const { render } = await import("./core.js?v=2.21.2");
+    const { render } = await import("./core.js?v=2.22.0");
     render(); document.querySelector("#daily-toolkit")?.scrollIntoView({ block: "start" });
   }
 }

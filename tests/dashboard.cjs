@@ -14,7 +14,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', permissions: ['geolocation'], geolocation: { latitude: 24.2075, longitude: 55.7447 } });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-09T09:30:00+04:00') });
@@ -44,7 +44,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   });
 
   await check('header: white brand on the prayer sky, muted habit summary, emerald status bar', async () => {
-    // 2.21.2: on Today the status bar follows the sky's top colour.
+    // 2.22.0: on Today the status bar follows the sky's top colour.
     assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sky-top').trim()));
     assert.equal(await page.locator('.topbar .mobile-brand').evaluate((el) => getComputedStyle(el).color), 'rgb(255, 255, 255)');
     const note = await page.locator('.sky-note').evaluate((el) => getComputedStyle(el).color);
@@ -99,6 +99,8 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   });
 
   await check('habits: Quran progress bar and page badge; no strikethrough on completed habits', async () => {
+    await page.locator('.dock [data-id="progress"]').click();
+    await page.locator('#progress-qada').waitFor();
     const q = page.locator('[data-habit-card="quran"]');
     assert(await q.locator('.page-badge .icon').count());
     assert.equal(await q.locator('.mini-progress').evaluate((el) => getComputedStyle(el).height), '5px');
@@ -145,10 +147,13 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   });
 
   await check('inspiration: verse, hadith and Name as stacked full-width cards (no carousel); no developer string; nothing off-screen', async () => {
+    await page.locator('.dock [data-id="tools"]').click();
+    await page.locator('#more-hub [data-action="nav"][data-id="reflections"]').click();
+    await page.locator('.insp-stack').waitFor();
     const stack = page.locator('.insp-stack');
     assert.equal(await stack.locator('.insp-card').count(), 3);
     assert.equal(await page.locator('#inspiration-carousel, .dots').count(), 0);
-    const widths = await page.$$eval('.insp-card, #prayers-card', (els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
+    const widths = await page.$$eval('.insp-card', (els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
     assert(widths.every((w) => w === widths[0]), widths.join(','));
     assert(await stack.locator('.verse-slide [data-speak]').count()); assert(await stack.locator('.verse-slide [data-growth-action="share"]').count());
     assert.equal(await page.getByText('Names of Allah JSON').count(), 0);
@@ -159,6 +164,8 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   });
 
   await check('daily rhythm: prayer windows, the current one glows, habits open their screen, "+ Anchor a habit" moves a habit', async () => {
+    await page.locator('.dock [data-id="progress"]').click();
+    await page.locator('#daily-rhythm').waitFor();
     const now = page.locator('#daily-rhythm .rhythm-window.now');
     assert.equal(await now.count(), 1);
     assert.notEqual(await now.locator('.rw-dot').evaluate((el) => getComputedStyle(el).animationName), 'none');
@@ -173,20 +180,13 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     await page.evaluate(() => localStorage.removeItem('istiqamah.anchors'));
   });
 
-  await check('quick tools: ⊞ opens from bottom right with the focus timer; Escape closes', async () => {
-    assert.equal(await page.locator('#main #pomodoro-time').count(), 0, 'timer moved off the page');
-    await page.locator('[data-dash="quick"]').click();
-    const menu = page.locator('#quick-menu');
-    assert(await menu.isVisible());
-    const [ox, oy, w, h] = await menu.evaluate((el) => [...getComputedStyle(el).transformOrigin.split(' ').map(parseFloat), el.offsetWidth, el.offsetHeight]);
-    assert(Math.abs(ox - w) < 1.5 && Math.abs(oy - h) < 1.5, 'opens from the bottom right');
-    assert(await menu.locator('#pomodoro-time').isVisible());
-    await menu.locator('[data-action="timer"]').click();
-    assert.equal(await menu.locator('#quick-timer-btn').innerText(), 'Pause');
-    await page.locator('[data-dash="quick"]').click(); await page.waitForTimeout(250);
-    await page.locator('[data-dash="quick"]').click();
-    await page.keyboard.press('Escape'); await page.waitForTimeout(250);
-    assert(await menu.isHidden(), await menu.evaluate((el) => el.hidden + ' ' + el.className + ' ' + document.activeElement.outerHTML.slice(0, 80)));
+  await check('Worship tab replaces old quick-tools FAB; 4 equal tabs with no floating menu', async () => {
+    assert.equal(await page.locator('.fab, #quick-menu').count(), 0, 'no floating FAB or quick-menu');
+    assert.equal(await page.locator('.dock-pill .navbtn').count(), 4);
+    await page.locator('.dock [data-id="tools"]').click();
+    await page.locator('#more-hub .worship-bento').waitFor();
+    await page.locator('.dock [data-id="progress"]').click();
+    await page.locator('#daily-rhythm').waitFor();
   });
 
   await check('bottom: 96px padding (2.19.0 tab bar) and a fade, nothing clipped behind the dock', async () => {
@@ -201,6 +201,8 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   });
 
   await check('checklist: every visible control on Today is at least 44×44', async () => {
+    await page.locator('.dock [data-id="today"]').click();
+    await page.locator('.dash-hero').waitFor();
     await page.evaluate(() => window.scrollTo(0, 0));
     const small = await page.$$eval('#main button, #main input:not([type=hidden]), #main a.linkbtn, .dock button', (els) => els.filter((e) => e.offsetParent && !e.closest('[hidden], details:not([open]) > :not(summary)')).map((e) => { const r = e.getBoundingClientRect(); return { t: (e.innerText || e.getAttribute('aria-label') || e.id || e.className).slice(0, 30), w: Math.round(r.width), h: Math.round(r.height) }; }).filter((x) => x.w < 44 || x.h < 44));
     assert.deepEqual(small, []);
@@ -223,7 +225,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     const gradient = await hero.evaluate((el) => getComputedStyle(el).backgroundImage);
     await page.locator('[data-action="theme"]').click();
     assert.equal(await hero.evaluate((el) => getComputedStyle(el).backgroundImage), gradient);
-    // 2.21.2: the card is 9% white glass over the sky; measure against the sky's brightest stop seen through it.
+    // 2.22.0: the card is 9% white glass over the sky; measure against the sky's brightest stop seen through it.
     const [color, background] = await hero.locator('.prayer-card').evaluate((el) => {
       const sky = getComputedStyle(el.closest('.dash-hero')).getPropertyValue('--sky-end').trim();
       const [r, g, b] = sky.match(/\w\w/g).map((h) => Math.round(parseInt(h, 16) * 0.91 + 255 * 0.09));
@@ -232,7 +234,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     assert(contrast(color, background) >= 4.5, `${color} on ${background}`);
     await page.screenshot({ path: path.join(shots, 'today-dark-en.png') });
     await page.locator('[data-action="theme"]').click();
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.21.2'), { loadTranslations } = await import('./js/i18n.js?v=2.21.2'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.22.0'), { loadTranslations } = await import('./js/i18n.js?v=2.22.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     assert.match(await page.locator('.hero-meta .date-text b').innerText(), /جمادى الآخرة .* هـ/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); assert(!overflow, 'no sideways scroll');
     await page.screenshot({ path: path.join(shots, 'today-ar.png'), fullPage: false });

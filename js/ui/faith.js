@@ -1,13 +1,13 @@
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.21.2";
-import { t } from "../i18n.js?v=2.21.2";
-import { esc } from "../utils.js?v=2.21.2";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.21.2";
-import { ramadanService } from "../ramadan.js?v=2.21.2";
-import { fastQadaCard } from "./fasting.js?v=2.21.2";
-import { getDay } from "../records.js?v=2.21.2";
-import { modal, render } from "./core.js?v=2.21.2";
+import { session } from "../session.js?v=2.22.0";
+import { t } from "../i18n.js?v=2.22.0";
+import { esc } from "../utils.js?v=2.22.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.22.0";
+import { ramadanService } from "../ramadan.js?v=2.22.0";
+import { fastQadaCard } from "./fasting.js?v=2.22.0";
+import { getDay } from "../records.js?v=2.22.0";
+import { modal, render } from "./core.js?v=2.22.0";
 import {
   faith,
   quranMeta,
@@ -27,7 +27,7 @@ import {
   hifzPlan,
   situations,
   todayDua,
-} from "../faith.js?v=2.21.2";
+} from "../faith.js?v=2.22.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -40,14 +40,14 @@ import {
   juzOfPage,
   iqamaOffsets,
   faithReminder,
-} from "../faith-model.js?v=2.21.2";
-import { prayerService, timeFormat } from "../prayer.js?v=2.21.2";
-import { speakButton } from "../read-aloud.js?v=2.21.2";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.21.2";
-import { translationBlock, translationToggle } from "../translation-pref.js?v=2.21.2";
-import { getBookmarks, loadQuran } from "./quran.js?v=2.21.2";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.21.2";
-import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.21.2";
+} from "../faith-model.js?v=2.22.0";
+import { prayerService, timeFormat } from "../prayer.js?v=2.22.0";
+import { speakButton } from "../read-aloud.js?v=2.22.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.22.0";
+import { translationBlock, translationToggle } from "../translation-pref.js?v=2.22.0";
+import { getBookmarks, loadQuran } from "./quran.js?v=2.22.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.22.0";
+import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.22.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;
@@ -81,7 +81,7 @@ function checkInItems(key) {
 function checkInMarkup(items) {
   if (!items.length) return "";
   return `<section class="card" aria-labelledby="prayer-checkin-title">
-<h2 id="prayer-checkin-title">${t("Prayer check-in")}</h2>
+<h3 id="prayer-checkin-title">${t("Prayer check-in")}</h3>
 ${items.map(([key, prayer]) => `<div class="list-row row between wrap">
 <span>${esc(t("Did you pray {prayer}?").replace("{prayer}", t(prayer)))}<small class="subtle checkin-date">${esc(new Intl.DateTimeFormat(session.lang, { dateStyle: "medium" }).format(dateObj(key)))}</small></span>
 <div class="row"><button class="btn secondary" data-faith-action="check-in" data-day="${key}" data-prayer="${prayer}" data-value="prayed">${t("Prayed")}</button><button class="btn secondary" data-faith-action="check-in" data-day="${key}" data-prayer="${prayer}" data-value="missed">${t("Missed")}</button></div></div>`).join("")}</section>`;
@@ -276,7 +276,7 @@ function prayers() {
   const f = faith();
   const week = Array.from({ length: 7 }, (_, i) => offsetDay(today(), i - 6));
   const mark = { "on-time": "●", late: "◐", missed: "○", prayed: "●" };
-  return `<div class="grid"><div class="stack"><section class="card"><div class="cardhead"><h2>${t("On-time streaks")}</h2></div><div class="heat-wrap"><table class="heatmap prayer-week"><thead><tr><th>${t("Prayer")}</th>${week.map((k) => `<th scope="col">${dateObj(k).getDate()}</th>`).join("")}<th>${t("Streak")}</th></tr></thead><tbody>${PRAYERS.map((p) => `<tr><th scope="row">${t(p)}</th>${week.map((k) => { const s = effectiveStatus(session.state.days[k], p); return `<td class="pl ${s || ""}" title="${esc(t(STATUS_LABEL[s] || (s ? "Prayed" : "Not logged")))}">${s ? mark[s] : "·"}</td>`; }).join("")}<td><b>${onTimeStreak(session.state.days, p, today(), offsetDay)}</b></td></tr>`).join("")}</tbody></table></div><small class="subtle">● ${t("On time")} · ◐ ${t("Late")} · ○ ${t("Missed")}</small></section><section class="card"><h2>${t("Sunnah prayers")}</h2><p class="muted">${t("Add optional sunnah prayers to your daily intentions.")}</p>${SUNNAH_HABITS.map(([id, label]) => check(`data-faith-action="sunnah" data-id="${id}"`, hasSunnah(id), label)).join("")}</section><section class="card"><h2>${t("High-latitude rule")}</h2><p class="muted">${t("Far north or south, Fajr and Isha may not occur at their usual angle in summer. Choose how they are estimated.")}</p><select data-faith="option" data-field="highLatitude" aria-label="${t("High-latitude rule")}">${HIGH_LATITUDE_RULES.map((r) => `<option value="${r}" ${f.highLatitude === r ? "selected" : ""}>${t({ MiddleOfTheNight: "Middle of the night (default)", SeventhOfTheNight: "Seventh of the night", TwilightAngle: "Twilight angle" }[r])}</option>`).join("")}</select><small class="subtle">${t("Android reminders use the same rule.")}</small></section>${prayerTimesCard(f)}</div>${prayerQadaCard()}</div>`;
+  return `<div class="grid"><div class="stack">${prayerLog() ? `<section class="card prayer-log-card">${prayerLog()}</section>` : ""}<section class="card"><div class="cardhead"><h2>${t("On-time streaks")}</h2></div><div class="heat-wrap"><table class="heatmap prayer-week"><thead><tr><th>${t("Prayer")}</th>${week.map((k) => `<th scope="col">${dateObj(k).getDate()}</th>`).join("")}<th>${t("Streak")}</th></tr></thead><tbody>${PRAYERS.map((p) => `<tr><th scope="row">${t(p)}</th>${week.map((k) => { const s = effectiveStatus(session.state.days[k], p); return `<td class="pl ${s || ""}" title="${esc(t(STATUS_LABEL[s] || (s ? "Prayed" : "Not logged")))}">${s ? mark[s] : "·"}</td>`; }).join("")}<td><b>${onTimeStreak(session.state.days, p, today(), offsetDay)}</b></td></tr>`).join("")}</tbody></table></div><small class="subtle">● ${t("On time")} · ◐ ${t("Late")} · ○ ${t("Missed")}</small></section><section class="card"><h2>${t("Sunnah prayers")}</h2><p class="muted">${t("Add optional sunnah prayers to your daily intentions.")}</p>${SUNNAH_HABITS.map(([id, label]) => check(`data-faith-action="sunnah" data-id="${id}"`, hasSunnah(id), label)).join("")}</section><section class="card"><h2>${t("High-latitude rule")}</h2><p class="muted">${t("Far north or south, Fajr and Isha may not occur at their usual angle in summer. Choose how they are estimated.")}</p><select data-faith="option" data-field="highLatitude" aria-label="${t("High-latitude rule")}">${HIGH_LATITUDE_RULES.map((r) => `<option value="${r}" ${f.highLatitude === r ? "selected" : ""}>${t({ MiddleOfTheNight: "Middle of the night (default)", SeventhOfTheNight: "Seventh of the night", TwilightAngle: "Twilight angle" }[r])}</option>`).join("")}</select><small class="subtle">${t("Android reminders use the same rule.")}</small></section>${prayerTimesCard(f)}</div>${prayerQadaCard()}</div>`;
 }
 
 function prayerQadaCard() {

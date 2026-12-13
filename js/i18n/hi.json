@@ -1308,8 +1308,13 @@
   "Guide / Adab": "गाइड / आदाब",
   "Current location": "मौजूदा स्थान",
   "What's new in 2.21.2": "2.21.2 में नया क्या है",
-  "Time format": "समय का प्रारूप",
+  "Time format": "समय प्रारूप",
   "Score": "स्कोर",
   "Today is one sky now: glass cards, a slim score strip and your Features above the fold. Times show as 6:47 pm (switch to 24h on Prayer times), your location shows a place name instead of coordinates, and a prayer you only touched while scrolling no longer looks ticked.": "आज अब एक ही आसमान है: काँच जैसे कार्ड, पतली स्कोर पट्टी और आपकी सुविधाएँ बिना स्क्रॉल के। समय 12 घंटे में दिखता है (नमाज़ के समय में 24 घंटे पर बदलें), आपका स्थान निर्देशांक की जगह जगह के नाम से दिखता है, और स्क्रॉल करते समय सिर्फ़ छुई गई नमाज़ अब पूरी हुई नहीं दिखती।",
-  "Place names": "जगहों के नाम"
+  "Place names": "जगहों के नाम",
+  "What's new in 2.22.0": "2.22.0 में नया क्या है",
+  "Four clean tabs — Today, Worship, Progress, and Settings — with one home per feature. Today keeps only your sky prayer card, habit strip, quick-jump row, and one contextual card.": "चार साफ़ टैब — आज, इबादत, प्रगति, और सेटिंग्स — हर फ़ीचर के लिए एक ही जगह।",
+  "Worship": "इबादत",
+  "More tools": "और टूल",
+  "d": "दि"
 }

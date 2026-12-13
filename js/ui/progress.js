@@ -1,20 +1,27 @@
 import {
   categoryScore,
   dayHabits,
+  getDay,
   isPaused,
   maxStreak,
   monthKeys,
   monthlyHabits,
   score,
   streak,
-} from "../records.js?v=2.21.2";
-import { session } from "../session.js?v=2.21.2";
-import { t } from "../i18n.js?v=2.21.2";
-import { today } from "../dates.js?v=2.21.2";
-import { esc, money } from "../utils.js?v=2.21.2";
-import { CATEGORIES } from "../config.js?v=2.21.2";
-import { shareHub } from "./growth.js?v=2.21.2";
-import { dayStatus } from "../tracking.js?v=2.21.2";
+} from "../records.js?v=2.22.0";
+import { habitsSection, checkinCard } from "./today.js?v=2.22.0";
+import { view_faith } from "./faith.js?v=2.22.0";
+import { feelingCard } from "./feeling.js?v=2.22.0";
+import { recoveryCard } from "./recovery.js?v=2.22.0";
+import { skillNudgeCard } from "./skills.js?v=2.22.0";
+import { rhythmCard } from "./rhythm.js?v=2.22.0";
+import { session } from "../session.js?v=2.22.0";
+import { t } from "../i18n.js?v=2.22.0";
+import { today } from "../dates.js?v=2.22.0";
+import { esc, money } from "../utils.js?v=2.22.0";
+import { CATEGORIES } from "../config.js?v=2.22.0";
+import { shareHub, reviewCard } from "./growth.js?v=2.22.0";
+import { dayStatus } from "../tracking.js?v=2.22.0";
 
 const dateLabel = (k) => new Intl.DateTimeFormat(session.lang === "ar" ? "ar-EG" : session.lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(k + "T12:00:00"));
 
@@ -31,13 +38,25 @@ function view_progress() {
     allHabits = monthlyHabits(),
     // Days with check-ins count only days that could have one: from setup to today.
     eligible = keys.filter((k) => !["upcoming", "before"].includes(dayStatus(session.state, k, today())));
+  const d = getDay(), hs = dayHabits(session.selectedDate), activeHabits = hs.filter((h) => !isPaused(h, d));
+  const restActive = activeHabits.filter((h) => !h.id.startsWith("prayer-"));
+  const restDone = restActive.filter((h) => (d.values[h.id] || 0) >= h.target).length;
   return (
     this.heading(
       t("Monthly overview"),
       "Your journey, at your pace.",
       `<div><label class="sr-only" for="month-picker">${t("Month")}</label><input id="month-picker" type="month" value="${session.month}" max="${today().slice(0, 7)}"></div>`,
     ) +
-    `<div class="statgrid"><section class="card"><span class="eyebrow">${t("Monthly average")}</span><strong>${avg}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Days with check-ins")}</span><strong>${active.length}<span style="font-size:15px"> / ${eligible.length}</span></strong><small>${t("One small step, a little closer.")}</small></section><section class="card"><span class="eyebrow">${t("Milestones")}</span><strong>\u{1F525} ${streak()}</strong><small>${[7, 21, 40].map((n) => `${maxStreak() >= n ? "\u2726" : "\u25C7"} ${n}`).join(" \xB7 ")}</small></section></div><section class="card"><div class="cardhead"><h2>${t("Your consistency map")}</h2><small>\u25CB \u2192 \u25CF</small></div><div class="heat-wrap"><table class="heatmap"><thead><tr><th>${t("Daily intentions")}</th>${keys.map((k, i) => `<th scope="col">${i + 1}</th>`).join("")}</tr></thead><tbody>${allHabits
+    `<div class="statgrid"><section class="card"><span class="eyebrow">${t("Today's score")}</span><strong>${score(session.selectedDate)}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Monthly average")}</span><strong>${avg}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Days with check-ins")}</span><strong>${active.length}<span style="font-size:15px"> / ${eligible.length}</span></strong><small>${t("One small step, a little closer.")}</small></section><section class="card"><span class="eyebrow">${t("Milestones")}</span><strong>\u{1F525} ${streak()}</strong><small>${[7, 21, 40].map((n) => `${maxStreak() >= n ? "\u2726" : "\u25C7"} ${n}`).join(" \xB7 ")}</small></section></div>` +
+    recoveryCard() +
+    skillNudgeCard() +
+    reviewCard() +
+    habitsSection(d, hs, restDone, restActive.length, session.state.profile) +
+    feelingCard() +
+    checkinCard(d) +
+    rhythmCard() +
+    `<section class="card qada-progress-card" id="progress-qada"><h2>${t("Qada tracker")}</h2>${view_faith("qada")}</section>` +
+    `<section class="card"><div class="cardhead"><h2>${t("Your consistency map")}</h2><small>\u25CB \u2192 \u25CF</small></div><div class="heat-wrap"><table class="heatmap"><thead><tr><th>${t("Daily intentions")}</th>${keys.map((k, i) => `<th scope="col">${i + 1}</th>`).join("")}</tr></thead><tbody>${allHabits
       .map(
         (h) =>
           `<tr><td>${esc(t(h.label))}</td>${keys

@@ -8,9 +8,9 @@ let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}: ${name}`); };
 
 (async () => {
-  const fm = await import(path.resolve('js/feeling-model.js'));
-  const sm = await import(path.resolve('js/dua-search.js'));
-  const data = await import(path.resolve('js/adhkar-data.js'));
+  const fm = await import(require('node:url').pathToFileURL(path.resolve('js/feeling-model.js')).href);
+  const sm = await import(require('node:url').pathToFileURL(path.resolve('js/dua-search.js')).href);
+  const data = await import(require('node:url').pathToFileURL(path.resolve('js/adhkar-data.js')).href);
   const quran = JSON.parse(fs.readFileSync('data/quran.json', 'utf8'));
 
   await check('model: every suggested verse and dhikr exists in the bundled licensed data', async () => {
@@ -67,7 +67,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   await context.addInitScript(() => {
     // These checks search the full Hisn al-Muslim list; the At-Tarefe default has its own suite (prayers.cjs).
     if (!localStorage.getItem('istiqamah.adhkarSet')) localStorage.setItem('istiqamah.adhkarSet', 'full');
-    localStorage.setItem('istiqamah.releaseSeen.2.21.2', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.22.0', 'seen');
     window.__tts = [];
     const fake = { getVoices: () => [{ lang: 'ar-SA', name: 'Test Arabic' }], speak(u) { window.__tts.push(['speak', u.text, u.lang]); fake.last = u; }, cancel() { window.__tts.push(['cancel']); }, addEventListener() {} };
     Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
@@ -86,7 +86,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   const modal = page.locator('#modal');
 
   await check('dashboard: Feeling card opens step 1 with emotions and a live percentage', async () => {
-    await nav('today');
+    await nav('progress');
     assert(await page.locator('#feeling-card').isVisible());
     await page.locator('[data-feeling="open"]').click();
     assert(await modal.isVisible());
@@ -256,8 +256,8 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   });
 
   await check('Arabic UI: right-to-left feeling sheet, English translation still shown', async () => {
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.21.2'), { loadTranslations } = await import('./js/i18n.js?v=2.21.2'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
-    await nav('today');
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.22.0'), { loadTranslations } = await import('./js/i18n.js?v=2.22.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await nav('progress');
     await page.locator('[data-feeling="open"]').click();
     await page.locator('[data-feeling="emotion"][data-id="hope"]').click();
     await page.locator('[data-feeling="next"]').click(); await page.locator('[data-feeling="skip"]').click();

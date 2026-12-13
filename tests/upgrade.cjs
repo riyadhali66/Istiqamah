@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http'),{execFileSync}=require('node:child_process');
 module.exports=async({browser,check})=>{
- for(const [label,commit,schema] of [['A','964ba52',0],['B','fd79768',0],['C','d142ca9',1],['D','4ff5851',2],['E','4941e2b',3],['F','9555f83',3],['G','b7bc84c',4],['H','ea4f281',4],['I','db57343',4],['J','6e96e86',4],['K','dedce99',4],['L','97738c5',4],['M','03ad861',4],['N','085761a',4],['O','db04fea',4],['P','bf4a9a9',4],['Q','416e33a',4],['R','ab4c064',4],['S','5cd59e0',4],['T','47feb7d',4],['U','9e55a28',4],['V','6d551be',4],['W','e4fe00e',4],['X','93d7498',4],['Y','4edde58',4],['Z','1cf2307',4],['AA','2f759c1',4],['AB','922e88e',4]])
+ for(const [label,commit,schema] of [['A','964ba52',0],['B','fd79768',0],['C','d142ca9',1],['D','4ff5851',2],['E','4941e2b',3],['F','9555f83',3],['G','b7bc84c',4],['H','ea4f281',4],['I','db57343',4],['J','6e96e86',4],['K','dedce99',4],['L','97738c5',4],['M','03ad861',4],['N','085761a',4],['O','db04fea',4],['P','bf4a9a9',4],['Q','416e33a',4],['R','ab4c064',4],['S','5cd59e0',4],['T','47feb7d',4],['U','9e55a28',4],['V','6d551be',4],['W','e4fe00e',4],['X','93d7498',4],['Y','4edde58',4],['Z','1cf2307',4],['AA','2f759c1',4],['AB','922e88e',4],['AC','5e5c8aa',4]])
  await check(`REAL UPGRADE ${label}: ${commit} app-created records, waiting banner, one tap, exact bytes, offline`,async()=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'istiqamah-release-'));
   const tar=path.join(dir,'old.tar');execFileSync('git',['archive','--output='+tar,commit]);execFileSync('tar',['-xf',tar,'-C',dir]);
@@ -63,7 +63,7 @@ module.exports=async({browser,check})=>{
    assert.equal(await page.evaluate(()=>Istiqamah.validate(Istiqamah.state)),true);
    const id=after.adhkarPrefs.selected;
    if(label==='B'){assert(after.adhkarPrefs.favorites.includes(id));assert.equal(after.days[Object.keys(old.days).sort().at(-1)].adhkarCounts[id],7);assert.equal(after.ramadanConfig.completion.pages,100);assert(Object.values(after.days).some(d=>d.ramadanV3?.paused));}
-   await page.waitForFunction(async()=>!(await caches.keys()).some(k=>k!=='istiqamah-v2-21-2'&&k.startsWith('istiqamah-')));
+   await page.waitForFunction(async()=>!(await caches.keys()).some(k=>k!=='istiqamah-v2-22-0'&&k.startsWith('istiqamah-')));
    await context.setOffline(true);await page.reload();await page.waitForFunction(()=>window.Istiqamah?.state.schemaVersion===4&&SOURCE_DATA.adhkar.length===50);
    assert.equal(await page.evaluate(()=>Istiqamah.state.profile.name),'Upgrade '+label);
    assert.deepEqual(errors,[]);
