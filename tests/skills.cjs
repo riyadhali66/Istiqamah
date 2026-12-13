@@ -100,7 +100,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.27.1', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.28.0', 'seen'));
   const bodies = []; let aiMode = 'ok';
   await context.route(/\/api\/coach/, async (route) => {
     const b = JSON.parse(route.request().postData() || '{}'); bodies.push(b);
