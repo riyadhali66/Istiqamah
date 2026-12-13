@@ -1423,5 +1423,14 @@
   "What's new in 2.27.0": "2.27.0 में नया क्या है",
   "A calmer new look: warm alabaster, a pine-green prayer card with a champagne-gold pattern, a new crescent-arch logo and two-tone feature icons.": "एक शांत नया रूप: गर्म हल्की पृष्ठभूमि, शैंपेन सुनहरे पैटर्न वाला पाइन-हरा नमाज़ कार्ड, हिलाल और मेहराब वाला नया लोगो, और दो-रंगी फ़ीचर आइकन।",
   "What's new in 2.27.1": "2.27.1 में नया क्या है",
-  "Qibla is now in the Today Features row, and the I'tidal step in the Salah guide has a new upright picture.": "क़िबला अब आज के पेज की फ़ीचर पंक्ति में है, और नमाज़ गाइड में एतिदाल वाले चरण की सीधे खड़े होने की नई तस्वीर है।"
+  "Qibla is now in the Today Features row, and the I'tidal step in the Salah guide has a new upright picture.": "क़िबला अब आज के पेज की फ़ीचर पंक्ति में है, और नमाज़ गाइड में एतिदाल वाले चरण की सीधे खड़े होने की नई तस्वीर है।",
+  "Daily habits": "रोज़ की आदतें",
+  "{done} / {total} completed today": "आज {total} में से {done} पूरी हुईं",
+  "Manage habits & Edit plan": "आदतें सँभालें और योजना बदलें",
+  "{count} owed · Target {target}/day": "{count} बाक़ी · रोज़ का लक्ष्य {target}",
+  "Wellbeing & reflection": "सेहत और आत्मचिंतन",
+  "Monthly Review & Next Month’s Goals": "मासिक समीक्षा और अगले महीने के लक्ष्य",
+  "Share Streak, Verse & Weekly Summary": "सिलसिला, आयत और साप्ताहिक सारांश साझा करें",
+  "Progress now puts habits, Qada and wellbeing at a glance. Open a row to edit, review or share.": "अब प्रगति में आदतें, क़ज़ा और सेहत एक नज़र में देखें। बदलाव, समीक्षा या साझा करने के लिए संबंधित पंक्ति खोलें।",
+  "What's new in 2.28.0": "2.28.0 में नया क्या है"
 }

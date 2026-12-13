@@ -1423,5 +1423,14 @@
   "What's new in 2.27.0": "2.27.0 இல் புதியவை",
   "A calmer new look: warm alabaster, a pine-green prayer card with a champagne-gold pattern, a new crescent-arch logo and two-tone feature icons.": "அமைதியான புதிய தோற்றம்: இதமான வெண்மை பின்னணி, ஷாம்பெயின் தங்க வடிவமைப்புடன் பைன் பச்சை தொழுகை அட்டை, பிறையும் வளைவும் கொண்ட புதிய லோகோ, இருவண்ண அம்ச ஐகான்கள்.",
   "What's new in 2.27.1": "2.27.1 இல் புதியவை",
-  "Qibla is now in the Today Features row, and the I'tidal step in the Salah guide has a new upright picture.": "கிப்லா இப்போது இன்றைய பக்கத்தின் அம்சங்கள் வரிசையில் உள்ளது; தொழுகை வழிகாட்டியின் இஃதிதால் படிக்கு நிமிர்ந்து நிற்கும் புதிய படம் உள்ளது."
+  "Qibla is now in the Today Features row, and the I'tidal step in the Salah guide has a new upright picture.": "கிப்லா இப்போது இன்றைய பக்கத்தின் அம்சங்கள் வரிசையில் உள்ளது; தொழுகை வழிகாட்டியின் இஃதிதால் படிக்கு நிமிர்ந்து நிற்கும் புதிய படம் உள்ளது.",
+  "Daily habits": "தினசரிப் பழக்கங்கள்",
+  "{done} / {total} completed today": "இன்று {total} இல் {done} நிறைவு",
+  "Manage habits & Edit plan": "பழக்கங்களை நிர்வகித்து திட்டத்தைத் திருத்துக",
+  "{count} owed · Target {target}/day": "மீதம் {count} · தினசரி இலக்கு {target}",
+  "Wellbeing & reflection": "நலமும் சுயசிந்தனையும்",
+  "Monthly Review & Next Month’s Goals": "மாத மதிப்பாய்வும் அடுத்த மாத இலக்குகளும்",
+  "Share Streak, Verse & Weekly Summary": "தொடர்ச்சி, வசனம், வாரச் சுருக்கத்தைப் பகிர்க",
+  "Progress now puts habits, Qada and wellbeing at a glance. Open a row to edit, review or share.": "முன்னேற்றத்தில் பழக்கங்கள், களா, நலம் ஆகியவற்றை ஒரே பார்வையில் காணலாம். திருத்த, மதிப்பாய்வு செய்ய அல்லது பகிர உரிய வரியைத் தொடவும்.",
+  "What's new in 2.28.0": "2.28.0 இல் புதியவை"
 }

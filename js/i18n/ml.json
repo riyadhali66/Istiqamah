@@ -1423,5 +1423,14 @@
   "What's new in 2.27.0": "2.27.0-ൽ പുതിയത്",
   "A calmer new look: warm alabaster, a pine-green prayer card with a champagne-gold pattern, a new crescent-arch logo and two-tone feature icons.": "ശാന്തമായ പുതിയ രൂപം: ഇളം ചൂടുള്ള വെള്ള പശ്ചാത്തലം, ഷാംപെയ്ൻ സ്വർണ ഡിസൈനുള്ള പൈൻ പച്ച നമസ്കാര കാർഡ്, ചന്ദ്രക്കലയും കമാനവുമുള്ള പുതിയ ലോഗോ, രണ്ട് നിറങ്ങളിലുള്ള ഫീച്ചർ ഐക്കണുകൾ.",
   "What's new in 2.27.1": "2.27.1-ൽ പുതിയത്",
-  "Qibla is now in the Today Features row, and the I'tidal step in the Salah guide has a new upright picture.": "ഖിബ്‌ല ഇപ്പോൾ ഇന്നത്തെ പേജിലെ ഫീച്ചറുകളുടെ നിരയിലുണ്ട്, നമസ്കാര ഗൈഡിലെ ഇഅ്തിദാൽ ഘട്ടത്തിന് നിവർന്നു നിൽക്കുന്ന പുതിയ ചിത്രവും."
+  "Qibla is now in the Today Features row, and the I'tidal step in the Salah guide has a new upright picture.": "ഖിബ്‌ല ഇപ്പോൾ ഇന്നത്തെ പേജിലെ ഫീച്ചറുകളുടെ നിരയിലുണ്ട്, നമസ്കാര ഗൈഡിലെ ഇഅ്തിദാൽ ഘട്ടത്തിന് നിവർന്നു നിൽക്കുന്ന പുതിയ ചിത്രവും.",
+  "Daily habits": "ദൈനംദിന ശീലങ്ങൾ",
+  "{done} / {total} completed today": "ഇന്ന് {total} ൽ {done} പൂർത്തിയായി",
+  "Manage habits & Edit plan": "ശീലങ്ങൾ ക്രമീകരിക്കുക, പദ്ധതി തിരുത്തുക",
+  "{count} owed · Target {target}/day": "{count} ബാക്കി · ദിവസലക്ഷ്യം {target}",
+  "Wellbeing & reflection": "ക്ഷേമവും ആത്മപരിശോധനയും",
+  "Monthly Review & Next Month’s Goals": "മാസാവലോകനവും അടുത്ത മാസത്തെ ലക്ഷ്യങ്ങളും",
+  "Share Streak, Verse & Weekly Summary": "തുടർച്ച, ആയത്ത്, ആഴ്ചയിലെ സംഗ്രഹം എന്നിവ പങ്കിടുക",
+  "Progress now puts habits, Qada and wellbeing at a glance. Open a row to edit, review or share.": "പുരോഗതിയിൽ ഇനി ശീലങ്ങളും ഖദായും ക്ഷേമവും ഒറ്റനോട്ടത്തിൽ കാണാം. തിരുത്താനും വിലയിരുത്താനും പങ്കിടാനും അതത് വരിയിൽ തൊടുക.",
+  "What's new in 2.28.0": "2.28.0-ൽ പുതിയത്"
 }

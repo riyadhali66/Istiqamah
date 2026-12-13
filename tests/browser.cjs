@@ -54,7 +54,7 @@ async function tool(page, id) {
     args: ["--no-sandbox"],
   });
   const createContext=browser.newContext.bind(browser);
-  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.27.1','seen'));return c;};
+  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.28.0','seen'));return c;};
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     acceptDownloads: true,
@@ -222,6 +222,7 @@ async function tool(page, id) {
   await check(
     "prayer pauses exclude weights and protect prayer streaks",
     async () => {
+      await page.locator('[data-panel="daily-habits"] > summary').click();
       await page.locator("#pause-faith").check();
       assert.equal(
         await page.evaluate(() => Istiqamah.score(Istiqamah.today())),
@@ -243,6 +244,7 @@ async function tool(page, id) {
       });
       assert.equal(streak, 1);
       await nav(page, "progress");
+      await page.locator('[data-panel="daily-habits"] > summary').click();
       await page.locator("#pause-faith").uncheck();
     },
   );
@@ -421,7 +423,7 @@ async function tool(page, id) {
       await page.evaluate(async () => {
         Istiqamah.adhkarLibrary.entries.splice(0,Infinity,...window.savedCounterEntries);
         SOURCE_DATA.adhkar = await (
-          await fetch("data/adhkar.json?v=2.27.1")
+          await fetch("data/adhkar.json?v=2.28.0")
         ).json();
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.storage.save();
@@ -521,7 +523,10 @@ async function tool(page, id) {
         await page.locator(".heatmap thead th").count(),
         daysInMonth + 1,
       );
+      await page.locator('[data-panel="monthly-review"] > summary').click();
       await page.locator('[data-review="wins"]').fill("Consistent small steps");
+      await page.goBack();
+      await page.locator("#progress-qada").waitFor();
       await page.evaluate(() => {
         window.print = () => {
           window.printCalled = true;

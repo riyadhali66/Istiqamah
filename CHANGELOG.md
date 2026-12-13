@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.28.0 — Compact Progress
+
+- Progress shows daily habits, prayer and fast balances, mood and stress together. Open individual rows for plans, Qada entries, feeling history, monthly goals and sharing. Back returns to the overview.
+- Feedback and credits remain in Settings. All nine languages use the same saved records.
+- Progress is about 1.7 phone screens instead of 6; daily habits, qada (prayers and Ramadan fasts), wellbeing, review and sharing open as their own views, and Back returns to the same scroll position.
+
 ## 2.27.1 — Qibla on Today, upright I'tidal picture
 
 - Qibla joins the Today Features row between Prayers and Wudu, with the same icon, tile and route as in Worship.

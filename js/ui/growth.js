@@ -1,11 +1,11 @@
 // Phase 4 (2.3.0) cards: next good deed, weekly review, personalize more,
 // share hub and feedback links.
-import { session } from "../session.js?v=2.27.1";
-import { t } from "../i18n.js?v=2.27.1";
-import { esc } from "../utils.js?v=2.27.1";
-import { today } from "../dates.js?v=2.27.1";
-import { modal } from "./core.js?v=2.27.1";
-import { wizardTitles } from "./onboarding.js?v=2.27.1";
+import { session } from "../session.js?v=2.28.0";
+import { t } from "../i18n.js?v=2.28.0";
+import { esc } from "../utils.js?v=2.28.0";
+import { today } from "../dates.js?v=2.28.0";
+import { modal } from "./core.js?v=2.28.0";
+import { wizardTitles } from "./onboarding.js?v=2.28.0";
 import {
   nextDeed,
   reviewDue,
@@ -16,7 +16,7 @@ import {
   feedbackLinks,
   whatsappLink,
   inviteText,
-} from "../growth.js?v=2.27.1";
+} from "../growth.js?v=2.28.0";
 
 // Rough time a deed takes, shown as a small tag (habits with minutes use their target).
 const DURATION = { "adhkar-am": 10, "adhkar-pm": 10, quran: 10, gratitude: 3, "two-min": 2, "phone-off": 1, connect: 5, expenses: 5, "no-spend": 1, top3: 15, homework: 20, tahajjud: 15 };
@@ -61,7 +61,7 @@ export function feedbackHtml() {
 
 export function shareHub() {
   const labels = { streak: "Streak image", verse: "Verse of the day image", ramadan: "Ramadan progress image" };
-  return `<section class="card" id="share-hub"><div class="cardhead"><h2>${t("Share & invite")}</h2></div><p class="muted">${t("Images show only what is on the card and the app link. Nothing is shared unless you choose.")}</p><div class="row wrap">${shareKinds().map((k) => `<button class="btn secondary" data-growth-action="share" data-kind="${k}">${t(labels[k])}</button>`).join("")}</div><h3 class="section-gap">${t("Invite a friend")}</h3><div class="row wrap"><button class="btn" data-growth-action="invite">${t("Invite a friend")}</button><a class="btn secondary" href="${whatsappLink(inviteText())}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div><h3 class="section-gap">${t("Accountability partner")}</h3><p class="muted">${t("Send a short weekly summary to a brother, sister or family member who will encourage you.")}</p><button class="btn secondary" data-growth-action="partner">${t("Prepare weekly summary")}</button><h3 class="section-gap">${t("Help improve Istiqamah")}</h3>${feedbackHtml()}</section>`;
+  return `<section class="card" id="share-hub"><div class="cardhead"><h2>${t("Share & invite")}</h2></div><p class="muted">${t("Images show only what is on the card and the app link. Nothing is shared unless you choose.")}</p><div class="row wrap">${shareKinds().map((k) => `<button class="btn secondary" data-growth-action="share" data-kind="${k}">${t(labels[k])}</button>`).join("")}</div><h3 class="section-gap">${t("Invite a friend")}</h3><div class="row wrap"><button class="btn" data-growth-action="invite">${t("Invite a friend")}</button><a class="btn secondary" href="${whatsappLink(inviteText())}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div><h3 class="section-gap">${t("Accountability partner")}</h3><p class="muted">${t("Send a short weekly summary to a brother, sister or family member who will encourage you.")}</p><button class="btn secondary" data-growth-action="partner">${t("Prepare weekly summary")}</button></section>`;
 }
 
 export function showPartner() {

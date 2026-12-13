@@ -1,14 +1,14 @@
-import { recordRoute } from "../navigation.js?v=2.27.1";
-import { ramadanService } from "../ramadan.js?v=2.27.1";
-import { drawRamadanChart } from "./ramadan.js?v=2.27.1";
-import { $, esc, toast } from "../utils.js?v=2.27.1";
-import { t } from "../i18n.js?v=2.27.1";
-import { CITY } from "../config.js?v=2.27.1";
-import { session } from "../session.js?v=2.27.1";
-import { ui, ensureView } from "./views.js?v=2.27.1";
-import { drawCharts, ensureCharts } from "./charts.js?v=2.27.1";
-import { updateOfflineStatus } from "../offline.js?v=2.27.1";
-import { prayerService } from "../prayer.js?v=2.27.1";
+import { recordRoute } from "../navigation.js?v=2.28.0";
+import { ramadanService } from "../ramadan.js?v=2.28.0";
+import { drawRamadanChart } from "./ramadan.js?v=2.28.0";
+import { $, esc, toast } from "../utils.js?v=2.28.0";
+import { t } from "../i18n.js?v=2.28.0";
+import { CITY } from "../config.js?v=2.28.0";
+import { session } from "../session.js?v=2.28.0";
+import { ui, ensureView } from "./views.js?v=2.28.0";
+import { drawCharts, ensureCharts } from "./charts.js?v=2.28.0";
+import { updateOfflineStatus } from "../offline.js?v=2.28.0";
+import { prayerService } from "../prayer.js?v=2.28.0";
 
 function options(values, selected, labels = values) {
   return values
@@ -68,7 +68,7 @@ function render() {
       ? `<div class="notice">${t("Saved records need recovery. They have not been overwritten.")} <button class="linkbtn" data-action="export-original">${t("Export original saved data")}</button><button class="linkbtn" data-action="nav" data-id="settings">${t("Settings")}</button></div>`
       : "") +
     ui[session.page]() +
-    ui.footer();
+    (session.page === "progress" ? "" : ui.footer());
   linkLabels($("#main"));
   // Mark only newly mounted sections. A quick second tap must not replay the entrance.
   if (entering) {

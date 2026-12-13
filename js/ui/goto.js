@@ -1,7 +1,7 @@
 // Open the screen for a habit (2.15.0): used by "Focus next" and the Daily Rhythm.
-import { session } from "../session.js?v=2.27.1";
-import { render } from "./core.js?v=2.27.1";
-import { ensureView } from "./views.js?v=2.27.1";
+import { session } from "../session.js?v=2.28.0";
+import { render } from "./core.js?v=2.28.0";
+import { ensureView } from "./views.js?v=2.28.0";
 
 export async function goToHabit(id) {
   let target = `[data-habit-card="${CSS.escape(id)}"]`;
@@ -13,6 +13,8 @@ export async function goToHabit(id) {
   await ensureView(session.page);
   render();
   const el = document.querySelector(target);
+  const panel = el?.closest(".progress-detail");
+  if (panel) panel.open = true;
   el?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   if (el && target.startsWith("[data-habit-card")) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200); }
 }

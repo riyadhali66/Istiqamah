@@ -3470,3 +3470,56 @@ html[data-page=today] .topbar .today-label { color:var(--muted); }
   html:not([data-theme=dark]) .sidebar .dock-pill { background:#FDFDFB; }
   html:not([data-theme=dark]) .sidebar .dock .navbtn:not(.active) { color:#4A5D54; }
 }
+
+/* Progress overview and focused editors */
+.progress-body { display: contents; }
+.progress-body .progress-group { padding: 14px 16px 4px; }
+.progress-group + .progress-group { margin-top: 10px; }
+.progress-group > h2, .progress-group > .row h2 { margin: 0; font-size: 1rem; }
+.progress-group progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin: 10px 0 4px;
+  accent-color: var(--green);
+}
+details.progress-detail > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: .875rem;
+  line-height: 1.45;
+  font-weight: 600;
+  list-style: none;
+}
+.progress-detail > summary::-webkit-details-marker { display: none; }
+.progress-detail > summary small { display: block; font-weight: 400; color: var(--muted); }
+.progress-detail + .progress-detail,
+.journal-fold + .progress-detail { border-top: 1px solid var(--line); }
+.progress-group .feeling-row { position: relative; isolation: isolate; overflow: hidden; border-radius: 10px; padding-inline: 8px; margin: 6px 0; font-size: .875rem; }
+.progress-group .mood-orbs { margin: 0; }
+.progress-group .mood-orb { padding: 4px 0; }
+.progress-group .mood-orb .orb { width: 34px; height: 34px; }
+.progress-group .stress-row { display: flex; align-items: center; gap: 12px; }
+.stress-row label { margin: 0; flex-shrink: 0; }
+.stress-row #stress { min-width: 0; margin: 0; }
+.progress-group .journal-fold { margin: 0; }
+.progress-group .journal-fold summary { min-height: 44px; }
+.progress-detail .detail-back,
+.progress-body:has(.progress-detail[open]) > :not(:has(.progress-detail[open])),
+.progress-group:has(.progress-detail[open]) > :not(.progress-detail[open]),
+.progress-detail[open] > summary .icon,
+.progress-detail[open] > summary small { display: none; }
+.progress-body .progress-group:has(.progress-detail[open]) {
+  padding: 0;
+  margin-top: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+.progress-detail[open] { border: none; }
+.progress-detail[open] > summary { justify-content: space-between; }
+.progress-detail[open] .detail-back { display: inline; text-decoration: underline; }

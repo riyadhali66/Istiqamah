@@ -100,7 +100,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.27.1', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.28.0', 'seen'));
   const bodies = []; let aiMode = 'ok';
   await context.route(/\/api\/coach/, async (route) => {
     const b = JSON.parse(route.request().postData() || '{}'); bodies.push(b);
@@ -206,6 +206,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     await page.clock.setSystemTime(new Date('2026-12-13T10:00:00+04:00'));
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await skip();
     await nav('progress');
+    await page.locator('[data-panel="daily-habits"] > summary').click();
     await page.locator('#skill-nudge').waitFor();
     assert.match(await page.locator('#skill-nudge').innerText(), /no practice for 3 days/);
     await page.waitForTimeout(900); await page.screenshot({ path: path.join(shots, 'skills-nudge-en-light.png') });
@@ -233,6 +234,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     await page.evaluate(() => { const s = Istiqamah.state; s.profile.language = 'en'; s.settings.theme = 'light'; const hs = s.habits.map((h) => ({ ...h })); for (let i = 1; i <= 7; i++) { const k = Istiqamah.offsetDay(Istiqamah.today(), -i); const v = {}; hs.forEach((h, j) => { if (h.id === 'prayer-Fajr' || i > 3 || j % 4 === 0) v[h.id] = h.target; }); s.days[k] = { ...(s.days[k] || { journal: {}, adhkar: {}, kids: {} }), values: v, snapshot: hs }; } s.created = '2026-11-20T08:00:00.000Z'; Istiqamah.storage.save(); });
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await skip();
     await nav('progress');
+    await page.locator('[data-panel="daily-habits"] > summary').click();
     await page.locator('#recovery').waitFor();
     const txt = await page.locator('#recovery').innerText();
     // 2.15.0: compact card: yesterday's %, encouragement and one tappable focus (no missed list).
@@ -254,6 +256,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     await page.evaluate(() => { delete Istiqamah.state.settings.recovery; Istiqamah.storage.save(); });
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await skip();
     await nav('progress');
+    await page.locator('[data-panel="daily-habits"] > summary').click();
     await page.locator('[data-recovery-action="dismiss"]').click();
     assert.equal(await page.locator('#recovery').count(), 0);
     await nav('settings');

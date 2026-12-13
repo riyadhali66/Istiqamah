@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-27-1";
+const CACHE = "istiqamah-v2-28-0";
 const SHELL = [
   "./",
   "./index.html",
@@ -17,7 +17,7 @@ const SHELL = [
   "./js/native-model.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.27.1.js",
+  "./js/boot-2.28.0.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
@@ -118,7 +118,7 @@ const SHELL = [
   "./js/dhikr-feedback.js",
   "./js/tracking.js",
   "./js/ui/onboarding.js",
-  "./js/ui/progress.js",
+  "./js/ui/progress.js", // Compact Progress panels share the offline shell.
   "./js/ui/ramadan.js",
   "./js/ui/reflections.js",
   "./js/ui/review.js",

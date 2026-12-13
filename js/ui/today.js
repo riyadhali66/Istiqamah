@@ -1,31 +1,31 @@
 // Today brings the prayer log, habits and worship shortcuts together.
-import { ramadanHome } from "./ramadan.js?v=2.27.1";
-import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.27.1";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.27.1";
-import { feelingCard } from "./feeling.js?v=2.27.1";
-import { skillNudgeCard } from "./skills.js?v=2.27.1";
-import { recoveryCard } from "./recovery.js?v=2.27.1";
-import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.27.1";
-import { session } from "../session.js?v=2.27.1";
-import { prayerService } from "../prayer.js?v=2.27.1";
-import { quranService } from "../quran.js?v=2.27.1";
-import { hadithService } from "../hadith.js?v=2.27.1";
-import { contentService } from "../content.js?v=2.27.1";
-import { engine } from "../engine.js?v=2.27.1";
-import { t } from "../i18n.js?v=2.27.1";
-import { esc, icon } from "../utils.js?v=2.27.1";
-import { today } from "../dates.js?v=2.27.1";
-import { hijriService } from "../hijri.js?v=2.27.1";
-import { cachedPlace, resolvePlace } from "../places.js?v=2.27.1";
-import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.27.1";
-import { currentSchedule } from "../schedule.js?v=2.27.1";
-import { rollMarkup } from "./core.js?v=2.27.1";
-import { speakButton } from "../read-aloud.js?v=2.27.1";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.27.1";
-import { rhythmCard } from "./rhythm.js?v=2.27.1";
-import { quickJumpRow } from "./toolkit.js?v=2.27.1";
-import "./inspiration.js?v=2.27.1";
-import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.27.1";
+import { ramadanHome } from "./ramadan.js?v=2.28.0";
+import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.28.0";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.28.0";
+import { feelingCard } from "./feeling.js?v=2.28.0";
+import { skillNudgeCard } from "./skills.js?v=2.28.0";
+import { recoveryCard } from "./recovery.js?v=2.28.0";
+import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.28.0";
+import { session } from "../session.js?v=2.28.0";
+import { prayerService } from "../prayer.js?v=2.28.0";
+import { quranService } from "../quran.js?v=2.28.0";
+import { hadithService } from "../hadith.js?v=2.28.0";
+import { contentService } from "../content.js?v=2.28.0";
+import { engine } from "../engine.js?v=2.28.0";
+import { t } from "../i18n.js?v=2.28.0";
+import { esc, icon } from "../utils.js?v=2.28.0";
+import { today } from "../dates.js?v=2.28.0";
+import { hijriService } from "../hijri.js?v=2.28.0";
+import { cachedPlace, resolvePlace } from "../places.js?v=2.28.0";
+import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.28.0";
+import { currentSchedule } from "../schedule.js?v=2.28.0";
+import { rollMarkup } from "./core.js?v=2.28.0";
+import { speakButton } from "../read-aloud.js?v=2.28.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.28.0";
+import { rhythmCard } from "./rhythm.js?v=2.28.0";
+import { quickJumpRow } from "./toolkit.js?v=2.28.0";
+import "./inspiration.js?v=2.28.0";
+import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.28.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 
@@ -163,9 +163,9 @@ const MOODS = [
   ["Calm", '<path d="M3 13c2.5-2.5 4.5-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/><path d="M3 17.5c2.5-2.5 4.5-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/><circle cx="12" cy="6.5" r="2"/>'],
   ["Grateful", '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'],
 ];
-function checkinCard(d) {
+function checkinCard(d, feeling, history) {
   const prompts = [["well", "What went well?", "Write one small win from today…"], ["improve", "What to fix tomorrow?", "One gentle change for tomorrow…"], ["grateful", "3 things I am grateful for", "A person, a moment, a mercy…"]];
-  return `<section class="card checkin-card"><div class="cardhead"><h2 class="dual"><span>${t("Check in")}</span> <span class="muted">${t("with yourself")}</span></h2></div><div class="label-like">${t("How are you feeling?")}</div><div class="mood-orbs" role="group" aria-label="${t("How are you feeling?")}">${MOODS.map(([label, art], i) => `<button data-action="mood" data-value="${i + 1}" class="mood-orb ${d.mood === i + 1 ? "selected" : ""}" aria-label="${t(label)}" aria-pressed="${d.mood === i + 1}"><span class="orb"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${art}</svg></span><span class="orb-label">${t(label)}</span></button>`).join("")}</div><label for="stress">${t("Stress level")} <span id="stress-value">${d.stress || "—"}</span> / 5</label><input type="range" min="1" max="5" id="stress" value="${d.stress || 3}"><details class="fold-inline journal-fold" ${Object.values(d.journal || {}).some(Boolean) ? "open" : ""}><summary>${t("Your quiet reflection")}</summary><div class="journal-grid">${prompts.map(([k, l, ph]) => `<div><label for="journal-${k}">${t(l)}</label><textarea id="journal-${k}" data-journal="${k}" rows="3" placeholder="${t(ph)}">${esc(d.journal[k] || "")}</textarea></div>`).join("")}</div></details><small class="subtle">${icon("lock")} ${t("Saved on this device")}</small></section>`;
+  return `<section class="card checkin-card progress-group"><h2>${t("Wellbeing & reflection")}</h2>${feeling}<div class="mood-orbs" role="group" aria-label="${t("How are you feeling?")}">${MOODS.map(([label, art], i) => `<button data-action="mood" data-value="${i + 1}" class="mood-orb ${d.mood === i + 1 ? "selected" : ""}" aria-label="${t(label)}" aria-pressed="${d.mood === i + 1}"><span class="orb"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${art}</svg></span><span class="orb-label">${t(label)}</span></button>`).join("")}</div><div class="stress-row"><label for="stress">${t("Stress level")} <span id="stress-value">${d.stress || "—"}</span> / 5</label><input type="range" min="1" max="5" id="stress" value="${d.stress || 3}"></div><details class="fold-inline journal-fold"><summary>${t("Your quiet reflection")}</summary><div class="journal-grid">${prompts.map(([k, l, ph]) => `<div><label for="journal-${k}">${t(l)}</label><textarea id="journal-${k}" data-journal="${k}" rows="3" placeholder="${t(ph)}">${esc(d.journal[k] || "")}</textarea></div>`).join("")}</div><small class="subtle">${icon("lock")} ${t("Saved on this device")}</small></details>${history}</section>`;
 }
 
 // ---- Daily inspiration: verse, hadith, Name of Allah (stacked cards) ----

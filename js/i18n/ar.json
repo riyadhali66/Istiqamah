@@ -1423,5 +1423,14 @@
   "What's new in 2.27.0": "ما الجديد في 2.27.0",
   "A calmer new look: warm alabaster, a pine-green prayer card with a champagne-gold pattern, a new crescent-arch logo and two-tone feature icons.": "مظهر جديد أكثر هدوءًا: خلفية مرمرية دافئة، وبطاقة صلاة باللون الأخضر الصنوبري مع نقش ذهبي شمباني، وشعار جديد بهلال وقوس، وأيقونات ميزات بلونين.",
   "What's new in 2.27.1": "ما الجديد في 2.27.1",
-  "Qibla is now in the Today Features row, and the I'tidal step in the Salah guide has a new upright picture.": "أصبحت القبلة الآن في صف الميزات في صفحة اليوم، وخطوة الاعتدال في دليل الصلاة لها صورة جديدة للوقوف المستقيم."
+  "Qibla is now in the Today Features row, and the I'tidal step in the Salah guide has a new upright picture.": "أصبحت القبلة الآن في صف الميزات في صفحة اليوم، وخطوة الاعتدال في دليل الصلاة لها صورة جديدة للوقوف المستقيم.",
+  "Daily habits": "العادات اليومية",
+  "{done} / {total} completed today": "أُنجز اليوم {done} من {total}",
+  "Manage habits & Edit plan": "إدارة العادات وتعديل الخطة",
+  "{count} owed · Target {target}/day": "المتبقي {count} · الهدف {target} يوميًا",
+  "Wellbeing & reflection": "العافية والتأمل",
+  "Monthly Review & Next Month’s Goals": "مراجعة الشهر وأهداف الشهر القادم",
+  "Share Streak, Verse & Weekly Summary": "مشاركة سلسلة الأيام والآية والملخص الأسبوعي",
+  "Progress now puts habits, Qada and wellbeing at a glance. Open a row to edit, review or share.": "تعرض صفحة التقدم الآن العادات والقضاء والعافية بإيجاز. اضغط على أي صف للتعديل أو المراجعة أو المشاركة.",
+  "What's new in 2.28.0": "ما الجديد في 2.28.0"
 }
