@@ -72,7 +72,7 @@ function hero(d, p, prayers, next, summary) {
       <div class="hero-top">${heroNow(phase, next, isToday)}
         <div class="hero-meta">${locationButton(p, next, isToday)}<span class="date-text"><b>${esc(hijriService.format(session.selectedDate))}</b></span></div>
       </div>
-      <hr class="hero-divider"><button class="linkbtn hero-all" data-action="prayer-times">${t("View all prayer times")} <span aria-hidden="true" class="flip-rtl">→</span></button>
+      <button class="linkbtn hero-all" data-action="prayer-times">${t("View all prayer times")} <span aria-hidden="true" class="flip-rtl">→</span></button>
     </section>
     ${summary}
     ${prayerCheckIn()}

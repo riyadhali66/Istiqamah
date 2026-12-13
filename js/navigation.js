@@ -105,8 +105,9 @@ window.addEventListener("popstate", () => {
   rootBack();
 });
 
-document.addEventListener("toggle", event => {
-  const panel = event.target;
+// Native toggle events are queued tasks. Keep the panel in sync before a
+// subsequent input (such as changing language) can redraw the settings menu.
+function syncPanel(panel) {
   if (!panel.isConnected || !panel.matches?.("details[data-panel]") || !draw) return;
   if (panel.open) {
     for (const other of document.querySelectorAll("details[data-panel][open]")) {
@@ -116,4 +117,9 @@ document.addEventListener("toggle", event => {
   } else if (session.panel === panel.dataset.panel) session.panel = null;
   else return;
   recordRoute(draw);
-}, true);
+}
+new MutationObserver(records => {
+  for (const { target } of records) syncPanel(target);
+}).observe(document.getElementById("main"), {
+  subtree: true, attributes: true, attributeFilter: ["open"]
+});

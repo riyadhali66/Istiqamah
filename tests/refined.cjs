@@ -51,9 +51,9 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
     assert.equal(m['theme-color'], await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sky-top').trim()));
   });
 
-  await check('tab bar: full width on the bottom edge, frosted, hairline on top, 44px+ targets', async () => {
+  await check('tab bar: floating above the bottom edge, frosted, hairline around pill, 44px+ targets', async () => {
     const bar = page.locator('#sidebar'), box = await bar.boundingBox();
-    assert(Math.round(box.x) === 0 && Math.round(box.width) === 390 && Math.abs(box.y + box.height - 844) <= 1, JSON.stringify(box));
+    assert(Math.round(box.x) === 12 && Math.round(box.width) === 366 && Math.abs(box.y + box.height - 834) <= 1, JSON.stringify(box));
     const s = await bar.evaluate((e) => { const c = getComputedStyle(e); return [c.backdropFilter, c.borderTopWidth, c.borderTopColor]; });
     assert.match(s[0], /blur\(18px\)/); assert.equal(s[1], '1px'); assert.equal(s[2], rgb('E4DFD4'));
     for (const b of await bar.locator('.navbtn').all()) { const r = await b.boundingBox(); assert(r.height >= 44 && r.width >= 44, JSON.stringify(r)); }

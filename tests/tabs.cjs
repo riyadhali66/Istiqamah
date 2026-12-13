@@ -58,7 +58,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
       assert(size.width >= 60 && size.width <= 64 && size.width === size.height);
       assert(await icon.evaluate(el => getComputedStyle(el).boxShadow.includes('inset')));
     }
-    await page.screenshot({ path: 'docs/screenshots/release-2.24.0/tab-today.png' });
+    await page.screenshot({ animations:'disabled', path: 'docs/screenshots/release-2.24.0/tab-today.png' });
 
     assert.equal(await page.locator('.dash #day-picker, .dash .prayer-chip, .dash .deed-card, .quick-jump-card [data-id="more"]').count(), 0);
     assert(await page.locator('.daily-link[data-anchor="progress-qada"]').isVisible());
@@ -74,7 +74,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     assert.strictEqual(await page.locator('.deed-card').count(), 0, 'no duplicate deed prompt');
 
     await page.locator('.quick-intentions').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 75));
-    await page.screenshot({ path: 'docs/screenshots/release-2.24.0/tab-today-scrolled.png' });
+    await page.screenshot({ animations:'disabled', path: 'docs/screenshots/release-2.24.0/tab-today-scrolled.png' });
     await page.locator('.daily-link[data-feeling]').evaluate(el => el.scrollIntoView({block: 'center'}));
     await page.locator('.daily-link[data-feeling]').click();
     await page.locator('.feeling-sheet').waitFor();
@@ -84,16 +84,26 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     await page.locator('.dock-pill [data-action="nav"][data-id="tools"]').click();
     await page.locator('.worship-bento').waitFor();
     assert.strictEqual(await page.locator('.worship-bento li').count(), 6, '6 primary Bento items');
+    const motion = () => page.locator('.worship-bento > li').evaluateAll(items => items.map(item => {
+      const style = getComputedStyle(item);
+      return [style.animationName, style.animationDuration, style.animationDelay];
+    }));
+    assert((await motion()).every(([name, time]) => name === 'fade-in' && time === '0.15s'));
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const animation = await motion();
+    assert(animation.every(([name, time]) => name === 'rise' && time === '0.24s'));
+    assert.deepEqual(animation.map(([, , delay]) => Math.round(parseFloat(delay) * 1000)), [0,35,70,105,140,175]);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const id of ['quran', 'duas', 'dhikr', 'tasbih', 'manzil', 'qibla', 'prayers', 'calendar', 'hifz', 'fasting', 'ramadan', 'wealth', 'skills', 'words', 'library']) {
       assert.strictEqual(await page.locator(`#more-hub [data-action="tool"][data-id="${id}"]`).count(), 1, `tool ${id} reachable`);
     }
-    await page.screenshot({ path: 'docs/screenshots/release-2.24.0/tab-worship.png' });
+    await page.screenshot({ animations:'disabled', path: 'docs/screenshots/release-2.24.0/tab-worship.png' });
 
     assert.equal(await page.locator('.utility-shelf button').count(), 3);
     for (const tool of ['dhikr', 'duas']) {
       await page.locator(`.worship-bento [data-id="${tool}"]`).click();
       await page.locator('.guide-pill').waitFor();
-      await page.screenshot({ path: `docs/screenshots/release-2.24.0/tab-${tool}.png` });
+      await page.screenshot({ animations:'disabled', path: `docs/screenshots/release-2.24.0/tab-${tool}.png` });
       await page.locator('.dock [data-id="tools"]').click();
     }
 
@@ -129,7 +139,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     // 5. Progress tab: Daily intentions, score + streak, Qada tracker
     await page.locator('.dock-pill [data-action="nav"][data-id="progress"]').click();
     await page.locator('#progress-qada').waitFor();
-    await page.screenshot({ path: 'docs/screenshots/release-2.24.0/tab-progress.png' });
+    await page.screenshot({ animations:'disabled', path: 'docs/screenshots/release-2.24.0/tab-progress.png' });
 
     assert.equal(await page.locator('.week-bars time').count(), 7);
     await page.locator('[data-panel="consistency"] > summary').click();
@@ -170,7 +180,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     assert.strictEqual(await page.locator('#theme-select').count(), 1, 'theme select');
     assert.strictEqual(await page.locator('#sources').count(), 1, 'sources section');
     await page.locator("#toast.hide").waitFor({state:"attached"});
-    await page.screenshot({ path: 'docs/screenshots/release-2.24.0/tab-settings.png' });
+    await page.screenshot({ animations:'disabled', path: 'docs/screenshots/release-2.24.0/tab-settings.png' });
 
     for (const panel of ['personal','habits','ramadan','downloads']) {
       const detail = page.locator(`[data-panel="${panel}"]`);
@@ -210,7 +220,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
               return [...new Set(errors)];
             }, name);
             if (lang === 'ar' && theme === 'dark' && width === 390 && ['today','tools'].includes(name)) {
-              await page.screenshot({ path: `docs/screenshots/release-2.24.0/tab-${name}-ar-dark.png` });
+              await page.screenshot({ animations:'disabled', path: `docs/screenshots/release-2.24.0/tab-${name}-ar-dark.png` });
             }
             if (errors.length) issues.push([width,lang,theme,name,...errors]);
           }
