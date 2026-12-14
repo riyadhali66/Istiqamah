@@ -1435,5 +1435,8 @@
   "What's new in 2.28.0": "2.28.0 sürümünde yenilikler",
   "{prayer} since {time}": "{prayer} {time} itibarıyla",
   "What's new in 2.28.1": "2.28.1 sürümünde yenilikler",
-  "The prayer card now shows the time right now, with when the current prayer began underneath.": "Namaz kartı artık şu anki saati, altında da geçerli namazın başladığı saati gösteriyor."
+  "The prayer card now shows the time right now, with when the current prayer began underneath.": "Namaz kartı artık şu anki saati, altında da geçerli namazın başladığı saati gösteriyor.",
+  "In {n} min": "{n} dk sonra",
+  "What's new in 2.29.0": "2.29.0 sürümünde yenilikler",
+  "Android: a new prayer card at each prayer and at sunrise, with the time, your city, the sun's path and the next prayer, plus a Mark as prayed button.": "Android: her namaz vaktinde ve güneş doğarken yeni bir namaz kartı; saat, şehriniz, güneşin yolu ve sonraki namaz ile birlikte bir 'Kıldım' düğmesi."
 }

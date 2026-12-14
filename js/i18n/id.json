@@ -1435,5 +1435,8 @@
   "What's new in 2.28.0": "Yang baru di 2.28.0",
   "{prayer} since {time}": "{prayer} sejak {time}",
   "What's new in 2.28.1": "Yang baru di 2.28.1",
-  "The prayer card now shows the time right now, with when the current prayer began underneath.": "Kartu salat kini menampilkan waktu saat ini, dengan waktu mulai salat yang sedang berlangsung di bawahnya."
+  "The prayer card now shows the time right now, with when the current prayer began underneath.": "Kartu salat kini menampilkan waktu saat ini, dengan waktu mulai salat yang sedang berlangsung di bawahnya.",
+  "In {n} min": "{n} menit lagi",
+  "What's new in 2.29.0": "Yang baru di 2.29.0",
+  "Android: a new prayer card at each prayer and at sunrise, with the time, your city, the sun's path and the next prayer, plus a Mark as prayed button.": "Android: kartu salat baru di setiap waktu salat dan saat matahari terbit, berisi waktu, kota Anda, lintasan matahari, dan salat berikutnya, plus tombol Tandai sudah salat."
 }

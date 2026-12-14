@@ -19,5 +19,25 @@ const assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),p
  const future=m.buildNotifications({...ctx,providers:[key=>[{slot:30,title:'Future Friday reminder',date:new Date(key+'T10:00Z')}]]});assert.equal(future.length,49);
  globalThis.Capacitor={isNativePlatform:()=>true};globalThis.IstiqamahPlugins={Filesystem:{writeFile:async x=>calls.push(['write',x]),getUri:async()=>({uri:'file:///private/cache/backup.json'})},Share:{share:async x=>calls.push(['share',x])}};
  await platform.shareBackup('../backup.json','exact bytes\n');assert.equal(calls.find(c=>c[0]==='write')[1].data,'exact bytes\n');assert(!calls.find(c=>c[0]==='write')[1].path.includes('../'));assert.deepEqual(calls.find(c=>c[0]==='share')[1].files,['file:///private/cache/backup.json']);
- console.log('PASS native: detection, 7-day scheduling, offsets, toggles, stable IDs, no past alarms, permissions, exact fallback, owned cancellation, extension providers, private share bytes');
+ // 2.29.0: rich prayer cards (Android). Prayers move from plain notifications to PrayerCard; sunrise gets a card too.
+ const cardCtx={...ctx,prefs:{...prefs,before:0,prayers:{...prefs.prayers,Isha:true}},sunrise:key=>new Date(key+'T06:30:00Z'),format:d=>d.toISOString().slice(11,16),place:'Al Ain City',
+  calculate:key=>[['Fajr','05:00'],['Dhuhr','12:00'],['Asr','15:00'],['Maghrib','18:00'],['Isha','19:30']].map(([name,hm])=>({name,date:new Date(key+'T'+hm+':00Z')}))};
+ const cards=m.buildPrayerCards(cardCtx);assert.equal(cards.length,42,'6 cards a day for 7 days');
+ const fajr=cards[0];assert.deepEqual([fajr.label,fajr.name,fajr.time,fajr.place,fajr.next,fajr.current,fajr.prayer,fajr.action,fajr.day],['Now','Fajr','05:00','Al Ain City','Sunrise at 06:30',0,'Fajr','Mark as prayed','2027-02-08']);
+ assert.equal(fajr.events.length,6);assert.equal(fajr.id,m.notificationId('2027-02-08',0));
+ const sr=cards[1];assert.deepEqual([sr.name,sr.current,sr.prayer,sr.action,sr.next,sr.id],['Sunrise',1,'','','Dhuhr at 12:00',m.notificationId('2027-02-08',5)]);
+ assert.equal(cards[5].next,'Fajr at 05:00','Isha points to tomorrow\'s Fajr');
+ assert.equal(new Set(cards.map(c=>c.id)).size,42);assert(cards.every((c,i)=>!i||c.at>=cards[i-1].at));
+ const lead=m.buildPrayerCards({...cardCtx,prefs:{...cardCtx.prefs,before:10}});assert.equal(lead[0].label,'In 10 min');assert.equal(lead[0].at,Date.parse('2027-02-08T04:50:00Z'));assert.equal(lead[0].time,'05:00','the card shows the prayer time, not the alarm time');
+ assert.equal(lead.find(c=>c.name==='Sunrise').label,'Now','sunrise is not shifted');
+ assert.equal(m.buildPrayerCards({...cardCtx,prefs:{...cardCtx.prefs,sunrise:false}}).filter(c=>c.name==='Sunrise').length,0);
+ assert(m.validNativePrefs({...prefs,sunrise:false})&&m.validNativePrefs(prefs)&&!m.validNativePrefs({...prefs,sunrise:'yes'}),'sunrise is optional so saved settings stay valid');
+ assert(m.buildPrayerCards({...cardCtx,now:Date.parse('2027-02-08T13:00Z')}).every(c=>c.at>Date.parse('2027-02-08T13:00Z')));
+ assert.equal(m.buildPrayerCards({...cardCtx,prefs:{...cardCtx.prefs,enabled:false}}).length,0);
+ const plain=m.buildNotifications({...ctx,cards:true});assert(!plain.some(n=>m.PRAYERS.includes(n.title)),'no duplicate plain prayer notifications');assert(plain.some(n=>n.title==='Morning adhkar'));
+ const cardCalls=[],cardPlugin={schedule:async o=>cardCalls.push(['schedule',o]),cancelAll:async()=>cardCalls.push(['cancelAll'])};
+ permission='granted';calls.length=0;r=await m.scheduleNative(plugin,cardCtx,cardPlugin);
+ assert.equal(cardCalls[0][1].items.length,42);assert.equal(cardCalls[0][1].channelId,'istiqamah-reminders-v1');assert(!calls.find(c=>c[0]==='schedule')[1].notifications.some(n=>m.PRAYERS.includes(n.title)));
+ permission='denied';cardCalls.length=0;await m.scheduleNative(plugin,cardCtx,cardPlugin);assert.deepEqual(cardCalls,[['cancelAll']],'permission off clears the cards');
+ console.log('PASS native: detection, 7-day scheduling, offsets, toggles, stable IDs, no past alarms, permissions, exact fallback, owned cancellation, extension providers, private share bytes, rich prayer cards (content, sunrise, lead time, no duplicates, cancel)');
 })().catch(e=>{console.error(e);process.exitCode=1;});

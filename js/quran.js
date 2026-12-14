@@ -1,5 +1,5 @@
-import { contentService } from "./content.js?v=2.28.1";
-import { session } from "./session.js?v=2.28.1";
+import { contentService } from "./content.js?v=2.29.0";
+import { session } from "./session.js?v=2.29.0";
 
 const quranService = {
   daily: () => contentService.daily("quran"),

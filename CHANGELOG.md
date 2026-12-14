@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.29.0 — Android prayer card
+
+- New rich notification at each prayer (and at sunrise), drawn natively in pine green and champagne gold: folded "Now · Fajr | 5:30 am"; opened with the big time, city, the sun's path with a dot for Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha, and the next event ("Sunrise at 6:47 am").
+- "Mark as prayed" stays on the prayer cards; sunrise has a card without it (turn it off under Android reminders → Sunrise).
+- With "minutes before prayer" set, the card says "In 10 min" and still shows the prayer's own time.
+- Native `PrayerCard` plugin: exact alarms when allowed, re-armed after a reboot or update; plain notifications remain for habits, check-ins and the other reminders. The website is unchanged.
+
 ## 2.28.1 — Live clock on the prayer card
 
 - The big number on the Today prayer card is now the live clock (12h/24h as set). Under it, "Isha since 6:47 pm" says when the current prayer began; before, the start time stood alone and read like a wrong clock.
