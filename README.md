@@ -1,10 +1,12 @@
-# Istiqamah 2.28.0
+# Istiqamah 2.28.1
 
 **Progress** shows your score, weekly rhythm, daily habits, Qada balances and wellbeing. Select a row to manage habits, record missed prayers or fasts, see feeling history, review monthly goals or share a summary. Use Back to return to the overview.
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam, Hindi, Tamil, Bengali, Indonesian and Turkish; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.28.1** • The prayer card shows the live clock, with "Isha since 6:47 pm" underneath.
 
 **New in 2.28.0** • A compact Progress tab (about 1.7 screens instead of 6): daily habits, qada and wellbeing at a glance, with each editor opening in its own view.
 

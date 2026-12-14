@@ -1432,5 +1432,8 @@
   "Monthly Review & Next Month’s Goals": "মাসিক পর্যালোচনা ও আগামী মাসের লক্ষ্য",
   "Share Streak, Verse & Weekly Summary": "ধারাবাহিকতা, আয়াত ও সাপ্তাহিক সারাংশ শেয়ার করুন",
   "Progress now puts habits, Qada and wellbeing at a glance. Open a row to edit, review or share.": "অগ্রগতিতে এখন অভ্যাস, কাজা ও সুস্থতা এক নজরে দেখুন। সম্পাদনা, পর্যালোচনা বা শেয়ার করতে সংশ্লিষ্ট সারিতে চাপুন।",
-  "What's new in 2.28.0": "2.28.0-এ নতুন কী"
+  "What's new in 2.28.0": "2.28.0-এ নতুন কী",
+  "{prayer} since {time}": "{prayer} {time} থেকে",
+  "What's new in 2.28.1": "2.28.1-এ নতুন কী",
+  "The prayer card now shows the time right now, with when the current prayer began underneath.": "নামাজ কার্ড এখন বর্তমান সময় দেখায়, আর তার নিচে বর্তমান নামাজ শুরুর সময়।"
 }

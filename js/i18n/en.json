@@ -1432,5 +1432,8 @@
   "Monthly Review & Next Month’s Goals": "Monthly Review & Next Month’s Goals",
   "Share Streak, Verse & Weekly Summary": "Share Streak, Verse & Weekly Summary",
   "Progress now puts habits, Qada and wellbeing at a glance. Open a row to edit, review or share.": "Progress now puts habits, Qada and wellbeing at a glance. Open a row to edit, review or share.",
-  "What's new in 2.28.0": "What's new in 2.28.0"
+  "What's new in 2.28.0": "What's new in 2.28.0",
+  "{prayer} since {time}": "{prayer} since {time}",
+  "What's new in 2.28.1": "What's new in 2.28.1",
+  "The prayer card now shows the time right now, with when the current prayer began underneath.": "The prayer card now shows the time right now, with when the current prayer began underneath."
 }

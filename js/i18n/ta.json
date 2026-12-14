@@ -1432,5 +1432,8 @@
   "Monthly Review & Next Month’s Goals": "மாத மதிப்பாய்வும் அடுத்த மாத இலக்குகளும்",
   "Share Streak, Verse & Weekly Summary": "தொடர்ச்சி, வசனம், வாரச் சுருக்கத்தைப் பகிர்க",
   "Progress now puts habits, Qada and wellbeing at a glance. Open a row to edit, review or share.": "முன்னேற்றத்தில் பழக்கங்கள், களா, நலம் ஆகியவற்றை ஒரே பார்வையில் காணலாம். திருத்த, மதிப்பாய்வு செய்ய அல்லது பகிர உரிய வரியைத் தொடவும்.",
-  "What's new in 2.28.0": "2.28.0 இல் புதியவை"
+  "What's new in 2.28.0": "2.28.0 இல் புதியவை",
+  "{prayer} since {time}": "{prayer} {time} முதல்",
+  "What's new in 2.28.1": "2.28.1 இல் புதியவை",
+  "The prayer card now shows the time right now, with when the current prayer began underneath.": "தொழுகை அட்டை இப்போது தற்போதைய நேரத்தைக் காட்டுகிறது; கீழே தற்போதைய தொழுகை தொடங்கிய நேரம்."
 }

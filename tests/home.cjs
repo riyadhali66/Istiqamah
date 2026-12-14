@@ -27,7 +27,7 @@ async function check(label, fn) {
   const page = await context.newPage(), errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await context.route((url) => url.origin !== base, (route) => route.abort());
-  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.28.0", "seen"));
+  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.28.1", "seen"));
   await page.clock.setFixedTime(new Date("2026-12-09T06:05:00+04:00"));
   await page.goto(base);
   await page.waitForFunction(() => !!window.Istiqamah);
@@ -170,6 +170,16 @@ async function check(label, fn) {
   await check("2.21.2: times are 12-hour (\"6:47 pm\") by default; the Prayer times switch flips to 24h and back", async () => {
     await home();
     assert.match(await page.locator("#sky-current-time").innerText(), /^\d{1,2}:\d{2} pm$/);
+    // 2.28.1: the big number is the live clock; "Isha since <start>" sits under it.
+    const clock = await page.evaluate(() => { const d = new Date(), h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; });
+    assert.equal(await page.locator("#sky-current-time").innerText(), clock, "big number is the current time");
+    assert.match(await page.locator("#sky-since").innerText(), /^Isha since \d{1,2}:\d{2} pm$/);
+    const since = await page.locator("#sky-since").innerText();
+    await goToPrayer("Isha", 2 * 3600e3 + 1000); // two hours into Isha: the clock moves on, "since" stays
+    await page.waitForFunction((c) => document.querySelector("#sky-current-time")?.textContent !== c, clock);
+    assert.equal(await page.locator("#sky-since").innerText(), since, "since keeps the prayer's start time");
+    assert.notEqual(await page.locator("#sky-current-time").innerText(), clock, "the big number follows the clock");
+    await goToPrayer("Isha", 1000);
     assert.match(await page.locator("#sky-next").innerText(), /^Fajr at \d{1,2}:\d{2} am$/);
     await page.locator('#prayers-card [data-action="prayer-times"]').last().click();
     await page.locator("#prayer-times-card").waitFor();
@@ -193,7 +203,7 @@ async function check(label, fn) {
     await home(); // cached: shows at once, no lookup
     assert.equal(await page.locator("#loc-capsule .loc-place").innerText(), "Al Ain City");
     assert.doesNotMatch(await page.locator(".dash-hero").innerText(), /\d+\.\d{2}, \d+\.\d{2}/);
-    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.28.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
+    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.28.1")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
     assert.equal(nearest, null, "nothing within 40 km gives no name");
     await page.evaluate(() => { Istiqamah.state.profile.city = "My Town"; Istiqamah.storage.save(); });
     await home();
@@ -381,8 +391,8 @@ async function check(label, fn) {
   await check("all five catalogs match, and the new worker serves the worship views offline", async () => {
     const catalogs = ["en", "ar", "ur", "ml", "hi", "ta", "bn", "id", "tr"].map((lang) => JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`)));
     for (const catalog of catalogs) assert.deepEqual(Object.keys(catalog).sort(), Object.keys(catalogs[0]).sort());
-    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.28.0"]));
-    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-28-0")));
+    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.28.1"]));
+    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-28-1")));
     await context.setOffline(true);
     await page.reload();
     await feature("duas");
@@ -390,8 +400,8 @@ async function check(label, fn) {
     await page.locator('[data-rabbana="2:127"]').waitFor();
     await page.setViewportSize({ width: 320, height: 844 });
     await page.evaluate(async () => {
-      const { loadTranslations } = await import("./js/i18n.js?v=2.28.0");
-      const { session } = await import("./js/session.js?v=2.28.0");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.28.1");
+      const { session } = await import("./js/session.js?v=2.28.1");
       await loadTranslations("ar");
       session.lang = "ar";
       session.state.settings.theme = "dark";
