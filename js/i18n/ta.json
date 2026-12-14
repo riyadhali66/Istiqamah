@@ -1435,5 +1435,8 @@
   "What's new in 2.28.0": "2.28.0 இல் புதியவை",
   "{prayer} since {time}": "{prayer} {time} முதல்",
   "What's new in 2.28.1": "2.28.1 இல் புதியவை",
-  "The prayer card now shows the time right now, with when the current prayer began underneath.": "தொழுகை அட்டை இப்போது தற்போதைய நேரத்தைக் காட்டுகிறது; கீழே தற்போதைய தொழுகை தொடங்கிய நேரம்."
+  "The prayer card now shows the time right now, with when the current prayer began underneath.": "தொழுகை அட்டை இப்போது தற்போதைய நேரத்தைக் காட்டுகிறது; கீழே தற்போதைய தொழுகை தொடங்கிய நேரம்.",
+  "In {n} min": "{n} நிமிடத்தில்",
+  "What's new in 2.29.0": "2.29.0 இல் புதியவை",
+  "Android: a new prayer card at each prayer and at sunrise, with the time, your city, the sun's path and the next prayer, plus a Mark as prayed button.": "ஆண்ட்ராய்டு: ஒவ்வொரு தொழுகைக்கும் சூரிய உதயத்திற்கும் புதிய தொழுகை அட்டை — நேரம், உங்கள் நகரம், சூரியனின் பாதை, அடுத்த தொழுகை, மற்றும் 'தொழுதேன்' பொத்தான்."
 }

@@ -1435,5 +1435,8 @@
   "What's new in 2.28.0": "2.28.0-এ নতুন কী",
   "{prayer} since {time}": "{prayer} {time} থেকে",
   "What's new in 2.28.1": "2.28.1-এ নতুন কী",
-  "The prayer card now shows the time right now, with when the current prayer began underneath.": "নামাজ কার্ড এখন বর্তমান সময় দেখায়, আর তার নিচে বর্তমান নামাজ শুরুর সময়।"
+  "The prayer card now shows the time right now, with when the current prayer began underneath.": "নামাজ কার্ড এখন বর্তমান সময় দেখায়, আর তার নিচে বর্তমান নামাজ শুরুর সময়।",
+  "In {n} min": "{n} মিনিটে",
+  "What's new in 2.29.0": "2.29.0-এ নতুন কী",
+  "Android: a new prayer card at each prayer and at sunrise, with the time, your city, the sun's path and the next prayer, plus a Mark as prayed button.": "অ্যান্ড্রয়েড: প্রতি নামাজে ও সূর্যোদয়ে নতুন নামাজ কার্ড — সময়, আপনার শহর, সূর্যের পথ ও পরের নামাজ, সঙ্গে «নামাজ পড়েছি» বোতাম।"
 }

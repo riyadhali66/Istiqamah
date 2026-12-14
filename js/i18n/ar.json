@@ -1435,5 +1435,8 @@
   "What's new in 2.28.0": "ما الجديد في 2.28.0",
   "{prayer} since {time}": "{prayer} منذ {time}",
   "What's new in 2.28.1": "ما الجديد في 2.28.1",
-  "The prayer card now shows the time right now, with when the current prayer began underneath.": "تعرض بطاقة الصلاة الآن الوقت الحالي، وتحته وقت بدء الصلاة الحالية."
+  "The prayer card now shows the time right now, with when the current prayer began underneath.": "تعرض بطاقة الصلاة الآن الوقت الحالي، وتحته وقت بدء الصلاة الحالية.",
+  "In {n} min": "بعد {n} د",
+  "What's new in 2.29.0": "ما الجديد في 2.29.0",
+  "Android: a new prayer card at each prayer and at sunrise, with the time, your city, the sun's path and the next prayer, plus a Mark as prayed button.": "أندرويد: بطاقة صلاة جديدة عند كل صلاة وعند الشروق، فيها الوقت ومدينتك ومسار الشمس والصلاة التالية، مع زر «تمّت الصلاة»."
 }

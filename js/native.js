@@ -1,18 +1,19 @@
-import { isNative,shareBackup } from './native-platform.js?v=2.28.1';
-import { nativeDefaults,scheduleNative,validNativePrefs,PRAYER_TRACK } from './native-model.js?v=2.28.1';
-import { session } from './session.js?v=2.28.1';
-import { prayerService } from './prayer.js?v=2.28.1';
-import { ramadanService } from './ramadan.js?v=2.28.1';
-import { today,offsetDay } from './dates.js?v=2.28.1';
-import { zonedDate } from './schedule.js?v=2.28.1';
-import { deliverPrayerNotification } from './faith-events.js?v=2.28.1';
-import { faithProviders } from './faith.js?v=2.28.1';
-import { storage } from './storage.js?v=2.28.1';
-import { t } from './i18n.js?v=2.28.1';
-import { render } from './ui/core.js?v=2.28.1';
-import { toast,esc } from './utils.js?v=2.28.1';
+import { isNative,shareBackup } from './native-platform.js?v=2.29.0';
+import { nativeDefaults,scheduleNative,validNativePrefs,PRAYER_TRACK } from './native-model.js?v=2.29.0';
+import { session } from './session.js?v=2.29.0';
+import { prayerService } from './prayer.js?v=2.29.0';
+import { ramadanService } from './ramadan.js?v=2.29.0';
+import { today,offsetDay } from './dates.js?v=2.29.0';
+import { zonedDate } from './schedule.js?v=2.29.0';
+import { deliverPrayerNotification } from './faith-events.js?v=2.29.0';
+import { faithProviders } from './faith.js?v=2.29.0';
+import { storage } from './storage.js?v=2.29.0';
+import { t } from './i18n.js?v=2.29.0';
+import { cachedPlace } from './places.js?v=2.29.0';
+import { render } from './ui/core.js?v=2.29.0';
+import { toast,esc } from './utils.js?v=2.29.0';
 let initialized=false,signature='',queue=Promise.resolve(),actionLanguage;
-import { navigateBack } from "./navigation.js?v=2.28.1";
+import { navigateBack } from "./navigation.js?v=2.29.0";
 const prefs=()=>session.state.settings.nativeNotifications || nativeDefaults();
 export function rescheduleNative(force=false){
  if(!isNative()||session.storageError)return Promise.resolve();
@@ -29,7 +30,10 @@ export function rescheduleNative(force=false){
     }] });
     actionLanguage = lang;
   }
-  const result=await scheduleNative(plugin,{prefs:prefs(),start:today(),now:Date.now(),offsetDay,calculate:key=>prayerService.calculate(key),timeOnDate:zonedDate,preparation:key=>ramadanService.preparation(key),providers:faithProviders({timeOnDate:zonedDate}),t});
+  // 2.29.0: prayer times (and sunrise) go to the native PrayerCard when this APK has it.
+  const cards=window.IstiqamahPlugins.PrayerCard||null,pr=session.state.profile;
+  const result=await scheduleNative(plugin,{prefs:prefs(),start:today(),now:Date.now(),offsetDay,calculate:key=>prayerService.calculate(key),timeOnDate:zonedDate,preparation:key=>ramadanService.preparation(key),providers:faithProviders({timeOnDate:zonedDate}),t,
+   sunrise:key=>prayerService.sunrise(key),format:d=>prayerService.format(d),place:pr.city||cachedPlace(pr.lat,pr.lon)||pr.country||''},cards);
   const out=document.querySelector('#native-status');if(out)out.textContent=t(result.permission!=='granted'?'Notifications are off.':result.exact==='granted'?'Reminders scheduled for the next seven days.':'Reminders scheduled. Android may delay delivery without exact alarm permission.');
  }).catch(()=>{signature='';toast('Android reminders could not be scheduled. Check notification settings and reopen the app.');});
  return queue;
@@ -42,6 +46,8 @@ export async function initializeNative(){
    if (actionId !== 'tap' && actionId !== PRAYER_TRACK) return;
    if (notification?.extra?.owner === 'istiqamah') deliverPrayerNotification(notification.extra);
  });
+ // 2.29.0: "Mark as prayed" on the prayer card opens the app with the day and prayer.
+ await p.PrayerCard?.addListener('prayerTrack',({day,prayer})=>deliverPrayerNotification({owner:'istiqamah',type:PRAYER_TRACK,day,prayer}));
  window.IstiqamahExportText=shareBackup;
  await p.StatusBar.setBackgroundColor({color:'#F6F5EE'}).catch(()=>{});
  await p.StatusBar.setStyle({style:'LIGHT'}).catch(()=>{});
@@ -49,7 +55,7 @@ export async function initializeNative(){
  await p.App.addListener('appStateChange',({isActive})=>{if(isActive)rescheduleNative(true);});
  await p.App.addListener('backButton', () => navigateBack(() => p.App.exitApp()));
  window.addEventListener('istiqamah:saved',()=>rescheduleNative());
- document.querySelector('#modal').addEventListener('close',()=>{if(!session.state.onboarded&&!session.storageError&&!document.querySelector('#modal').open&&!document.querySelector('#wizard').open&&!document.querySelector('#native-welcome'))import('./ui/onboarding.js?v=2.28.1').then(m=>m.showWizard());});
+ document.querySelector('#modal').addEventListener('close',()=>{if(!session.state.onboarded&&!session.storageError&&!document.querySelector('#modal').open&&!document.querySelector('#wizard').open&&!document.querySelector('#native-welcome'))import('./ui/onboarding.js?v=2.29.0').then(m=>m.showWizard());});
  document.addEventListener('click',async e=>{
   const a=e.target.closest('a[href]');
   if(a){const url=new URL(a.href,location.href);if(['https:','http:'].includes(url.protocol)&&url.origin!==location.origin){e.preventDefault();p.Browser.open({url:url.href}).catch(()=>toast('Could not open the browser.'));}}
@@ -67,7 +73,7 @@ export async function initializeNative(){
  });
  document.addEventListener('change',async e=>{
   const el=e.target;
-  if(el.id==='native-import-file'&&el.files?.[0]){await (await import('./ui/backups.js?v=2.28.1')).handleBackupFile(el.files[0]);el.value='';return;}
+  if(el.id==='native-import-file'&&el.files?.[0]){await (await import('./ui/backups.js?v=2.29.0')).handleBackupFile(el.files[0]);el.value='';return;}
   if(!el.matches('[data-native-pref],[data-native-prayer],[data-native-habit],[data-native-time]'))return;
   const value=structuredClone(prefs());
   if(el.dataset.nativePref)value[el.dataset.nativePref]=el.type==='checkbox'?el.checked:Number(el.value);
@@ -85,9 +91,9 @@ function showWelcome(){
  const d=document.createElement('dialog');d.id='native-welcome';d.setAttribute('aria-labelledby','native-welcome-title');
  d.innerHTML=`<h2 id="native-welcome-title">${esc(t('Already using Istiqamah on the website? Import your backup'))}</h2><p>${esc(t('On the website, open Settings and export a backup. Save it to your phone, then select it here. Encrypted backups need your passphrase. Website records do not transfer automatically.'))}</p><button class="btn" id="native-welcome-import">${esc(t('Import backup'))}</button><input type="file" accept="application/json,.json" id="native-welcome-file" hidden><button class="btn secondary" id="native-welcome-new">${esc(t('Start a new plan'))}</button>`;
  document.body.append(d);d.showModal();
- const start=async()=>{d.close();d.remove();(await import('./ui/onboarding.js?v=2.28.1')).showWizard();};
+ const start=async()=>{d.close();d.remove();(await import('./ui/onboarding.js?v=2.29.0')).showWizard();};
  d.oncancel=e=>{e.preventDefault();start();};
  d.querySelector('#native-welcome-new').onclick=start;
  d.querySelector('#native-welcome-import').onclick=()=>d.querySelector('input').click();
- d.querySelector('input').onchange=async e=>{if(e.target.files?.[0]){d.close();await (await import('./ui/backups.js?v=2.28.1')).handleBackupFile(e.target.files[0]);d.remove();if(!document.querySelector('#modal').open&&!session.state.onboarded)(await import('./ui/onboarding.js?v=2.28.1')).showWizard();}};
+ d.querySelector('input').onchange=async e=>{if(e.target.files?.[0]){d.close();await (await import('./ui/backups.js?v=2.29.0')).handleBackupFile(e.target.files[0]);d.remove();if(!document.querySelector('#modal').open&&!session.state.onboarded)(await import('./ui/onboarding.js?v=2.29.0')).showWizard();}};
 }

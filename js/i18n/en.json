@@ -1435,5 +1435,8 @@
   "What's new in 2.28.0": "What's new in 2.28.0",
   "{prayer} since {time}": "{prayer} since {time}",
   "What's new in 2.28.1": "What's new in 2.28.1",
-  "The prayer card now shows the time right now, with when the current prayer began underneath.": "The prayer card now shows the time right now, with when the current prayer began underneath."
+  "The prayer card now shows the time right now, with when the current prayer began underneath.": "The prayer card now shows the time right now, with when the current prayer began underneath.",
+  "In {n} min": "In {n} min",
+  "What's new in 2.29.0": "What's new in 2.29.0",
+  "Android: a new prayer card at each prayer and at sunrise, with the time, your city, the sun's path and the next prayer, plus a Mark as prayed button.": "Android: a new prayer card at each prayer and at sunrise, with the time, your city, the sun's path and the next prayer, plus a Mark as prayed button."
 }
