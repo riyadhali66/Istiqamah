@@ -1,12 +1,18 @@
-import { entries as catalog, aliases, archive } from './adhkar-data.js?v=2.29.0';
-import { tarefeEntries } from './adhkar-tarefe.js?v=2.29.0';
-import { reviewedEntries } from "./reviewed-adhkar.js?v=2.29.0";
-import { session } from './session.js?v=2.29.0';
-import { getDay } from './records.js?v=2.29.0';
-import { storage } from './storage.js?v=2.29.0';
-import { today } from './dates.js?v=2.29.0';
+import { entries as catalog, aliases, archive } from './adhkar-data.js?v=2.30.0';
+import { tarefeEntries } from './adhkar-tarefe.js?v=2.30.0';
+import { reviewedEntries } from "./reviewed-adhkar.js?v=2.30.0";
+import { session } from './session.js?v=2.30.0';
+import { getDay } from './records.js?v=2.30.0';
+import { storage } from './storage.js?v=2.30.0';
+import { today } from './dates.js?v=2.30.0';
 // Legacy IDs remain resolvable for saved progress and dedicated guided sets.
-const entries = reviewedEntries.flatMap((entry) => {
+// 2.30.0: readings restored to the active library at the user's request, reusing their existing
+// catalog entries verbatim (Arabic, translation, count, reference); no new text.
+const restored = [["seen-morning-17", "seen-evening-17"]].map(([id, eveningId]) => {
+  const e = catalog.find((x) => x.id === id);
+  return e && { ...e, reviewId: "R1", category: "morning", categoryLabel: "Morning dua", contexts: ["morning", "evening"], eveningId, translations: { en: e.en } };
+}).filter(Boolean);
+const entries = [...reviewedEntries, ...restored].flatMap((entry) => {
   if (!entry.contexts.includes("morning") || !entry.contexts.includes("evening")) return [entry];
   // One reading can have a separate prescribed occurrence in each period.
   return [

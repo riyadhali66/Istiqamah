@@ -67,7 +67,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   await context.addInitScript(() => {
     // These checks search the full Hisn al-Muslim list; the At-Tarefe default has its own suite (prayers.cjs).
     if (!localStorage.getItem('istiqamah.adhkarSet')) localStorage.setItem('istiqamah.adhkarSet', 'full');
-    localStorage.setItem('istiqamah.releaseSeen.2.29.0', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.30.0', 'seen');
     window.__tts = [];
     const fake = { getVoices: () => [{ lang: 'ar-SA', name: 'Test Arabic' }], speak(u) { window.__tts.push(['speak', u.text, u.lang]); fake.last = u; }, cancel() { window.__tts.push(['cancel']); }, addEventListener() {} };
     Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
@@ -180,8 +180,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
     await input.fill('debt');
     assert(await page.locator('#duas-results').isVisible()); assert(!(await page.locator('#duas-browse').isVisible()));
     assert(await page.locator('#duas-results [data-speak="azkar-5a0feb3546279c367a2f"]').count());
-    await input.fill('حسبي الله لا اله الا هو');
-    assert(await page.locator('#duas-results [data-speak="seen-morning-17"]').count());
+    // 2.30.0: the reviewed library (Arabic search ignores harakat and hamza forms).
+    await input.fill('اللهم اني اعوذ بك من الخبث والخبائث');
+    assert(await page.locator('#duas-results [data-speak="reviewed-a19"]').count());
     assert.equal(await input.evaluate((el) => el === document.activeElement), true, 'focus stays in the search box');
     await input.fill('qqqzzz');
     assert(await page.locator('#duas-results .search-empty').isVisible());
@@ -196,8 +197,10 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
 
   await check('play/pause: switching duas stops the first', async () => {
     await page.locator('#search-duas').fill('anxiety');
-    const rows = page.locator('#duas-results [data-speak]');
-    const a = rows.nth(0), b = rows.nth(1);
+    // 2.30.0: reviewed library cards fold open before their play buttons show.
+    const cards = page.locator('#duas-results details[data-library-entry]');
+    await cards.nth(0).locator(':scope > summary').click(); await cards.nth(1).locator(':scope > summary').click();
+    const a = cards.nth(0).locator('[data-speak]'), b = cards.nth(1).locator('[data-speak]');
     await a.click(); assert.equal(await a.getAttribute('aria-pressed'), 'true');
     await b.click();
     const dbg = await page.evaluate(() => [...document.querySelectorAll('#duas-results [data-speak]')].slice(0, 3).map((x) => x.dataset.speak + ':' + x.getAttribute('aria-pressed')).join(' ') + ' tts=' + JSON.stringify(window.__tts.slice(-3).map((x) => x[0])));
@@ -210,10 +213,11 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
     await nav('reflections');
     await page.locator('#adhkar-list [data-search-id]').first().waitFor();
     const all = await page.locator('#adhkar-list [data-search-id]').count();
-    await page.locator('#search-adhkar').fill('استغفر');
+    // 2.30.0: the reviewed morning list (14 readings; 7 begin with or contain "Allahumma").
+    await page.locator('#search-adhkar').fill('اللهم');
     const shown = await page.locator('#adhkar-list [data-search-id]:not([hidden])').count();
     assert(shown >= 1 && shown < all, `${shown} of ${all}`);
-    assert(await page.locator('#adhkar-list [data-search-id="seen-morning-33"]').isVisible());
+    assert(await page.locator('#adhkar-list [data-search-id="seen-morning-11"]').isVisible());
     await page.locator('#search-adhkar').fill('qqqzzz');
     assert(await page.locator('#adhkar-list .search-empty').isVisible());
     await page.locator('[data-search-clear="adhkar"]').click();
@@ -229,7 +233,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await nav('reflections');
     assert(await page.locator('#adhkar-list .tr').first().isHidden());
     assert.equal(await page.locator('[data-tr-lang="none"]').first().getAttribute('aria-checked'), 'true');
-    await page.locator('[data-dhikr-open="seen-morning-17"]').click();
+    await page.locator('[data-dhikr-open="seen-morning-11"]').click();
     assert(await page.locator('#dhikr .dhikr-tr').isHidden());
     await page.locator('#dhikr [data-tr-lang="en"]').click();
     assert(await page.locator('#dhikr .dhikr-tr').isVisible());
@@ -237,7 +241,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   });
 
   await check('counter: Play does not count, and closing the counter stops reading', async () => {
-    const id = 'seen-morning-17', before = await page.evaluate((id) => Istiqamah.getDay().adhkarCounts[id] || 0, id);
+    const id = 'seen-morning-11', before = await page.evaluate((id) => Istiqamah.getDay().adhkarCounts[id] || 0, id);
     await page.locator('#dhikr [data-speak]').click();
     assert.equal(await page.locator('#dhikr [data-speak]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.evaluate((id) => Istiqamah.getDay().adhkarCounts[id] || 0, id), before);
@@ -250,13 +254,14 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
 
   await check('Quran passages in adhkar use the recitation, not the synthetic voice', async () => {
     const before = (await page.evaluate(() => window.__tts)).filter((x) => x[0] === 'speak').length;
-    await page.locator('#adhkar-list [data-speak="seen-morning-2"]').click();
-    await page.waitForFunction(() => !document.querySelector('[data-speak="seen-morning-2"]').classList.contains('playing'));
+    // 2.30.0: Al-Ikhlas, Al-Falaq and An-Nas in the reviewed morning list (reviewed-a12).
+    await page.locator('#adhkar-list [data-speak="reviewed-a12"]').click();
+    await page.waitForFunction(() => !document.querySelector('[data-speak="reviewed-a12"]').classList.contains('playing'));
     assert.equal((await page.evaluate(() => window.__tts)).filter((x) => x[0] === 'speak').length, before);
   });
 
   await check('Arabic UI: right-to-left feeling sheet, English translation still shown', async () => {
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.29.0'), { loadTranslations } = await import('./js/i18n.js?v=2.29.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.30.0'), { loadTranslations } = await import('./js/i18n.js?v=2.30.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     await nav('progress');
     await page.locator('[data-feeling="open"]').click();
     await page.locator('[data-feeling="emotion"][data-id="hope"]').click();

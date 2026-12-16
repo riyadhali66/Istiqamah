@@ -76,4 +76,6 @@ review are not displayed as prescribed practice. Repeatable morning and evening 
 available to historical IDs and the dedicated At-Tarefe guided sets so that
 stored data can still be read.
 
+R1 (`seen-morning-17` / `seen-evening-17`, حَسْبِيَ اللَّهُ ×7) is restored to the active library from the existing Seen Arabic catalog entry, unchanged.
+
 The 3D subject illustrations were generated for this interface using the app’s existing prayer-guide art as a visual reference.
