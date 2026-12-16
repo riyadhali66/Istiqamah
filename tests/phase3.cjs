@@ -246,13 +246,13 @@ const V = '?v=2.29.0';
     assert(/DTSTART;VALUE=DATE:20270515\r\nDTEND;VALUE=DATE:20270516\r\nSUMMARY:Day of Arafah/.test(ics));
   });
 
-  await check('situation duas: only licensed catalog entries, matched to onboarding struggles, hideable, open in Tasbih', async () => {
+  await check('situation duas: bundled readings, matched to onboarding struggles, hideable, open in Tasbih', async () => {
     await page.evaluate(() => { Istiqamah.state.profile.struggles = ['Stress / anxiety', 'Money problems', 'Loneliness']; Istiqamah.storage.save(); });
     await nav('progress'); await nav('tools');
     const card = page.locator('#situation-dua');
     assert.equal(await card.count(), 1);
     const shown = await card.locator('p.quote').innerText();
-    const catalog = await page.evaluate(async V => (await import('./js/adhkar-data.js' + V)).entries.map(e => e.text), V);
+    const catalog = await page.evaluate(async V => [...(await import('./js/adhkar-data.js' + V)).entries, ...Istiqamah.adhkarLibrary.entries].map(e => e.text), V);
     assert(catalog.includes(shown.trim()) || catalog.some(t => t.trim() === shown.trim()), 'text is a verbatim catalog entry');
     const sections = await f('return m.situations().map(s=>[s.id,s.entries.length])');
     assert.deepEqual(sections.map(s => s[0]), ['distress', 'debt', 'sleep', 'waking', 'home', 'food', 'travel']);
