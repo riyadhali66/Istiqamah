@@ -43,14 +43,19 @@ async function run() {
     const facts = await page.evaluate(async () => {
       const library = Istiqamah.adhkarLibrary;
       const { recitedRefs } = await import("./js/read-aloud.js?v=2.29.0");
-      const { TOPICS } = await import("./js/dua-topics.js?v=2.29.0");
+      const { duaTitle, TOPICS } = await import("./js/dua-topics.js?v=2.29.0");
       const topics = new Set(TOPICS.flatMap((topic) => topic.children.map(([id]) => id)));
       const prefs = Istiqamah.state.adhkarPrefs;
       const previous = prefs.category;
       prefs.category = "general";
       const legacyFilter = library.pickerCategory();
       prefs.category = previous;
+      const reviewed = [...new Map(library.entries.map((entry) => [entry.reviewId, entry])).values()];
+      const languages = ["ta", "bn", "id", "tr"];
       return {
+        translationTotals: languages.map((language) => reviewed.filter((entry) => entry.translations[language]).length),
+        excerptFallbacks: reviewed.filter((entry) => languages.every((language) => !entry.translations[language])).map((entry) => entry.reviewId),
+        localizedHeadings: languages.every((language) => duaTitle(reviewed[0], language) !== duaTitle(reviewed[0], "en")),
         legacyFilter,
         total: library.entries.length,
         reviewed: new Set(library.entries.map((entry) => entry.reviewId)).size,
@@ -64,6 +69,9 @@ async function run() {
       };
     });
     assert.deepEqual(facts, {
+      translationTotals: [213, 213, 213, 213],
+      excerptFallbacks: ["A12", "A13", "A14", "A15"],
+      localizedHeadings: true,
       legacyFilter: "remembrance", total: 224, reviewed: 217, unique: 224, discoverable: true, legacyAvailable: true,
       legacyListed: false, morningRecitationVerses: 15, fullKursi: true, reviewedTargets: true,
     });
@@ -75,6 +83,14 @@ async function run() {
     await master.waitFor();
     await master.locator(":scope > summary").click();
     assert.match(await master.locator(".dua-arabic").textContent(), /أَنْتَ رَبِّي/);
+    for (const language of ["ta", "bn", "id", "tr"]) {
+      await page.locator(`#duas-view [data-tr-lang="${language}"]`).click();
+      await master.locator(`.tr[lang="${language}"]`).waitFor();
+      assert.equal(await page.evaluate(() => localStorage.getItem("istiqamah.adhkarLang")), language);
+    }
+    const turkish = await master.locator(".tr").textContent();
+    await search.fill(turkish.split(" ").slice(0, 5).join(" "));
+    await master.waitFor();
     await master.getByRole("button", { name: "Bookmark", exact: true }).click();
     await page.waitForSelector('#duas-results [data-library-entry="seen-morning-11"][open] button[aria-pressed="true"]');
 
@@ -86,6 +102,9 @@ async function run() {
     const protection = page.locator('#duas-browse [data-library-entry="seen-morning-20"]');
     await protection.locator(":scope > summary").click();
     await protection.getByRole("button", { name: "Open counter" }).click();
+    await page.locator('#dhikr .dhikr-tr[lang="tr"]').waitFor();
+    await page.locator('#dhikr [data-tr-lang="bn"]').click();
+    await page.locator('#dhikr .dhikr-tr[lang="bn"]').waitFor();
     await page.locator('#dhikr [data-dhikr="tap"]').click();
     assert.equal(await page.evaluate(() => Istiqamah.getDay().adhkarCounts["seen-morning-20"]), 1);
     assert.equal(await page.evaluate(() => {

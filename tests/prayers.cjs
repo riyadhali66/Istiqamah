@@ -108,7 +108,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Prayers ${++n}
     await page.evaluate(() => localStorage.removeItem('istiqamah.adhkarLang'));
     await navClick(page, 'reflections');
     const pill = page.locator('.tr-pill:has([data-tr-lang])').first(); await pill.waitFor();
-    assert.deepEqual(await pill.locator('[data-tr-lang]').evaluateAll((b) => b.map((x) => x.dataset.trLang)), ['en', 'ml', 'ur', 'hi', 'none']);
+    assert.deepEqual(await pill.locator('[data-tr-lang]').evaluateAll((b) => b.map((x) => x.dataset.trLang)), ['en', 'ml', 'ur', 'hi', 'ta', 'bn', 'id', 'tr', 'none']);
     assert.equal(await pill.locator('[data-tr-lang="en"]').getAttribute('aria-checked'), 'true');
     await pill.locator('[data-tr-lang="none"]').click();
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await navClick(page, 'reflections');

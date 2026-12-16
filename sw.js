@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-29-0-dua-library";
+const CACHE = "istiqamah-v2-29-0-dua-library-languages";
 const SHELL = [
   "./",
   "./index.html",
