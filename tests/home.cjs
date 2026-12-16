@@ -27,7 +27,7 @@ async function check(label, fn) {
   const page = await context.newPage(), errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await context.route((url) => url.origin !== base, (route) => route.abort());
-  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.29.0", "seen"));
+  await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.30.0", "seen"));
   await page.clock.setFixedTime(new Date("2026-12-09T06:05:00+04:00"));
   await page.goto(base);
   await page.waitForFunction(() => !!window.Istiqamah);
@@ -203,7 +203,7 @@ async function check(label, fn) {
     await home(); // cached: shows at once, no lookup
     assert.equal(await page.locator("#loc-capsule .loc-place").innerText(), "Al Ain City");
     assert.doesNotMatch(await page.locator(".dash-hero").innerText(), /\d+\.\d{2}, \d+\.\d{2}/);
-    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.29.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
+    const { nearest } = await page.evaluate(async () => ({ nearest: (await import("./js/places.js?v=2.30.0")).nearest([["Far", 0, 0, "XX"]], 24.22, 55.76) }));
     assert.equal(nearest, null, "nothing within 40 km gives no name");
     await page.evaluate(() => { Istiqamah.state.profile.city = "My Town"; Istiqamah.storage.save(); });
     await home();
@@ -300,22 +300,22 @@ async function check(label, fn) {
     assert.match(await page.locator("#qada-reminder").innerText(), /Ramadan 1447 AH · Missed 3 · Make-ups logged 1/);
   });
 
-  await check("Dhikr categories have full lists, shared counts and optional step-by-step mode", async () => {
+  await check("Dhikr browses the reviewed library by topic, with shared counts and no Guided mode", async () => {
     await feature("dhikr");
     const view = page.locator("#dhikr-view");
-    assert.deepEqual(await view.locator('[data-faith-action="dhikr-category"]').allTextContents(), ["Morning", "Evening", "After salah", "General"]);
-    await view.getByRole("button", { name: "After salah" }).click();
-    const entries = view.locator("#dhikr-entries [data-dhikr-entry]");
-    assert.equal(await entries.count(), await page.evaluate(() => Istiqamah.adhkarLibrary.list("after-prayer").length));
-    const first = entries.first(), id = await first.getAttribute("data-dhikr-entry");
-    await first.locator('[data-faith-action="dhikr-count"]').click();
-    assert.equal(await page.evaluate((id) => Istiqamah.getDay().adhkarCounts[id], id), 1);
+    // 2.30.0: Category → topic → reading (the reviewed library) replaced the four fixed category buttons.
+    await view.locator('[data-library-nav="category"][data-topic="salah"]').click();
+    await view.locator('[data-library-nav="topic"][data-topic="after-prayer"]').click();
+    const entries = view.locator("#dhikr-browse details[data-library-entry]");
+    await entries.first().waitFor();
+    assert(await entries.count() >= 5, "After salah lists its readings");
+    const first = entries.first(), id = await first.getAttribute("data-library-entry");
+    await first.locator(":scope > summary").click();
     assert.equal(await view.getByLabel("Guided mode").count(), 0);
     await first.getByRole("button", { name: "Open counter" }).click();
-    const guided = page.locator("#dhikr[open]");
-    await guided.getByRole("button", { name: "Next dhikr" }).click();
-    assert.match(await guided.locator(".dhikr-steps").innerText(), /2 \/ /);
-    await guided.getByRole("button", { name: "Close" }).click();
+    await page.locator('#dhikr [data-dhikr="tap"]').click();
+    assert.equal(await page.evaluate((id) => Istiqamah.getDay().adhkarCounts[id], id), 1, "one shared counter per reading");
+    await page.locator('#dhikr [data-dhikr="close"]').click();
   });
 
   await check("Dua situations, search and bookmarks use bundled entries; Rabbana is verbatim Quran", async () => {
@@ -323,15 +323,18 @@ async function check(label, fn) {
     await feature("duas");
     const view = page.locator("#duas-view");
     await view.locator("#search-duas").fill("debt");
-    const row = view.locator("#duas-results [data-dua-entry]").first();
-    const id = await row.getAttribute("data-dua-entry");
+    // 2.30.0: reviewed library cards fold open before their buttons show.
+    const row = view.locator("#duas-results details[data-library-entry]").first();
+    const id = await row.getAttribute("data-library-entry");
+    await row.locator(":scope > summary").click();
     await row.getByRole("button", { name: "Bookmark", exact: true }).click();
     await view.locator("#search-duas").fill("");
     await view.getByRole("button", { name: "Bookmarks" }).click();
-    assert(await view.locator(`[data-dua-entry="${id}"]`).isVisible());
+    assert(await view.locator(`[data-library-entry="${id}"]`).isVisible());
     await view.getByRole("button", { name: "Rabbana duas" }).click();
     const first = view.locator('[data-rabbana="2:127"]');
     await first.waitFor();
+    await first.locator(":scope > summary").click(); // 2.30.0: Rabbana cards fold open too
     const corpus = JSON.parse(fs.readFileSync("data/quran/quran-uthmani.json"));
     assert.equal(await first.locator(".quote").textContent(), corpus.text[1][126]);
     await first.getByRole("button", { name: "Bookmark", exact: true }).click();
@@ -391,8 +394,8 @@ async function check(label, fn) {
   await check("all five catalogs match, and the new worker serves the worship views offline", async () => {
     const catalogs = ["en", "ar", "ur", "ml", "hi", "ta", "bn", "id", "tr"].map((lang) => JSON.parse(fs.readFileSync(`js/i18n/${lang}.json`)));
     for (const catalog of catalogs) assert.deepEqual(Object.keys(catalog).sort(), Object.keys(catalogs[0]).sort());
-    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.29.0"]));
-    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-29-0")));
+    assert(catalogs.every((catalog) => catalog["Did you pray {prayer}?"].includes("{prayer}") && catalog["What's new in 2.30.0"]));
+    assert(await page.evaluate(async () => (await caches.keys()).includes("istiqamah-v2-30-0")));
     await context.setOffline(true);
     await page.reload();
     await feature("duas");
@@ -400,8 +403,8 @@ async function check(label, fn) {
     await page.locator('[data-rabbana="2:127"]').waitFor();
     await page.setViewportSize({ width: 320, height: 844 });
     await page.evaluate(async () => {
-      const { loadTranslations } = await import("./js/i18n.js?v=2.29.0");
-      const { session } = await import("./js/session.js?v=2.29.0");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.30.0");
+      const { session } = await import("./js/session.js?v=2.30.0");
       await loadTranslations("ar");
       session.lang = "ar";
       session.state.settings.theme = "dark";
@@ -412,7 +415,7 @@ async function check(label, fn) {
     await feature("more");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
     await page.locator('#more-hub [data-id="dhikr"]').click();
-    await page.locator("#dhikr-entries").waitFor();
+    await page.locator("#dhikr-browse").waitFor(); // 2.30.0: reviewed library browse view
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
     assert.deepEqual(errors, []);
   });

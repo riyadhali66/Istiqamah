@@ -1,10 +1,12 @@
-# Istiqamah 2.29.0
+# Istiqamah 2.30.0
 
 **Progress** shows your score, weekly rhythm, daily habits, Qada balances and wellbeing. Select a row to manage habits, record missed prayers or fasts, see feeling history, review monthly goals or share a summary. Use Back to return to the overview.
 
 A local-first companion for small, consistent steps. English, Arabic, Urdu, Malayalam, Hindi, Tamil, Bengali, Indonesian and Turkish; mobile, RTL, dark mode, offline use. No account or analytics. The only server code is an optional Cloudflare Worker for the online library and the opt-in AI skills coach.
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
+
+**New in 2.30.0** • A reviewed Duas and Dhikr library: 217 readings by topic, searchable, with pictures, sources and counters.
 
 **New in 2.29.0** • Android prayer card: a rich notification at each prayer and at sunrise with the time, city, the sun's path and the next prayer, plus Mark as prayed.
 
