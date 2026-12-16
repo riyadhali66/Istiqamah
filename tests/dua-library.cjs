@@ -47,6 +47,7 @@ async function run() {
       const topics = new Set(TOPICS.flatMap((topic) => topic.children.map(([id]) => id)));
       return {
         total: library.entries.length,
+        reviewed: new Set(library.entries.map((entry) => entry.reviewId)).size,
         unique: new Set(library.entries.map((entry) => entry.id)).size,
         discoverable: library.entries.every((entry) => entry.contexts.every((topic) => topics.has(topic))),
         legacyAvailable: !!library.resolve("seen-morning-17"),
@@ -57,7 +58,7 @@ async function run() {
       };
     });
     assert.deepEqual(facts, {
-      total: 217, unique: 217, discoverable: true, legacyAvailable: true,
+      total: 224, reviewed: 217, unique: 224, discoverable: true, legacyAvailable: true,
       legacyListed: false, morningRecitationVerses: 15, fullKursi: true, reviewedTargets: true,
     });
 
@@ -81,6 +82,10 @@ async function run() {
     await protection.getByRole("button", { name: "Open counter" }).click();
     await page.locator('#dhikr [data-dhikr="tap"]').click();
     assert.equal(await page.evaluate(() => Istiqamah.getDay().adhkarCounts["seen-morning-20"]), 1);
+    assert.equal(await page.evaluate(() => {
+      const library = Istiqamah.adhkarLibrary;
+      return library.count(library.resolve("seen-evening-20"));
+    }), 0);
     await page.locator('#dhikr [data-dhikr="close"]').click();
     await page.getByRole("button", { name: "Bookmarks", exact: true }).click();
     await page.locator('#duas-browse [data-library-entry="seen-morning-11"]').waitFor();

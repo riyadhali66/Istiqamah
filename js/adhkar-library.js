@@ -6,7 +6,15 @@ import { getDay } from './records.js?v=2.29.0';
 import { storage } from './storage.js?v=2.29.0';
 import { today } from './dates.js?v=2.29.0';
 // Legacy IDs remain resolvable for saved progress and dedicated guided sets.
-const entries = reviewedEntries;
+const entries = reviewedEntries.flatMap((entry) => {
+  if (!entry.contexts.includes("morning") || !entry.contexts.includes("evening")) return [entry];
+  // One reading can have a separate prescribed occurrence in each period.
+  return [
+    { ...entry, contexts: entry.contexts.filter((topic) => topic !== "evening") },
+    { ...entry, id: entry.eveningId || `${entry.id}-evening`, category: "evening",
+      categoryLabel: "Evening dua", contexts: ["evening"] },
+  ];
+});
 const legacyById = new Map([...catalog, ...tarefeEntries].map((entry) => [entry.id, entry]));
 const normalize = s => String(s).normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').toLocaleLowerCase();
 export const adhkarLibrary = {

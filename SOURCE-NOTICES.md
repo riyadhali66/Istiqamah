@@ -72,7 +72,7 @@ A2 and A3 use the recitable Arabic corresponding to the supplied
 transliterations, and A2 and A4 cite Sahih Muslim 720 and 223 respectively.
 Prescribed counter targets are taken from matched existing rows or supported
 by the entry's cited context. B3 uses the 100 repetitions described in its cited narration. B32 uses a separate ID because it adds wording to the earlier entry. Counts or claimed benefits flagged for source
-review are not displayed as prescribed practice. The old catalog remains
+review are not displayed as prescribed practice. Repeatable morning and evening contexts use independent counters. The old catalog remains
 available to historical IDs and the dedicated At-Tarefe guided sets so that
 stored data can still be read.
 
