@@ -92,12 +92,13 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest?.("[data-library-nav]");
   const scope = session.tool;
   if (!button || (scope !== "duas" && scope !== "dhikr")) return;
-  const paths = session.duaLibraryPath ??= {};
+  const paths = session.duaLibraryPath || {};
   const path = paths[scope] || {};
   const { libraryNav: action, topic } = button.dataset;
-  if (action === "category") paths[scope] = { category: topic };
-  if (action === "topic") paths[scope] = { category: path.category, topic };
-  if (action === "back") paths[scope] = path.topic ? { category: path.category } : null;
+  let next = path.topic ? { category: path.category } : null;
+  if (action === "category") next = { category: topic };
+  if (action === "topic") next = { category: path.category, topic };
+  session.duaLibraryPath = { ...paths, [scope]: next };
   (session.duaOpen ??= {})[scope] = null;
   render();
   const primary = document.querySelector(".dua-browse-level h2");
