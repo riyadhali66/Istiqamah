@@ -1,21 +1,21 @@
 // Translation language for every dua and dhikr view (2.14.0; replaces the 2.8.0 show/hide link).
-// A small pill: each language that the licensed sources actually provide, plus "Arabic only".
+// Offer each translation language supplied by the catalog, plus "Arabic only".
 // The choice is remembered on this device (localStorage) and survives reloads and navigation.
-// Translations are shown only from the licensed catalog fields; nothing is translated here.
+// Show the translations supplied in the catalog.
 import { session } from "./session.js?v=2.29.0";
-import { t } from "./i18n.js?v=2.29.0";
+import { LANGUAGES, t } from "./i18n.js?v=2.29.0";
 import { esc } from "./utils.js?v=2.29.0";
 import { adhkarLibrary } from "./adhkar-library.js?v=2.29.0";
 
 export const LANG_KEY = "istiqamah.adhkarLang";
 const LEGACY_KEY = "istiqamah.showTranslation";
-const NAMES = { en: "English", ml: "മലയാളം", ur: "اردو", hi: "हिन्दी", ar: "العربية" };
+const NAMES = new Map(LANGUAGES);
 
-// Languages with licensed translations in the bundled catalog (English always ships).
+// English ships with the catalog and is the fallback below.
 export function translationLanguages() {
   const set = new Set(["en"]);
   for (const e of adhkarLibrary.entries) for (const [l, v] of Object.entries(e.translations || {})) if (v) set.add(l);
-  return [...set].filter((l) => NAMES[l] && l !== "ar");
+  return [...set].filter((l) => NAMES.has(l) && l !== "ar");
 }
 export function translationLang() {
   try {
@@ -43,7 +43,7 @@ export function translationBlock(e, cls = "") {
 }
 export function translationToggle() {
   const cur = translationLang();
-  const opts = [...translationLanguages().map((l) => [l, NAMES[l]]), ["none", t("Arabic only")]];
+  const opts = [...translationLanguages().map((l) => [l, NAMES.get(l)]), ["none", t("Arabic only")]];
   return `<div class="tr-pill" role="radiogroup" aria-label="${t("Translation")}">${opts.map(([v, label]) => `<button type="button" role="radio" data-tr-lang="${v}" aria-checked="${cur === v}" ${v !== "none" ? `lang="${v}"` : ""}>${esc(label)}</button>`).join("")}</div>`;
 }
 
