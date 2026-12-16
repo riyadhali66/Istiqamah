@@ -2081,7 +2081,7 @@ dialog.dhikr-modal::backdrop { background: rgba(0,0,0,.6); }
 .search-empty { text-align: center; padding: 24px 12px; }
 .search-empty p { margin: 0 0 6px; font-weight: 500; }
 .tr-toggle { white-space: nowrap; }
-.dhikr-tools { gap: 6px; align-items: center; }
+.dhikr-tools { flex-wrap: wrap; min-width: 0; gap: 6px; align-items: center; }
 .dhikr-modal .playbtn { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.2); }
 .dhikr-modal .playbtn.playing { background: #E9C48F; color: #1a1a1a; }
 .dhikr-modal .tr-toggle { color: #fff; font-size: 13px; }
@@ -2528,11 +2528,11 @@ dialog.pick-sheet::backdrop { background: rgba(9, 42, 29, 0.42); backdrop-filter
 .salawat-done input { width: 28px; height: 28px; accent-color: #D9A43B; }
 .salawat-card.done { background: linear-gradient(160deg, #236B57, #174D38); }
 /* Translation language pill and list switch (2.14.0) */
-.tr-pill { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 9999px; background: var(--soft); border: 1px solid var(--line); }
+.tr-pill { display: inline-flex; flex-wrap: wrap; min-width: 0; max-width: 100%; gap: 4px; padding: 3px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); }
 .tr-pill button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 9999px; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background var(--t-mid) var(--ease), color var(--t-mid) var(--ease); }
 .tr-pill button[aria-checked="true"] { background: var(--card); color: var(--green); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
 .tr-pill button:focus-visible { outline: 2px solid var(--goldfill); outline-offset: 1px; }
-.searchrow .tr-pill { flex: none; }
+.searchrow .tr-pill, #dhikr .tr-pill { flex: 0 1 auto; }
 .adhkar-set { margin: 0 0 12px; }
 .dhikr-tools .tr-pill { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.16); }
 .dhikr-tools .tr-pill button { color: rgba(255, 255, 255, 0.75); }
@@ -3592,6 +3592,4 @@ details.progress-detail > summary {
   .dua-pick > summary { padding-inline: 9px; gap: 8px; }
   .dua-pick-image { flex-basis: 36px; width: 36px; height: 36px; }
 }
-:is(#duas-view, #dhikr-view) .searchrow .tr-pill,
-#dhikr .tr-pill { flex: 0 1 auto; min-width: 0; max-width: 100%; border-radius: 14px; }
 #main .dua-pick > summary:has(.dua-next)::after { content: none; }

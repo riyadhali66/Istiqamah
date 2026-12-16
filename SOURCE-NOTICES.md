@@ -68,6 +68,9 @@ translation, or publisher reuse grant.
 
 A12, A14, and A15 use the app's complete Qur'an passages in place of the
 attachment's excerpts. A13 retains the full existing morning supplication.
+The revised review adds Tamil, Bengali, Indonesian, and Turkish translations.
+For A12–A15 those translations cover only the excerpts in the review, so
+the complete readings continue to use their existing English translations.
 A2 and A3 use the recitable Arabic corresponding to the supplied
 transliterations, and A2 and A4 cite Sahih Muslim 720 and 223 respectively.
 Prescribed counter targets are taken from matched existing rows or supported
