@@ -49,6 +49,7 @@ function duaCard(entry, scope) {
       ${session.lang === "ar" ? "" : translationBlock(entry)}
       <div class="row wrap">
         <button class="btn ${scope === "dhikr" ? "" : "secondary"}" data-dhikr-open="${id}">${t("Open counter")}</button>
+        ${scope === "duas" ? `<button class="linkbtn" data-faith-action="dua-tasbih" data-id="${id}">${t("Count in Tasbih")}</button>` : ""}
         ${speakButton(entry.id)}
         <button class="linkbtn" data-faith-action="dua-bookmark" data-id="${id}" aria-pressed="${saved}">${t(saved ? "Remove bookmark" : "Bookmark")}</button>
       </div>
