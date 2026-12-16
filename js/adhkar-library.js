@@ -1,17 +1,30 @@
-import { entries as catalog, byId, aliases, archive } from './adhkar-data.js?v=2.29.0';
+import { entries as catalog, aliases, archive } from './adhkar-data.js?v=2.29.0';
 import { tarefeEntries } from './adhkar-tarefe.js?v=2.29.0';
-// The At-Tarefe sets (2.14.0) come first; they reuse catalog text with their own counts.
-const entries = [...tarefeEntries, ...catalog];
+import { reviewedEntries } from "./reviewed-adhkar.js?v=2.29.0";
 import { session } from './session.js?v=2.29.0';
 import { getDay } from './records.js?v=2.29.0';
 import { storage } from './storage.js?v=2.29.0';
 import { today } from './dates.js?v=2.29.0';
+// Legacy IDs remain resolvable for saved progress and dedicated guided sets.
+const entries = reviewedEntries.flatMap((entry) => {
+  if (!entry.contexts.includes("morning") || !entry.contexts.includes("evening")) return [entry];
+  // One reading can have a separate prescribed occurrence in each period.
+  return [
+    { ...entry, contexts: entry.contexts.filter((topic) => topic !== "evening") },
+    { ...entry, id: entry.eveningId || `${entry.id}-evening`, category: "evening",
+      categoryLabel: "Evening dua", contexts: ["evening"] },
+  ];
+});
+const legacyById = new Map([...catalog, ...tarefeEntries].map((entry) => [entry.id, entry]));
 const normalize = s => String(s).normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').toLocaleLowerCase();
 export const adhkarLibrary = {
   entries, archive,
-  resolve(id) { return entries.find(e=>e.id === (aliases[id] || id)) || null; },
+  resolve(id) {
+    const key = aliases[id] || id;
+    return entries.find((entry) => entry.id === key) || legacyById.get(key) || null;
+  },
   selected() { return this.resolve(session.state.adhkarPrefs.selected); },
-  list(category) { return entries.filter(e=>e.category===category); },
+  list(category = "") { if (category === "general") category = "remembrance"; return category.startsWith("tarefe-") ? tarefeEntries.filter(e=>e.category===category) : entries.filter(e=>e.contexts.includes(category)); },
   count(entry,key=today()) { return getDay(key).adhkarCounts[entry.id] || 0; },
   target(entry) { return entry.count || session.state.adhkarPrefs.personalTargets[entry.id] || null; },
   set(entry,n,key=today()) {
@@ -20,24 +33,45 @@ export const adhkarLibrary = {
     d.adhkarCounts[entry.id]=Math.min(1e4,Math.max(0,Number(n)||0));
     // The morning/evening habit is done when either the full list or the At-Tarefe set is complete.
     const habit={morning:'adhkar-am','tarefe-morning':'adhkar-am',evening:'adhkar-pm','tarefe-evening':'adhkar-pm'}[entry.category];
-    const previousHabit = d.values[habit];
-    if (habit) {
-      const p=habit==='adhkar-am'?'morning':'evening', complete=c=>{const l=this.list(c);return l.length>0&&l.every(e=>e.count && this.count(e,key)>=e.count);};
-      d.values[habit]=complete(p)||complete('tarefe-'+p)?1:0;
+    const priorHabits = {};
+    const periods = entry.contexts?.filter((c) => c === 'morning' || c === 'evening') || [];
+    if (habit && !periods.length) periods.push(habit === 'adhkar-am' ? 'morning' : 'evening');
+    for (const period of periods) {
+      const name = period === 'morning' ? 'adhkar-am' : 'adhkar-pm';
+      const complete = (category) => {
+        const items = this.list(category).filter((item) => item.count);
+        return items.length > 0 && items.every((item) => this.count(item, key) >= item.count);
+      };
+      priorHabits[name] = d.values[name];
+      d.values[name] = Number(complete(period) || complete('tarefe-' + period));
     }
     if (storage.save()) return true;
     if (previous == null) delete d.adhkarCounts[entry.id];
     else d.adhkarCounts[entry.id] = previous;
-    if (habit) {
-      if (previousHabit == null) delete d.values[habit];
-      else d.values[habit] = previousHabit;
+    for (const [name, value] of Object.entries(priorHabits)) {
+      if (value == null) delete d.values[name];
+      else d.values[name] = value;
     }
     return false;
   },
   increment(entry,key=today()) { const n=this.count(entry,key), goal=this.target(entry); if (!goal || n<goal) this.set(entry,n+1,key); },
+  pickerCategory() {
+    const saved = session.state.adhkarPrefs.category;
+    const category = saved === "general" ? "remembrance" : saved;
+    return category === "favorites" || entries.some((entry) => entry.category === category) ? category : "all";
+  },
   filtered() {
-    const p=session.state.adhkarPrefs, q=normalize(p.search.trim());
-    return entries.filter(e=>(p.category==='all'||e.category===p.category||p.category==='favorites'&&p.favorites.includes(e.id)) && (!q||normalize([e.text,e.en||'',...Object.values(e.translations||{}),e.reference,e.categoryLabel,e.sourceCategory].join(' ')).includes(q)));
+    const category = this.pickerCategory();
+    const prefs = session.state.adhkarPrefs;
+    const query = normalize(prefs.search.trim());
+    const pool = category === "favorites" ? prefs.favorites.map((id) => this.resolve(id)).filter(Boolean) : entries;
+    return pool.filter((entry) => {
+      if (category !== "all" && category !== "favorites" && !entry.contexts?.includes(category)) return false;
+      if (!query) return true;
+      const terms = [entry.text, entry.en, ...Object.values(entry.translations || {}),
+        ...Object.values(entry.titles || {}), entry.transliteration, entry.reference, entry.categoryLabel, entry.sourceCategory];
+      return normalize(terms.join(" ")).includes(query);
+    });
   },
   favorite(id) {
     const p = session.state.adhkarPrefs, previous = p.favorites;

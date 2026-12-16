@@ -31,11 +31,11 @@ No religious text, translation, reference, grade, or prescribed repetition count
 
 ## Source boundaries and historical counts
 
-The selectable catalog has **101 entries across 10 categories**: Seen Arabic supplies morning/evening and the Azkar grant supplies supplementary categories. A normalized Arabic comparison is used only to establish explicit aliases; displayed sacred text is never normalized or blended. Where a supplementary entry has the same text as a Seen entry, Seen remains primary. Morning and evening are intentional independent contexts.
+The previous selectable catalog contained 101 entries from Seen Arabic and Azkar DB. Its source files and aliases remain for earlier records and guided sets. The active Duas and Dhikr library uses the 217-entry reviewed collection described below.
 
 The immutable 113-entry Azkar manifest is historical provenance, not a second selectable library. Unmatched old morning/evening counts retain their original source text and stable IDs in Earlier counter progress. Reviewed PR #3 positional aliases are retained; other positional keys are never guessed into a different text. Old source records, favorites and selections remain archived unchanged even when no safe canonical match exists. Missing references and counts are labeled honestly. Personal counting goals are separate from source repetition counts.
 
-English translations accompany Seen entries only when provided by that source. Arabic, Urdu, Malayalam and Hindi interfaces retain complete Arabic source text when no verified translation is supplied. These are source limitations, not generated translations.
+Legacy Seen entries retain their supplied English translations. Reviewed entries use the supplied language fields where available.
 
 ## Optional content and privacy
 
@@ -54,3 +54,26 @@ Runtime transitive packages: Capacitor Synapse **1.0.4** (MIT) and [tslib **2.9.
 - **Situation duas** show existing entries of the bundled catalog only: Seen Arabic `seen-morning-22` and `seen-morning-17` (distress), Azkar DB `azkar-5a0feb3546279c367a2f` (its text asks for debt to be settled), and the Azkar DB `sleep`, `waking`, `home`, `food` and `travel` categories. Sadness, loneliness and other situations without a licensed entry are left out rather than filled with unlicensed text.
 - **Jumu'ah** items are short interface labels with a link to the verified reference above; no hadith text is reproduced.
 - **Qibla** uses the great-circle bearing to the Kaaba (21.4225, 39.8262) calculated on the device. **Events** and **Dhul-Hijjah** dates come from the bundled Umm al-Qura calendar (Arabic Core) with an optional ±1 day local-sighting adjustment.
+
+### Reviewed Duas and Dhikr collection
+
+The active cards come from the user-supplied `dua_dhikr_merged_review.txt`.
+The `A` and `B` review IDs in `js/reviewed-adhkar.js` identify its proposed
+additions and existing-entry matches respectively. The sheet credits *The Book
+of Dhikr and Supplication* (King Fahd Complex, 2004) and *Muslim Dikr Malayalam
+Everyday*. Transliterations and translations are supplied by the review unless
+a card uses the app's existing Qur'an text or existing full catalog reading.
+The source label is attribution. It does not certify an individual narration,
+translation, or publisher reuse grant.
+
+A12, A14, and A15 use the app's complete Qur'an passages in place of the
+attachment's excerpts. A13 retains the full existing morning supplication.
+A2 and A3 use the recitable Arabic corresponding to the supplied
+transliterations, and A2 and A4 cite Sahih Muslim 720 and 223 respectively.
+Prescribed counter targets are taken from matched existing rows or supported
+by the entry's cited context. B3 uses the 100 repetitions described in its cited narration. B32 uses a separate ID because it adds wording to the earlier entry. Counts or claimed benefits flagged for source
+review are not displayed as prescribed practice. Repeatable morning and evening contexts use independent counters. The old catalog remains
+available to historical IDs and the dedicated At-Tarefe guided sets so that
+stored data can still be read.
+
+The 3D subject illustrations were generated for this interface using the app’s existing prayer-guide art as a visual reference.

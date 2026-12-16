@@ -116,26 +116,29 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     await page.locator('.quran-surah-card').first().waitFor();
     await back();
     await page.locator('.worship-bento [data-id="dhikr"]').click();
-    for (const category of ['morning','evening','after-prayer','general']) {
-      await page.locator(`[data-faith-action="dhikr-category"][data-id="${category}"]`).click();
-      const expected = await page.evaluate(id => Istiqamah.adhkarLibrary.list(id).length, category);
+    for (const [category, topic] of [['daily', 'morning'], ['daily', 'evening'], ['salah', 'after-prayer'], ['daily', 'remembrance']]) {
+      await page.locator(`[data-library-nav="category"][data-topic="${category}"]`).click();
+      await page.locator(`[data-library-nav="topic"][data-topic="${topic}"]`).click();
+      const expected = await page.evaluate((id) => Istiqamah.adhkarLibrary.list(id).length, topic);
       assert(expected > 0);
-      assert.equal(await page.locator('.counted-reading .dd-bar [data-faith-action="dhikr-count"]').count(), expected);
-      assert.equal(await page.locator('[data-faith="dhikr-guided"]').count(), 0);
+      assert.equal(await page.locator('#dhikr-browse [data-library-entry]').count(), expected);
+      await back();
+      await page.locator(`[data-library-nav="topic"][data-topic="${topic}"]`).waitFor();
+      await back();
+      await page.locator(`[data-library-nav="category"][data-topic="${category}"]`).waitFor();
     }
-    await back();
-    await page.locator('[data-id="after-prayer"][aria-pressed=true]').waitFor();
     await page.locator('.dock [data-id="tools"]').click();
     await page.locator('.worship-bento [data-id="duas"]').click();
-    const sizes = await page.locator('.category-tile').evaluateAll(els => els.map(e => e.querySelector('svg') && e.offsetHeight));
-    assert(sizes.length > 8 && sizes.every(h => h === sizes[0] && h > 0));
-    await page.locator('[data-faith-action="dua-group"][data-id="debt"]').click();
+    await page.locator('[data-library-nav="category"][data-topic="daily"]').click();
+    await page.locator('[data-library-nav="topic"][data-topic="sleep"]').click();
+    const debt = page.locator('#duas-browse [data-library-entry="azkar-5a0feb3546279c367a2f"]');
+    await debt.locator(':scope > summary').click();
     await page.evaluate(() => Object.defineProperty(window, 'speechSynthesis', {configurable:true, value:{ getVoices:()=>[{lang:'en-US'}] }}));
-    await page.locator('#duas-debt [data-speak]').first().click();
-    await page.locator('#duas-debt .reading-highlight').first().waitFor();
+    await debt.locator('[data-speak]').click();
+    await debt.locator('.reading-highlight').waitFor();
     assert.match(await page.locator('#toast').innerText(), /Install an Arabic voice/);
     await back();
-    await page.locator('#duas-sleep').waitFor();
+    await page.locator('[data-library-nav="topic"][data-topic="sleep"]').waitFor();
 
     // 5. Progress tab: Daily intentions, score + streak, Qada tracker
     await page.locator('.dock-pill [data-action="nav"][data-id="progress"]').click();

@@ -26,7 +26,6 @@ import {
   qadaTotals,
   hasSunnah,
   hifzPlan,
-  situations,
   todayDua,
 } from "../faith.js?v=2.29.0";
 import {
@@ -45,9 +44,10 @@ import {
 import { prayerService, timeFormat } from "../prayer.js?v=2.29.0";
 import { speakButton } from "../read-aloud.js?v=2.29.0";
 import { adhkarLibrary } from "../adhkar-library.js?v=2.29.0";
-import { translationBlock, translationToggle } from "../translation-pref.js?v=2.29.0";
+import { translationBlock } from "../translation-pref.js?v=2.29.0";
 import { getBookmarks, loadQuran } from "./quran.js?v=2.29.0";
 import { dailyDhikrCard } from "./daily-dhikr.js?v=2.29.0";
+import { duaCards, libraryBrowse, libraryKeywords } from "./dua-library.js?v=2.29.0";
 import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.29.0";
 
 const check = (attrs, checked, label) =>
@@ -165,15 +165,6 @@ function duaBody(e) {
   const source = e.provenance?.dataset || "Azkar DB";
   return `<div class="row between dua-head"><span class="badge">${esc(t(e.categoryLabel || ""))}${e.count ? ` · ${num(e.count)}×` : ""}</span>${speakButton(e.id)}</div><p class="quote" lang="ar" dir="rtl" style="font-size:21px;line-height:1.9;white-space:pre-line">${esc(e.text)}</p>${translationBlock(e)}<span class="source">${esc(source)}${e.provenance?.license ? " · " + esc(e.provenance.license) : ""}</span>${e.reference ? `<details><summary class="subtle">${t("Source reference")}</summary><p lang="ar" dir="rtl" class="subtle" style="white-space:pre-line">${esc(e.reference)}</p></details>` : ""}`;
 }
-function duaRow(e) {
-  const saved = session.state.adhkarPrefs.favorites.includes(e.id);
-  return `<article class="list-row dua-row" data-dua-entry="${esc(e.id)}">${duaBody(e)}<div class="row wrap">
-<button class="btn secondary" data-dhikr-open="${esc(e.id)}">${t("Open counter")}</button>
-<button class="linkbtn" data-faith-action="dua-tasbih" data-id="${esc(e.id)}">${t("Count in Tasbih")} →</button>
-<button class="linkbtn" data-faith-action="dua-bookmark" data-id="${esc(e.id)}" aria-pressed="${saved}">${t(saved ? "Remove bookmark" : "Bookmark")}</button>
-</div></article>`;
-}
-
 // References only. The visible Arabic and any available translation come from
 // the same unmodified ayah arrays as the offline reader.
 const RABBANA = [
@@ -194,72 +185,41 @@ function ayahText(e) {
 }
 function rabbanaRow(e) {
   const saved = getBookmarks().includes(e.id);
-  return `<article class="list-row rabbana-row" data-rabbana="${e.id}">${ayahText(e)}
-<button class="linkbtn" data-quran="bm" data-s="${e.s}" data-a="${e.a}" aria-pressed="${saved}">${t(saved ? "Remove bookmark" : "Bookmark")}</button></article>`;
-}
-registerResults("duas", {
-  entries: () => [...adhkarLibrary.entries, ...(rabbanaEntries || [])],
-  render: (entries) => `<section class="card">${entries.map((e) => e.s ? rabbanaRow(e) : duaRow(e)).join("")}</section>`,
-  extra: (e) => e.s ? `${e.id} Rabbana ${t("Rabbana duas")}` : situations()
-    .filter((s) => s.entries.some((x) => x.id === e.id)).map((s) => s.title + " " + t(s.title) + " " + (s.struggle || "")).join(" "),
-});
-
-const DHIKR_CATEGORIES = [
-  ["morning", "Morning"], ["evening", "Evening"], ["after-prayer", "After salah"], ["general", "General"],
-];
-const designs = {
-  situations: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
-  bookmarks: "M6 3h12v18l-6-4-6 4z",
-  distress: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM12 15l-3-3c-3-3 1-6 3-3 2-3 6 0 3 3z",
-  debt: "M12 3v17m-5 0h10M3 7l18-2M6 7l-4 8q4 4 8 0zm12-1-4 8q4 4 8 0z",
-  sleep: "M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11zM17 2v7m-3.5-3.5h7",
-  waking: "M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4M3 8l3 3m15-3-3 3",
-  food: "M3 12h18q-1 8-9 8t-9-8zm5-8q-3 2 0 5m5-6q-3 3 0 6m5-5q-3 2 0 5",
-  travel: "M2 12 22 3l-8 19-3-8zm9 2L22 3",
-  relieving: "M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13zM9 15q0 3 3 3",
-};
-function categoryIcon(id) {
-  const key = ({morning:"waking",evening:"sleep"})[id] || id;
-  const symbol = ({rabbana:"hands",home:"home","after-prayer":"mosque",general:"sprig"})[key];
-  return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${symbol ? `<use href="#i-${symbol}"/>` : `<path d="${designs[key]}"/>`}</svg>`;
-}
-
-function dhikr() {
-  const category = session.dhikrCategory || "morning", key = today();
-
-  const entries = adhkarLibrary.list(category);
-  return `<section id="dhikr-view" class="stack">
-<div class="category-grid" role="group" aria-label="${t("Category")}">
-${DHIKR_CATEGORIES.map(([id, label]) => `<button class="category-tile" data-faith-action="dhikr-category" data-id="${id}" aria-pressed="${id === category}">${categoryIcon(id)}${t(label)}</button>`).join("")}
-</div>
-${translationToggle()}
-<div class="stack" id="dhikr-entries">${entries.map((e) => {
-    const n = adhkarLibrary.count(e, key), target = adhkarLibrary.target(e);
-    const done = target ? n >= target : n > 0;
-    const progress = Math.min(1, n / (target || 1));
-    return `<article class="daily-dhikr counted-reading" tabindex="-1" data-dhikr-entry="${esc(e.id)}">${duaBody(e)}
-      <div class="dd-bar">
-        <svg class="dd-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="trk"/><circle cx="18" cy="18" r="15" class="val" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - progress * 100}"/></svg>
-        <output aria-live="polite">${num(n)} / ${num(target || 1)}</output>
-        <button class="btn" data-faith-action="dhikr-count" data-id="${esc(e.id)}" ${target && done ? "disabled" : ""} ${target ? "" : `aria-pressed="${done}"`}>${t(done ? "Done" : "Count")}</button>
-        <button class="iconbtn" aria-label="${t("Open counter")}" data-dhikr-open="${esc(e.id)}" data-dhikr-sequence="${category}">${categoryIcon("general")}</button>
-      </div>
-    </article>`;
-  }).join("")}</div>${dailyDhikrCard("dhikr")}</section>`;
-}
-
-export function chooseDhikrCategory(id) {
-  if (!DHIKR_CATEGORIES.some(([key]) => key === id)) return;
-  session.dhikrCategory = id;
-  session.dhikrSelected = true;
-  render();
-  document.querySelector(`[data-faith-action="dhikr-category"][data-id="${id}"]`)?.focus({ preventScroll: true });
+  return `<details class="dua-pick" data-rabbana="${e.id}">
+    <summary><span class="dua-pick-label"><strong>${t("Rabbana duas")} · <bdi>${e.id}</bdi></strong></span></summary>
+    <div class="dua-pick-body">${ayahText(e)}
+      <button class="linkbtn" data-quran="bm" data-s="${e.s}" data-a="${e.a}" aria-pressed="${saved}">${t(saved ? "Remove bookmark" : "Bookmark")}</button>
+    </div>
+  </details>`;
 }
 
 function rabbanaPanel(tab) {
   if (!rabbanaEntries) return `<p class="muted">${t("Loading…")}</p>`;
-  const list = tab === "bookmarks" ? rabbanaEntries.filter((e) => getBookmarks().includes(e.id)) : rabbanaEntries;
-  return list.map(rabbanaRow).join("");
+  const list = tab === "bookmarks" ? rabbanaEntries.filter((entry) => getBookmarks().includes(entry.id)) : rabbanaEntries;
+  return `<div class="dua-picks">${list.map(rabbanaRow).join("")}</div>`;
+}
+
+const foundCards = (entries, scope) => {
+  const normal = entries.filter((entry) => !entry.s);
+  const rabbana = entries.filter((entry) => entry.s);
+  return duaCards(normal, scope) + (rabbana.length ? `<section class="dua-picks">${rabbana.map(rabbanaRow).join("")}</section>` : "");
+};
+
+for (const scope of ["duas", "dhikr"]) {
+  registerResults(scope, {
+    entries: () => [...adhkarLibrary.entries, ...(rabbanaEntries || [])],
+    render: (entries) => foundCards(entries, scope),
+    extra: (entry) => entry.s ? `${entry.id} Rabbana ${t("Rabbana duas")}` : libraryKeywords(entry),
+  });
+}
+
+function dhikr() {
+  loadRabbana();
+  return `<section class="stack" id="dhikr-view">
+    ${searchBox("dhikr")}
+    <div id="dhikr-results" hidden></div>
+    <div class="stack" id="dhikr-browse">${libraryBrowse("dhikr")}${dailyDhikrCard("dhikr")}</div>
+  </section>`;
 }
 
 export function openAdabGuide() {
@@ -339,33 +299,38 @@ function calendar() {
   return `<div class="grid"><section class="card" id="islamic-calendar"><div class="cardhead"><button class="iconbtn" data-faith-action="cal-month" data-value="-1" aria-label="${t("Previous month")}">‹</button><h2>${esc(monthLabel)}</h2><button class="iconbtn" data-faith-action="cal-month" data-value="1" aria-label="${t("Next month")}">›</button></div><div class="cal-grid" role="grid">${weekdays.map((w) => `<div class="cal-head" role="columnheader">${esc(w)}</div>`).join("")}${cells.map((k) => { if (!k) return `<div class="cal-cell empty"></div>`; const h = hijri(k), ev = eventsOn(k), major = ev.some((e) => e.major); return `<div class="cal-cell ${k === today() ? "today" : ""} ${major ? "major" : ev.length ? "minor" : ""}" role="gridcell" title="${esc(ev.map(evLabel).join(", "))}"><b>${dateObj(k).getDate()}</b><small>${h ? num(h.day) : ""}</small>${major ? `<i>${esc(evLabel(ev.find((e) => e.major)))}</i>` : ""}</div>`; }).join("")}</div><small class="subtle">${t("Dates follow Umm al-Qura; local moon sighting may differ.")}</small></section><div class="stack"><section class="card"><div class="cardhead"><h2>${t("Upcoming")}</h2><button class="linkbtn" data-faith-action="export-events">${t("Add to calendar")}</button></div>${upcomingEvents().map((e) => `<div class="list-row event-row ${e.major ? "major" : ""}"><strong>${esc(evLabel(e))}</strong><span class="subtle">${esc(new Intl.DateTimeFormat(session.lang, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(dateObj(e.key)))} · ${num(e.hijri.day)} ${esc(hijriMonthName(e.hijri.month))} ${year(e.hijri.year)}</span></div>`).join("")}</section><section class="card"><h2>${t("Local moon sighting")}</h2><label for="hijri-adjust">${t("Adjust Hijri dates")}</label><select id="hijri-adjust" data-faith="adjust">${[-1, 0, 1].map((n) => `<option value="${n}" ${f.events.adjustment === n ? "selected" : ""}>${t(n === 0 ? "Umm al-Qura (no change)" : n < 0 ? "One day earlier" : "One day later")}</option>`).join("")}</select><small class="subtle">${t("Applies to the calendar, Jumu'ah and Dhul-Hijjah cards. Ramadan keeps its own setting.")}</small></section><section class="card"><h2>${t("Seasons and reminders")}</h2>${check(`data-faith="option" data-field="jumuah.enabled"`, f.jumuah.enabled, "Jumu'ah checklist from Thursday evening")}${check(`data-faith="option" data-field="events.dhulHijjah"`, f.events.dhulHijjah, "Dhul-Hijjah ten days card")}${check(`data-faith="reminder" data-field="jumuah"`, f.reminders.jumuah, "Android reminders for Jumu'ah")}${check(`data-faith="reminder" data-field="dhulHijjah"`, f.reminders.dhulHijjah, "Android reminders for Dhul-Hijjah")}</section></div></div>`;
 }
 
-function duas() {
-  const tab = session.duaTab || "situations";
-  const hidden = faith().duas.hidden, chosen = session.state.profile.struggles || [];
-  const groups = [...situations(), {id:"relieving", title:"Relieving", entries:[]}];
-  if (!rabbanaEntries) loadQuran().then((data) => {
+function loadRabbana() {
+  if (rabbanaEntries) return;
+  loadQuran().then((data) => {
     rabbanaEntries = RABBANA.map(([s, a]) => ayah(data, s, a));
     const panel = document.querySelector("#rabbana-panel");
     if (panel) panel.innerHTML = rabbanaPanel(session.duaTab);
-    if (document.querySelector("#search-duas")) apply("duas");
+    for (const scope of ["duas", "dhikr"]) if (document.querySelector(`#search-${scope}`)) apply(scope);
   }).catch(() => {
     const panel = document.querySelector("#rabbana-panel");
     if (panel) panel.textContent = t("Readings could not be loaded. Your records are safe.");
   });
-  const tabs = [["situations", "Situations"], ["rabbana", "Rabbana duas"], ["bookmarks", "Bookmarks"]];
-  let browse;
-  if (tab === "situations") {
-    browse = `${groups.filter(s => session.duaGroup ? session.duaGroup === s.id : s.entries.length).map((s) => `<section class="card" id="duas-${s.id}"><div class="cardhead"><h2>${t(s.title)}</h2>${s.struggle ? check(`data-faith="dua-show" data-id="${s.id}"`, chosen.includes(s.struggle) && !hidden.includes(s.id), "Show on Today") : ""}</div>${s.entries.length ? s.entries.map(duaRow).join("") : `<p>${t("No verified reading is bundled for this category.")}</p>`}</section>`).join("")}`;
-  } else if (tab === "bookmarks") {
+}
+
+function duas() {
+  const tab = session.duaTab === "situations" ? "library" : session.duaTab || "library";
+  loadRabbana();
+  const tabs = [["library", "Categories"], ["rabbana", "Rabbana duas"], ["bookmarks", "Bookmarks"]];
+  let browse = libraryBrowse("duas");
+  if (tab === "bookmarks") {
     const saved = session.state.adhkarPrefs.favorites.map((id) => adhkarLibrary.resolve(id)).filter(Boolean);
     const empty = !saved.length && !rabbanaEntries?.some((e) => getBookmarks().includes(e.id));
-    browse = `<section class="card">${saved.map(duaRow).join("")}<div id="rabbana-panel">${rabbanaPanel(tab)}</div>${empty ? `<p class="muted">${t("No bookmarks yet.")}</p>` : ""}</section>`;
-  } else {
+    browse = `${duaCards(saved, "duas")}<div id="rabbana-panel">${rabbanaPanel(tab)}</div>${empty ? `<p class="muted">${t("No bookmarks yet.")}</p>` : ""}`;
+  } else if (tab === "rabbana") {
     browse = `<section class="card" id="rabbana-panel">${rabbanaPanel(tab)}</section>`;
   }
   return `<div class="stack" id="duas-view">${searchBox("duas")}
-<div class="category-grid" role="group" aria-label="${t("Duas")}">${tabs.map(([id, label]) => `<button class="category-tile" data-faith-action="dua-tab" data-id="${id}" aria-pressed="${id === tab}">${categoryIcon(id)}${t(label)}</button>`).join("")}${tab === "situations" ? groups.map(s => `<button class="category-tile" data-faith-action="dua-group" data-id="${s.id}" aria-pressed="${session.duaGroup === s.id}">${categoryIcon(s.id)}${t(s.title)}</button>`).join("") : ""}</div>
-<div id="duas-results" hidden></div><div class="stack" id="duas-browse">${browse}</div></div>`;
+    <div id="duas-results" hidden></div>
+    <div class="stack" id="duas-browse">
+      <div class="seg" role="group" aria-label="${t("Duas")}">${tabs.map(([id, label]) => `<button class="seg-btn" data-faith-action="dua-tab" data-id="${id}" aria-pressed="${id === tab}">${t(label)}</button>`).join("")}</div>
+      ${browse}
+    </div>
+  </div>`;
 }
 
 export { view_faith };

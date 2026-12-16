@@ -6,7 +6,7 @@ const MARKS = /[ؐ-ًؚ-ٰٟۖ-ۭـ]/g;
 export function normalize(text = "") {
   return String(text).normalize("NFC").replace(MARKS, "")
     .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه")
-    .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    .toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 }
 
 // English keywords per category and for a few specific entries, so people can search
@@ -21,7 +21,10 @@ const CATEGORY_WORDS = {
   travel: "travel journey trip riding",
   forgiveness: "forgiveness istighfar repent repentance tawbah sins mercy",
   "after-prayer": "after prayer salah salat",
-  general: "general dhikr remembrance praise tasbih",
+  remembrance: "general dhikr remembrance praise tasbih",
+  hardship: "distress anxiety depression stress worry calamity debt hardship refuge",
+  illness: "illness sick health healing pain fever recovery",
+  guidance: "guidance forgiveness repentance istighfar mercy",
 };
 const ENTRY_WORDS = {
   "azkar-5a0feb3546279c367a2f": "debt debts money finances rizq provision poverty loan",
@@ -37,7 +40,9 @@ const ENTRY_WORDS = {
 };
 
 export function haystack(entry, extra = "") {
-  return normalize([entry.text, entry.en, entry.categoryLabel, entry.category, CATEGORY_WORDS[entry.category], ENTRY_WORDS[entry.id], extra].filter(Boolean).join(" "));
+  return normalize([entry.text, entry.en, Object.values(entry.translations || {}).join(" "),
+    Object.values(entry.titles || {}).join(" "), entry.transliteration, entry.reference,
+    entry.categoryLabel, entry.category, CATEGORY_WORDS[entry.category], ENTRY_WORDS[entry.id], extra].filter(Boolean).join(" "));
 }
 // Every word of the query must appear somewhere in the entry.
 export function matches(entry, query, extra = "") {
@@ -50,7 +55,7 @@ export function matches(entry, query, extra = "") {
 // the word in passing (for example "sleep" inside Ayat al-Kursi's translation).
 export function search(entries, query, extraFor = () => "") {
   const words = normalize(query).split(" ").filter(Boolean);
-  const tagged = (e) => { const tags = normalize([e.categoryLabel, e.category, CATEGORY_WORDS[e.category], ENTRY_WORDS[e.id], extraFor(e)].filter(Boolean).join(" ")); return words.every((w) => tags.includes(w)); };
+  const tagged = (e) => { const tags = normalize([Object.values(e.titles || {}).join(" "), e.categoryLabel, e.category, CATEGORY_WORDS[e.category], ENTRY_WORDS[e.id], extraFor(e)].filter(Boolean).join(" ")); return words.every((w) => tags.includes(w)); };
   const found = entries.filter((e) => matches(e, query, extraFor(e)));
   return [...found.filter(tagged), ...found.filter((e) => !tagged(e))];
 }

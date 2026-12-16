@@ -35,7 +35,10 @@ const RECITED = {
   "azkar-d434a5d4aaed71d33b5e": QULS, "azkar-4c100c1ad8b6f6353a21": QULS,
   "azkar-76545505b014771b67bd": range(3, 190, 200),
 };
-export const recitedRefs = (id) => RECITED[id] || null;
+export const recitedRefs = (id) => {
+  const selectedPassages = adhkarLibrary.resolve(id)?.quran;
+  return selectedPassages?.flatMap(([chapter, first, last]) => range(chapter, first, last)) || RECITED[id] || null;
+};
 const verseURL = (ref) => { const [chapter, verse] = ref.split(":").map(Number); return quranService.audio({ chapter, verse }); };
 
 // key: a catalog id, or "q:<chapter>:<verse>[,<chapter>:<verse>]" for bundled verses.
@@ -47,7 +50,8 @@ function itemFor(key) {
   }
   const e = adhkarLibrary.resolve(key);
   if (!e) return null;
-  if (RECITED[e.id]) return { quran: true, urls: RECITED[e.id].map(verseURL), text: "" };
+  const verses = recitedRefs(e.id);
+  if (verses) return { quran: true, urls: verses.map(verseURL), text: "" };
   return { urls: e.audio ? [e.audio] : [], text: e.text };
 }
 
@@ -103,7 +107,7 @@ function cue(key) {
   done(key)();
   toast("Install an Arabic voice for audio. The text is highlighted.");
   for (const button of document.querySelectorAll(`[data-speak="${CSS.escape(key)}"]`)) {
-    const block = button.closest("article, section, .card, dialog");
+    const block = button.closest("[data-library-entry], article, section, .card, dialog");
     const target = block?.querySelector('[lang="ar"]') || button;
     target.classList.add("reading-highlight");
     setTimeout(() => target.classList.remove("reading-highlight"), 4000);

@@ -80,20 +80,20 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
 
   await check('reflections: tapping a morning dhikr opens the full-screen counter', async () => {
     await nav('reflections');
-    await page.locator('[data-dhikr-open="seen-morning-17"]').click();
+    await page.locator('[data-dhikr-open="seen-morning-20"]').click();
     assert(await dlg.isVisible()); await page.waitForTimeout(400);
     assert.equal(await dlg.getAttribute('data-theme'), 'morning'); assert.equal(await dlg.getAttribute('data-tier'), 'detailed');
     const box = await dlg.boundingBox(); assert.equal(Math.round(box.width), 390); assert.equal(Math.round(box.height), 844);
     const card = await page.locator('.dhikr-card').boundingBox(); assert(card.y > 844 / 2, 'card sits in the lower part');
-    assert.equal(await page.locator('.dhikr-ar').innerText(), await page.evaluate(() => Istiqamah.adhkarLibrary.resolve('seen-morning-17').text));
-    assert.equal((await page.locator('.dhikr-n').innerText()).replace(/\s+/g, ' ').trim(), '0 / ' + (await page.evaluate(() => Istiqamah.adhkarLibrary.resolve('seen-morning-17').count)));
+    assert.equal(await page.locator('.dhikr-ar').innerText(), await page.evaluate(() => Istiqamah.adhkarLibrary.resolve('seen-morning-20').text));
+    assert.equal((await page.locator('.dhikr-n').innerText()).replace(/\s+/g, ' ').trim(), '0 / ' + (await page.evaluate(() => Istiqamah.adhkarLibrary.resolve('seen-morning-20').count)));
   });
 
   await check('tap: count saved first, ring moves, +1 floats, light vibration and pop sound', async () => {
     const before = await page.locator('.dhikr-tap .bar').evaluate((el) => getComputedStyle(el).strokeDashoffset);
     await page.locator('.dhikr-tap').click();
-    assert.equal(await count('seen-morning-17'), 1);
-    assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('istiqamah.v1'))).days[await page.evaluate(() => Istiqamah.today())].adhkarCounts['seen-morning-17'], 1);
+    assert.equal(await count('seen-morning-20'), 1);
+    assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('istiqamah.v1'))).days[await page.evaluate(() => Istiqamah.today())].adhkarCounts['seen-morning-20'], 1);
     assert.equal(await page.locator('.dhikr-plus').count(), 1);
     assert.deepEqual(await page.evaluate(() => window.__vib), [15]);
     assert(await page.evaluate(() => window.__tones) >= 1);
@@ -101,13 +101,13 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     assert.notEqual(await page.locator('.dhikr-tap .bar').evaluate((el) => getComputedStyle(el).strokeDashoffset), before);
     // Tapping the card (outside the button) counts too.
     await page.locator('.dhikr-ar').click();
-    assert.equal(await count('seen-morning-17'), 2);
+    assert.equal(await count('seen-morning-20'), 2);
   });
 
   await check('target: the last tap celebrates, stops counting, and completes the day like before', async () => {
-    const goal = await page.evaluate(() => Istiqamah.adhkarLibrary.resolve('seen-morning-17').count);
-    for (let i = await count('seen-morning-17'); i < goal + 2; i++) await page.locator('.dhikr-tap').click({ force: true });
-    assert.equal(await count('seen-morning-17'), goal);
+    const goal = await page.evaluate(() => Istiqamah.adhkarLibrary.resolve('seen-morning-20').count);
+    for (let i = await count('seen-morning-20'); i < goal + 2; i++) await page.locator('.dhikr-tap').click({ force: true });
+    assert.equal(await count('seen-morning-20'), goal);
     assert.match(await page.locator('.dhikr-status').innerText(), /Target reached/);
     assert.equal(await page.locator('.dhikr-tap').getAttribute('aria-disabled'), 'true');
     assert.deepEqual((await page.evaluate(() => window.__vib)).at(-1), [20, 40, 20]);
@@ -118,11 +118,11 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     assert.equal(await page.evaluate(() => localStorage.getItem('istiqamah.dhikrSound')), 'off');
     assert.equal(await page.locator('[data-dhikr="sound"]').getAttribute('aria-pressed'), 'false');
     await page.locator('[data-dhikr="reset"]').click();
-    assert.equal(await count('seen-morning-17'), 0);
+    assert.equal(await count('seen-morning-20'), 0);
     const tones = await page.evaluate(() => window.__tones);
     await page.locator('.dhikr-tap').click();
     assert.equal(await page.evaluate(() => window.__tones), tones);
-    assert.equal(await count('seen-morning-17'), 1);
+    assert.equal(await count('seen-morning-20'), 1);
     await page.locator('[data-dhikr="sound"]').click();
   });
 
@@ -130,8 +130,8 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     await page.locator('[data-dhikr="close"]').click();
     assert(!(await dlg.isVisible()));
     // The dialog's close event arrives as a task, then the list re-renders.
-    await page.waitForFunction(() => /^\s*1 \/ /.test(document.querySelector('[data-dhikr-open="seen-morning-17"]').innerText));
-    await page.locator('[data-dhikr-open="seen-morning-17"]').click(); await page.keyboard.press('Escape');
+    await page.waitForFunction(() => /^\s*1 \/ /.test(document.querySelector('[data-dhikr-open="seen-morning-20"]').innerText));
+    await page.locator('[data-dhikr-open="seen-morning-20"]').click(); await page.keyboard.press('Escape');
     assert(!(await dlg.isVisible()));
   });
 
@@ -151,7 +151,10 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
 
   await check('duas: the debt dua opens the Rizq scene; forgiveness and general entries pick their tier', async () => {
     await nav('tools'); await page.locator('[data-action="tool"][data-id="duas"]').click();
-    await page.locator('#duas-debt [data-dhikr-open]').first().click();
+    await page.locator("#search-duas").fill("debt");
+    const debt = page.locator('#duas-results [data-library-entry="azkar-5a0feb3546279c367a2f"]');
+    await debt.locator(":scope > summary").click();
+    await debt.locator('[data-dhikr-open]').click();
     assert.equal(await dlg.getAttribute('data-theme'), 'rizq'); assert.equal(await dlg.getAttribute('data-tier'), 'detailed');
     assert.match(await page.locator('.dhikr-n').innerText(), /33/); // no prescribed count: rounds of 33
     for (let i = 0; i < 10; i++) await page.locator('.dhikr-tap').click();
@@ -167,9 +170,10 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
 
   await check('tasbih: the selected dhikr opens full screen and shares the same count', async () => {
     await nav('tools'); await page.locator('[data-action="tool"][data-id="tasbih"]').click();
-    await pickDhikr(page, 'seen-morning-33');
+    await page.evaluate(() => { Istiqamah.state.adhkarPrefs.personalTargets['reviewed-b32'] = 100; });
+    await pickDhikr(page, 'reviewed-b32');
     await page.locator('[data-action="tasbih"]').click();
-    await page.locator('#main [data-dhikr-open="seen-morning-33"]').click();
+    await page.locator('#main [data-dhikr-open="reviewed-b32"]').click();
     assert.equal(await dlg.getAttribute('data-theme'), 'forgiveness');
     assert.equal((await page.locator('.dhikr-n b').innerText()).trim(), '1');
     for (let i = 0; i < 59; i++) await page.locator('.dhikr-tap').click();
@@ -188,7 +192,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     const before = await ring(), vib = (await page.evaluate(() => window.__vib)).length, tones = await page.evaluate(() => window.__tones);
     await page.locator('.tasbih-button').click();
     assert.equal((await page.locator('.tasbih-button').innerText()).trim(), '61');
-    assert.equal(await page.evaluate(() => Istiqamah.getDay().adhkarCounts['seen-morning-33']), 61, 'saved first');
+    assert.equal(await page.evaluate(() => Istiqamah.getDay().adhkarCounts['reviewed-b32']), 61, 'saved first');
     assert.equal(await page.locator('.tasbih-plus').count(), 1);
     assert.match(await page.locator('.tasbih-button').getAttribute('class'), /pressed/);
     assert.deepEqual((await page.evaluate(() => window.__vib)).slice(vib), [15]);
@@ -204,14 +208,14 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
     await pickDhikr(page, '');
     assert.equal(await page.locator('#main .tasbih-stage').getAttribute('data-theme'), 'simple', 'free counter uses the ambient scene');
     await page.locator('#main .tasbih-stage').screenshot({ path: path.join(shots, 'tasbih-stage-free-en.png') });
-    await pickDhikr(page, 'seen-morning-33');
+    await pickDhikr(page, 'reviewed-b32');
     await page.waitForTimeout(1200);
     await page.locator('#main .tasbih-stage').screenshot({ path: path.join(shots, 'tasbih-stage-forgiveness-en.png') });
   });
 
   await check('Arabic: right-to-left layout, translated labels, nothing overflows', async () => {
     await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.29.0'), { loadTranslations } = await import('./js/i18n.js?v=2.29.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
-    const id = await page.evaluate(() => Istiqamah.adhkarLibrary.list('sleep')[1].id);
+    const id = await page.evaluate(() => Istiqamah.adhkarLibrary.list('sleep').find((entry) => !entry.count).id);
     await page.evaluate((id) => { const b = document.createElement('button'); b.dataset.dhikrOpen = id; b.id = 'probe2'; b.style.cssText = 'position:fixed;top:0;left:0;width:20px;height:20px;z-index:99'; document.body.append(b); }, id);
     await page.locator('#probe2').click();
     assert.equal(await dlg.getAttribute('data-theme'), 'sleep');
@@ -228,10 +232,10 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
   await check('reduced motion: counting still works, no floating +1', async () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await nav('reflections');
-    await page.locator('[data-dhikr-open="seen-morning-17"]').click();
-    const b = await count('seen-morning-17');
+    await page.locator('[data-dhikr-open="seen-morning-20"]').click();
+    const b = await count('seen-morning-20');
     await page.locator('.dhikr-tap').click();
-    assert.equal(await count('seen-morning-17'), b + 1);
+    assert.equal(await count('seen-morning-20'), b + 1);
     assert.equal(await page.locator('.dhikr-plus').count(), 0);
     await page.locator('[data-dhikr="close"]').click();
     await nav('tools'); await page.locator('#main [data-action="tool"][data-id="tasbih"]').click();
@@ -242,7 +246,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
   });
 
   await check('video: each detailed theme plays its bundled clip, scrubbed forward by taps', async () => {
-    for (const [theme, id] of [['rizq', 'azkar-5a0feb3546279c367a2f'], ['forgiveness', 'seen-morning-33'], ['morning', 'seen-morning-17'], ['sleep', await page.evaluate(() => Istiqamah.adhkarLibrary.list('sleep')[1].id)]]) {
+    for (const [theme, id] of [['rizq', 'azkar-5a0feb3546279c367a2f'], ['forgiveness', 'reviewed-b32'], ['morning', 'seen-morning-20'], ['sleep', await page.evaluate(() => Istiqamah.adhkarLibrary.list('sleep').find((entry) => !entry.count).id)]]) {
       await page.evaluate((id) => { document.querySelector('#probe-v')?.remove(); const b = document.createElement('button'); b.dataset.dhikrOpen = id; b.id = 'probe-v'; b.style.cssText = 'position:fixed;top:0;left:0;width:20px;height:20px;z-index:99'; document.body.append(b); }, id);
       await page.locator('#probe-v').click();
       assert.equal(await dlg.getAttribute('data-theme'), theme);
@@ -273,9 +277,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Dhikr ${++n}: 
 
   await check('screenshot: golden morning at the end of a morning dhikr', async () => {
     await nav('reflections');
-    await page.locator('[data-dhikr-open="seen-morning-17"]').click();
-    const goal = await page.evaluate(() => Istiqamah.adhkarLibrary.resolve('seen-morning-17').count);
-    for (let i = await count('seen-morning-17'); i < goal; i++) await page.locator('.dhikr-tap').click();
+    await page.locator('[data-dhikr-open="seen-morning-20"]').click();
+    const goal = await page.evaluate(() => Istiqamah.adhkarLibrary.resolve('seen-morning-20').count);
+    for (let i = await count('seen-morning-20'); i < goal; i++) await page.locator('.dhikr-tap').click();
     await page.waitForTimeout(1600);
     await page.screenshot({ path: path.join(shots, 'dhikr-morning-en.png') });
     await page.locator('[data-dhikr="close"]').click();

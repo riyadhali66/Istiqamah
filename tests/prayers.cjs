@@ -104,19 +104,17 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Prayers ${++n}
     assert.equal(notFriday, '');
   });
 
-  await check('translation language: English by default, Arabic only remembered across reloads, legacy "off" respected; Malayalam appears only with licensed data', async () => {
+  await check('translation language: English by default, provided languages appear, Arabic-only preference survives reload, and legacy off is respected', async () => {
     await page.evaluate(() => localStorage.removeItem('istiqamah.adhkarLang'));
     await navClick(page, 'reflections');
     const pill = page.locator('.tr-pill:has([data-tr-lang])').first(); await pill.waitFor();
-    assert.deepEqual(await pill.locator('[data-tr-lang]').evaluateAll((b) => b.map((x) => x.dataset.trLang)), ['en', 'none']);
+    assert.deepEqual(await pill.locator('[data-tr-lang]').evaluateAll((b) => b.map((x) => x.dataset.trLang)), ['en', 'ml', 'ur', 'hi', 'none']);
     assert.equal(await pill.locator('[data-tr-lang="en"]').getAttribute('aria-checked'), 'true');
     await pill.locator('[data-tr-lang="none"]').click();
     await page.reload(); await page.waitForFunction(() => !!window.Istiqamah); await navClick(page, 'reflections');
     assert(await page.locator('#adhkar-list .tr').first().isHidden());
     await page.evaluate(() => { localStorage.removeItem('istiqamah.adhkarLang'); localStorage.setItem('istiqamah.showTranslation', 'off'); });
     assert.equal(await page.evaluate(async () => (await import('./js/translation-pref.js?v=2.29.0')).translationLang()), 'none');
-    const ml = await page.evaluate(async () => { const m = await import('./js/translation-pref.js?v=2.29.0'); const e = Istiqamah.adhkarLibrary.entries.at(-1); e.translations = { ...(e.translations || {}), ml: 'TEST FIXTURE' }; const langs = m.translationLanguages(); delete e.translations.ml; return langs; });
-    assert.deepEqual(ml, ['en', 'ml']);
     await page.evaluate(() => { localStorage.setItem('istiqamah.adhkarLang', 'en'); localStorage.removeItem('istiqamah.showTranslation'); });
   });
 

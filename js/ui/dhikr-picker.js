@@ -13,6 +13,8 @@ import { tierFor, themeFor } from "../dhikr-model.js?v=2.29.0";
 import { translationOf } from "../translation-pref.js?v=2.29.0";
 import { openDialog, render } from "./core.js?v=2.29.0";
 
+import { duaTitle } from "../dua-topics.js?v=2.29.0";
+
 const SCENES = { sleep: "Sleep", morning: "Morning", forgiveness: "Forgiveness", rizq: "Rizq" };
 const num = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 
@@ -33,7 +35,7 @@ function card(e, current) {
   const tr = session.lang === "ar" ? null : translationOf(e);
   const fav = session.state.adhkarPrefs.favorites.includes(e.id);
   return `<li><button type="button" class="pick-card ${e.id === current ? "current" : ""}" data-pick="${esc(e.id)}" ${e.id === current ? 'aria-current="true"' : ""}>
-<span class="pick-top"><span class="pick-occasion">${esc(t(e.categoryLabel || ""))}${fav ? ' <span class="pick-fav" aria-label="' + t("Favorites") + '">★</span>' : ""}</span><span class="pick-meta">${scene ? `<span class="pick-scene scene-${scene}"><i aria-hidden="true"></i>${t(SCENES[scene])}</span>` : ""}${e.count ? `<span class="pick-count"><bdi dir="ltr">${num(e.count)}×</bdi></span>` : `<span class="pick-count open">${library.target(e) ? `${t("Your goal")} · <bdi dir="ltr">${num(library.target(e))}</bdi>` : t("Your goal")}</span>`}</span></span>
+<span class="pick-top"><span class="pick-occasion">${esc(duaTitle(e, session.lang) || t(e.categoryLabel || ""))}${fav ? ' <span class="pick-fav" aria-label="' + t("Favorites") + '">★</span>' : ""}</span><span class="pick-meta">${scene ? `<span class="pick-scene scene-${scene}"><i aria-hidden="true"></i>${t(SCENES[scene])}</span>` : ""}${e.count ? `<span class="pick-count"><bdi dir="ltr">${num(e.count)}×</bdi></span>` : `<span class="pick-count open">${library.target(e) ? `${t("Your goal")} · <bdi dir="ltr">${num(library.target(e))}</bdi>` : t("Your goal")}</span>`}</span></span>
 ${e.category === "tarefe-night" ? `<span class="pick-when">☾ ${t("Recited after sunset")}</span>` : ""}<span class="pick-ar" lang="ar" dir="rtl">${esc(previewArabic(e.text))}</span>
 ${tr ? `<span class="pick-tr" lang="${tr.lang}" dir="${tr.lang === "ur" ? "rtl" : "ltr"}">${esc(tr.text)}</span>` : session.lang === "ar" ? "" : `<span class="pick-tr none">${t("Arabic only in the source")}</span>`}</button></li>`;
 }
@@ -44,7 +46,7 @@ function listHtml() {
 }
 
 function chipsHtml() {
-  const cat = session.state.adhkarPrefs.category;
+  const cat = library.pickerCategory();
   return categories().map(([id, label]) => `<button type="button" class="chip pick-chip" data-pick-cat="${esc(id)}" aria-pressed="${cat === id}">${t(label)}</button>`).join("");
 }
 

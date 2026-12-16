@@ -21,8 +21,8 @@ let browser,n=0;const check=async(name,fn)=>{await fn();console.log(`PASS Phase 
   for(const e of d.entries)if(e.id.startsWith('azkar-')){assert.deepEqual(e.translations,{});assert.equal(e.text,d.archive[e.id].text);}
  });
  await check('search, category filter, favorites and independent counters persist',async()=>{
-  await tool('tasbih');await page.locator('[data-tasbih-mode="dhikr"]').click();await openPicker(page);await page.locator('[data-pick-cat="general"]').click();
-  const id=await page.evaluate(()=>Istiqamah.adhkarLibrary.list('general')[0].id);
+  await tool('tasbih');await page.locator('[data-tasbih-mode="dhikr"]').click();await openPicker(page);await page.locator('[data-pick-cat="remembrance"]').click();
+  const id=await page.evaluate(()=>Istiqamah.adhkarLibrary.list('remembrance')[0].id);
   await pickDhikr(page,id);await page.locator('[data-action="dhikr-favorite"]').click();
   await openPicker(page);await page.locator('[data-pick-cat="favorites"]').click();assert.equal(await page.locator('#dhikr-picker [data-pick]').count(),1);
   await page.locator('[data-pick-cat="all"]').click();await page.locator('[data-pick-close]').click();

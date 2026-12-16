@@ -399,8 +399,8 @@ async function tool(page, id) {
         const entries=Istiqamah.adhkarLibrary.entries;
         window.savedCounterEntries=structuredClone(entries);
         entries.splice(0,entries.length,
-          {id:'seen-morning-2',category:'morning',text:'TEST COUNTER',reference:'Test only',provenance:{dataset:'Test fixture'},categoryLabel:'Test fixture',count:3},
-          {id:'seen-evening-2',category:'evening',text:'TEST COUNTER',reference:'Test only',provenance:{dataset:'Test fixture'},categoryLabel:'Test fixture',count:1});
+          {id:'seen-morning-2',category:'morning',contexts:['morning'],text:'TEST COUNTER',reference:'Test only',provenance:{dataset:'Test fixture'},categoryLabel:'Test fixture',count:3},
+          {id:'seen-evening-2',category:'evening',contexts:['evening'],text:'TEST COUNTER',reference:'Test only',provenance:{dataset:'Test fixture'},categoryLabel:'Test fixture',count:1});
         Istiqamah.getDay().adhkarCounts={};
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.render();
@@ -415,6 +415,7 @@ async function tool(page, id) {
         1,
       );
       await nav(page, "reflections");
+      await page.locator('[data-action="adhkar-set"][data-id="full"]').click();
       await page.locator('[data-action="dhikr-reset"][data-index="0"]').click();
       assert.equal(
         await page.evaluate(() => Istiqamah.getDay().adhkarCounts["seen-morning-2"]),

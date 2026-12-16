@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-29-0";
+const CACHE = "istiqamah-v2-29-0-dua-library";
 const SHELL = [
   "./",
   "./index.html",
@@ -21,6 +21,9 @@ const SHELL = [
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
+  "./js/reviewed-adhkar.js",
+  "./js/dua-topics.js",
+  "./js/ui/dua-library.js",
   "./js/adhkar-library.js",
   "./js/adhkar.js",
   "./js/faith-model.js",
@@ -130,6 +133,8 @@ const SHELL = [
   "./js/ui/book.js",
   "./assets/guides-3d/arafah.webp",
   "./assets/guides-3d/book.webp",
+  "./assets/guides-3d/morning-dua.webp",
+  "./assets/guides-3d/dua-subjects.webp",
   "./assets/guides-3d/bow.webp",
   "./assets/guides-3d/ihram.webp",
   "./assets/guides-3d/kaaba.webp",
