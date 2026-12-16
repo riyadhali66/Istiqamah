@@ -45,7 +45,13 @@ async function run() {
       const { recitedRefs } = await import("./js/read-aloud.js?v=2.29.0");
       const { TOPICS } = await import("./js/dua-topics.js?v=2.29.0");
       const topics = new Set(TOPICS.flatMap((topic) => topic.children.map(([id]) => id)));
+      const prefs = Istiqamah.state.adhkarPrefs;
+      const previous = prefs.category;
+      prefs.category = "general";
+      const legacyFilter = library.pickerCategory();
+      prefs.category = previous;
       return {
+        legacyFilter,
         total: library.entries.length,
         reviewed: new Set(library.entries.map((entry) => entry.reviewId)).size,
         unique: new Set(library.entries.map((entry) => entry.id)).size,
@@ -58,7 +64,7 @@ async function run() {
       };
     });
     assert.deepEqual(facts, {
-      total: 224, reviewed: 217, unique: 224, discoverable: true, legacyAvailable: true,
+      legacyFilter: "remembrance", total: 224, reviewed: 217, unique: 224, discoverable: true, legacyAvailable: true,
       legacyListed: false, morningRecitationVerses: 15, fullKursi: true, reviewedTargets: true,
     });
 

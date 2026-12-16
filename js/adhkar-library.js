@@ -55,10 +55,23 @@ export const adhkarLibrary = {
     return false;
   },
   increment(entry,key=today()) { const n=this.count(entry,key), goal=this.target(entry); if (!goal || n<goal) this.set(entry,n+1,key); },
+  pickerCategory() {
+    const saved = session.state.adhkarPrefs.category;
+    const category = saved === "general" ? "remembrance" : saved;
+    return category === "favorites" || entries.some((entry) => entry.category === category) ? category : "all";
+  },
   filtered() {
-    const p=session.state.adhkarPrefs, q=normalize(p.search.trim());
-    const pool = p.category === "favorites" ? p.favorites.map(id => this.resolve(id)).filter(Boolean) : entries;
-    return pool.filter(e=>(p.category==='all'||e.contexts?.includes(p.category)||p.category==='favorites'&&p.favorites.includes(e.id)) && (!q||normalize([e.text,e.en||'',...Object.values(e.translations||{}),...Object.values(e.titles||{}),e.transliteration,e.reference,e.categoryLabel,e.sourceCategory].join(' ')).includes(q)));
+    const category = this.pickerCategory();
+    const prefs = session.state.adhkarPrefs;
+    const query = normalize(prefs.search.trim());
+    const pool = category === "favorites" ? prefs.favorites.map((id) => this.resolve(id)).filter(Boolean) : entries;
+    return pool.filter((entry) => {
+      if (category !== "all" && category !== "favorites" && !entry.contexts?.includes(category)) return false;
+      if (!query) return true;
+      const terms = [entry.text, entry.en, ...Object.values(entry.translations || {}),
+        ...Object.values(entry.titles || {}), entry.transliteration, entry.reference, entry.categoryLabel, entry.sourceCategory];
+      return normalize(terms.join(" ")).includes(query);
+    });
   },
   favorite(id) {
     const p = session.state.adhkarPrefs, previous = p.favorites;

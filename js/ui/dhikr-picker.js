@@ -46,7 +46,7 @@ function listHtml() {
 }
 
 function chipsHtml() {
-  const cat = session.state.adhkarPrefs.category;
+  const cat = library.pickerCategory();
   return categories().map(([id, label]) => `<button type="button" class="chip pick-chip" data-pick-cat="${esc(id)}" aria-pressed="${cat === id}">${t(label)}</button>`).join("");
 }
 
