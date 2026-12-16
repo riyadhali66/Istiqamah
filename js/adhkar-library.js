@@ -7,11 +7,14 @@ import { storage } from './storage.js?v=2.29.0';
 import { today } from './dates.js?v=2.29.0';
 // Legacy IDs remain resolvable for saved progress and dedicated guided sets.
 const entries = reviewedEntries;
-const known = new Map([...catalog, ...tarefeEntries, ...entries].map((entry) => [entry.id, entry]));
+const legacyById = new Map([...catalog, ...tarefeEntries].map((entry) => [entry.id, entry]));
 const normalize = s => String(s).normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').toLocaleLowerCase();
 export const adhkarLibrary = {
   entries, archive,
-  resolve(id) { return known.get(aliases[id] || id) || null; },
+  resolve(id) {
+    const key = aliases[id] || id;
+    return entries.find((entry) => entry.id === key) || legacyById.get(key) || null;
+  },
   selected() { return this.resolve(session.state.adhkarPrefs.selected); },
   list(category = "") { if (category === "general") category = "remembrance"; return category.startsWith("tarefe-") ? tarefeEntries.filter(e=>e.category===category) : entries.filter(e=>e.contexts.includes(category)); },
   count(entry,key=today()) { return getDay(key).adhkarCounts[entry.id] || 0; },

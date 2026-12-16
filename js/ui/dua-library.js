@@ -1,7 +1,7 @@
 import { adhkarLibrary as library } from "../adhkar-library.js?v=2.29.0";
 import { duaArtwork, duaTitle, TOPICS } from "../dua-topics.js?v=2.29.0";
 import { t } from "../i18n.js?v=2.29.0";
-import { speakButton } from "../read-aloud.js?v=2.29.0";
+import { playing, speakButton, stop } from "../read-aloud.js?v=2.29.0";
 import { session } from "../session.js?v=2.29.0";
 import { translationBlock } from "../translation-pref.js?v=2.29.0";
 import { esc } from "../utils.js?v=2.29.0";
@@ -112,5 +112,8 @@ document.addEventListener("toggle", (event) => {
   const scope = session.tool;
   const selection = session.duaOpen ??= {};
   if (details.open) selection[scope] = details.dataset.libraryEntry;
-  else if (selection[scope] === details.dataset.libraryEntry) selection[scope] = null;
+  else {
+    if (selection[scope] === details.dataset.libraryEntry) selection[scope] = null;
+    if (playing() === details.dataset.libraryEntry) stop();
+  }
 }, true);

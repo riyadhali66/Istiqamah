@@ -42,6 +42,7 @@ async function run() {
 
     const facts = await page.evaluate(async () => {
       const library = Istiqamah.adhkarLibrary;
+      const { recitedRefs } = await import("./js/read-aloud.js?v=2.29.0");
       const { TOPICS } = await import("./js/dua-topics.js?v=2.29.0");
       const topics = new Set(TOPICS.flatMap((topic) => topic.children.map(([id]) => id)));
       return {
@@ -50,13 +51,14 @@ async function run() {
         discoverable: library.entries.every((entry) => entry.contexts.every((topic) => topics.has(topic))),
         legacyAvailable: !!library.resolve("seen-morning-17"),
         legacyListed: library.entries.some((entry) => entry.id === "seen-morning-17"),
+        morningRecitationVerses: recitedRefs("reviewed-a12").length,
         fullKursi: library.entries.find((entry) => entry.reviewId === "A15").text.length > 300,
         reviewedTargets: library.entries.filter((entry) => entry.needsSourceReview).every((entry) => entry.count === null),
       };
     });
     assert.deepEqual(facts, {
       total: 217, unique: 217, discoverable: true, legacyAvailable: true,
-      legacyListed: false, fullKursi: true, reviewedTargets: true,
+      legacyListed: false, morningRecitationVerses: 15, fullKursi: true, reviewedTargets: true,
     });
 
     await openTool("duas");
