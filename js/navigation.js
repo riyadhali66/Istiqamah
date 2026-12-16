@@ -20,13 +20,9 @@ const route = () => {
   if (page !== "tools") return r;
   r.tool = tool || "more";
   if (["wudu", "salah", "umrah", "hajj"].includes(tool)) r.bookTopic = session.bookTopic ?? 0;
-  if (tool === "dhikr") {
-    r.dhikrCategory = session.dhikrCategory || "morning";
-    r.dhikrSelected = !!session.dhikrSelected;
-  }
-  if (tool === "duas") {
-    r.duaTab = session.duaTab || "situations";
-    r.duaGroup = session.duaGroup || null;
+  if (tool === "duas" || tool === "dhikr") {
+    r.duaLibraryPath = { ...session.duaLibraryPath, [tool]: session.duaLibraryPath?.[tool] || null };
+    if (tool === "duas") r.duaTab = session.duaTab || "library";
   }
   if (tool === "quran") {
     const q = session.quran || {};

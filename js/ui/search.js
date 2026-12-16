@@ -8,7 +8,8 @@ import { t } from "../i18n.js?v=2.29.0";
 import { esc, featureIcon } from "../utils.js?v=2.29.0";
 import { adhkarLibrary as library } from "../adhkar-library.js?v=2.29.0";
 import { situations } from "../faith.js?v=2.29.0";
-import { translationOf } from "../translation-pref.js?v=2.29.0";
+import { duaTitle } from "../dua-topics.js?v=2.29.0";
+import { search as searchDuas } from "../dua-search.js?v=2.29.0";
 import { openDialog, render } from "./core.js?v=2.29.0";
 import { loadManzil } from "./manzil.js?v=2.29.0";
 import { goToHabit } from "./goto.js?v=2.29.0";
@@ -28,11 +29,9 @@ export function searchAll(q) {
   const out = [];
   const occ = Object.entries(OCCASIONS).filter(([w]) => w.startsWith(n) || n.startsWith(w)).map(([, id]) => id);
   for (const s of situations()) if (occ.includes(s.id) || norm(t(s.title)).includes(n) || norm(s.title).includes(n)) out.push({ kind: "situation", id: s.id, title: t(s.title), sub: `${s.entries.length} ${t("duas")}`, icon: "hands" });
-  for (const e of library.entries) {
-    if (e.base) continue; // the At-Tarefe sets reuse catalog text; show each dhikr once
-    const tr = translationOf(e)?.text || "";
-    if ([e.text, e.en, tr, e.categoryLabel, t(e.categoryLabel), e.sourceCategory].some((x) => norm(x).includes(n)))
-      out.push({ kind: "dhikr", id: e.id, title: t(e.categoryLabel), sub: e.text.replace(/\(\(|\)\)|[{}]/g, "").slice(0, 90), ar: true, icon: "tasbih" });
+  for (const e of searchDuas(library.entries, q, (entry) => t(entry.categoryLabel))) {
+    out.push({ kind: "dhikr", id: e.id, title: duaTitle(e, session.lang),
+      sub: e.text.replace(/\(\(|\)\)|[{}]/g, "").slice(0, 90), ar: true, icon: "tasbih" });
   }
   if (manzil) manzil.verses.forEach((v, i) => {
     const sur = manzil.surahs[v.s];
@@ -75,9 +74,10 @@ async function go(kind, id) {
   document.querySelector("#search-sheet")?.close();
   if (kind === "dhikr") { const { openDhikr } = await import("./dhikr-modal.js?v=2.29.0"); return openDhikr(id); }
   if (kind === "situation") {
+    const query = { distress: "distress", waking: "waking" }[id] || id;
+    (session.duaSearch ??= {}).duas = query;
     session.page = "tools"; session.tool = "duas"; render();
-    const el = document.querySelector(`#duas-${id}`) || document.querySelector("#search-duas");
-    return el?.scrollIntoView({ block: "start" });
+    return requestAnimationFrame(() => document.querySelector("#search-duas")?.focus());
   }
   if (kind === "manzil") {
     session.page = "tools"; session.tool = "manzil"; (session.manzil ??= { i: 0 }).i = +id; render();

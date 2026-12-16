@@ -12,6 +12,7 @@ const BY_ID = {
   "azkar-5a0feb3546279c367a2f": "rizq",
   // Morning istighfar, 100 times (Seen Arabic).
   "seen-morning-33": "forgiveness",
+  "reviewed-b32": "forgiveness",
 };
 const BY_CATEGORY = { sleep: "sleep", morning: "morning", forgiveness: "forgiveness", "tarefe-morning": "morning" };
 
@@ -54,8 +55,8 @@ export function progressFor(count, target) {
   return { ring: n && !inRound ? 1 : inRound / ROUND, scene: Math.min(1, n / ROUND), goal: ROUND, done: false, shown: n, round: n > 0 && !inRound };
 }
 
-// Data-driven view of a catalog entry for the counter. Transliteration is only shown
-// when a licensed source supplies it; the bundled sources do not, so it stays empty.
+// Data-driven view of a catalog entry for the counter. Transliteration is shown
+// when it is supplied by the entry.
 export function dhikrItem(entry, { lang = "en", target = null } = {}) {
   const theme = themeFor(entry);
   return {

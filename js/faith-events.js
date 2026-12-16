@@ -8,7 +8,7 @@ import { t } from "./i18n.js?v=2.29.0";
 import { adhkarLibrary } from "./adhkar-library.js?v=2.29.0";
 import { ramadanService } from "./ramadan.js?v=2.29.0";
 import { prayerService, setTimeFormat } from "./prayer.js?v=2.29.0";
-import { chooseDhikrCategory, openAdabGuide, openQadaLog } from "./ui/faith.js?v=2.29.0";
+import { openAdabGuide, openQadaLog } from "./ui/faith.js?v=2.29.0";
 import { storage } from "./storage.js?v=2.29.0";
 import { turnAngle } from "./faith-model.js?v=2.29.0";
 import {
@@ -95,28 +95,7 @@ document.addEventListener("click", (e) => {
       return render();
     case "guide":
       return openAdabGuide();
-    case "dhikr-category":
-      return chooseDhikrCategory(id);
-    case "dhikr-count": {
-      const entry = adhkarLibrary.resolve(id);
-      if (!entry) return;
-      const n = adhkarLibrary.count(entry), goal = adhkarLibrary.target(entry);
-      if (goal && n >= goal) return;
-      if (adhkarLibrary.set(entry, goal ? n + 1 : Number(!n))) {
-        render();
-        const item = document.querySelector(`[data-dhikr-entry="${CSS.escape(id)}"]`);
-        const button = item?.querySelector('[data-faith-action="dhikr-count"]:not(:disabled)');
-        (button || item)?.focus({ preventScroll: true });
-      }
-      return;
-    }
-    case "dua-group":
-      session.duaGroup = id;
-      render();
-      document.getElementById("duas-" + id)?.scrollIntoView({ block: "start" });
-      return;
     case "dua-tab":
-      session.duaGroup = null;
       session.duaTab = id;
       if (session.duaSearch) session.duaSearch.duas = "";
       render();
