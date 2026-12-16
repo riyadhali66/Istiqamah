@@ -64,8 +64,9 @@ async function run() {
       };
     });
     assert.deepEqual(facts, {
-      legacyFilter: "remembrance", total: 224, reviewed: 217, unique: 224, discoverable: true, legacyAvailable: true,
-      legacyListed: false, morningRecitationVerses: 15, fullKursi: true, reviewedTargets: true,
+      legacyFilter: "remembrance", total: 226, reviewed: 218, unique: 226, // 2.30.0: + restored حسبي الله (morning and evening)
+      discoverable: true, legacyAvailable: true,
+      legacyListed: true, morningRecitationVerses: 15, fullKursi: true, reviewedTargets: true,
     });
 
     await openTool("duas");

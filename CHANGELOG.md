@@ -3,6 +3,7 @@
 ## 2.30.0 — Reviewed Duas and Dhikr library
 
 - Duas and Dhikr now use the 217-entry reviewed collection (PR #44): search first, then Category → topic → reading, with 3D topic art, Arabic, the supplied translations (English; Malayalam, Urdu and Hindi where provided), source, bookmark and counter. Morning and evening counts are independent. See SOURCE-NOTICES.md.
+- Restored حَسْبِيَ اللَّهُ (7× morning and evening) from the existing catalog entry.
 - Released as a real version (PR #44 had only renamed the cache to `istiqamah-v2-29-0-dua-library`), so every installed copy updates cleanly.
 - Tests that still pointed at the old catalog now use the reviewed library.
 
