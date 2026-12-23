@@ -1,11 +1,11 @@
 // Event wiring for the Phase 4 cards.
-import { session } from "./session.js?v=2.33.2";
-import { render, morphDone } from "./ui/core.js?v=2.33.2";
-import { logHabit, dayHabits } from "./records.js?v=2.33.2";
-import { setPrayerStatus } from "./faith.js?v=2.33.2";
-import { finishReview, hidePersonalize, shareImage, shareText, inviteText, whatsappLink } from "./growth.js?v=2.33.2";
-import { showPartner } from "./ui/growth.js?v=2.33.2";
-import { showWizard } from "./ui/onboarding.js?v=2.33.2";
+import { session } from "./session.js?v=2.33.3";
+import { render, morphDone } from "./ui/core.js?v=2.33.3";
+import { logHabit, dayHabits } from "./records.js?v=2.33.3";
+import { setPrayerStatus } from "./faith.js?v=2.33.3";
+import { finishReview, hidePersonalize, shareImage, shareText, inviteText, whatsappLink } from "./growth.js?v=2.33.3";
+import { showPartner } from "./ui/growth.js?v=2.33.3";
+import { showWizard } from "./ui/onboarding.js?v=2.33.3";
 
 let busy = false;
 document.addEventListener("click", async (e) => {

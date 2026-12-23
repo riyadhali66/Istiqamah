@@ -1,11 +1,11 @@
 // Live search bar for the Duas and Adhkar views (2.8.0). Filtering happens in place as you
 // type: the input is never re-rendered, so focus and the keyboard stay put.
-import { session } from "../session.js?v=2.33.2";
-import { t } from "../i18n.js?v=2.33.2";
-import { esc } from "../utils.js?v=2.33.2";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.33.2";
-import { matches, search } from "../dua-search.js?v=2.33.2";
-import { translationToggle } from "../translation-pref.js?v=2.33.2";
+import { session } from "../session.js?v=2.33.3";
+import { t } from "../i18n.js?v=2.33.3";
+import { esc } from "../utils.js?v=2.33.3";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.33.3";
+import { matches, search } from "../dua-search.js?v=2.33.3";
+import { translationToggle } from "../translation-pref.js?v=2.33.3";
 
 const results = {}; // scope -> { render(entries) -> html, extra(entry) -> keywords }
 export function registerResults(scope, fns) { results[scope] = fns; }

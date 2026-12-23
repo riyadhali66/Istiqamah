@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.33.3 — Bottom bar
+
+- The bottom bar highlights only the selected icon, with its name in bold.
+- New Today and Progress icons and a redrawn gear, which was cut off at the bottom.
+- Fixed: a faint square box behind the bar's round corners.
+- No saved-data changes.
+
 ## 2.33.2 — No personal details
 
 - Removed the maintainer's name, place and project links from the app, website, privacy page and licence.

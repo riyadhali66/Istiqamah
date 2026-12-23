@@ -14,7 +14,7 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.33.2', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.33.3', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
@@ -51,11 +51,12 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
     assert.equal(m['theme-color'], await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sky-top').trim()));
   });
 
-  await check('tab bar: floating above the bottom edge, frosted, hairline around pill, 44px+ targets', async () => {
+  await check('tab bar: floating above the bottom edge, solid (a blur drew a square box behind it), hairline around pill, 44px+ targets', async () => {
     const bar = page.locator('#sidebar'), box = await bar.boundingBox();
     assert(Math.round(box.x) === 12 && Math.round(box.width) === 366 && Math.abs(box.y + box.height - 834) <= 1, JSON.stringify(box));
-    const s = await bar.evaluate((e) => { const c = getComputedStyle(e); return [c.backdropFilter, c.borderTopWidth, c.borderTopColor]; });
-    assert.match(s[0], /blur\(18px\)/); assert.equal(s[1], '1px'); assert.equal(s[2], rgb('E2E5DC'));
+    // 2.33.3: a blur here would trap the page fade inside the bar's rectangle.
+    assert.equal(await bar.evaluate((e) => getComputedStyle(e).backdropFilter), 'none');
+    assert.equal(await bar.locator('.dock-pill').evaluate((e) => getComputedStyle(e).borderTopWidth), '1px');
     for (const b of await bar.locator('.navbtn').all()) { const r = await b.boundingBox(); assert(r.height >= 44 && r.width >= 44, JSON.stringify(r)); }
     assert.equal(await bar.locator('.dock-pill').evaluate((e) => getComputedStyle(e).backgroundColor), rgb('FDFDFB'));
   });

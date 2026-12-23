@@ -1,19 +1,19 @@
 // Phase 4 (2.3.0): next good deed, weekly review, share cards, invites,
 // accountability summary and feedback links. Nothing is sent anywhere unless
 // the person chooses to share it.
-import { session } from "./session.js?v=2.33.2";
-import { storage } from "./storage.js?v=2.33.2";
-import { getDay, dayHabits, isPaused, score, streak, maxStreak } from "./records.js?v=2.33.2";
-import { today, offsetDay, dateObj } from "./dates.js?v=2.33.2";
-import { prayerService } from "./prayer.js?v=2.33.2";
-import { quranService } from "./quran.js?v=2.33.2";
-import { ramadanService } from "./ramadan.js?v=2.33.2";
-import { jumuahFriday, jumuahRecord, KAHF_PAGES } from "./faith.js?v=2.33.2";
-import { effectiveStatus } from "./faith-model.js?v=2.33.2";
-import { isNative } from "./native-platform.js?v=2.33.2";
-import { t } from "./i18n.js?v=2.33.2";
-import { download, toast } from "./utils.js?v=2.33.2";
-import { APP_URL, PERSONALIZE_STEPS, growthDefaults, summarizeWeek, wrapText } from "./growth-model.js?v=2.33.2";
+import { session } from "./session.js?v=2.33.3";
+import { storage } from "./storage.js?v=2.33.3";
+import { getDay, dayHabits, isPaused, score, streak, maxStreak } from "./records.js?v=2.33.3";
+import { today, offsetDay, dateObj } from "./dates.js?v=2.33.3";
+import { prayerService } from "./prayer.js?v=2.33.3";
+import { quranService } from "./quran.js?v=2.33.3";
+import { ramadanService } from "./ramadan.js?v=2.33.3";
+import { jumuahFriday, jumuahRecord, KAHF_PAGES } from "./faith.js?v=2.33.3";
+import { effectiveStatus } from "./faith-model.js?v=2.33.3";
+import { isNative } from "./native-platform.js?v=2.33.3";
+import { t } from "./i18n.js?v=2.33.3";
+import { download, toast } from "./utils.js?v=2.33.3";
+import { APP_URL, PERSONALIZE_STEPS, growthDefaults, summarizeWeek, wrapText } from "./growth-model.js?v=2.33.3";
 
 // Reading never changes stored records; only an action creates the settings.
 export const growth = () => session.state.settings.growth || growthDefaults();
@@ -229,7 +229,7 @@ export async function shareImage(kind) {
 export async function exportImage(name, blob) {
   if (isNative()) {
     try {
-      const { shareImageFile } = await import("./native-platform.js?v=2.33.2");
+      const { shareImageFile } = await import("./native-platform.js?v=2.33.3");
       await shareImageFile(name, blob);
       return "shared";
     } catch {

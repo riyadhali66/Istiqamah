@@ -1,5 +1,5 @@
-import { t } from "../i18n.js?v=2.33.2";
-import { session } from "../session.js?v=2.33.2";
+import { t } from "../i18n.js?v=2.33.3";
+import { session } from "../session.js?v=2.33.3";
 
 // Dual-tone headline: the page noun in full ink, a short phrase muted on the same line.
 const MUTED = { progress: "at a glance", tools: "", reflections: "in your words", settings: "and privacy" };

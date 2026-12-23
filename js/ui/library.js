@@ -1,13 +1,13 @@
 // Optional online library (SunnahSource). Off by default; nothing is requested
 // until the user turns it on. Text comes from SunnahSource, whose translators
 // are not named; every screen says so.
-import { session } from "../session.js?v=2.33.2";
-import { t } from "../i18n.js?v=2.33.2";
-import { esc } from "../utils.js?v=2.33.2";
-import { render } from "./core.js?v=2.33.2";
-import { SECTIONS, HADITH_BOOKS, DEFAULT_PARAMS, SS_SOURCE, filterItems } from "../sunnahsource-model.js?v=2.33.2";
-import { load, configured } from "../sunnahsource.js?v=2.33.2";
-import { quranMeta, loadQuranMeta } from "../faith.js?v=2.33.2";
+import { session } from "../session.js?v=2.33.3";
+import { t } from "../i18n.js?v=2.33.3";
+import { esc } from "../utils.js?v=2.33.3";
+import { render } from "./core.js?v=2.33.3";
+import { SECTIONS, HADITH_BOOKS, DEFAULT_PARAMS, SS_SOURCE, filterItems } from "../sunnahsource-model.js?v=2.33.3";
+import { load, configured } from "../sunnahsource.js?v=2.33.3";
+import { quranMeta, loadQuranMeta } from "../faith.js?v=2.33.3";
 
 const PAGE = 40;
 export const libraryEnabled = () => session.state.settings.library?.enabled === true;

@@ -1,12 +1,12 @@
-import { session } from "../session.js?v=2.33.2";
-import { $, esc, icon } from "../utils.js?v=2.33.2";
-import { t } from "../i18n.js?v=2.33.2";
+import { session } from "../session.js?v=2.33.3";
+import { $, esc, icon } from "../utils.js?v=2.33.3";
+import { t } from "../i18n.js?v=2.33.3";
 
 // 2.22.0: 4 equal bottom tabs (Today, Worship, Progress, Settings) — no floating gear/FAB.
 const PILL = [
-  ["today", "home", "Today"],
+  ["today", "today", "Today"],
   ["tools", "mosque", "Worship"],
-  ["progress", "trend", "Progress"],
+  ["progress", "bars", "Progress"],
   ["settings", "settings", "Settings"],
 ];
 const button = ([id, i, label], extra = "") =>

@@ -1,6 +1,6 @@
-import { session } from "../session.js?v=2.33.2";
-import { t } from "../i18n.js?v=2.33.2";
-import { esc, money } from "../utils.js?v=2.33.2";
+import { session } from "../session.js?v=2.33.3";
+import { t } from "../i18n.js?v=2.33.3";
+import { esc, money } from "../utils.js?v=2.33.3";
 
 function view_wealth() {
   let total = session.state.debts.reduce((s, d) => s + d.total, 0),

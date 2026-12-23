@@ -1,17 +1,17 @@
-import { ramadanService } from "./ramadan.js?v=2.33.2";
-import { prayerService } from "./prayer.js?v=2.33.2";
-import { session } from "./session.js?v=2.33.2";
-import { CATEGORIES, timezone } from "./config.js?v=2.33.2";
-import { modal } from "./ui/core.js?v=2.33.2";
-import { t } from "./i18n.js?v=2.33.2";
-import { $, download, esc, icon, money } from "./utils.js?v=2.33.2";
-import { offsetDay } from "./dates.js?v=2.33.2";
+import { ramadanService } from "./ramadan.js?v=2.33.3";
+import { prayerService } from "./prayer.js?v=2.33.3";
+import { session } from "./session.js?v=2.33.3";
+import { CATEGORIES, timezone } from "./config.js?v=2.33.3";
+import { modal } from "./ui/core.js?v=2.33.3";
+import { t } from "./i18n.js?v=2.33.3";
+import { $, download, esc, icon, money } from "./utils.js?v=2.33.3";
+import { offsetDay } from "./dates.js?v=2.33.3";
 import {
   isPaused,
   monthKeys,
   monthlyHabits,
   score,
-} from "./records.js?v=2.33.2";
+} from "./records.js?v=2.33.3";
 
 function currentSchedule(key) {
   const prayers = prayerService.calculate(key),
