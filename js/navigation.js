@@ -1,6 +1,6 @@
 // Keep route state in memory. No notes, searches or worship records go into browser history.
-import { session } from "./session.js?v=2.36.0";
-import { toast } from "./utils.js?v=2.36.0";
+import { session } from "./session.js?v=2.37.0";
+import { toast } from "./utils.js?v=2.37.0";
 
 let draw, current, armedUntil = 0, restoring = false;
 const stack = [];

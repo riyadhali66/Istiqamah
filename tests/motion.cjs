@@ -8,7 +8,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Motion ${++n}:
 async function open(options = {}, lang = 'en') {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', ...options });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.36.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.37.0', 'seen'));
   const page = await context.newPage(); page.errors = []; page.on('pageerror', (e) => page.errors.push(e.message));
   await page.clock.setFixedTime(new Date('2026-12-23T14:20:00+04:00'));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
@@ -71,6 +71,15 @@ const dock = (id) => `.dock [data-id="${id}"]`;
     await page.waitForTimeout(700);
     assert.equal(await page.locator('.quran-card .mini-progress > span').evaluate((e) => e.getAnimations().length), 0);
   });
+  await check('prayer card scene: decorative, loaded, moving; the Features dots follow the row', async () => {
+    await tap(page, dock('today'));
+    assert.equal(await page.locator('.hero-scene').getAttribute('aria-hidden'), 'true');
+    assert(await page.waitForFunction(() => [...document.querySelectorAll('.hero-scene img')].every((i) => i.complete && i.naturalWidth > 400)));
+    assert.equal(await page.locator('.sc-palm').evaluate((e) => getComputedStyle(e).animationName), 'sc-sway');
+    assert(await page.locator('.hero-scene').evaluate((e) => getComputedStyle(e).pointerEvents === 'none'));
+    await page.locator('.quick-jump-row').evaluate((e) => { e.scrollLeft = e.scrollWidth; });
+    await page.waitForFunction(() => document.querySelector('.qj-dots i:last-child').classList.contains('on'));
+  });
   assert.deepEqual(page.errors, []); await context.close();
   await check('Arabic slides the other way', async () => {
     const a = await open({}, 'ar'); await tap(a.page, dock('progress')); assert.equal(await fromX(a.page), '-22px');
@@ -78,6 +87,7 @@ const dock = (id) => `.dock [data-id="${id}"]`;
   });
   await check('reduced motion: nothing is animated and the same values are shown', async () => {
     const r = await open({ reducedMotion: 'reduce' });
+    for (const sel of ['.sc-palm', '.sc-sun', '.bird.one']) assert.equal(await r.page.locator(sel).evaluate((e) => getComputedStyle(e).animationName), 'none', sel);
     for (const id of ['progress', 'today', 'tools']) assert.equal((await tap(r.page, dock(id))).started.length, 0);
     await tap(r.page, '[data-action="tool"][data-id="prayers"]');
     assert.equal((await tap(r.page, '[data-id="prayer-Dhuhr"]')).started.length, 0);

@@ -3802,3 +3802,105 @@ div.tree-photo { cursor: default; }
 }
 @keyframes tree-fade { from { opacity: 1; } to { opacity: 0; } }
 @keyframes tree-rise { from { transform: scale(1.07); } to { transform: none; } }
+
+/* 2.37.0: living prayer card */
+#main .sky #prayers-card { position: relative; overflow: hidden; padding: 12px 16px 0; border-radius: 24px; background: linear-gradient(160deg, #174D38 0%, #0E3325 100%); box-shadow: 0 10px 26px rgb(14 51 37 / 20%); border: 0; }
+#prayers-card::before { display: none; }
+#prayers-card > :not(.hero-scene, .sr-only) { position: relative; z-index: 1; }
+.hero-scene { position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 57%; aspect-ratio: 900 / 577; pointer-events: none; }
+[dir="rtl"] .hero-scene { transform: scaleX(-1); }
+.hero-scene > * { position: absolute; }
+.hero-scene img { display: block; }
+.sc-mosque { inset: 0; width: 100%; height: 100%; }
+.sc-palm { top: 0; right: 0; width: 47.8%; height: auto; transform-origin: 100% 0; }
+.sc-sky { inset: 0 0 8% -6%; opacity: .92; --m: linear-gradient(90deg, transparent 2%, #000 46%), linear-gradient(0deg, transparent 6%, #000 34%); -webkit-mask-image: var(--m); mask-image: var(--m); -webkit-mask-composite: source-in; mask-composite: intersect; background: linear-gradient(180deg, #0B3F2E 10%, #14624A 78%); }
+.sc-stars { inset: 0; }
+.sc-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #F6E3AE; }
+.sc-stars i.big { width: 9px; height: 9px; border-radius: 0; clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); }
+.sc-shoot { position: absolute; left: 46%; top: 6%; width: 34px; height: 1.5px; border-radius: 9px; background: linear-gradient(90deg, #FFF3CB, transparent); opacity: 0; transform: rotate(-24deg); }
+.sc-moon { left: 28%; top: 10%; width: 15%; height: auto; filter: drop-shadow(0 0 7px rgb(255 226 150 / 60%)); }
+.sc-sun { left: 24%; top: 8%; width: 14%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #FFF6D8 0 38%, #FFDF8E 62%, #F7C860 100%); box-shadow: 0 0 16px 6px rgb(255 222 140 / 55%), 0 0 46px 20px rgb(255 214 120 / 28%); }
+.sc-glow { left: 32%; right: 0; top: 60%; bottom: 8%; mix-blend-mode: screen; background: radial-gradient(circle at 45% 52%, rgb(255 190 80 / 55%), transparent 26%), radial-gradient(circle at 74% 44%, rgb(255 190 80 / 40%), transparent 18%), radial-gradient(circle at 91% 42%, rgb(255 190 80 / 40%), transparent 16%), radial-gradient(circle at 8% 60%, rgb(255 190 80 / 35%), transparent 16%); }
+.sc-birds { inset: 0; }
+.bird { position: absolute; left: 6%; width: 11px; fill: none; stroke: #0E3325; stroke-width: 2; stroke-linecap: round; opacity: 0; }
+.bird.one { top: 22%; } .bird.two { top: 28%; width: 8px; } .bird.three { top: 17%; width: 7px; }
+/* night by default; the sky follows the prayer clock */
+.sc-sun, .sc-birds { display: none; }
+[data-sky="fajr"] .sc-sky { background: linear-gradient(180deg, #0D4635 0%, #2A7463 48%, #C9A98A 84%); }
+[data-sky="fajr"] .sc-stars { opacity: .55; }
+.dash-hero:is([data-sky="sunrise"], [data-sky="dhuhr"], [data-sky="asr"], [data-sky="maghrib"]) :is(.sc-moon, .sc-stars) { display: none; }
+.dash-hero:is([data-sky="sunrise"], [data-sky="dhuhr"], [data-sky="asr"], [data-sky="maghrib"]) :is(.sc-sun, .sc-birds) { display: block; }
+.dash-hero:is([data-sky="sunrise"], [data-sky="dhuhr"], [data-sky="asr"]) .sc-glow { display: none; }
+[data-sky="sunrise"] .sc-sky { background: linear-gradient(180deg, #2B7E68 0%, #A9C39A 52%, #F1C684 86%); }
+[data-sky="sunrise"] .sc-sun { left: 30%; top: 32%; }
+[data-sky="dhuhr"] .sc-sky { background: linear-gradient(180deg, #2F8C76 0%, #7FC2A8 62%, #C5E2C6 92%); }
+[data-sky="asr"] .sc-sky { background: linear-gradient(180deg, #2C7F69 0%, #93BF98 58%, #EBD59A 90%); }
+[data-sky="asr"] .sc-sun { left: 31%; top: 20%; }
+[data-sky="maghrib"] .sc-sky { background: linear-gradient(180deg, #1C5243 0%, #7D6A4C 50%, #E9975A 86%); }
+[data-sky="maghrib"] .sc-sun { left: 21%; top: 29%; background: radial-gradient(circle, #FFE9BC 0 34%, #FBB565 66%, #EE8A4A 100%); box-shadow: 0 0 18px 7px rgb(250 170 90 / 50%), 0 0 50px 22px rgb(240 140 80 / 28%); }
+/* text */
+.dash-hero #prayers-card .hero-top { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0; margin: 0 0 14px; padding: 0; max-width: 62%; }
+#prayers-card .hero-now, #prayers-card .hero-meta { display: contents; }
+#prayers-card .loc-capsule { grid-row: 1; -webkit-backdrop-filter: none; backdrop-filter: none; background: none !important; min-height: 44px; max-width: 100%; margin: 0 0 -8px !important; }
+#prayers-card .loc-capsule .loc-place { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+#prayers-card .now-clock, #prayers-card .now-past { grid-row: 2; }
+#prayers-card .now-clock { font-size: clamp(28px, 8.6vw, 36px); font-weight: 500; line-height: 1.12; }
+#prayers-card .date-text { grid-row: 3; display: inline-flex; align-items: center; gap: 7px; }
+#prayers-card .date-text .icon { flex: none; width: 17px; height: 17px; color: var(--glass-gold); }
+#prayers-card .date-text b { font-size: 14px; font-weight: 500; text-align: start; text-shadow: 0 1px 6px rgb(10 40 28 / 70%); }
+#prayers-card .now-next { gap: 0; }
+#prayers-card .nn-box { padding: 0 6px; border: 0; border-radius: 0; background: none; }
+#prayers-card .nn-box + .nn-box { padding-inline-start: 26px; border-inline-start: 1px solid rgb(216 192 138 / 45%); }
+#prayers-card .nn-box time { font-size: clamp(23px, 7.4vw, 31px); line-height: 1.18; }
+#prayers-card .nn-box strong { line-height: 1.3; }
+#main .nn-bar { overflow: visible; margin: 10px 4px 6px; height: 6px; }
+#main .nn-bar > div { position: relative; background: linear-gradient(90deg, #E9C77F, #F6DDA0); }
+#main .nn-bar > div::after { content: ""; position: absolute; inset-inline-end: -5px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #F3D48F; box-shadow: 0 0 0 0 rgb(243 212 143 / 50%); }
+.dash-hero .hero-card #sky-left { text-align: center; }
+#prayers-card .hero-times { margin: 8px -6px 8px; gap: 0; }
+#prayers-card .hero-time { position: relative; gap: 0; padding: 5px 0 6px; border-radius: 14px; }
+#prayers-card .hero-time .icon { width: 21px; height: 21px; stroke-width: 1.5; color: var(--glass-gold); }
+#prayers-card .hero-time + .hero-time:not(.now)::before { content: ""; position: absolute; inset-inline-start: 0; top: 22%; bottom: 22%; width: 1px; background: rgb(255 255 255 / 14%); }
+#prayers-card .hero-time.now + .hero-time::before { display: none; }
+.dash-hero #prayers-card .hero-all { justify-content: flex-start; gap: 12px; min-height: 46px; margin-top: 0; }
+#prayers-card .hero-all .icon { width: 20px; height: 20px; }
+.ha-text { flex: 1; text-align: start; }
+/* score strip and Features */
+#main .dash-hero > .sky-stats { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 6px 18px rgb(14 51 37 / 6%); }
+.dash-hero > .sky-stats > div { display: grid !important; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 9px; text-align: start; }
+.dash-hero > .sky-stats .score-line { display: contents; }
+.dash-hero > .sky-stats > div > .icon, .dash-hero > .sky-stats .score-ring { grid-row: 1 / 3; grid-column: 1; width: 27px !important; height: 27px !important; }
+.dash-hero > .sky-stats > div > .icon { color: #B98A2F; --tick: #B98A2F; }
+.dash-hero > .sky-stats > div > .icon:has(use[href="#i-done"]) { color: var(--green); }
+.dash-hero > .sky-stats b { grid-column: 2; line-height: 1.15; }
+.dash-hero > .sky-stats > div > span:not(.sr-only) { grid-column: 2; line-height: 1.2 !important; }
+.qj-head { display: flex; align-items: center; justify-content: space-between; }
+.qj-dots { display: flex; gap: 6px; }
+.qj-dots i { width: 7px; height: 5px; border-radius: 9px; background: var(--line); transition: width var(--t-mid) var(--ease), background-color var(--t-mid) var(--ease); }
+.qj-dots i.on { width: 17px; background: var(--green); }
+@media (max-width: 600px) { .quick-jump-btn { flex-basis: calc((100% - 40px) / 5); } .quick-jump-btn .icon { width: min(60px, 100%); height: auto; aspect-ratio: 1; } .quick-jump-row { scrollbar-width: none; } .quick-jump-row::-webkit-scrollbar { display: none; } }
+@media (min-width: 851px) { .hero-scene { width: min(46%, 420px); } #prayers-card .hero-top { min-height: 130px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .dash-hero .sc-palm { animation: sc-sway 6.5s ease-in-out infinite alternate !important; }
+  .dash-hero .sc-stars i { animation: sc-twinkle 3.6s ease-in-out var(--d) infinite alternate !important; }
+  .dash-hero .sc-shoot { animation: sc-shoot 15s ease-in 5s infinite !important; }
+  .dash-hero .sc-moon { animation: sc-float 7s ease-in-out infinite alternate !important; }
+  .dash-hero .sc-sun { animation: sc-shine 5s ease-in-out infinite alternate !important; }
+  .dash-hero .sc-glow { animation: sc-lamp 4.5s ease-in-out infinite alternate !important; }
+  .dash-hero .bird { animation: sc-fly 22s ease-in-out infinite !important; }
+  .dash-hero .bird.two { animation-delay: 1.3s !important; } .dash-hero .bird.three { animation-delay: 2.1s !important; }
+  #main .nn-bar > div::after { animation: sc-knob 2.6s ease-out infinite; }
+  .view-arrival .sc-mosque { animation: sc-in 900ms var(--ease) backwards; }
+}
+@keyframes sc-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(2.2deg) translateY(1px); } }
+@keyframes sc-twinkle { from { opacity: .25; transform: scale(.75); } to { opacity: 1; transform: scale(1.1); } }
+@keyframes sc-shoot { 0%, 100% { opacity: 0; transform: translate(40px, -18px) rotate(-24deg); } 1.5% { opacity: 1; } 5% { opacity: 0; transform: translate(-46px, 20px) rotate(-24deg); } }
+@keyframes sc-float { from { transform: translateY(-1.5px) rotate(-2deg); } to { transform: translateY(2px) rotate(2deg); } }
+@keyframes sc-shine { from { transform: scale(.97); filter: brightness(.97); } to { transform: scale(1.04); filter: brightness(1.06); } }
+@keyframes sc-lamp { from { opacity: .35; } to { opacity: 1; } }
+@keyframes sc-fly { 0% { opacity: 0; transform: translate(0, 6px); } 5% { opacity: .75; } 45% { opacity: .75; } 52%, 100% { opacity: 0; transform: translate(190px, -14px); } }
+@keyframes sc-knob { from { box-shadow: 0 0 0 0 rgb(243 212 143 / 55%); } to { box-shadow: 0 0 0 9px rgb(243 212 143 / 0%); } }
+@keyframes sc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 345px) { #prayers-card .nn-box + .nn-box { padding-inline-start: 16px; } #prayers-card .nn-box { padding-inline-end: 0; } }
+#prayers-card .now-clock:is(:lang(ar), :lang(ur)) { margin-block-end: 9px; }
+#main .sky.dash-hero { padding-block-end: 12px; }
