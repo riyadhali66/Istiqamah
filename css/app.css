@@ -1902,7 +1902,7 @@ dialog { border-radius: var(--r-card); border: 1px solid var(--hair); background
 }
 
 /* ---- Motion (UX animation principles) ---- */
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translate(var(--from-x, 0px), var(--from-y, 12px)); } to { opacity: 1; transform: none; } }
 @keyframes pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
 @keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 @keyframes burst { from { opacity: 1; transform: translate(0, 0) scale(1); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4); } }
@@ -3334,7 +3334,7 @@ details[data-panel][open] > summary .icon:last-child { transform:rotate(90deg); 
 #main :is(.quick-check strong,.pillbtn,.guide-pill) { border-radius:var(--pill); }
 #main h1:lang(en) { font-weight:400; letter-spacing:-.03em; }
 #main .statgrid strong { font-weight:400; font-variant-numeric:tabular-nums; }
-.view-arrival { animation:rise var(--t-mid) var(--ease) var(--delay) backwards; }
+.view-arrival { animation:rise 320ms var(--ease) var(--delay) backwards; }
 .category-tile, .tool-tile, details[data-panel] summary .icon:last-child {
   transition:transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
 }
@@ -3686,4 +3686,30 @@ body:has(.dua-pick[open]) .dock, body:has(.dua-pick[open]) .sidebar { visibility
   .sidebar .dock .navbtn.active { background: none; color: var(--pine); }
   [data-theme=dark] .sidebar .dock .navbtn.active { color: #CFE5D8; }
   .sidebar .dock .navbtn.active > span { font-weight: 650; }
+}
+
+/* 2.34.0: calm motion. Pages slide with the bottom bar, its icons move once when chosen, and
+   cards press in softly. Fills, the sun and completion glows are in js/ui/motion.js. */
+#main { overflow-x: clip; }
+details[data-panel] > section { --from-x: 0px; --from-y: 12px; }
+@property --sun-y { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ray { syntax: "<number>"; inherits: true; initial-value: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .icon-play[data-id="today"] .icon { animation: icon-sun 620ms var(--ease); }
+  .icon-play[data-id="tools"] .icon { animation: icon-settle 420ms var(--ease); transform-origin: 50% 85%; }
+  .icon-play[data-id="progress"] .icon { animation: icon-grow 460ms var(--ease); transform-origin: 50% 84%; }
+  .icon-play[data-id="settings"] .icon { animation: icon-turn 560ms var(--ease); }
+  .habit-card, .sky-stats, .settings-menu summary, .now-set, .card.report-card { transition: transform var(--t-fast) var(--ease); }
+  .habit-card:active:not(:has(button:active, input:active)), .sky-stats:active, .settings-menu summary:active { transform: scale(.985); }
+}
+@keyframes icon-sun { from { --sun-y: 4; --ray: 0; } 55% { --ray: 0; } to { --sun-y: 0; --ray: 1; } }
+@keyframes icon-settle { from { transform: scale(.82); } to { transform: none; } }
+@keyframes icon-grow { from { transform: scaleY(.25); } to { transform: none; } }
+@keyframes icon-turn { from { transform: rotate(-60deg); } to { transform: none; } }
+/* Each bar button keeps its own layer, so redrawing one icon never blanks the others, and the
+   chosen icon turns white only as the green reaches it. */
+@media (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .sidebar .dock-pill .navbtn { will-change: transform; }
+  .sidebar .dock-pill .navbtn .icon { transition: color 120ms var(--ease); }
+  .sidebar .dock-pill .navbtn.active .icon { transition-delay: 90ms; }
 }

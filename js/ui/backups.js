@@ -1,11 +1,11 @@
-import { session } from "../session.js?v=2.33.3";
-import { storage, migrate, validate } from "../storage.js?v=2.33.3";
-import { snapshots } from "../snapshots.js?v=2.33.3";
-import { encryptBackup, decryptBackup, isEncrypted } from "../backup-crypto.js?v=2.33.3";
-import { $, esc, download, toast } from "../utils.js?v=2.33.3";
-import { modal, render } from "./core.js?v=2.33.3";
-import { t, loadTranslations } from "../i18n.js?v=2.33.3";
-import { today } from "../dates.js?v=2.33.3";
+import { session } from "../session.js?v=2.34.0";
+import { storage, migrate, validate } from "../storage.js?v=2.34.0";
+import { snapshots } from "../snapshots.js?v=2.34.0";
+import { encryptBackup, decryptBackup, isEncrypted } from "../backup-crypto.js?v=2.34.0";
+import { $, esc, download, toast } from "../utils.js?v=2.34.0";
+import { modal, render } from "./core.js?v=2.34.0";
+import { t, loadTranslations } from "../i18n.js?v=2.34.0";
+import { today } from "../dates.js?v=2.34.0";
 let pending, pendingBytes, pendingEnvelopeBytes, encryptedBytes, encryptedFile, choices = [];
 export function backupControls() {
   return `<button class="btn secondary" data-action="encrypted-backup">${t("Export encrypted backup")}</button>

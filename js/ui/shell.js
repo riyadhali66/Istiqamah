@@ -1,6 +1,6 @@
-import { session } from "../session.js?v=2.33.3";
-import { $, esc, icon } from "../utils.js?v=2.33.3";
-import { t } from "../i18n.js?v=2.33.3";
+import { session } from "../session.js?v=2.34.0";
+import { $, esc, icon } from "../utils.js?v=2.34.0";
+import { t } from "../i18n.js?v=2.34.0";
 
 // 2.22.0: 4 equal bottom tabs (Today, Worship, Progress, Settings) — no floating gear/FAB.
 const PILL = [
@@ -26,8 +26,14 @@ function view_shell() {
     side.dataset.key = key;
     side.innerHTML = `<header class="brand side-brand"><span class="side-logo" aria-hidden="true">${ARCH}</span><div class="brand-info"><b>Istiqamah</b><small>${t("Your daily companion")}</small>${twoWorlds("two-worlds")}</div></header><nav class="dock" aria-label="${t("Your daily companion")}"><div class="dock-pill"><span class="nav-indicator" aria-hidden="true"></span>${PILL.map((x) => button(x)).join("")}</div></nav><div class="side-note">${icon("sprig")}<p>${t("Steadfast habits. Prophetic rhythm. Lasting transformation.")}</p>${twoWorlds("two-worlds")}</div><div class="profile"><div class="avatar" aria-hidden="true">${esc((p.name || "I").slice(0, 1).toUpperCase())}</div><div><h3>${t("Your journey, at your pace.")}</h3><small>${t("Works offline")} • ${t("Device-only")} • v${VERSION}</small></div></div>`;
   }
+  const settled = !!side.querySelector(".navbtn.active"); // not on the first drawing
   side.querySelectorAll(".navbtn").forEach((b) => {
     const on = b.dataset.id === session.page || (b.dataset.id === "tools" && session.page === "reflections");
+    if (on && settled && !b.classList.contains("active")) {
+      b.classList.add("icon-play");
+      setTimeout(() => b.classList.remove("icon-play"), 700);
+    }
+    if (!on) b.classList.remove("icon-play");
     b.classList.toggle("active", on);
     if (on) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");

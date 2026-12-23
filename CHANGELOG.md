@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.34.0 — Calm motion
+
+- Pages slide in the direction of the bottom bar, and into and out of tools. In Arabic and Urdu the direction is mirrored.
+- Bottom bar icons move once when chosen: the sun rises, the bars grow, the gear turns. Cards press in softly.
+- Score rings, progress bars and weekly bars fill up, numbers roll, and the sun glides to its place on the path.
+- A completed prayer, intention or dua gets a drawn tick or a soft gold glow.
+- The chosen bar icon stays visible while the green moves to it.
+- All of it is off when the device asks for reduced motion. No saved-data changes.
+
 ## 2.33.3 — Bottom bar
 
 - The bottom bar highlights only the selected icon, with its name in bold.
