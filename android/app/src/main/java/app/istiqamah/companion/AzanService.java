@@ -1,4 +1,4 @@
-package com.riyadhali66.istiqamah;
+package app.istiqamah.companion;
 
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -22,8 +22,8 @@ import org.json.JSONObject;
  * and it stops for a call or another app that takes the sound.
  */
 public class AzanService extends Service {
-    static final String ACTION_PLAY = "com.riyadhali66.istiqamah.AZAN_PLAY";
-    static final String ACTION_STOP = "com.riyadhali66.istiqamah.AZAN_STOP";
+    static final String ACTION_PLAY = "app.istiqamah.companion.AZAN_PLAY";
+    static final String ACTION_STOP = "app.istiqamah.companion.AZAN_STOP";
 
     private MediaPlayer player;
     private AudioManager audio;

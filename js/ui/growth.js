@@ -1,11 +1,11 @@
 // Phase 4 (2.3.0) cards: next good deed, weekly review, personalize more,
 // share hub and feedback links.
-import { session } from "../session.js?v=2.33.1";
-import { t } from "../i18n.js?v=2.33.1";
-import { esc } from "../utils.js?v=2.33.1";
-import { today } from "../dates.js?v=2.33.1";
-import { modal } from "./core.js?v=2.33.1";
-import { wizardTitles } from "./onboarding.js?v=2.33.1";
+import { session } from "../session.js?v=2.33.2";
+import { t } from "../i18n.js?v=2.33.2";
+import { esc } from "../utils.js?v=2.33.2";
+import { today } from "../dates.js?v=2.33.2";
+import { modal } from "./core.js?v=2.33.2";
+import { wizardTitles } from "./onboarding.js?v=2.33.2";
 import {
   nextDeed,
   reviewDue,
@@ -13,10 +13,9 @@ import {
   personalizeRemaining,
   partnerSummary,
   shareKinds,
-  feedbackLinks,
   whatsappLink,
   inviteText,
-} from "../growth.js?v=2.33.1";
+} from "../growth.js?v=2.33.2";
 
 // Rough time a deed takes, shown as a small tag (habits with minutes use their target).
 const DURATION = { "adhkar-am": 10, "adhkar-pm": 10, quran: 10, gratitude: 3, "two-min": 2, "phone-off": 1, connect: 5, expenses: 5, "no-spend": 1, top3: 15, homework: 20, tahajjud: 15 };
@@ -53,10 +52,6 @@ export function personalizeCard() {
   const steps = personalizeRemaining();
   if (!steps.length) return "";
   return `<section class="card" id="personalize-more"><div class="cardhead"><div><span class="eyebrow">${t("Personalize more")}</span><h2>${t("Make the plan fit your life")}</h2></div><button class="iconbtn" data-growth-action="personalize-hide" aria-label="${t("Hide this card")}">×</button></div><p class="muted">${t("Answer one short section at a time. New habits are added; nothing you set up is removed.")}</p><div class="row wrap">${steps.map((s) => `<button class="btn secondary" data-growth-action="personalize" data-step="${s}">${t(wizardTitles[s])}</button>`).join("")}</div></section>`;
-}
-
-export function feedbackHtml() {
-  return `<div class="feedback-links"><a class="linkbtn" href="${feedbackLinks.idea}" target="_blank" rel="noopener noreferrer">${t("Send feedback or an idea")} ↗</a><a class="linkbtn" href="${feedbackLinks.content}" target="_blank" rel="noopener noreferrer">${t("Report a content mistake")} ↗</a><a class="linkbtn" href="${feedbackLinks.bug}" target="_blank" rel="noopener noreferrer">${t("Report a bug")} ↗</a><small class="subtle">${t("Opens GitHub. A free GitHub account is needed to post.")}</small></div>`;
 }
 
 export function shareHub() {

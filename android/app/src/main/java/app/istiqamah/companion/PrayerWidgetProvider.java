@@ -1,4 +1,4 @@
-package com.riyadhali66.istiqamah;
+package app.istiqamah.companion;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -27,7 +27,7 @@ import java.util.Map;
  * day's five prayers. The web app stores 30 days of finished times; this class only picks and draws.
  */
 public class PrayerWidgetProvider extends AppWidgetProvider {
-    static final String ACTION_TICK = "com.riyadhali66.istiqamah.WIDGET_TICK";
+    static final String ACTION_TICK = "app.istiqamah.companion.WIDGET_TICK";
     private static final String PREFS = "istiqamah_prayer_widget";
     private static final String KEY_DATA = "data";
     private static final int[] COLS = {R.id.w_col0, R.id.w_col1, R.id.w_col2, R.id.w_col3, R.id.w_col4};

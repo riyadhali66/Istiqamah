@@ -27,7 +27,7 @@ let browser;
     args: ["--no-sandbox"],
   });
   const context = await browser.newContext();
-  await context.addInitScript(()=>localStorage.setItem("istiqamah.releaseSeen.2.33.1","seen"));
+  await context.addInitScript(()=>localStorage.setItem("istiqamah.releaseSeen.2.33.2","seen"));
   const
     page = await context.newPage(),
     errors = [];
@@ -40,7 +40,7 @@ let browser;
   await page.locator('[data-panel="downloads"] > summary').click();
   const sources = await page.evaluate(
     async () =>
-      (await import("./js/optional-content.js?v=2.33.1")).OPTIONAL_SOURCES,
+      (await import("./js/optional-content.js?v=2.33.2")).OPTIONAL_SOURCES,
   );
   assert.equal(await page.evaluate(() => SOURCE_DATA.adhkar.length), 50);
   await page.route(sources.makkah.url, (route) =>
@@ -85,7 +85,7 @@ let browser;
         async (id) =>
           (
             await (
-              await import("./js/optional-content.js?v=2.33.1")
+              await import("./js/optional-content.js?v=2.33.2")
             ).readOptional(id)
           ).size,
         id,
@@ -123,7 +123,7 @@ let browser;
     2,
   );
   const audio = await page.evaluate(async () => {
-    const m = await import("./js/optional-content.js?v=2.33.1");
+    const m = await import("./js/optional-content.js?v=2.33.2");
     const url = await m.optionalAudio("makkah");
     return (await (await fetch(url)).arrayBuffer()).byteLength;
   });
@@ -139,14 +139,14 @@ let browser;
   await page.waitForFunction(
     async () =>
       !(await (
-        await import("./js/optional-content.js?v=2.33.1")
+        await import("./js/optional-content.js?v=2.33.2")
       ).readOptional("makkah")),
   );
   assert.equal(
     await page.evaluate(
       async () =>
         !!(await (
-          await import("./js/optional-content.js?v=2.33.1")
+          await import("./js/optional-content.js?v=2.33.2")
         ).readOptional("makkah")),
     ),
     false,

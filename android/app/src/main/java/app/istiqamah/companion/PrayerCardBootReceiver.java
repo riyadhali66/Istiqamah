@@ -1,4 +1,4 @@
-package com.riyadhali66.istiqamah;
+package app.istiqamah.companion;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

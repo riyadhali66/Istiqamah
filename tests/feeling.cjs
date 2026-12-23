@@ -67,7 +67,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   await context.addInitScript(() => {
     // These checks search the full Hisn al-Muslim list; the At-Tarefe default has its own suite (prayers.cjs).
     if (!localStorage.getItem('istiqamah.adhkarSet')) localStorage.setItem('istiqamah.adhkarSet', 'full');
-    localStorage.setItem('istiqamah.releaseSeen.2.33.1', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.33.2', 'seen');
     window.__tts = [];
     const fake = { getVoices: () => [{ lang: 'ar-SA', name: 'Test Arabic' }], speak(u) { window.__tts.push(['speak', u.text, u.lang]); fake.last = u; }, cancel() { window.__tts.push(['cancel']); }, addEventListener() {} };
     Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
@@ -263,7 +263,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   });
 
   await check('Arabic UI: right-to-left feeling sheet, English translation still shown', async () => {
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.33.1'), { loadTranslations } = await import('./js/i18n.js?v=2.33.1'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.33.2'), { loadTranslations } = await import('./js/i18n.js?v=2.33.2'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     await nav('progress');
     await page.locator('[data-feeling="open"]').click();
     await page.locator('[data-feeling="emotion"][data-id="hope"]').click();

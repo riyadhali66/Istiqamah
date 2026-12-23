@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-33-1";
+const CACHE = "istiqamah-v2-33-2";
 const SHELL = [
   "./",
   "./index.html",
@@ -19,7 +19,7 @@ const SHELL = [
   "./js/sun-path.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.33.1.js",
+  "./js/boot-2.33.2.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",

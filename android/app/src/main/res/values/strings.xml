@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">Istiqamah</string>
     <string name="title_activity_main">Istiqamah</string>
-    <string name="package_name">com.riyadhali66.istiqamah</string>
-    <string name="custom_url_scheme">com.riyadhali66.istiqamah</string>
+    <string name="package_name">app.istiqamah.companion</string>
+    <string name="custom_url_scheme">app.istiqamah.companion</string>
     <string name="widget_name">Prayer times</string>
     <string name="widget_description">The next prayer, a live countdown and today\'s five prayers.</string>
     <string name="widget_empty">Open Istiqamah to load prayer times</string>
