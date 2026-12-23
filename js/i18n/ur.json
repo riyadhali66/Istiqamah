@@ -1478,5 +1478,22 @@
   "Tapping a dua now opens it on its own full screen; Back returns to the list.": "دعا پر ٹیپ کرنے سے وہ اب اپنی پوری اسکرین پر کھلتی ہے؛ واپس کا بٹن فہرست پر لے جاتا ہے۔",
   "What's new in 2.31.2": "2.31.2 میں نیا کیا ہے",
   "Counting a dua keeps your place, selected tabs are clear, and duas follow your app language.": "دعا گنتے وقت آپ کی جگہ برقرار رہتی ہے، منتخب ٹیب واضح ہے، اور دعائیں ایپ کی زبان کے مطابق ہیں۔",
-  "Not set": "مقرر نہیں"
+  "Not set": "مقرر نہیں",
+  "Stop azan": "اذان روکیں",
+  "Azan": "اذان",
+  "Short sound": "مختصر آواز",
+  "Reminder before azan": "اذان سے پہلے یاد دہانی",
+  "{n} minutes before": "{n} منٹ پہلے",
+  "Play azan": "اذان چلائیں",
+  "Play Fajr azan": "فجر کی اذان چلائیں",
+  "Add prayer widget": "نماز ویجیٹ شامل کریں",
+  "Azan and prayer widget": "اذان اور نماز ویجیٹ",
+  "Silent prayer cards": "خاموش نماز کارڈ",
+  "Your phone is on silent, so the azan will not play.": "آپ کا فون خاموش ہے، اس لیے اذان نہیں چلے گی۔",
+  "Long-press your home screen and choose Widgets to add it.": "ہوم اسکرین کو دیر تک دبائیں اور شامل کرنے کے لیے وجیٹس منتخب کریں۔",
+  "The azan follows your notification volume. It stays quiet on silent mode and Do Not Disturb.": "اذان نوٹیفکیشن کی آواز کے مطابق چلتی ہے۔ خاموش موڈ اور ڈو ناٹ ڈسٹرب میں نہیں بجتی۔",
+  "Open Istiqamah to update prayer times": "نماز کے اوقات تازہ کرنے کے لیے استقامہ کھولیں",
+  "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).": "اذان کی ریکارڈنگ: عاقب عزیز، اور فجر کے لیے بسیم عظیمی (اسلامک سینٹر مالمو)۔",
+  "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.": "نماز کارڈ پر سورج کا راستہ اور پانچوں اوقات دکھائی دیتے ہیں۔ اینڈرائیڈ پر: مکمل اذان اور ہوم اسکرین نماز ویجیٹ۔",
+  "What's new in 2.32.0": "2.32.0 میں نیا کیا ہے"
 }

@@ -1,4 +1,4 @@
-import { transact } from "./snapshots.js?v=2.31.2";
+import { transact } from "./snapshots.js?v=2.32.0";
 // Intentionally absent from the install cache. Requests occur only after an explicit download tap.
 export const OPTIONAL_SOURCES = {
   uthmani: {

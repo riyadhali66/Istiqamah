@@ -1,10 +1,11 @@
-import { session } from "./session.js?v=2.31.2";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.31.2";
-import { timezone } from "./config.js?v=2.31.2";
-import { $, toast } from "./utils.js?v=2.31.2";
-import { t } from "./i18n.js?v=2.31.2";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.31.2";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.31.2";
+import { moveSun } from "./sun-path.js?v=2.32.0";
+import { session } from "./session.js?v=2.32.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.32.0";
+import { timezone } from "./config.js?v=2.32.0";
+import { $, toast } from "./utils.js?v=2.32.0";
+import { t } from "./i18n.js?v=2.32.0";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.32.0";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.32.0";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 
@@ -147,6 +148,14 @@ const prayerService = {
         if (since.textContent !== text) since.textContent = text;
         since.hidden = !phase.date;
       }
+      // 2.32.0: the sun moves along its path and gold follows the current prayer.
+      const path = $(".sun-path");
+      if (path) moveSun(path);
+      document.querySelectorAll(".hero-time").forEach((el) => {
+        const now = el.dataset.name === phase.name;
+        el.classList.toggle("now", now);
+        if (now) el.setAttribute("aria-current", "time"); else el.removeAttribute("aria-current");
+      });
     }
     if ($("#prayer-checks") && session.selectedDate === today()) {
       const phase = this.phase();

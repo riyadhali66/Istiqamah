@@ -1478,5 +1478,22 @@
   "Tapping a dua now opens it on its own full screen; Back returns to the list.": "Tapping a dua now opens it on its own full screen; Back returns to the list.",
   "What's new in 2.31.2": "What's new in 2.31.2",
   "Counting a dua keeps your place, selected tabs are clear, and duas follow your app language.": "Counting a dua keeps your place, selected tabs are clear, and duas follow your app language.",
-  "Not set": "Not set"
+  "Not set": "Not set",
+  "Stop azan": "Stop azan",
+  "Azan": "Azan",
+  "Short sound": "Short sound",
+  "Reminder before azan": "Reminder before azan",
+  "{n} minutes before": "{n} minutes before",
+  "Play azan": "Play azan",
+  "Play Fajr azan": "Play Fajr azan",
+  "Add prayer widget": "Add prayer widget",
+  "Azan and prayer widget": "Azan and prayer widget",
+  "Silent prayer cards": "Silent prayer cards",
+  "Your phone is on silent, so the azan will not play.": "Your phone is on silent, so the azan will not play.",
+  "Long-press your home screen and choose Widgets to add it.": "Long-press your home screen and choose Widgets to add it.",
+  "The azan follows your notification volume. It stays quiet on silent mode and Do Not Disturb.": "The azan follows your notification volume. It stays quiet on silent mode and Do Not Disturb.",
+  "Open Istiqamah to update prayer times": "Open Istiqamah to update prayer times",
+  "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).": "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).",
+  "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.": "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.",
+  "What's new in 2.32.0": "What's new in 2.32.0"
 }

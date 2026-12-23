@@ -1478,5 +1478,22 @@
   "Tapping a dua now opens it on its own full screen; Back returns to the list.": "ഒരു ദുആ തൊട്ടാൽ ഇപ്പോൾ അത് സ്വന്തം പൂർണ്ണ സ്ക്രീനിൽ തുറക്കും; തിരികെ ബട്ടൺ ലിസ്റ്റിലേക്ക് കൊണ്ടുപോകും.",
   "What's new in 2.31.2": "2.31.2-ൽ പുതിയത്",
   "Counting a dua keeps your place, selected tabs are clear, and duas follow your app language.": "ദുആ എണ്ണുമ്പോൾ വായിക്കുന്ന സ്ഥാനം നിലനിൽക്കും, തിരഞ്ഞെടുത്ത ടാബ് വ്യക്തമാണ്, ദുആകൾ ആപ്പിന്റെ ഭാഷ പിന്തുടരും.",
-  "Not set": "നൽകിയിട്ടില്ല"
+  "Not set": "നൽകിയിട്ടില്ല",
+  "Stop azan": "ബാങ്ക് നിർത്തുക",
+  "Azan": "ബാങ്ക്",
+  "Short sound": "ചെറിയ ശബ്ദം",
+  "Reminder before azan": "ബാങ്കിന് മുമ്പുള്ള ഓർമ്മപ്പെടുത്തൽ",
+  "{n} minutes before": "{n} മിനിറ്റ് മുമ്പ്",
+  "Play azan": "ബാങ്ക് കേൾക്കുക",
+  "Play Fajr azan": "ഫജ്‌ർ ബാങ്ക് കേൾക്കുക",
+  "Add prayer widget": "നമസ്കാര വിജറ്റ് ചേർക്കുക",
+  "Azan and prayer widget": "ബാങ്കും നമസ്കാര വിജറ്റും",
+  "Silent prayer cards": "ശബ്ദമില്ലാത്ത നമസ്കാര കാർഡുകൾ",
+  "Your phone is on silent, so the azan will not play.": "ഫോൺ സൈലന്റിലാണ്, അതിനാൽ ബാങ്ക് കേൾക്കില്ല.",
+  "Long-press your home screen and choose Widgets to add it.": "ഹോം സ്ക്രീനിൽ അമർത്തിപ്പിടിച്ച് വിജറ്റുകൾ തിരഞ്ഞെടുത്ത് ചേർക്കുക.",
+  "The azan follows your notification volume. It stays quiet on silent mode and Do Not Disturb.": "ബാങ്ക് അറിയിപ്പിന്റെ ശബ്ദനില പിന്തുടരും. സൈലന്റ് മോഡിലും ശല്യപ്പെടുത്തരുത് മോഡിലും കേൾക്കില്ല.",
+  "Open Istiqamah to update prayer times": "നമസ്കാര സമയം പുതുക്കാൻ ഇസ്തിഖാമ തുറക്കുക",
+  "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).": "ബാങ്ക് റെക്കോർഡിംഗ്: Aaqib Azeez; ഫജ്‌റിന് Besim Azemi (Islamic Center Malmö).",
+  "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.": "നമസ്കാര കാർഡിൽ സൂര്യന്റെ പാതയും അഞ്ച് സമയങ്ങളും കാണാം. ആൻഡ്രോയിഡിൽ: മുഴുവൻ ബാങ്കും ഹോം സ്ക്രീൻ വിജറ്റും.",
+  "What's new in 2.32.0": "2.32.0-ൽ പുതിയത്"
 }

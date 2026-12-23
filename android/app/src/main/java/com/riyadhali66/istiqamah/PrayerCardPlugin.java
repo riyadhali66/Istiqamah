@@ -2,6 +2,8 @@ package com.riyadhali66.istiqamah;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
@@ -40,6 +42,7 @@ public class PrayerCardPlugin extends Plugin {
         data.put("prayer", intent.getStringExtra("prayer"));
         int id = intent.getIntExtra("id", 0);
         NotificationManager nm = (NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
+        getContext().stopService(new Intent(getContext(), AzanService.class)); // 2.32.0: marking also ends the azan
         if (id != 0 && nm != null) nm.cancel(id);
         intent.setAction(Intent.ACTION_MAIN); // handled once
         notifyListeners("prayerTrack", data, true);
@@ -49,7 +52,8 @@ public class PrayerCardPlugin extends Plugin {
     public void schedule(PluginCall call) {
         Context ctx = getContext();
         String channelId = call.getString("channelId", PrayerCardScheduler.DEFAULT_CHANNEL);
-        ensureChannel(ctx, channelId, call.getString("channelName", "Prayer reminders"));
+        ensureChannel(ctx, channelId, call.getString("channelName", "Prayer reminders"), true, NotificationManager.IMPORTANCE_HIGH);
+        azanChannels(ctx, call);
         JSArray items = call.getArray("items", new JSArray());
         try {
             int armed = PrayerCardScheduler.replace(ctx, channelId, items.toString());
@@ -68,10 +72,57 @@ public class PrayerCardPlugin extends Plugin {
         call.resolve();
     }
 
-    private static void ensureChannel(Context ctx, String id, String name) {
+    /** 2.32.0: thirty days of finished prayer times for the home screen widget. */
+    @PluginMethod
+    public void updateWidget(PluginCall call) {
+        try {
+            PrayerWidgetProvider.save(getContext(), call.getData().toString());
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("The prayer widget could not be updated", e);
+        }
+    }
+
+    /** 2.32.0: asks the launcher to place the widget; {supported:false} when it cannot. */
+    @PluginMethod
+    public void pinWidget(PluginCall call) {
+        JSObject out = new JSObject();
+        boolean ok = false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            AppWidgetManager manager = AppWidgetManager.getInstance(getContext());
+            ok = manager != null && manager.isRequestPinAppWidgetSupported()
+                    && manager.requestPinAppWidget(new ComponentName(getContext(), PrayerWidgetProvider.class), null, null);
+        }
+        out.put("supported", ok);
+        call.resolve(out);
+    }
+
+    /** 2.32.0: plays the azan now from Settings; {playing:false} when the phone is on silent. */
+    @PluginMethod
+    public void previewAzan(PluginCall call) {
+        azanChannels(getContext(), call);
+        JSObject out = new JSObject();
+        out.put("playing", AzanService.play(getContext(), call.getObject("item", new JSObject())));
+        call.resolve(out);
+    }
+
+    @PluginMethod
+    public void stopAzan(PluginCall call) {
+        getContext().stopService(new Intent(getContext(), AzanService.class));
+        call.resolve();
+    }
+
+    private static void azanChannels(Context ctx, PluginCall call) {
+        ensureChannel(ctx, PrayerCardScheduler.QUIET_CHANNEL, call.getString("azanChannelName", "Azan"), false, NotificationManager.IMPORTANCE_HIGH);
+        ensureChannel(ctx, PrayerCardScheduler.SILENT_CHANNEL, call.getString("silentChannelName", "Silent prayer cards"), false, NotificationManager.IMPORTANCE_LOW);
+    }
+
+    private static void ensureChannel(Context ctx, String id, String name, boolean sound, int importance) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null || nm.getNotificationChannel(id) != null) return;
-        nm.createNotificationChannel(new NotificationChannel(id, name, NotificationManager.IMPORTANCE_HIGH));
+        NotificationChannel channel = new NotificationChannel(id, name, importance);
+        if (!sound) channel.setSound(null, null);
+        nm.createNotificationChannel(channel);
     }
 }

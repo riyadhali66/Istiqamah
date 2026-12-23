@@ -28,12 +28,20 @@ const assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),p
  const sr=cards[1];assert.deepEqual([sr.name,sr.current,sr.prayer,sr.action,sr.next,sr.id],['Sunrise',1,'','','Dhuhr at 12:00',m.notificationId('2027-02-08',5)]);
  assert.equal(cards[5].next,'Fajr at 05:00','Isha points to tomorrow\'s Fajr');
  assert.equal(new Set(cards.map(c=>c.id)).size,42);assert(cards.every((c,i)=>!i||c.at>=cards[i-1].at));
- const lead=m.buildPrayerCards({...cardCtx,prefs:{...cardCtx.prefs,before:10}});assert.equal(lead[0].label,'In 10 min');assert.equal(lead[0].at,Date.parse('2027-02-08T04:50:00Z'));assert.equal(lead[0].time,'05:00','the card shows the prayer time, not the alarm time');
+ const lead=m.buildPrayerCards({...cardCtx,prefs:{...cardCtx.prefs,before:10}});assert.equal(lead.length,77,'5 early reminders a day on top of the 6 cards');assert.deepEqual([lead[1].label,lead[1].at,lead[1].sound,lead[1].id],['Now',Date.parse('2027-02-08T05:00:00Z'),'azan',m.notificationId('2027-02-08',0)],'the azan still comes at its time');assert.deepEqual([lead[0].sound,lead[0].action,lead[0].id],['short','',m.notificationId('2027-02-08',50)]);assert.equal(new Set(lead.map(c=>c.id)).size,77);assert.equal(lead[0].label,'In 10 min');assert.equal(lead[0].at,Date.parse('2027-02-08T04:50:00Z'));assert.equal(lead[0].time,'05:00','the card shows the prayer time, not the alarm time');
  assert.equal(lead.find(c=>c.name==='Sunrise').label,'Now','sunrise is not shifted');
  assert.equal(m.buildPrayerCards({...cardCtx,prefs:{...cardCtx.prefs,sunrise:false}}).filter(c=>c.name==='Sunrise').length,0);
  assert(m.validNativePrefs({...prefs,sunrise:false})&&m.validNativePrefs(prefs)&&!m.validNativePrefs({...prefs,sunrise:'yes'}),'sunrise is optional so saved settings stay valid');
  assert(m.buildPrayerCards({...cardCtx,now:Date.parse('2027-02-08T13:00Z')}).every(c=>c.at>Date.parse('2027-02-08T13:00Z')));
  assert.equal(m.buildPrayerCards({...cardCtx,prefs:{...cardCtx.prefs,enabled:false}}).length,0);
+ // 2.32.0: azan, short sound or silent per prayer; Fajr has its own recording; sunrise never plays the azan.
+ const mixed=m.buildPrayerCards({...cardCtx,prefs:{...cardCtx.prefs,sounds:{Dhuhr:'short',Isha:'silent'}}}).slice(0,6);
+ assert.deepEqual(mixed.map(c=>c.sound),['azan','short','short','azan','azan','silent']);assert.deepEqual(mixed.map(c=>c.azan),['fajr','regular','regular','regular','regular','regular']);
+ assert(m.validNativePrefs({...prefs,sounds:{Fajr:'azan'}})&&!m.validNativePrefs({...prefs,sounds:{Fajr:'loud'}})&&!m.validNativePrefs({...prefs,sounds:[]}));
+ // 2.32.0: widget data
+ const widget=m.buildWidget({...cardCtx,midnight:key=>new Date(key+'T00:00:00Z'),hijri:key=>'H '+key});
+ assert.equal(widget.days.length,30);assert.deepEqual(widget.names,m.CARD_EVENTS);assert.deepEqual(widget.days[0],{start:Date.parse('2027-02-08T00:00Z'),hijri:'H 2027-02-08',at:fajr.events,times:['05:00','06:30','12:00','15:00','18:00','19:30']});
+ const nowhere=m.buildWidget({...cardCtx,calculate:()=>[],sunrise:()=>null,midnight:()=>0,hijri:()=>''});assert.equal(nowhere.days.length,0);assert.equal(nowhere.empty,'Set your location');
  const plain=m.buildNotifications({...ctx,cards:true});assert(!plain.some(n=>m.PRAYERS.includes(n.title)),'no duplicate plain prayer notifications');assert(plain.some(n=>n.title==='Morning adhkar'));
  const cardCalls=[],cardPlugin={schedule:async o=>cardCalls.push(['schedule',o]),cancelAll:async()=>cardCalls.push(['cancelAll'])};
  permission='granted';calls.length=0;r=await m.scheduleNative(plugin,cardCtx,cardPlugin);

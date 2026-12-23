@@ -1,7 +1,7 @@
 // Open the screen for a habit (2.15.0): used by "Focus next" and the Daily Rhythm.
-import { session } from "../session.js?v=2.31.2";
-import { render } from "./core.js?v=2.31.2";
-import { ensureView } from "./views.js?v=2.31.2";
+import { session } from "../session.js?v=2.32.0";
+import { render } from "./core.js?v=2.32.0";
+import { ensureView } from "./views.js?v=2.32.0";
 
 export async function goToHabit(id) {
   let target = `[data-habit-card="${CSS.escape(id)}"]`;

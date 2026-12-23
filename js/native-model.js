@@ -1,10 +1,13 @@
 export const PRAYERS=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
 export const PRAYER_TRACK = 'PRAYER_TRACK';
 export const HABITS=['morning','evening','quran','bedtime','suhoor','iftar'];
+// 2.32.0: each prayer plays the full azan, a short sound or nothing. Missing in older saves: azan.
+export const AZAN_SOUNDS=['azan','short','silent'];
+export const soundFor=(prefs,name)=>prefs.sounds?.[name]||'azan';
 export const nativeDefaults=()=>({enabled:false,before:0,prayers:Object.fromEntries(PRAYERS.map(p=>[p,true])),habits:Object.fromEntries(HABITS.map(p=>[p,false])),times:{morning:'06:30',evening:'18:30',quran:'07:00',bedtime:'22:00'}});
 export function validNativePrefs(p){
  const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
- return obj(p)&&typeof p.enabled==='boolean'&&(p.sunrise===undefined||typeof p.sunrise==='boolean')&&Number.isInteger(p.before)&&p.before>=0&&p.before<=120&&obj(p.prayers)&&PRAYERS.every(k=>typeof p.prayers[k]==='boolean')&&obj(p.habits)&&HABITS.every(k=>typeof p.habits[k]==='boolean')&&obj(p.times)&&['morning','evening','quran','bedtime'].every(k=>typeof p.times[k]==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(p.times[k]));
+ return obj(p)&&typeof p.enabled==='boolean'&&(p.sunrise===undefined||typeof p.sunrise==='boolean')&&(p.sounds===undefined||(obj(p.sounds)&&PRAYERS.every(k=>p.sounds[k]===undefined||AZAN_SOUNDS.includes(p.sounds[k]))))&&Number.isInteger(p.before)&&p.before>=0&&p.before<=120&&obj(p.prayers)&&PRAYERS.every(k=>typeof p.prayers[k]==='boolean')&&obj(p.habits)&&HABITS.every(k=>typeof p.habits[k]==='boolean')&&obj(p.times)&&['morning','evening','quran','bedtime'].every(k=>typeof p.times[k]==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(p.times[k]));
 }
 export const ownsNotification=n=>Number.isInteger(n.id)&&n.id>=100000000&&n.id<110000000;
 export function notificationId(key,slot){return 100000000+(Math.floor(Date.parse(key+'T12:00:00Z')/86400000)%100000)*100+slot;}
@@ -46,18 +49,32 @@ export function buildPrayerCards({prefs,start,now,offsetDay,calculate,sunrise,fo
   CARD_EVENTS.forEach((name,i)=>{
    const isSunrise=name==='Sunrise';
    if(isSunrise?prefs.sunrise===false:!prefs.prayers[name])return;
-   const lead=!isSunrise&&prefs.before>0,at=ev[i]-(lead?prefs.before*60000:0);
-   if(at<=now)return;
    const nextName=i<5?CARD_EVENTS[i+1]:'Fajr',nextAt=i<5?ev[i+1]:eventsFor(offsetDay(start,day+1))[0];
-   out.push({
-    id:notificationId(key,isSunrise?5:PRAYERS.indexOf(name)),at,
-    label:lead?t('In {n} min').replace('{n}',prefs.before):t('Now'),name:t(name),time:format(new Date(ev[i])),place,
+   const card={
+    id:notificationId(key,isSunrise?5:PRAYERS.indexOf(name)),at:ev[i],
+    label:t('Now'),name:t(name),time:format(new Date(ev[i])),place,
     next:nextAt?t('{prayer} at {time}').replace('{prayer}',t(nextName)).replace('{time}',format(new Date(nextAt))):'',
-    events:ev,current:i,day:key,prayer:isSunrise?'':name,action:isSunrise?'':t('Mark as prayed')
-   });
+    events:ev,current:i,day:key,prayer:isSunrise?'':name,action:isSunrise?'':t('Mark as prayed'),
+    sound:isSunrise?'short':soundFor(prefs,name),azan:name==='Fajr'?'fajr':'regular',stop:t('Stop azan')
+   };
+   // 2.32.0: the reminder comes before the azan and no longer replaces it (slots 50-54).
+   const early=ev[i]-prefs.before*60000;
+   if(!isSunrise&&prefs.before>0&&early>now)out.push({...card,id:notificationId(key,50+PRAYERS.indexOf(name)),at:early,label:t('In {n} min').replace('{n}',prefs.before),action:'',sound:'short'});
+   if(ev[i]>now)out.push(card);
   });
  }
  return out.sort((a,b)=>a.at-b.at);
+}
+// 2.32.0: finished times for the home screen widget. It draws them itself for 30 days without the app.
+export function buildWidget({start,offsetDay,calculate,sunrise,format,midnight,hijri,place='',t,days=30}){
+ const out=[];
+ for(let day=0;day<days;day++){
+  const key=offsetDay(start,day),list=calculate(key);
+  const at=CARD_EVENTS.map(n=>{const d=n==='Sunrise'?sunrise(key):list.find(x=>x.name===n)?.date;return d?+d:NaN;});
+  if(!at.every(Number.isFinite))continue;
+  out.push({start:+midnight(key),hijri:hijri(key),at,times:at.map(x=>format(new Date(x)))});
+ }
+ return {place,next:t('Next'),empty:t(out.length?'Open Istiqamah to update prayer times':'Set your location'),names:CARD_EVENTS.map(n=>t(n)),days:out};
 }
 export async function scheduleNative(plugin,context,cards=null){
  const pending=(await plugin.getPending()).notifications.filter(ownsNotification);
@@ -66,10 +83,10 @@ export async function scheduleNative(plugin,context,cards=null){
  const exact=await plugin.checkExactNotificationSetting();
  const notifications=buildNotifications({...context,cards:!!cards}).map(n=>({...n,isExactNotification:exact.exact_alarm==='granted',isExactMandatory:false})),ids=new Set(notifications.map(n=>n.id));
  await plugin.createChannel({id:'istiqamah-reminders-v1',name:context.t('Prayer and habit reminders'),importance:4,visibility:0});
- // System-default sound only: no recording with unresolved rights is used.
+ // Habit reminders use the system sound; the bundled azan recordings are credited in SOURCE-NOTICES.md.
  if(notifications.length)await plugin.schedule({notifications});
  const stale=pending.filter(n=>!ids.has(n.id));if(stale.length)await plugin.cancel({notifications:stale.map(({id})=>({id}))});
  const items=cards?buildPrayerCards(context):[];
- if(cards)await cards.schedule({channelId:'istiqamah-reminders-v1',channelName:context.t('Prayer and habit reminders'),items});
+ if(cards)await cards.schedule({channelId:'istiqamah-reminders-v1',channelName:context.t('Prayer and habit reminders'),azanChannelName:context.t('Azan'),silentChannelName:context.t('Silent prayer cards'),items});
  return {permission:'granted',exact:exact.exact_alarm,count:notifications.length+items.length};
 }

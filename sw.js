@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-31-2";
+const CACHE = "istiqamah-v2-32-0";
 const SHELL = [
   "./",
   "./index.html",
@@ -15,9 +15,10 @@ const SHELL = [
   "./media/dhikr/forgiveness.mp4",
   "./js/native-platform.js",
   "./js/native-model.js",
+  "./js/sun-path.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.31.2.js",
+  "./js/boot-2.32.0.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
