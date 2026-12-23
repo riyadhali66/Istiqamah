@@ -5,6 +5,7 @@
 - Duas shows all 26 topics on one page under five headings, one tap closer than before. Each topic has its own picture and its number of readings.
 - Dhikr is now for daily counting: morning, evening, after salah, sleep and general remembrance, each with today's progress, plus Tasbih and the daily dhikr. Every topic is still in Duas.
 - Both open with the set for this time of day. Start / Continue goes straight to the first unfinished reading.
+- New Mihrab logo in the header, app icon and Android splash screen, with an ivory version for dark mode.
 - New Duas and Dhikr icons. The small gold plus signs above the hands are now rays of light.
 - No saved-data or reading-text changes.
 

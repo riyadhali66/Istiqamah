@@ -3413,7 +3413,8 @@ details[data-panel][open] > section { animation:rise 200ms var(--ease); }
 /* Pine and champagne. Keep the shell dimensions independent of the artwork. */
 :root { --pine:#174D38; --champagne:#C9A961; --sage:#E9EFEA; --tile-line:#C5D1C8; }
 .side-logo img { width:100%; height:100%; object-fit:contain; }
-[data-theme=dark] :is(.logo-mark,.side-logo) img { filter:brightness(2.6) saturate(.65); }
+/* 2.33.0: the Mihrab logo has its own ivory version for dark mode */
+[data-theme=dark] :is(.logo-mark,.side-logo) img { content:url("../icon-dark.svg"); }
 html:not([data-theme=dark]) .side-brand .brand-info b,
 html:not([data-theme=dark]) .topbar .mobile-brand { color:#0E3325; }
 html[data-page=today] .topbar, html[data-page=today] .topbar.scrolled {

@@ -6,7 +6,7 @@ A local-first companion for small, consistent steps. English, Arabic, Urdu, Mala
 
 Run `python3 tools/serve.py` (Windows: `py tools/serve.py`) and open http://localhost:8000. Python's basic static server also works. Use HTTPS for a public installation. No build step is required.
 
-**New in 2.33.0** • Duas with every topic on one page and its own picture; Dhikr with today's sets and progress.
+**New in 2.33.0** • Duas with every topic on one page and its own picture; Dhikr with today's sets and progress; a new Mihrab logo.
 
 **New in 2.32.0** • The sun's path and all five times on the prayer card; on Android, the full azan and a home screen prayer widget.
 

@@ -5,6 +5,7 @@ const SHELL = [
   "./index.html",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./icon-dark.svg",
   "./icon-192.png",
   "./icon-512.png",
   "./brand-mark.png",
