@@ -1,4 +1,4 @@
-// 2.35.0: Full Muslim day. The steps of one day grouped around the prayers, and an optional
+// 2.35.0: Small Steps. The steps of one day grouped around the prayers, and an optional
 // 30-day challenge. Pure data and maths, no DOM. Steps are ordinary habits, so streaks, the
 // monthly map, printing and backups work with them. Names only: readings always open in the
 // bundled Quran or the licensed dua library, and no reward is claimed for any step.

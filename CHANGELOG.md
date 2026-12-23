@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.36.0 — My tree
+
+- New at the bottom of Today: plant a seed and grow one realistic pomegranate tree through nine stages, from seed and sprout to a big tree, then birds, then fruit.
+- Every completed prayer or habit after planting helps it grow. A missed day changes nothing, and the tree never shrinks because of time.
+- When it is full of fruit, another seed can be planted. Tapping the picture shows all the stages.
+- "Full Muslim day" is now called "Small Steps". The page itself is unchanged.
+- Saved data: one optional setting is added when a seed is planted. The pictures (0.8 MB) work offline.
+
 ## 2.35.1 — Prayer card
 
 - Today: the prayer card shows the live clock, the current and next prayer side by side with their times, and the time left with a bar that fills towards the next prayer.
