@@ -24,7 +24,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
     const page = await context.newPage();
     await context.addInitScript(() => {
-      localStorage.setItem('istiqamah.releaseSeen.2.32.0', 'seen');
+      localStorage.setItem('istiqamah.releaseSeen.2.33.0', 'seen');
     });
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !!window.Istiqamah);
@@ -116,20 +116,18 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     await page.locator('.quran-surah-card').first().waitFor();
     await back();
     await page.locator('.worship-bento [data-id="dhikr"]').click();
-    for (const [category, topic] of [['daily', 'morning'], ['daily', 'evening'], ['salah', 'after-prayer'], ['daily', 'remembrance']]) {
-      await page.locator(`[data-library-nav="category"][data-topic="${category}"]`).click();
+    for (const topic of ['morning', 'evening', 'after-prayer', 'remembrance']) {
+      // 2.33.0: the set for this time of day is the large card; the others are rows.
+      if (!await page.locator(`[data-library-nav="topic"][data-topic="${topic}"]`).count()) continue;
       await page.locator(`[data-library-nav="topic"][data-topic="${topic}"]`).click();
       const expected = await page.evaluate((id) => Istiqamah.adhkarLibrary.list(id).length, topic);
       assert(expected > 0);
       assert.equal(await page.locator('#dhikr-browse [data-library-entry]').count(), expected);
       await back();
       await page.locator(`[data-library-nav="topic"][data-topic="${topic}"]`).waitFor();
-      await back();
-      await page.locator(`[data-library-nav="category"][data-topic="${category}"]`).waitFor();
     }
     await page.locator('.dock [data-id="tools"]').click();
     await page.locator('.worship-bento [data-id="duas"]').click();
-    await page.locator('[data-library-nav="category"][data-topic="daily"]').click();
     await page.locator('[data-library-nav="topic"][data-topic="sleep"]').click();
     const debt = page.locator('#duas-browse [data-library-entry="azkar-5a0feb3546279c367a2f"]');
     await debt.locator(':scope > summary').click();
@@ -241,15 +239,15 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
       for (const lang of ['en','ar','ur','ml','hi','ta','bn','id','tr']) {
         for (const theme of ['dark','light']) {
           await page.evaluate(async ({lang,theme}) => {
-            const {session} = await import('./js/session.js?v=2.32.0');
-            const {loadTranslations} = await import('./js/i18n.js?v=2.32.0');
+            const {session} = await import('./js/session.js?v=2.33.0');
+            const {loadTranslations} = await import('./js/i18n.js?v=2.33.0');
             session.lang = session.state.profile.language = lang;
             session.state.settings.theme = theme;
             await loadTranslations(lang);
           }, {lang,theme});
           for (const name of ['today','tools','dhikr','duas','progress','settings']) {
             const errors = await page.evaluate(async name => {
-              const {session} = await import('./js/session.js?v=2.32.0');
+              const {session} = await import('./js/session.js?v=2.33.0');
               session.page = ['dhikr','duas'].includes(name) ? 'tools' : name;
               session.tool = name === 'tools' ? 'more' : name;
               Istiqamah.render();

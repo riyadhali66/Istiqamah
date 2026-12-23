@@ -1495,5 +1495,11 @@
   "Open Istiqamah to update prayer times": "افتح استقامة لتحديث أوقات الصلاة",
   "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).": "تسجيلات الأذان: عاقب عزيز، وللفجر بسيم عظيمي (المركز الإسلامي في مالمو).",
   "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.": "تعرض بطاقة الصلاة مسار الشمس والأوقات الخمسة. وعلى أندرويد: الأذان كاملًا وأداة صلاة للشاشة الرئيسية.",
-  "What's new in 2.32.0": "ما الجديد في 2.32.0"
+  "What's new in 2.32.0": "ما الجديد في 2.32.0",
+  "All topics": "كل المواضيع",
+  "Today's dhikr": "أذكار اليوم",
+  "{done} of {total}": "{done} من {total}",
+  "Read again": "اقرأ مجددًا",
+  "Duas: every topic on one page with its own picture. Dhikr: today's sets with progress.": "الأدعية: كل المواضيع في صفحة واحدة ولكل موضوع صورته. الأذكار: مجموعات اليوم مع التقدم.",
+  "What's new in 2.33.0": "ما الجديد في 2.33.0"
 }

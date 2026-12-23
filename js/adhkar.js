@@ -1,5 +1,5 @@
-import { session } from './session.js?v=2.32.0';
-import { adhkarLibrary as library } from './adhkar-library.js?v=2.32.0';
+import { session } from './session.js?v=2.33.0';
+import { adhkarLibrary as library } from './adhkar-library.js?v=2.33.0';
 const adhkarService = {
  list(period) { return library.list(period); },
  key(period,i) {return this.list(period)[i]?.id || '';},

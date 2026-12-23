@@ -1495,5 +1495,11 @@
   "Open Istiqamah to update prayer times": "Namaz vakitlerini güncellemek için Istiqamah'ı açın",
   "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).": "Ezan kayıtları: Aaqib Azeez ve sabah için Besim Azemi (Islamic Center Malmö).",
   "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.": "Namaz kartı güneşin yolunu ve beş vakti gösterir. Android'de: tam ezan ve ana ekran bileşeni.",
-  "What's new in 2.32.0": "2.32.0 sürümünde yenilikler"
+  "What's new in 2.32.0": "2.32.0 sürümünde yenilikler",
+  "All topics": "Tüm konular",
+  "Today's dhikr": "Bugünün zikirleri",
+  "{done} of {total}": "{done} / {total}",
+  "Read again": "Tekrar oku",
+  "Duas: every topic on one page with its own picture. Dhikr: today's sets with progress.": "Dualar: tüm konular tek sayfada, her birinin kendi resmi var. Zikir: bugünün setleri ve ilerleme.",
+  "What's new in 2.33.0": "2.33.0 sürümünde yenilikler"
 }
