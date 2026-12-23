@@ -1,11 +1,10 @@
-import { moveSun } from "./sun-path.js?v=2.35.0";
-import { session } from "./session.js?v=2.35.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.35.0";
-import { timezone } from "./config.js?v=2.35.0";
-import { $, toast } from "./utils.js?v=2.35.0";
-import { t } from "./i18n.js?v=2.35.0";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.35.0";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.35.0";
+import { session } from "./session.js?v=2.35.1";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.35.1";
+import { timezone } from "./config.js?v=2.35.1";
+import { $, toast } from "./utils.js?v=2.35.1";
+import { t } from "./i18n.js?v=2.35.1";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.35.1";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.35.1";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 
@@ -96,6 +95,18 @@ const prayerService = {
     return PRAYERS.filter((name, i) => Number.isFinite(+ends[i]) && ends[i] && now >= +ends[i] && !effectiveStatus(day, name) &&
       (day?.snapshot || session.state.habits).some((h) => h.id === "prayer-" + name));
   },
+  // What the Today card shows: the current prayer and its time, the next one, and the wait.
+  card(phase, next, now = Date.now()) {
+    const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
+    const clock = this.format(new Date(now)), name = phase.name ? t(phase.name) : "";
+    if (!next || !phase.date) return { clock, now: name, start: "", next: "", nextTime: "", left: "", leftHtml: "", share: "0%" };
+    const min = Math.max(0, Math.floor((next.date - now) / 6e4));
+    const time = `${min >= 60 ? `${nf(Math.floor(min / 60))}${t("h")} ` : ""}${nf(min % 60)}${t("min")}`;
+    const line = t("{time} left until {prayer}").replace("{prayer}", t(next.name));
+    const share = `${Math.round(100 * Math.min(1, Math.max(0, (now - phase.date) / (next.date - phase.date))))}%`;
+    return { clock, now: name, start: this.format(phase.date), next: t(next.name), nextTime: this.format(next.date),
+      left: line.replace("{time}", time), leftHtml: line.replace("{time}", `<b id="sky-count">${time}</b>`), share };
+  },
   next() {
     let now = Date.now();
     return [
@@ -118,39 +129,20 @@ const prayerService = {
       } else el.textContent = t("Set your location");
     }
     // Prayer sky: keep the big countdown and the sky colour current.
-    const sky = $(".sky"), big = $("#sky-count");
-    if (big && p) {
-      const sec = Math.max(0, Math.floor((p.date - Date.now()) / 1e3));
-      const nf2 = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
-      const html = `${nf2(Math.floor(sec / 3600))}<small>${t("h")}</small> ${nf2(Math.floor((sec % 3600) / 60))}<small>${t("min")}</small>`;
-      if (big.innerHTML !== html) big.innerHTML = html;
-      const next = $("#sky-next"), label = t("{prayer} at {time}").replace("{prayer}", t(p.name)).replace("{time}", this.format(p.date));
-      if (next && next.textContent !== label) next.textContent = label;
-    }
+    const sky = $(".sky");
     if (sky && session.selectedDate === today()) {
       const phase = this.phase();
       sky.dataset.sky = phase.name.toLowerCase();
       document.documentElement.dataset.sky = sky.dataset.sky; // 2.21.2: header bar and status bar follow the sky
-      const current = $("#sky-current");
-      if (current) {
-        const text = t("Now") + " · " + t(phase.name);
-        if (current.textContent !== text) current.textContent = text;
-      }
-      // 2.28.1: live clock, plus "<prayer> since <start>" underneath.
-      const time = $("#sky-current-time");
-      if (time) {
-        const text = this.format(new Date());
-        if (time.textContent !== text) time.textContent = text;
-      }
-      const since = $("#sky-since");
-      if (since) {
-        const text = phase.date ? t("{prayer} since {time}").replace("{prayer}", t(phase.name)).replace("{time}", this.format(phase.date)) : "";
-        if (since.textContent !== text) since.textContent = text;
-        since.hidden = !phase.date;
-      }
-      // 2.32.0: the sun moves along its path and gold follows the current prayer.
-      const path = $(".sun-path");
-      if (path) moveSun(path);
+      // 2.35.1: Now and Next, the live clock, the time left and its bar.
+      const c = this.card(phase, p);
+      const set = (id, text) => { const el = $(id); if (el && el.textContent !== text) el.textContent = text; };
+      set("#sky-current-time", c.clock);
+      set("#sky-current", c.now); set("#sky-prayer-time", c.start);
+      set("#sky-next", c.next); set("#sky-next-time", c.nextTime);
+      const left = $("#sky-left"), bar = $("#sky-bar");
+      if (left && left.dataset.text !== c.left) { left.dataset.text = c.left; left.innerHTML = c.leftHtml; }
+      if (bar && bar.style.width !== c.share) bar.style.width = c.share;
       document.querySelectorAll(".hero-time").forEach((el) => {
         const now = el.dataset.name === phase.name;
         el.classList.toggle("now", now);

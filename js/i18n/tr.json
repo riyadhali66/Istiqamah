@@ -1543,5 +1543,9 @@
   "A full circle is a day with every step done.": "Dolu daire, tüm adımların tamamlandığı gündür.",
   "What changed in these 30 days?": "Bu 30 günde ne değişti?",
   "New: Full Muslim day. Every step from before Fajr until sleep on one page, with a 30-day challenge.": "Yeni: Müslümanın tam günü. İmsaktan önceden uykuya kadar her adım tek sayfada, 30 günlük hedefle.",
-  "What's new in 2.35.0": "2.35.0 sürümünde yenilikler"
+  "What's new in 2.35.0": "2.35.0 sürümünde yenilikler",
+  "Current time": "Şu anki saat",
+  "What's new in 2.35.1": "2.35.1 sürümünde yenilikler",
+  "{time} left until {prayer}": "{prayer} vaktine {time} kaldı",
+  "New prayer card: the current and next prayer side by side, the clock, and the time left.": "Yeni namaz kartı: şimdiki ve sonraki namaz yan yana, saat ve kalan süre."
 }

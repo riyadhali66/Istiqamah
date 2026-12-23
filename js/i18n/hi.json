@@ -1543,5 +1543,9 @@
   "A full circle is a day with every step done.": "पूरा घेरा वह दिन है जब हर क़दम पूरा हुआ।",
   "What changed in these 30 days?": "इन 30 दिनों में क्या बदला?",
   "New: Full Muslim day. Every step from before Fajr until sleep on one page, with a 30-day challenge.": "नया: मुस्लिम का पूरा दिन। फ़ज्र से पहले से सोने तक हर क़दम एक पेज पर, 30 दिन की चुनौती के साथ।",
-  "What's new in 2.35.0": "2.35.0 में नया क्या है"
+  "What's new in 2.35.0": "2.35.0 में नया क्या है",
+  "Current time": "मौजूदा समय",
+  "What's new in 2.35.1": "2.35.1 में नया क्या है",
+  "{time} left until {prayer}": "{prayer} में {time} बाक़ी",
+  "New prayer card: the current and next prayer side by side, the clock, and the time left.": "नया नमाज़ कार्ड: मौजूदा और अगली नमाज़ साथ-साथ, घड़ी और बाक़ी समय।"
 }
