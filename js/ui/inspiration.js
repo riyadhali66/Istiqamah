@@ -2,14 +2,14 @@
 // a quiet modal; arrows and dots browse the last seven days. "Share" draws a clean image card
 // (emerald, gold and alabaster; no logo or watermark, only the reference) and opens the share
 // sheet; "More" offers copy, save and the source link. Texts are the bundled licensed ones.
-import { session } from "../session.js?v=2.33.2";
-import { t } from "../i18n.js?v=2.33.2";
-import { esc, toast } from "../utils.js?v=2.33.2";
-import { offsetDay, dateObj } from "../dates.js?v=2.33.2";
-import { contentService } from "../content.js?v=2.33.2";
-import { openDialog } from "./core.js?v=2.33.2";
-import { exportImage, lines } from "../growth.js?v=2.33.2";
-import { wrapText } from "../growth-model.js?v=2.33.2";
+import { session } from "../session.js?v=2.33.3";
+import { t } from "../i18n.js?v=2.33.3";
+import { esc, toast } from "../utils.js?v=2.33.3";
+import { offsetDay, dateObj } from "../dates.js?v=2.33.3";
+import { contentService } from "../content.js?v=2.33.3";
+import { openDialog } from "./core.js?v=2.33.3";
+import { exportImage, lines } from "../growth.js?v=2.33.3";
+import { wrapText } from "../growth-model.js?v=2.33.3";
 
 const DAYS = 7;
 const KIND = { verse: "quran", hadith: "hadith", name: "names" };
@@ -117,7 +117,7 @@ async function onClick(e) {
     const img = await card();
     if (!img) return toast("Image could not be saved.");
     if (a === "share") return exportImage(img.name, img.blob);
-    const { download } = await import("../utils.js?v=2.33.2");
+    const { download } = await import("../utils.js?v=2.33.3");
     return download(img.name, img.blob, "image/png");
   }
   if (a === "copy") {

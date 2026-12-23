@@ -3671,3 +3671,19 @@ body:has(.dua-pick[open]) .dock, body:has(.dua-pick[open]) .sidebar { visibility
 .dua-topic-hero p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .dua-topic-hero h2 { font-size: 19px; }
 @media (max-width: 380px) { .dua-topic-hero { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 10px; } .dua-topic-hero .topic-art { width: 72px; height: 72px; } }
+
+/* 2.33.3: bottom bar highlights the icon only. No blur on the bar: it trapped the page's bottom
+   fade inside the bar's rectangle, which showed as a square box behind the round corners. */
+@media (max-width: 850px) {
+  .sidebar, html:not([data-theme=dark]) .sidebar { -webkit-backdrop-filter: none; backdrop-filter: none; background: none; border: 0; box-shadow: none; }
+  html .sidebar .dock-pill, html:not([data-theme=dark]) .sidebar .dock-pill { background: #FDFDFB; border: 1px solid rgb(23 77 56 / 8%); border-radius: 26px; box-shadow: 0 6px 22px rgb(14 51 38 / 14%); }
+  html[data-theme=dark] .sidebar .dock-pill { background: #16271F; border-color: rgb(255 255 255 / 10%); box-shadow: 0 6px 22px rgb(0 0 0 / 40%); }
+  .sidebar .dock .nav-indicator { background: none; }
+  .nav-indicator::after { content: ""; position: absolute; top: 2px; left: calc(50% - 27px); width: 54px; height: 31px; border-radius: 99px; background: var(--pine); }
+  [data-theme=dark] .nav-indicator::after { background: #2C6B52; }
+  .sidebar .dock-pill .navbtn { gap: 6px; padding-top: 6px; justify-content: flex-start; }
+  .sidebar .dock-pill .navbtn .icon { width: 23px; height: 23px; }
+  .sidebar .dock .navbtn.active { background: none; color: var(--pine); }
+  [data-theme=dark] .sidebar .dock .navbtn.active { color: #CFE5D8; }
+  .sidebar .dock .navbtn.active > span { font-weight: 650; }
+}

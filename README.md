@@ -1,4 +1,4 @@
-# Istiqamah 2.33.2
+# Istiqamah 2.33.3
 
 **Progress** shows your score, weekly rhythm, daily habits, Qada balances and wellbeing. Select a row to manage habits, record missed prayers or fasts, see feeling history, review monthly goals or share a summary. Use Back to return to the overview.
 

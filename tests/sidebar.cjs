@@ -13,7 +13,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.33.2', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.33.3', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
@@ -42,7 +42,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Sidebar ${++n}
   await check('navigation: Today, Worship, Progress, Settings; active item is a filled emerald pill', async () => {
     const labels = await side.locator('.dock .navbtn > span').allInnerTexts();
     assert.deepEqual(labels, ['Today', 'Worship', 'Progress', 'Settings']);
-    assert.deepEqual(await side.locator('.dock .navbtn > svg > use').evaluateAll((u) => u.map((x) => x.getAttribute('href'))), ['#i-home', '#i-mosque', '#i-trend', '#i-settings']);
+    assert.deepEqual(await side.locator('.dock .navbtn > svg > use').evaluateAll((u) => u.map((x) => x.getAttribute('href'))), ['#i-today', '#i-mosque', '#i-bars', '#i-settings']);
     const active = side.locator('.navbtn.active');
     assert.equal(await active.count(), 1); assert.equal(await active.getAttribute('aria-current'), 'page');
     const cs = await active.evaluate((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.color, s.borderRadius]; });
