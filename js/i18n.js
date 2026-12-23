@@ -1,4 +1,4 @@
-import { session } from "./session.js?v=2.33.0";
+import { session } from "./session.js?v=2.33.1";
 export const LANGUAGES = [
   ["en", "English"],
   ["ar", "العربية"],
@@ -23,7 +23,7 @@ export function loadTranslations(language = session.lang || "en") {
       (async () => {
         try {
           const response = await fetch(
-            new URL(`./i18n/${language}.json?v=2.33.0`, import.meta.url),
+            new URL(`./i18n/${language}.json?v=2.33.1`, import.meta.url),
           );
           if (!response.ok) throw new Error("Interface catalog unavailable");
           const catalog = await response.json();

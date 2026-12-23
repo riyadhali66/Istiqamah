@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Istiqamah: free app for prayer times, duas, dhikr and daily habits</title>
+<meta name="description" content="Istiqamah is a free, open-source Muslim app: prayer times, 226 duas and adhkar, Quran, Qibla and daily habits in 9 languages. No ads and no account.">
+<meta name="theme-color" content="#0E3326">
+<link rel="canonical" href="https://riyadhali66.github.io/Istiqamah/welcome/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Istiqamah: keep your day around prayer">
+<meta property="og:description" content="Free Muslim app with no ads and no account. Prayer times, duas, dhikr, Quran and daily habits in 9 languages.">
+<meta property="og:url" content="https://riyadhali66.github.io/Istiqamah/welcome/">
+<meta property="og:image" content="https://riyadhali66.github.io/Istiqamah/welcome/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="preload" href="../vendor/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(../vendor/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Amiri;src:url(../vendor/amiri.woff2) format("woff2");font-display:swap}
+:root{--pine:#174D38;--deep:#0E3326;--night:#0A241B;--ivory:#F6F5EE;--sand:#ECE4D2;--gold:#C9A961;--champagne:#E7D3A1;--ink:#17302A;--muted:#566A62;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 18px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}img{height:auto}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,56px)}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:99px;font-weight:600;font-size:17px;text-decoration:none;background:var(--pine);color:#fff}
+.btn:hover{background:#0f3f2d}
+.btn.light{background:#fff;color:var(--pine)}.btn.light:hover{background:var(--champagne)}
+.btn.line{background:none;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.45);color:#fff}.btn.line:hover{background:rgb(255 255 255/.1)}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--night),var(--pine) 78%,#1f5f47);color:#fff;overflow:hidden}
+nav{display:flex;align-items:center;gap:28px;padding-block:22px;font-size:16px}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;text-decoration:none;margin-inline-end:auto}
+nav .brand img{width:40px;height:40px}
+nav a:not(.brand){text-decoration:none;color:#d6e3db}nav a:not(.brand):hover{color:#fff}
+.hero-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px;padding-block:clamp(36px,7vw,88px) 0}
+h1{font-size:clamp(44px,7.4vw,96px)}
+.hero-main p{max-width:33em;margin-top:22px;font-size:clamp(18px,1.6vw,21px);color:#d6e3db}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-main .word{font:400 clamp(84px,14vw,190px)/1.15 Amiri,serif;color:var(--gold);margin:0;padding-bottom:.12em;white-space:nowrap}
+.sky{padding-block:10px 34px}
+.sky-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:34px}
+.sky-head output{font-size:clamp(20px,2.4vw,28px);font-weight:500;letter-spacing:-.02em}
+.sky-head label{display:flex;align-items:center;gap:10px;font-size:16px;color:#d6e3db}
+select{font:inherit;color:#fff;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.3);border-radius:99px;min-height:46px;padding:0 16px}select option{color:var(--ink)}
+.path{width:100%;height:auto;overflow:visible}
+.times{display:grid;grid-template-columns:repeat(6,1fr);list-style:none;padding:0;text-align:center;font-variant-numeric:tabular-nums}
+.times li{padding:10px 4px;border-radius:16px;color:#c9d8cf;font-size:clamp(13px,1.3vw,17px)}
+.times b{display:block;color:#fff;font-size:clamp(15px,1.7vw,22px);font-weight:600;letter-spacing:-.02em}
+.times .now{background:rgb(255 255 255/.12);color:var(--champagne)}
+/* phones */
+.phone{border-radius:38px;border:9px solid #10251d;background:#10251d;box-shadow:0 30px 60px -20px rgb(14 51 38/.45);overflow:hidden;width:min(300px,74vw)}
+.phone img{width:100%;border-radius:28px}
+section{padding-block:clamp(72px,10vw,140px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,8vw,120px);align-items:center}
+.split.flip{grid-template-columns:auto minmax(0,1fr)}
+.split p{margin-top:20px;max-width:34em;color:var(--muted)}
+.pair{display:flex;align-items:flex-start;gap:22px}.pair .phone:last-child{margin-top:64px}
+/* topics */
+.topics{background:var(--sand);overflow:hidden}
+.topics p{max-width:38em;margin-top:18px;color:#5c5a4b}
+.wall{list-style:none;padding:0;margin:54px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:34px 18px}
+.wall li{text-align:center;font-size:15px;line-height:1.35;font-weight:500}
+.wall img{width:104px;height:104px;margin:0 auto 10px}
+/* android */
+.android{background:var(--deep);color:#fff}.android p{color:#c9d8cf}
+.android .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.widget{width:100%;max-width:560px;border-radius:30px}
+.soon{display:inline-block;margin-top:26px;padding:12px 20px;border-radius:14px;background:rgb(231 211 161/.14);color:var(--champagne);font-weight:600}
+/* privacy */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:48px}
+.facts dt{font-size:20px;font-weight:600;letter-spacing:-.01em}.facts dd{margin-top:8px;color:var(--muted)}
+.langs{margin-top:64px;padding-top:36px;border-top:1px solid #d9d8cb;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:clamp(20px,2.3vw,28px);list-style:none;padding-inline:0;color:var(--pine)}
+/* install */
+.install{background:#fff}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.way{padding:28px;border-radius:24px;background:var(--ivory)}
+.way ol{margin-top:14px;padding-inline-start:1.3em;display:grid;gap:10px;color:var(--muted)}
+.way ol::marker,.way li::marker{color:var(--pine);font-weight:600}
+.way p{margin-top:14px;color:var(--muted)}
+.scan{display:flex;align-items:center;gap:20px;margin-top:20px}.scan svg{width:132px;height:132px;background:#fff;border-radius:14px;padding:8px}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:48px}
+details{border-bottom:1px solid #d9d8cb}summary{cursor:pointer;padding:20px 0;font-size:19px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--gold)}details[open] summary::after{content:"–"}
+details p{padding-bottom:22px;color:var(--muted);max-width:40em}
+footer{background:var(--night);color:#c9d8cf;padding-block:clamp(56px,8vw,96px) 40px}
+footer h2{color:#fff}footer .cta{margin-block:28px 64px}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:16px;padding-top:26px;border-top:1px solid rgb(255 255 255/.15)}.foot span{margin-inline-end:auto}
+@media (max-width:860px){
+ body{font-size:17px}nav a:not(.brand):not(.keep){display:none}
+ .hero-main,.split,.split.flip,.android .split,.facts,.ways,.faq{grid-template-columns:minmax(0,1fr)}
+ .hero-main .word{order:-1;font-size:96px}.hero-main{gap:18px;padding-top:12px}
+ .split .phone,.pair{margin-inline:auto}.pair{gap:14px}.pair .phone{width:42vw;border-width:5px;border-radius:24px}.pair .phone img{border-radius:18px}
+ .split.flip>:first-child{order:2}.wall{grid-template-columns:repeat(3,1fr);gap:26px 10px}.wall img{width:84px;height:84px}.wall li{font-size:14px}
+ .times{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <nav aria-label="Main"><a class="brand" href="./"><img src="../icon-dark.svg" alt="" width="40" height="40">Istiqamah</a><a href="#duas">Duas</a><a href="#android">Android</a><a href="#privacy">Privacy</a><a class="keep" href="#install">Install</a></nav>
+  <div class="hero-main">
+   <div><h1>Keep your day around prayer</h1>
+    <p>Istiqamah is a free app for prayer times, duas, dhikr, Quran and small daily habits. It has no ads, and you don't need an account.</p>
+    <div class="cta"><a class="btn light" href="../">Open the app</a><a class="btn line" href="#install">Install it on your phone</a></div></div>
+   <p class="word" lang="ar" dir="rtl" title="Istiqamah: steadfastness">استقامة</p>
+  </div>
+ </div>
+ <div class="wrap sky">
+  <div class="sky-head"><output id="next" aria-live="off">Prayer times today</output><label for="city">City <select id="city"></select></label></div>
+  <svg class="path" id="path" viewBox="0 0 1200 250" aria-hidden="true"></svg>
+  <ol class="times" id="times" aria-label="Today's prayer times"></ol>
+ </div>
+</header>
+<main>
+<section><div class="wrap split">
+ <div><h2>See where you are in the day</h2><p>The prayer card shows the time now, the next prayer and the sun's path. Mark each prayer as you go, and a missed one goes to your qada list so you can make it up.</p><p>Times are calculated on your phone, with 12 or 24-hour display and your own iqama minutes.</p></div>
+ <div class="pair"><div class="phone"><img src="img/today.webp" width="640" height="1385" alt="Today screen: prayer card with the sun's path and the five prayer times"></div><div class="phone"><img src="img/today-dark.webp" width="640" height="1385" alt="The same screen in dark mode" loading="lazy"></div></div>
+</div></section>
+<section class="topics" id="duas"><div class="wrap">
+ <h2>A dua for what's happening now</h2><p>226 readings in 26 topics, each with its Arabic text and a source reference. Most have translations in English, Malayalam, Urdu and Hindi.</p>
+ <ul class="wall" id="wall"></ul>
+</div></section>
+<section><div class="wrap split flip">
+ <div class="phone"><img src="img/dhikr.webp" width="640" height="1385" alt="Dhikr screen: evening set in progress, morning and after-salah sets complete" loading="lazy"></div>
+ <div><h2>Finish your adhkar, even in parts</h2><p>Morning, evening, after salah and before sleep each keep their own progress. Stop when life gets busy, and Continue takes you back to the next one you haven't read.</p><p>There's also a tasbih counter for anything you want to count.</p></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap split">
+ <div><h2>One reading, one screen</h2><p>Open a dua or a surah and everything else steps aside. The Arabic is large, and the translation sits below it. You can listen to Quran verses recited by Mishary Alafasy.</p></div>
+ <div class="pair"><div class="phone"><img src="img/reader.webp" width="640" height="1385" alt="A bedtime dua open on its own screen with Arabic, transliteration and translation" loading="lazy"></div><div class="phone"><img src="img/quran.webp" width="640" height="1385" alt="Quran reader showing Surah Al-Faatiha" loading="lazy"></div></div>
+</div></section>
+<section class="android" id="android"><div class="wrap split">
+ <div><h2>The azan and a home screen widget, on Android</h2><p>The Android app plays the full azan at prayer time, with its own recording for Fajr. Choose azan, a short sound or silent for each prayer. The widget counts down to the next one.</p><span class="soon">Coming to Google Play</span></div>
+ <img class="widget" src="img/widget.webp" width="680" height="320" alt="Android widget: next prayer Asr at 3:15 pm with a countdown and the five prayer times" loading="lazy">
+</div></section>
+<section id="privacy"><div class="wrap">
+ <h2>Your worship is between you and Allah</h2>
+ <dl class="facts"><div><dt>No ads or trackers</dt><dd>There is no advertising and no analytics in the app.</dd></div><div><dt>Your records stay on your phone</dt><dd>Prayers, habits, moods and notes are saved on your device. You can export a backup and lock it with a passphrase.</dd></div><div><dt>Online features are your choice</dt><dd>The online library and AI skills coach are off until you turn them on. They never receive your prayers, habits or notes; the coach gets only the skill you ask about. <a href="../privacy.html">Read the privacy page</a>.</dd></div></dl>
+ <ul class="langs" aria-label="Languages"><li lang="en">English</li><li lang="ar">العربية</li><li lang="ur">اردو</li><li lang="ml">മലയാളം</li><li lang="hi">हिन्दी</li><li lang="ta">தமிழ்</li><li lang="bn">বাংলা</li><li lang="id">Bahasa Indonesia</li><li lang="tr">Türkçe</li></ul>
+</div></section>
+<section class="install" id="install"><div class="wrap">
+ <h2>Install it in under a minute</h2>
+ <div class="ways">
+  <div class="way"><h3>Android phone</h3><ol><li>Open <a href="../">Istiqamah</a> in Chrome.</li><li>Tap the three dots at the top right.</li><li>Tap Add to home screen, then Install.</li></ol></div>
+  <div class="way"><h3>iPhone or iPad</h3><ol><li>Open <a href="../">Istiqamah</a> in Safari.</li><li>Tap the Share button.</li><li>Tap Add to Home Screen, then Add.</li></ol></div>
+  <div class="way"><h3>Computer</h3><p>Open it in your browser, or scan this with your phone.</p><div class="scan"><svg role="img" aria-label="QR code that opens Istiqamah" viewBox="0 0 31 31" class="segno"><path class="qrline" stroke="#174d38" d="M1 1.5h7m1 0h2m3 0h1m2 0h1m2 0h2m1 0h7m-29 1h1m5 0h1m1 0h5m3 0h3m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m2 0h1m5 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h4m5 0h1m1 0h1m-20 1h1m1 0h2m1 0h3m6 0h1m2 0h3m2 0h1m2 0h1m1 0h2m-26 1h2m2 0h1m1 0h2m1 0h2m2 0h1m2 0h6m3 0h1m-28 1h7m2 0h3m1 0h1m1 0h3m1 0h2m4 0h2m-28 1h2m1 0h1m1 0h1m2 0h2m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m2 0h2m1 0h6m1 0h1m3 0h1m1 0h1m5 0h2m-26 1h1m1 0h1m1 0h1m2 0h4m1 0h5m1 0h2m1 0h1m3 0h3m-29 1h1m1 0h1m2 0h2m4 0h2m1 0h1m1 0h2m1 0h1m3 0h1m2 0h3m-27 1h3m2 0h2m3 0h1m1 0h3m1 0h4m5 0h1m-27 1h1m1 0h6m5 0h1m1 0h1m4 0h1m2 0h2m1 0h1m-26 1h1m2 0h1m4 0h2m1 0h1m1 0h1m1 0h1m5 0h1m1 0h3m-28 1h1m4 0h4m3 0h1m2 0h3m3 0h1m1 0h2m1 0h1m-20 1h1m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-26 1h3m2 0h2m1 0h2m2 0h1m3 0h10m-19 1h1m1 0h1m1 0h2m2 0h5m3 0h5m-29 1h7m1 0h2m2 0h2m2 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h3m1 0h1m3 0h1m1 0h3m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m2 0h1m2 0h1m2 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h3m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h4m2 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h4m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m-28 1h7m1 0h1m3 0h4m3 0h2m2 0h1m1 0h1m1 0h1"/></svg><a class="btn" href="../">Open</a></div></div>
+ </div>
+</div></section>
+<section><div class="wrap faq"><h2>Questions</h2><div>
+ <details><summary>Is it really free?</summary><p>Yes. Every feature is free, and there is no paid version. The code is open for anyone to read.</p></details>
+ <details><summary>Does it work without internet?</summary><p>Yes, after you've opened it once. Prayer times, duas, dhikr and the Quran text all work offline. Quran audio and the optional online library need a connection.</p></details>
+ <details><summary>Where do the duas come from?</summary><p>From credited collections, with a reference shown on each reading. You can see every source in the app under Sources. The app doesn't give religious rulings, so please ask a scholar for those.</p></details>
+ <details><summary>What if I change phones?</summary><p>Export a backup in Settings, move the file to your new phone and import it there.</p></details>
+ <details><summary>I found a mistake. How do I report it?</summary><p>Please <a href="https://github.com/riyadhali66/Istiqamah/issues">open an issue on GitHub</a>.</p></details>
+</div></div></section>
+</main>
+<footer><div class="wrap"><h2>Start with the next prayer</h2><div class="cta"><a class="btn light" href="../">Open the app</a></div>
+<div class="foot"><span>Istiqamah, made by Riyad Mohammed Ali in Al Ain, UAE</span><a href="../privacy.html">Privacy</a><a href="https://github.com/riyadhali66/Istiqamah">Source code</a></div></div></footer>
+<script src="../vendor/adhan.js"></script>
+<script>
+(() => {
+ const CITIES = [["Al Ain",24.2075,55.7447,"Asia/Dubai","Dubai"],["Abu Dhabi",24.4539,54.3773,"Asia/Dubai","Dubai"],["Dubai",25.2048,55.2708,"Asia/Dubai","Dubai"],["Makkah",21.4225,39.8262,"Asia/Riyadh","UmmAlQura"],["Kozhikode",11.2588,75.7804,"Asia/Kolkata","Karachi"],["Kochi",9.9312,76.2673,"Asia/Kolkata","Karachi"],["Karachi",24.8607,67.0011,"Asia/Karachi","Karachi"],["Dhaka",23.8103,90.4125,"Asia/Dhaka","Karachi"],["Jakarta",-6.2088,106.8456,"Asia/Jakarta","Singapore"],["Istanbul",41.0082,28.9784,"Europe/Istanbul","Turkey"],["London",51.5074,-0.1278,"Europe/London","MoonsightingCommittee"],["New York",40.7128,-74.006,"America/New_York","NorthAmerica"]];
+ const NAMES = ["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"], KEYS = NAMES.map(n => n.toLowerCase());
+ const $ = id => document.getElementById(id), zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+ $("city").innerHTML = CITIES.map((c, i) => `<option value="${i}">${c[0]}</option>`).join("");
+ $("city").value = Math.max(0, CITIES.findIndex(c => c[3] === zone));
+ const day = (c, add = 0) => { // the city's own calendar day
+  const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: c[3] }).format(new Date()).split("-").map(Number);
+  const t = new adhan.PrayerTimes(new adhan.Coordinates(c[1], c[2]), new Date(y, m - 1, d + add), adhan.CalculationMethod[c[4]]());
+  return KEYS.map(k => +t[k]);
+ };
+ const X0 = 100, X1 = 1100, TOP = 24, BASE = 176, LOW = 50;
+ const point = (e, t) => { t = Math.min(e[5], Math.max(e[0], t)); return [X0 + (X1 - X0) * (t - e[0]) / (e[5] - e[0]), t <= e[1] ? BASE + LOW * (e[1] - t) / (e[1] - e[0]) : t >= e[4] ? BASE + LOW * (t - e[4]) / (e[5] - e[4]) : BASE - (BASE - TOP) * Math.sin(Math.PI * (t - e[1]) / (e[4] - e[1]))]; };
+ function draw() {
+  const c = CITIES[$("city").value], now = Date.now(), e = day(c), at = e.findIndex(t => t > now);
+  const fmt = t => new Intl.DateTimeFormat("en", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: c[3] }).format(t).toLowerCase();
+  const next = at < 0 ? day(c, 1)[0] : e[at], left = Math.round((next - now) / 6e4), current = at < 0 ? 5 : at - 1;
+  $("next").textContent = `${NAMES[at < 0 ? 0 : at]} in ${left >= 60 ? Math.floor(left / 60) + " h " : ""}${left % 60} min`;
+  const line = Array.from({ length: 121 }, (_, i) => point(e, e[0] + (e[5] - e[0]) * i / 120).map(v => v.toFixed(1)).join(",")).join(" "), sun = point(e, now), up = now >= e[1] && now <= e[4];
+  $("path").innerHTML = `<line x1="0" x2="1200" y1="${BASE}" y2="${BASE}" stroke="#fff" stroke-opacity=".18"/><polyline points="${line}" fill="none" stroke="#A9C9B8" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>${e.map(t => { const p = point(e, t); return `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#fff" fill-opacity="${t <= now ? 1 : .5}"/>`; }).join("")}${up ? `<circle cx="${sun[0]}" cy="${sun[1]}" r="46" fill="#E7D3A1" fill-opacity=".14"/>` : ""}<circle cx="${sun[0]}" cy="${sun[1]}" r="20" fill="#C9A961" stroke="#fff" stroke-width="4"/>`;
+  $("times").innerHTML = e.map((t, i) => `<li${i === current ? ' class="now" aria-current="time"' : ""}>${NAMES[i]}<b>${fmt(t)}</b></li>`).join("");
+ }
+ $("city").onchange = draw; draw(); setInterval(draw, 30000);
+ const TOPICS = {morning:"Morning",evening:"Evening",sleep:"Before sleep",waking:"Waking up",remembrance:"General remembrance",purification:"Wudu",lavatory:"Using the lavatory",mosque:"Mosque and adhan","beginning-prayer":"Opening the prayer","during-prayer":"During prayer","end-prayer":"Before taslim","after-prayer":"After salah","special-prayers":"Special prayers",home:"At home",food:"Food and drink",greetings:"Greetings",family:"Marriage and family",clothing:"Clothing",gatherings:"Gatherings",hardship:"Hardship",illness:"Illness and healing",bereavement:"Loss",guidance:"Guidance and forgiveness",travel:"Travel",fasting:"Fasting",weather:"Weather and new moon"};
+ $("wall").innerHTML = Object.entries(TOPICS).map(([id, name]) => `<li><img src="../assets/topics/${id}.webp" alt="" width="104" height="104" loading="lazy">${name}</li>`).join("");
+})();
+</script>
+</body>
+</html>

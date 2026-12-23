@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.33.1 — Website and offline fix
+
+- New website at `welcome/`: live prayer times and sun path for 12 cities, what the app does, install steps and questions.
+- Fixed: opening another page on the site (such as Privacy) could replace the app's saved offline copy, so the app would not open without internet.
+- Play Store listing, graphics and declarations prepared in `docs/play-store`.
+- No saved-data changes.
+
 ## 2.33.0 — Duas and Dhikr
 
 - Duas shows all 26 topics on one page under five headings, one tap closer than before. Each topic has its own picture and its number of readings.

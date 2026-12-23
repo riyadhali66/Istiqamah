@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-33-0";
+const CACHE = "istiqamah-v2-33-1";
 const SHELL = [
   "./",
   "./index.html",
@@ -19,7 +19,7 @@ const SHELL = [
   "./js/sun-path.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.33.0.js",
+  "./js/boot-2.33.1.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
@@ -236,10 +236,15 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       caches.open(CACHE).then(async (cache) => {
         // Prefer fresh HTML online; preserve the last working page for offline use.
-        if (
-          request.mode === "navigate" ||
-          url.pathname.endsWith("/index.html")
-        ) {
+        // 2.33.1: only the app's own page. The website (welcome/) and privacy page are separate:
+        // saving them here replaced the app when offline.
+        const home = new URL("./", self.registration.scope).pathname;
+        const appPage = url.pathname === home || url.pathname === home + "index.html";
+        if (request.mode === "navigate" && !appPage) {
+          try { return await fetch(request); }
+          catch (error) { const saved = await cache.match(request, { ignoreSearch: true }); if (saved) return saved; throw error; }
+        }
+        if (appPage) {
           const controller = new AbortController();
           const timeout = setTimeout(() => controller.abort(), 5000);
           try {
