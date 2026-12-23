@@ -3171,7 +3171,6 @@ html[data-sky] { --sky-top: var(--bg); }
   .sidebar .dock-pill .navbtn > span { display: block; position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: nowrap; font-size: 12px; line-height: 1.4; }
   .sidebar .dock-pill .navbtn .icon { width: 21px; height: 21px; }
   .sidebar .nav-indicator { border-radius: var(--pill); }
-  :lang(ml) .sidebar .dock-pill .navbtn > span { font-size: 10px; }
 }
 .dash { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .dash-hero .hero-top { flex-wrap: nowrap; }
@@ -3374,11 +3373,6 @@ details[data-panel][open] > section { animation:rise 200ms var(--ease); }
 :lang(ta) { font-family: "Inter", "Noto Sans Tamil", "Nirmala UI", "Latha", system-ui, sans-serif; }
 :lang(bn) { font-family: "Inter", "Noto Sans Bengali", "Nirmala UI", "Vrinda", system-ui, sans-serif; }
 :lang(ta) .category-tile, :lang(bn) .category-tile { font-size: 12px; height: 84px; padding-inline: 9px; }
-@media (max-width: 700px) {
-  :lang(ml) .sidebar .dock-pill .navbtn > span,
-  :lang(ta) .sidebar .dock-pill .navbtn > span,
-  :lang(bn) .sidebar .dock-pill .navbtn > span { font-size: 8.5px; letter-spacing: -0.02em; }
-}
 @media (prefers-reduced-motion: reduce) {
   .view-arrival, details[data-panel][open] > section { animation:fade-in 150ms var(--ease) !important; }
   .category-tile:active, .tool-tile:active, .quick-jump-btn:active { transform:none; }
@@ -3636,3 +3630,12 @@ details.progress-detail > summary {
 .dua-pick[open] > .dua-reader { max-width: 640px; margin: 14px max(14px, calc((100% - 640px) / 2)) 24px; border: 0; border-radius: 26px; background: color-mix(in srgb, var(--green) 7%, var(--surface)); }
 body:has(.dua-pick[open]) { overflow: hidden; }
 body:has(.dua-pick[open]) .dock, body:has(.dua-pick[open]) .sidebar { visibility: hidden; }
+
+/* 2.31.2: selected tabs read as selected; the dua reader keeps Listen and the counter in reach */
+.seg-btn[data-faith-action="dua-tab"][aria-pressed="true"] { background: var(--green); color: var(--card); font-weight: 600; }
+.quran-toolbar .tr-pill .btn { background: none; border-color: transparent; box-shadow: none; color: var(--muted); }
+.quran-toolbar .tr-pill .btn[aria-selected="true"] { background: var(--green); color: var(--card); }
+.dua-pick[open] .dua-reader-actions { position: sticky; bottom: 0; z-index: 1; margin-inline: -18px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--green) 7%, var(--surface)); border-top: 1px solid var(--line); }
+.dua-tap { white-space: nowrap; }
+.dua-reader-actions > * { min-width: 0; padding-inline: 10px; }
+.dua-tap bdi { white-space: nowrap; }

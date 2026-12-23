@@ -1,8 +1,8 @@
-import { storage } from "./storage.js?v=2.31.1";
-import { session } from "./session.js?v=2.31.1";
-import { hijriService } from "./hijri.js?v=2.31.1";
-import { offsetDay, today } from "./dates.js?v=2.31.1";
-import { render } from "./ui/core.js?v=2.31.1";
+import { storage } from "./storage.js?v=2.31.2";
+import { session } from "./session.js?v=2.31.2";
+import { hijriService } from "./hijri.js?v=2.31.2";
+import { offsetDay, today } from "./dates.js?v=2.31.2";
+import { render } from "./ui/core.js?v=2.31.2";
 
 function save() {
   return storage.save();

@@ -22,7 +22,7 @@ async function run() {
   try {
     const context = await browser.newContext({ viewport: { width: 360, height: 840 }, reducedMotion: "reduce" });
     await context.route((url) => url.origin !== origin, (route) => route.abort());
-    await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.31.1", "seen"));
+    await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.31.2", "seen"));
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -42,8 +42,8 @@ async function run() {
 
     const facts = await page.evaluate(async () => {
       const library = Istiqamah.adhkarLibrary;
-      const { recitedRefs } = await import("./js/read-aloud.js?v=2.31.1");
-      const { TOPICS } = await import("./js/dua-topics.js?v=2.31.1");
+      const { recitedRefs } = await import("./js/read-aloud.js?v=2.31.2");
+      const { TOPICS } = await import("./js/dua-topics.js?v=2.31.2");
       const topics = new Set(TOPICS.flatMap((topic) => topic.children.map(([id]) => id)));
       const prefs = Istiqamah.state.adhkarPrefs;
       const previous = prefs.category;
@@ -98,7 +98,20 @@ async function run() {
       return library.count(library.resolve("seen-evening-20"));
     }), 0);
     await page.locator('#dhikr [data-dhikr="close"]').click();
-    for (let i = 0; i < 3 && await page.locator("details.dua-pick[open]").count(); i++) await page.keyboard.press("Escape"); // 2.31.1
+    for (let i = 0; i < 20 && await page.locator("details.dua-pick[open]").count(); i++) { await page.keyboard.press("Escape"); await page.waitForTimeout(100); }
+    // 2.31.2: counting keeps the reading position, and the action bar is always in view.
+    const longDua = page.locator('.dua-browse-level details[data-library-entry]').first();
+    if (await longDua.count()) {
+      await longDua.locator(":scope > summary").click();
+      await longDua.evaluate((e) => { e.scrollTop = 300; });
+      const before = await longDua.evaluate((e) => e.scrollTop);
+      assert(before > 0, "the test dua must be long enough to scroll");
+      const bar = await longDua.locator(".dua-tap").boundingBox();
+      assert(bar.y + bar.height <= page.viewportSize().height, "counter is in reach without scrolling");
+      await longDua.locator(".dua-tap").click();
+      assert.equal(await longDua.evaluate((e) => e.scrollTop), before);
+      await page.keyboard.press("Escape");
+    } else assert.fail("a topic list should be showing here"); // 2.31.1
     await page.getByRole("button", { name: "Bookmarks", exact: true }).click();
     await page.locator('#duas-browse [data-library-entry="seen-morning-11"]').waitFor();
 
@@ -107,8 +120,8 @@ async function run() {
     await page.locator('#dhikr-results [data-library-entry="seen-morning-9"]').waitFor();
     await page.locator('[data-search-clear="dhikr"]').click();
     await page.evaluate(async () => {
-      const { session } = await import("./js/session.js?v=2.31.1");
-      const { loadTranslations } = await import("./js/i18n.js?v=2.31.1");
+      const { session } = await import("./js/session.js?v=2.31.2");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.31.2");
       await loadTranslations("ar");
       session.lang = "ar";
       Istiqamah.render();
@@ -132,7 +145,7 @@ async function run() {
       const folder = process.env.DUA_SCREENSHOT_DIR;
       await page.screenshot({ path: `${folder}/morning-ar.png` });
       await page.evaluate(async () => {
-        const { session } = await import("./js/session.js?v=2.31.1");
+        const { session } = await import("./js/session.js?v=2.31.2");
         session.lang = "en";
         Istiqamah.render();
       });
