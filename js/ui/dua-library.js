@@ -1,11 +1,11 @@
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.30.0";
-import { duaArtwork, duaTitle, TOPICS } from "../dua-topics.js?v=2.30.0";
-import { t } from "../i18n.js?v=2.30.0";
-import { playing, speakButton, stop } from "../read-aloud.js?v=2.30.0";
-import { session } from "../session.js?v=2.30.0";
-import { translationBlock } from "../translation-pref.js?v=2.30.0";
-import { esc } from "../utils.js?v=2.30.0";
-import { render } from "./core.js?v=2.30.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.31.0";
+import { duaArtwork, duaTitle, TOPICS } from "../dua-topics.js?v=2.31.0";
+import { t } from "../i18n.js?v=2.31.0";
+import { playing, speakButton, stop } from "../read-aloud.js?v=2.31.0";
+import { session } from "../session.js?v=2.31.0";
+import { translationBlock } from "../translation-pref.js?v=2.31.0";
+import { esc, toast } from "../utils.js?v=2.31.0";
+import { render } from "./core.js?v=2.31.0";
 
 const number = (n) => new Intl.NumberFormat(session.lang).format(n);
 const title = (entry) => esc(duaTitle(entry, session.lang));
@@ -43,22 +43,36 @@ function duaCard(entry, scope) {
       ${target ? `<span class="dua-reps"><bdi>${scope === "dhikr" ? `${number(count)} / ` : ""}${number(target)}${scope === "dhikr" ? "" : "×"}</bdi></span>` : ""}
       <span class="dua-next" aria-hidden="true">›</span>
     </summary>
-    <div class="dua-pick-body">
+    <div class="dua-pick-body dua-reader">
+      <div class="dua-reader-top">
+        ${target && count >= target ? `<span class="dua-done">${t("Completed")} <span aria-hidden="true">✓</span></span>` : `<span class="dua-reader-place">${esc(labelFor(entry))}</span>`}
+        <button class="iconbtn dua-mark" data-faith-action="dua-bookmark" data-id="${id}" aria-pressed="${saved}" aria-label="${t(saved ? "Remove bookmark" : "Bookmark")}"><span class="sr-only">${t(saved ? "Remove bookmark" : "Bookmark")}</span><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg></button>
+        <details class="dua-more"><summary aria-label="${t("More")}">•••</summary>
+          <div class="dua-more-menu">
+            <button class="linkbtn" data-dhikr-open="${id}">${t("Open counter")}</button>
+            ${scope === "duas" ? `<button class="linkbtn" data-faith-action="dua-tasbih" data-id="${id}">${t("Count in Tasbih")}</button>` : ""}
+            <button class="linkbtn" data-dua-reset="${id}">${t("Reset read counter")}</button>
+            <button class="linkbtn" data-dua-share="${id}">${t("Share")}</button>
+          </div>
+        </details>
+      </div>
       <p class="quote dua-arabic" lang="ar" dir="rtl">${esc(entry.text)}</p>
       ${entry.transliteration && session.lang !== "ar" ? `<p class="dua-transliteration" dir="ltr">${esc(entry.transliteration)}</p>` : ""}
       ${session.lang === "ar" ? "" : translationBlock(entry)}
-      <div class="row wrap">
-        <button class="btn ${scope === "dhikr" ? "" : "secondary"}" data-dhikr-open="${id}">${t("Open counter")}</button>
-        ${scope === "duas" ? `<button class="linkbtn" data-faith-action="dua-tasbih" data-id="${id}">${t("Count in Tasbih")}</button>` : ""}
-        ${speakButton(entry.id)}
-        <button class="linkbtn" data-faith-action="dua-bookmark" data-id="${id}" aria-pressed="${saved}">${t(saved ? "Remove bookmark" : "Bookmark")}</button>
-      </div>
-      ${entry.reference ? `<details class="dua-citation"><summary>${t("Source reference")}</summary>
-        <p>${esc(entry.reference)}</p>
+      ${entry.reference ? `<p class="dua-ref">${esc(entry.reference)}</p>` : ""}
+      ${(detail && !entry.needsSourceReview) || showRepetition || source ? `<details class="dua-citation"><summary>${t("Source reference")}</summary>
         ${source ? `<small>${esc(source)}</small>` : ""}
         ${detail && !entry.needsSourceReview ? `<p>${esc(detail)}</p>` : ""}
         ${showRepetition ? `<p>${esc(entry.reportedRepetition)}</p>` : ""}
       </details>` : ""}
+      <div class="dua-reader-actions">
+        ${speakButton(entry.id, "dua-listen").replace("<button ", `<button data-label="${esc(t("Listen"))}" `)}
+        <button type="button" class="btn dua-tap" data-dua-count="${id}"><span aria-hidden="true">✓</span> <bdi>${number(count)}${target ? ` / ${number(target)}` : ""}</bdi> ${t((target || count) === 1 ? "time" : "times")}</button>
+      </div>
+      <div class="dua-step-row">
+        <button type="button" class="linkbtn" data-dua-step="-1">‹ ${t("Previous")}</button>
+        <button type="button" class="linkbtn" data-dua-step="1">${t("Next")} ›</button>
+      </div>
     </div>
   </details>`;
 }
@@ -119,3 +133,27 @@ document.addEventListener("toggle", (event) => {
     if (playing() === details.dataset.libraryEntry) stop();
   }
 }, true);
+
+// 2.31.0: dua reader actions: tap to count, reset, share, previous / next.
+document.addEventListener("click", async (event) => {
+  const el = event.target.closest?.("[data-dua-count],[data-dua-reset],[data-dua-share],[data-dua-step]");
+  if (!el) return;
+  const card = el.closest("details[data-library-entry]");
+  if (el.dataset.duaStep) {
+    const list = [...card.parentElement.querySelectorAll(":scope > details[data-library-entry]")];
+    const next = list[list.indexOf(card) + Number(el.dataset.duaStep)];
+    if (!next) return;
+    card.open = false; next.open = true;
+    next.scrollIntoView({ block: "start" });
+    return;
+  }
+  const entry = library.resolve(el.dataset.duaCount || el.dataset.duaReset || el.dataset.duaShare);
+  if (!entry) return;
+  if (el.dataset.duaCount) { library.set(entry, library.count(entry) + 1); return render(); }
+  if (el.dataset.duaReset) { library.set(entry, 0); return render(); }
+  const text = [duaTitle(entry, session.lang), entry.text, entry.en, entry.reference].filter(Boolean).join("\n\n");
+  try {
+    if (navigator.share) await navigator.share({ text });
+    else { await navigator.clipboard.writeText(text); toast(t("Copied")); }
+  } catch { /* share sheet dismissed */ }
+});

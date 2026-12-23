@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.31.0 — Dua reader
+
+- Opening a dua shows it as one focused card (the other cards step aside): large Arabic, italic transliteration, serif translation and the source line; a Completed chip once the count is reached; bookmark icon; a ••• menu with Open counter, Count in Tasbih, Reset read counter and Share.
+- Two large buttons at the bottom: Listen and a one-tap counter ("✓ 1 / 3 times"); Previous / Next move through the topic.
+- No saved-data changes.
+
 ## 2.30.0 — Reviewed Duas and Dhikr library
 
 - Duas and Dhikr now use the 217-entry reviewed collection (PR #44): search first, then Category → topic → reading, with 3D topic art, Arabic, the supplied translations (English; Malayalam, Urdu and Hindi where provided), source, bookmark and counter. Morning and evening counts are independent. See SOURCE-NOTICES.md.

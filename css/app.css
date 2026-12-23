@@ -3595,3 +3595,33 @@ details.progress-detail > summary {
 :is(#duas-view, #dhikr-view) .searchrow .tr-pill,
 #dhikr .tr-pill { flex: 0 1 auto; min-width: 0; max-width: 100%; border-radius: 14px; }
 #main .dua-pick > summary:has(.dua-next)::after { content: none; }
+
+/* 2.31.0: dua reader — one focused card with Listen and a tap counter */
+.dua-picks:has(> details[data-library-entry][open]) > details[data-library-entry]:not([open]) { display: none; }
+.dua-pick[open] { border-radius: 24px; background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--green) 6%, var(--surface))); }
+.dua-reader { gap: 16px; padding: 18px 18px 16px; }
+.dua-reader-top { display: flex; align-items: center; gap: 8px; }
+.dua-reader-place { flex: 1; color: var(--muted); font-size: 13px; }
+.dua-done { flex: 1; justify-self: start; width: fit-content; max-width: max-content; padding: 4px 12px; border-radius: 99px; background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); font-size: 13px; font-weight: 600; }
+.dua-reader-top .dua-done { flex: 0 0 auto; margin-inline-end: auto; }
+.dua-mark { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--muted); border-radius: 50%; }
+.dua-mark[aria-pressed="true"] { color: var(--gold, #b08a3e); }
+.dua-mark[aria-pressed="true"] .icon path { fill: currentColor; }
+.dua-more { position: relative; }
+.dua-more > summary { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: var(--muted); font-size: 18px; letter-spacing: 1px; }
+.dua-more > summary::-webkit-details-marker { display: none; }
+.dua-more-menu { position: absolute; inset-inline-end: 0; top: 46px; z-index: 5; min-width: 210px; display: grid; padding: 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+.dua-more-menu .linkbtn { min-height: 44px; text-align: start; padding: 0 12px; }
+.dua-reader .dua-arabic { font-size: clamp(26px, 7.4vw, 34px); line-height: 1.9; text-align: center; }
+.dua-reader .dua-transliteration { font-style: italic; color: var(--muted); text-align: center; line-height: 1.6; }
+.dua-reader .tr, .dua-reader .dua-translation { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.6; text-align: center; }
+.dua-ref { color: var(--muted); font-size: 13px; text-align: center; }
+.dua-reader-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+.dua-reader-actions > * { min-height: 56px; border-radius: 99px; font-size: 17px; }
+.playbtn.dua-listen { width: auto; height: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid currentColor; background: transparent; color: var(--ink); }
+.playbtn.dua-listen::after { content: attr(data-label); font-weight: 600; }
+.dua-tap { background: color-mix(in srgb, var(--green) 16%, var(--surface)); color: var(--ink); border: 0; font-weight: 600; }
+.dua-step-row { display: flex; justify-content: space-between; }
+.dua-step-row .linkbtn { min-height: 44px; }
+.dua-more > summary { white-space: nowrap; font-size: 16px; line-height: 1; }
+.dua-more > summary::after, .dua-more > summary::before { content: none !important; display: none; }

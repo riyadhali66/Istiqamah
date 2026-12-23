@@ -1467,5 +1467,11 @@
   "Search duas and dhikr": "Dua ve zikir ara",
   "No matching duas or dhikr.": "Eşleşen dua veya zikir bulunamadı.",
   "What's new in 2.30.0": "2.30.0 sürümünde yenilikler",
-  "Duas and Dhikr: a new searchable library of 217 readings by topic, with pictures, Arabic, translations, sources and counters.": "Dualar ve Zikir: konulara göre 217 okumadan oluşan, aranabilen yeni bir kütüphane; resimler, Arapça metin, çeviriler, kaynaklar ve sayaçlarla."
+  "Duas and Dhikr: a new searchable library of 217 readings by topic, with pictures, Arabic, translations, sources and counters.": "Dualar ve Zikir: konulara göre 217 okumadan oluşan, aranabilen yeni bir kütüphane; resimler, Arapça metin, çeviriler, kaynaklar ve sayaçlarla.",
+  "Reset read counter": "Sayacı sıfırla",
+  "Listen": "Dinle",
+  "time": "kez",
+  "times": "kez",
+  "What's new in 2.31.0": "2.31.0 sürümünde yenilikler",
+  "A new dua reader: one dua at a time with large Arabic, transliteration and translation, Listen, a one-tap counter, and Previous / Next.": "Yeni dua okuyucu: her seferinde bir dua; büyük Arapça metin, okunuş ve çeviri, Dinle, tek dokunuşla sayaç ve Önceki / Sonraki."
 }

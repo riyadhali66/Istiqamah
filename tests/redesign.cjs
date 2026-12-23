@@ -14,7 +14,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Redesign ${++n
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.30.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.31.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-11T09:46:00+04:00') });
@@ -72,7 +72,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Redesign ${++n
     const badge = await page.locator('#daily-dhikr-dhikr .dd-badge').innerText();
     assert.match(badge, /Morning/);
     const r = await page.evaluate(async () => {
-      const m = await import('./js/ui/daily-dhikr.js?v=2.30.0');
+      const m = await import('./js/ui/daily-dhikr.js?v=2.31.0');
       return [m.dhikrPeriod(Date.parse('2026-12-11T09:46:00+04:00'), '2026-12-11'), m.dhikrPeriod(Date.parse('2026-12-11T16:00:00+04:00'), '2026-12-11'), m.dhikrPeriod(Date.parse('2026-12-11T02:00:00+04:00'), '2026-12-11'), m.dailyDhikr('2026-12-11', Date.parse('2026-12-11T16:00:00+04:00')).category];
     });
     assert.deepEqual(r, ['morning', 'evening', 'evening', 'tarefe-evening']);
@@ -84,7 +84,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Redesign ${++n
     const ids = await page.$$eval('#more-hub .tool-tile[data-id]', (els) => els.map((e) => e.dataset.id));
     for (const id of ['quran', 'tasbih', 'qibla', 'prayers', 'duas', 'calendar', 'skills', 'hifz', 'fasting', 'wealth', 'library', 'words']) assert(ids.includes(id), id);
     assert(await page.$$eval('#more-hub .tool-icon use', (u) => u.every((x) => document.querySelector(x.getAttribute('href')))));
-    const season = await page.evaluate(async () => { const m = await import('./js/ui/toolkit.js?v=2.30.0'); const { hijri } = await import('./js/faith.js?v=2.30.0'); const { offsetDay } = await import('./js/dates.js?v=2.30.0'); let k = '2027-01-15'; while (hijri(k).month !== 9) k = offsetDay(k, 1); return [m.ramadanSeason(offsetDay(k, -3)), m.ramadanSeason(offsetDay(k, -4)), m.ramadanSeason(k), m.ramadanSeason('2026-12-11')]; });
+    const season = await page.evaluate(async () => { const m = await import('./js/ui/toolkit.js?v=2.31.0'); const { hijri } = await import('./js/faith.js?v=2.31.0'); const { offsetDay } = await import('./js/dates.js?v=2.31.0'); let k = '2027-01-15'; while (hijri(k).month !== 9) k = offsetDay(k, 1); return [m.ramadanSeason(offsetDay(k, -3)), m.ramadanSeason(offsetDay(k, -4)), m.ramadanSeason(k), m.ramadanSeason('2026-12-11')]; });
     assert.deepEqual(season, [true, false, true, false]);
     await page.locator('#daily-toolkit').screenshot({ path: path.join(shots, 'daily-toolkit.png') });
     await page.locator('#daily-toolkit [data-id="qibla"]').click();
