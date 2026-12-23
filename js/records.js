@@ -1,8 +1,9 @@
-import { storage } from "./storage.js?v=2.34.0";
-import { session } from "./session.js?v=2.34.0";
-import { hijriService } from "./hijri.js?v=2.34.0";
-import { offsetDay, today } from "./dates.js?v=2.34.0";
-import { render } from "./ui/core.js?v=2.34.0";
+import { storage } from "./storage.js?v=2.35.0";
+import { session } from "./session.js?v=2.35.0";
+import { hijriService } from "./hijri.js?v=2.35.0";
+import { offsetDay, today } from "./dates.js?v=2.35.0";
+import { render } from "./ui/core.js?v=2.35.0";
+import { PAUSED_WITH_PRAYER } from "./routine-model.js?v=2.35.0";
 
 function save() {
   return storage.save();
@@ -35,7 +36,7 @@ const dayHabits = (key) =>
   session.state.days[key]?.snapshot || session.state.habits;
 const isPaused = (h, d) =>
   (h.fasting && (d?.ramadanV3?.notFasting || d?.ramadanV3?.paused)) ||
-  (d?.pauseFaith && (h.prayer || h.fasting)) ||
+  (d?.pauseFaith && (h.prayer || h.fasting || PAUSED_WITH_PRAYER.has(h.id))) ||
   (h.fasting && d?.key && !hijriService.fasts(d.key).length);
 function score(key) {
   let d = session.state.days[key];

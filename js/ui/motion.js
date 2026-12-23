@@ -77,7 +77,7 @@ export function play(root, before, { entering, sameDay }) {
     }
     if (sameDay) {
       const fresh = [...root.querySelectorAll(DONE)].filter((el) => !before.done.has(el.dataset.id));
-      if (fresh.length <= 2) fresh.forEach((el) => { drawTick(el.querySelector(".icon")); glow(el.closest(".habit-card") || el); });
+      if (fresh.length <= 2) fresh.forEach((el) => { drawTick(el.querySelector(".icon")); glow(el.closest(".habit-card, .rt-item") || el); });
       if (!before.day && wholeDay(root)) glow(root.querySelector(".intent-progress"));
     }
     const dua = duaDone(root);

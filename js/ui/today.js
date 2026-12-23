@@ -1,32 +1,33 @@
 // Today brings the prayer log, habits and worship shortcuts together.
-import { ramadanHome } from "./ramadan.js?v=2.34.0";
-import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.34.0";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.34.0";
-import { feelingCard } from "./feeling.js?v=2.34.0";
-import { skillNudgeCard } from "./skills.js?v=2.34.0";
-import { recoveryCard } from "./recovery.js?v=2.34.0";
-import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.34.0";
-import { session } from "../session.js?v=2.34.0";
-import { prayerService } from "../prayer.js?v=2.34.0";
-import { quranService } from "../quran.js?v=2.34.0";
-import { hadithService } from "../hadith.js?v=2.34.0";
-import { contentService } from "../content.js?v=2.34.0";
-import { engine } from "../engine.js?v=2.34.0";
-import { t } from "../i18n.js?v=2.34.0";
-import { esc, icon } from "../utils.js?v=2.34.0";
-import { today } from "../dates.js?v=2.34.0";
-import { hijriService } from "../hijri.js?v=2.34.0";
-import { cachedPlace, resolvePlace } from "../places.js?v=2.34.0";
-import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.34.0";
-import { currentSchedule } from "../schedule.js?v=2.34.0";
-import { rollMarkup } from "./core.js?v=2.34.0";
-import { speakButton } from "../read-aloud.js?v=2.34.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.34.0";
-import { rhythmCard } from "./rhythm.js?v=2.34.0";
-import { quickJumpRow } from "./toolkit.js?v=2.34.0";
-import "./inspiration.js?v=2.34.0";
-import { sunPathSvg } from "../sun-path.js?v=2.34.0";
-import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.34.0";
+import { ramadanHome } from "./ramadan.js?v=2.35.0";
+import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.35.0";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.35.0";
+import { feelingCard } from "./feeling.js?v=2.35.0";
+import { skillNudgeCard } from "./skills.js?v=2.35.0";
+import { recoveryCard } from "./recovery.js?v=2.35.0";
+import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.35.0";
+import { session } from "../session.js?v=2.35.0";
+import { prayerService } from "../prayer.js?v=2.35.0";
+import { quranService } from "../quran.js?v=2.35.0";
+import { hadithService } from "../hadith.js?v=2.35.0";
+import { contentService } from "../content.js?v=2.35.0";
+import { engine } from "../engine.js?v=2.35.0";
+import { t } from "../i18n.js?v=2.35.0";
+import { esc, icon } from "../utils.js?v=2.35.0";
+import { today } from "../dates.js?v=2.35.0";
+import { hijriService } from "../hijri.js?v=2.35.0";
+import { cachedPlace, resolvePlace } from "../places.js?v=2.35.0";
+import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.35.0";
+import { currentSchedule } from "../schedule.js?v=2.35.0";
+import { rollMarkup } from "./core.js?v=2.35.0";
+import { speakButton } from "../read-aloud.js?v=2.35.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.35.0";
+import { rhythmCard } from "./rhythm.js?v=2.35.0";
+import { quickJumpRow } from "./toolkit.js?v=2.35.0";
+import "./inspiration.js?v=2.35.0";
+import { routineLink } from "./routine.js?v=2.35.0";
+import { sunPathSvg } from "../sun-path.js?v=2.35.0";
+import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.35.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 
@@ -216,6 +217,7 @@ function view_today() {
     ${hero(d, p, prayers, next, habitSummary({ s, total: active.length, completed, encouragement }))}
     ${quickJumpRow()}
     <div class="daily-actions">
+      ${routineLink("today")}
       <section class="card quick-intentions" aria-label="${t("Daily intentions")}">
         ${action}<button class="linkbtn" data-action="nav" data-id="progress" data-anchor="intentions">${t("All")} <span class="flip-rtl">→</span></button>
       </section>
