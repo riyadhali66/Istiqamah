@@ -17,7 +17,11 @@ public class PrayerCardReceiver extends BroadcastReceiver {
         if (item == null) return;
         String channel = intent.getStringExtra(EXTRA_CHANNEL);
         try {
-            PrayerCardRenderer.post(ctx, channel == null ? PrayerCardScheduler.DEFAULT_CHANNEL : channel, new JSONObject(item));
+            JSONObject card = new JSONObject(item);
+            String sound = card.optString("sound", "short");
+            if ("azan".equals(sound) && AzanService.play(ctx, card)) return;
+            if ("silent".equals(sound)) channel = PrayerCardScheduler.SILENT_CHANNEL;
+            PrayerCardRenderer.post(ctx, channel == null ? PrayerCardScheduler.DEFAULT_CHANNEL : channel, card);
         } catch (Exception ignored) {
             // A malformed card is skipped; the next prayer still has its own alarm.
         }

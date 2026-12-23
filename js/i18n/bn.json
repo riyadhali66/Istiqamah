@@ -1478,5 +1478,22 @@
   "Tapping a dua now opens it on its own full screen; Back returns to the list.": "কোনো দোয়ায় ট্যাপ করলে এখন তা নিজের পূর্ণ স্ক্রিনে খোলে; ফিরে যাওয়া বোতাম তালিকায় নিয়ে যায়।",
   "What's new in 2.31.2": "2.31.2-এ নতুন কী",
   "Counting a dua keeps your place, selected tabs are clear, and duas follow your app language.": "দুআ গণনার সময় আপনার জায়গা ঠিক থাকে, নির্বাচিত ট্যাব স্পষ্ট, এবং দুআ অ্যাপের ভাষা অনুসরণ করে।",
-  "Not set": "সেট করা নেই"
+  "Not set": "সেট করা নেই",
+  "Stop azan": "আজান বন্ধ করুন",
+  "Azan": "আজান",
+  "Short sound": "ছোট শব্দ",
+  "Reminder before azan": "আজানের আগে স্মরণ",
+  "{n} minutes before": "{n} মিনিট আগে",
+  "Play azan": "আজান চালান",
+  "Play Fajr azan": "ফজরের আজান চালান",
+  "Add prayer widget": "নামাজের উইজেট যোগ করুন",
+  "Azan and prayer widget": "আজান ও নামাজের উইজেট",
+  "Silent prayer cards": "নীরব নামাজ কার্ড",
+  "Your phone is on silent, so the azan will not play.": "আপনার ফোন সাইলেন্টে আছে, তাই আজান বাজবে না।",
+  "Long-press your home screen and choose Widgets to add it.": "হোম স্ক্রিন চেপে ধরে উইজেট বেছে যোগ করুন।",
+  "The azan follows your notification volume. It stays quiet on silent mode and Do Not Disturb.": "আজান নোটিফিকেশনের ভলিউম অনুসরণ করে। সাইলেন্ট ও বিরক্ত করবেন না মোডে বাজে না।",
+  "Open Istiqamah to update prayer times": "নামাজের সময় হালনাগাদ করতে Istiqamah খুলুন",
+  "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).": "আজানের রেকর্ডিং: Aaqib Azeez, এবং ফজরের জন্য Besim Azemi (Islamic Center Malmö)।",
+  "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.": "নামাজ কার্ডে সূর্যের পথ ও পাঁচ ওয়াক্তের সময় দেখা যায়। অ্যান্ড্রয়েডে: পুরো আজান ও হোম স্ক্রিন উইজেট।",
+  "What's new in 2.32.0": "2.32.0-এ নতুন কী"
 }

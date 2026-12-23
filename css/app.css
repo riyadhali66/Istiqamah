@@ -3321,9 +3321,9 @@ details[data-panel][open] > summary .icon:last-child { transform:rotate(90deg); 
 .dash-hero .hero-card .hero-top { border-bottom:0; margin-bottom:0; }
 #duas-view:has(#duas-browse[hidden]) [data-faith-action="dua-group"] { display:none; }
 
-/* Keep the established gap above Features. */
+/* 2.32.0: tighter gap above Features, so the row stays in view under the taller prayer card. */
 .sky.dash-hero {
-  padding-block-end:44px;
+  padding-block-end:24px;
   margin-block-end:0;
 }
 .dash-hero .hero-card .next-line { text-wrap:balance; }
@@ -3639,3 +3639,22 @@ body:has(.dua-pick[open]) .dock, body:has(.dua-pick[open]) .sidebar { visibility
 .dua-tap { white-space: nowrap; }
 .dua-reader-actions > * { min-width: 0; padding-inline: 10px; }
 .dua-tap bdi { white-space: nowrap; }
+
+/* 2.32.0: sun path and the day's five times on the Today prayer card; azan settings (Android) */
+.sun-path { display: block; width: 100%; height: auto; margin-top: 2px; }
+.sun-path .horizon { stroke: rgb(255 255 255 / 16%); stroke-width: 1; }
+.sun-path polyline { fill: none; stroke: rgb(169 201 184 / 55%); stroke-width: 2.2; stroke-linecap: round; }
+.sun-path .dot { fill: rgb(255 255 255 / 42%); }
+.sun-path .dot.past { fill: rgb(255 255 255 / 90%); }
+.sun-path .sun { fill: #D8C08A; }
+.sun-path .sun-ring { fill: none; stroke: #fff; stroke-width: 1.8; }
+[dir="rtl"] .sun-path { transform: scaleX(-1); }
+.hero-times { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+.hero-time { display: grid; justify-items: center; gap: 1px; padding: 6px 0; border: 1px solid transparent; border-radius: 12px; font-size: 12px; color: var(--glass-muted); min-width: 0; }
+.hero-time span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hero-time time { font-weight: 600; color: var(--glass-ink); white-space: nowrap; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.hero-time.now { background: rgb(255 255 255 / 12%); border-color: rgb(216 192 138 / 55%); }
+.hero-time.now span { color: var(--glass-gold); }
+.azan-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+.azan-row select { width: auto; min-width: 9.5em; }
+.azan-actions { margin-block: 10px; }

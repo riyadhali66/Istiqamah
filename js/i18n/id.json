@@ -1478,5 +1478,22 @@
   "Tapping a dua now opens it on its own full screen; Back returns to the list.": "Mengetuk doa kini membukanya di layar penuh tersendiri; tombol Kembali mengembalikan ke daftar.",
   "What's new in 2.31.2": "Yang baru di 2.31.2",
   "Counting a dua keeps your place, selected tabs are clear, and duas follow your app language.": "Menghitung doa tidak menggeser posisi baca, tab terpilih terlihat jelas, dan doa mengikuti bahasa aplikasi.",
-  "Not set": "Belum diatur"
+  "Not set": "Belum diatur",
+  "Stop azan": "Hentikan azan",
+  "Azan": "Azan",
+  "Short sound": "Bunyi singkat",
+  "Reminder before azan": "Pengingat sebelum azan",
+  "{n} minutes before": "{n} menit sebelumnya",
+  "Play azan": "Putar azan",
+  "Play Fajr azan": "Putar azan Subuh",
+  "Add prayer widget": "Tambahkan widget salat",
+  "Azan and prayer widget": "Azan dan widget salat",
+  "Silent prayer cards": "Kartu salat senyap",
+  "Your phone is on silent, so the azan will not play.": "Ponsel Anda dalam mode senyap, jadi azan tidak akan diputar.",
+  "Long-press your home screen and choose Widgets to add it.": "Tekan lama layar utama lalu pilih Widget untuk menambahkannya.",
+  "The azan follows your notification volume. It stays quiet on silent mode and Do Not Disturb.": "Azan mengikuti volume notifikasi. Azan tidak berbunyi dalam mode senyap dan Jangan Ganggu.",
+  "Open Istiqamah to update prayer times": "Buka Istiqamah untuk memperbarui waktu salat",
+  "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).": "Rekaman azan: Aaqib Azeez dan, untuk Subuh, Besim Azemi (Islamic Center Malmö).",
+  "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.": "Kartu salat menampilkan lintasan matahari dan kelima waktu. Di Android: azan penuh dan widget layar utama.",
+  "What's new in 2.32.0": "Yang baru di 2.32.0"
 }

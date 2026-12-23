@@ -14,6 +14,10 @@ import org.json.JSONObject;
 /** 2.29.0: stores the next seven days of prayer cards and keeps one alarm armed per card. */
 final class PrayerCardScheduler {
     static final String DEFAULT_CHANNEL = "istiqamah-reminders-v1";
+    /** 2.32.0: pops up without a sound of its own: the azan plays from AzanService. */
+    static final String QUIET_CHANNEL = "istiqamah-azan-v1";
+    /** 2.32.0: no sound and no pop-up, for prayers set to Silent. */
+    static final String SILENT_CHANNEL = "istiqamah-silent-v1";
     private static final String PREFS = "istiqamah_prayer_cards";
     private static final String KEY_ITEMS = "items";
     private static final String KEY_CHANNEL = "channel";

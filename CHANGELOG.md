@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.32.0 — Azan and prayer widget
+
+- Android: the full azan plays at prayer time with a Stop button on the prayer card, with a separate recording for Fajr. Azan, short sound or silent can be set for each prayer; it follows the notification volume, silent mode and Do Not Disturb, and stops for calls.
+- Android: a resizable home screen widget shows the next prayer, a live countdown, the sun's path and the day's five times. It holds 30 days of times and works with reminders off.
+- Android: "Reminder before azan" is now a separate alert. Before, it moved the prayer alert itself earlier.
+- Today: the prayer card shows the sun's path and the five times. The rest of Today is unchanged.
+- Fixed: with Tamil, Bengali, Indonesian or Turkish selected, the app could not save. All nine languages now save.
+- No saved-data changes (one optional reminder setting is added).
+
 ## 2.31.2 — Fixes from the UI review
 
 - Counting or bookmarking an open dua keeps the reading position; Listen and the counter stay in reach at the bottom.

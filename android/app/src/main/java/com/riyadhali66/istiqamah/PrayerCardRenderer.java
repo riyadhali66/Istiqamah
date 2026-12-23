@@ -33,6 +33,12 @@ final class PrayerCardRenderer {
     static void post(Context ctx, String channel, JSONObject o) {
         if (Build.VERSION.SDK_INT >= 33
                 && ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm != null) nm.notify(o.optInt("id"), build(ctx, channel, o, false));
+    }
+
+    /** The card itself; {@code playing} adds the Stop button while the azan sounds. */
+    static Notification build(Context ctx, String channel, JSONObject o, boolean playing) {
         int id = o.optInt("id");
         String label = o.optString("label"), name = o.optString("name"), time = o.optString("time");
         String place = o.optString("place"), next = o.optString("next"), action = o.optString("action");
@@ -71,6 +77,13 @@ final class PrayerCardRenderer {
             b.setContentIntent(PendingIntent.getActivity(ctx, id, open,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         }
+        if (playing) {
+            PendingIntent stop = PendingIntent.getService(ctx, id ^ 0x20000000,
+                    new Intent(ctx, AzanService.class).setAction(AzanService.ACTION_STOP),
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            b.addAction(0, o.optString("stop", "Stop"), stop).setDeleteIntent(stop).setAutoCancel(false);
+            if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE);
+        }
         if (!action.isEmpty()) {
             Intent track = new Intent(ctx, MainActivity.class)
                     .setAction(PrayerCardPlugin.ACTION_TRACK)
@@ -81,11 +94,7 @@ final class PrayerCardRenderer {
             b.addAction(0, action, PendingIntent.getActivity(ctx, id ^ 0x40000000, track,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         }
-        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm != null) {
-            Notification n = b.build();
-            nm.notify(id, n);
-        }
+        return b.build();
     }
 
     /** The sun's path across the day: below the horizon before sunrise and after maghrib, an arch between. */

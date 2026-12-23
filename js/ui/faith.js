@@ -1,14 +1,14 @@
-import { prayerChecks } from "./today.js?v=2.31.2";
+import { prayerChecks } from "./today.js?v=2.32.0";
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.31.2";
-import { t } from "../i18n.js?v=2.31.2";
-import { esc } from "../utils.js?v=2.31.2";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.31.2";
-import { ramadanService } from "../ramadan.js?v=2.31.2";
-import { fastQadaCard } from "./fasting.js?v=2.31.2";
-import { getDay } from "../records.js?v=2.31.2";
-import { modal, render } from "./core.js?v=2.31.2";
+import { session } from "../session.js?v=2.32.0";
+import { t } from "../i18n.js?v=2.32.0";
+import { esc } from "../utils.js?v=2.32.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.32.0";
+import { ramadanService } from "../ramadan.js?v=2.32.0";
+import { fastQadaCard } from "./fasting.js?v=2.32.0";
+import { getDay } from "../records.js?v=2.32.0";
+import { modal, render } from "./core.js?v=2.32.0";
 import {
   faith,
   quranMeta,
@@ -27,7 +27,7 @@ import {
   hasSunnah,
   hifzPlan,
   todayDua,
-} from "../faith.js?v=2.31.2";
+} from "../faith.js?v=2.32.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -40,15 +40,15 @@ import {
   juzOfPage,
   iqamaOffsets,
   faithReminder,
-} from "../faith-model.js?v=2.31.2";
-import { prayerService, timeFormat } from "../prayer.js?v=2.31.2";
-import { speakButton } from "../read-aloud.js?v=2.31.2";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.31.2";
-import { translationBlock } from "../translation-pref.js?v=2.31.2";
-import { getBookmarks, loadQuran } from "./quran.js?v=2.31.2";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.31.2";
-import { duaCards, libraryBrowse, libraryKeywords } from "./dua-library.js?v=2.31.2";
-import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.31.2";
+} from "../faith-model.js?v=2.32.0";
+import { prayerService, timeFormat } from "../prayer.js?v=2.32.0";
+import { speakButton } from "../read-aloud.js?v=2.32.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.32.0";
+import { translationBlock } from "../translation-pref.js?v=2.32.0";
+import { getBookmarks, loadQuran } from "./quran.js?v=2.32.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.32.0";
+import { duaCards, libraryBrowse, libraryKeywords } from "./dua-library.js?v=2.32.0";
+import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.32.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;

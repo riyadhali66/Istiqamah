@@ -1478,5 +1478,22 @@
   "Tapping a dua now opens it on its own full screen; Back returns to the list.": "ஒரு துஆவைத் தொட்டால் அது இப்போது தனி முழுத் திரையில் திறக்கும்; பின் பொத்தான் பட்டியலுக்குத் திரும்பும்.",
   "What's new in 2.31.2": "2.31.2 இல் புதியவை",
   "Counting a dua keeps your place, selected tabs are clear, and duas follow your app language.": "துஆவை எண்ணும்போது உங்கள் இடம் மாறாது, தேர்ந்த தாவல் தெளிவாகத் தெரியும், துஆக்கள் செயலியின் மொழியைப் பின்பற்றும்.",
-  "Not set": "அமைக்கப்படவில்லை"
+  "Not set": "அமைக்கப்படவில்லை",
+  "Stop azan": "அதானை நிறுத்து",
+  "Azan": "அதான்",
+  "Short sound": "குறுகிய ஒலி",
+  "Reminder before azan": "அதானுக்கு முன் நினைவூட்டல்",
+  "{n} minutes before": "{n} நிமிடங்களுக்கு முன்",
+  "Play azan": "அதானை இயக்கு",
+  "Play Fajr azan": "ஃபஜ்ர் அதானை இயக்கு",
+  "Add prayer widget": "தொழுகை விட்ஜெட்டைச் சேர்",
+  "Azan and prayer widget": "அதான் மற்றும் தொழுகை விட்ஜெட்",
+  "Silent prayer cards": "ஒலியில்லா தொழுகை அட்டைகள்",
+  "Your phone is on silent, so the azan will not play.": "உங்கள் தொலைபேசி ஒலியின்றி உள்ளது, எனவே அதான் ஒலிக்காது.",
+  "Long-press your home screen and choose Widgets to add it.": "முகப்புத் திரையை நீண்ட நேரம் அழுத்தி, விட்ஜெட்களைத் தேர்ந்து சேர்க்கவும்.",
+  "The azan follows your notification volume. It stays quiet on silent mode and Do Not Disturb.": "அதான் அறிவிப்பு ஒலியளவைப் பின்பற்றும். சைலன்ட் மற்றும் தொந்தரவு செய்யாதே முறைகளில் ஒலிக்காது.",
+  "Open Istiqamah to update prayer times": "தொழுகை நேரங்களைப் புதுப்பிக்க Istiqamah-ஐத் திறக்கவும்",
+  "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).": "அதான் பதிவுகள்: Aaqib Azeez; ஃபஜ்ருக்கு Besim Azemi (Islamic Center Malmö).",
+  "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.": "தொழுகை அட்டையில் சூரியப் பாதையும் ஐந்து நேரங்களும் தெரியும். ஆண்ட்ராய்டில்: முழு அதான் மற்றும் முகப்புத் திரை விட்ஜெட்.",
+  "What's new in 2.32.0": "2.32.0 இல் புதியவை"
 }

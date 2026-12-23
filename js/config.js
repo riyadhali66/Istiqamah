@@ -1,5 +1,5 @@
-import { ramadanDefaults } from "./ramadan-model.js?v=2.31.2";
-import { faithDefaults } from "./faith-model.js?v=2.31.2";
+import { ramadanDefaults } from "./ramadan-model.js?v=2.32.0";
+import { faithDefaults } from "./faith-model.js?v=2.32.0";
 const CATEGORIES = [
   "Faith",
   "Health & Fitness",
