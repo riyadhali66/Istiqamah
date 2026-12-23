@@ -24,7 +24,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
     const page = await context.newPage();
     await context.addInitScript(() => {
-      localStorage.setItem('istiqamah.releaseSeen.2.33.3', 'seen');
+      localStorage.setItem('istiqamah.releaseSeen.2.34.0', 'seen');
     });
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !!window.Istiqamah);
@@ -92,7 +92,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     assert((await motion()).every(([name, time]) => name === 'fade-in' && time === '0.15s'));
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const animation = await motion();
-    assert(animation.every(([name, time]) => name === 'rise' && time === '0.24s'));
+    assert(animation.every(([name, time]) => name === 'rise' && time === '0.32s'));
     assert.deepEqual(animation.map(([, , delay]) => Math.round(parseFloat(delay) * 1000)), [0,35,70,105,140,175,210,210,210,210]);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const id of ['quran', 'duas', 'dhikr', 'tasbih', 'manzil', 'qibla', 'prayers', 'calendar', 'hifz', 'fasting', 'ramadan', 'wealth', 'skills', 'words', 'library']) {
@@ -239,15 +239,15 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
       for (const lang of ['en','ar','ur','ml','hi','ta','bn','id','tr']) {
         for (const theme of ['dark','light']) {
           await page.evaluate(async ({lang,theme}) => {
-            const {session} = await import('./js/session.js?v=2.33.3');
-            const {loadTranslations} = await import('./js/i18n.js?v=2.33.3');
+            const {session} = await import('./js/session.js?v=2.34.0');
+            const {loadTranslations} = await import('./js/i18n.js?v=2.34.0');
             session.lang = session.state.profile.language = lang;
             session.state.settings.theme = theme;
             await loadTranslations(lang);
           }, {lang,theme});
           for (const name of ['today','tools','dhikr','duas','progress','settings']) {
             const errors = await page.evaluate(async name => {
-              const {session} = await import('./js/session.js?v=2.33.3');
+              const {session} = await import('./js/session.js?v=2.34.0');
               session.page = ['dhikr','duas'].includes(name) ? 'tools' : name;
               session.tool = name === 'tools' ? 'more' : name;
               Istiqamah.render();

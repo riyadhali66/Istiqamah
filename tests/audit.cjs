@@ -11,7 +11,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Audit ${++n}: 
 async function fresh(time, { lang } = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.33.3', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.34.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date(time) });
@@ -65,7 +65,9 @@ async function fresh(time, { lang } = {}) {
     assert.match(await label(31), /Upcoming/);
     const cls = (day) => page.locator('table.heatmap tbody tr').first().locator('td').nth(day).getAttribute('class');
     assert.equal(await cls(8), 'before'); assert.equal(await cls(11), 'future');
-    assert.match(await page.locator('.statgrid').innerText(), /0 \/ 2/, 'Dec 9 and 10 are the only eligible days');
+    const days = page.locator('.statgrid strong').filter({ has: page.locator('[data-roll="p-days"]') });
+    assert.equal(await days.locator('[data-roll]').getAttribute('aria-label'), '0');
+    assert.match(await days.innerText(), /\/ 2$/, 'Dec 9 and 10 are the only eligible days');
     assert.match(await page.locator('.heat-legend').innerText(), /Upcoming[\s\S]*Before you started/);
     await page.locator('table.heatmap').scrollIntoViewIfNeeded();
     await page.screenshot({ path: path.join(shots, 'progress-day-states-en.png') });
@@ -142,7 +144,7 @@ async function fresh(time, { lang } = {}) {
   });
 
   await check('Arabic and keyboard: friendly labels translate, RTL holds, no sideways scroll', async () => {
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.33.3'), { loadTranslations } = await import('./js/i18n.js?v=2.33.3'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.34.0'), { loadTranslations } = await import('./js/i18n.js?v=2.34.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     await navClick(page, 'settings');
     await openPanel(page, 'prayer-times');
     assert((await page.locator('select[data-profile="method"] option').allInnerTexts()).includes('رابطة العالم الإسلامي'));

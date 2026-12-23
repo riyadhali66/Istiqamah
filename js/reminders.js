@@ -1,10 +1,10 @@
-import { session } from "./session.js?v=2.33.3";
-import { t } from "./i18n.js?v=2.33.3";
-import { $, toast } from "./utils.js?v=2.33.3";
-import { getDay, save } from "./records.js?v=2.33.3";
-import { today } from "./dates.js?v=2.33.3";
+import { session } from "./session.js?v=2.34.0";
+import { t } from "./i18n.js?v=2.34.0";
+import { $, toast } from "./utils.js?v=2.34.0";
+import { getDay, save } from "./records.js?v=2.34.0";
+import { today } from "./dates.js?v=2.34.0";
 
-import { optionalAudio } from "./optional-content.js?v=2.33.3";
+import { optionalAudio } from "./optional-content.js?v=2.34.0";
 function playAudio(url) {
   if (session.audioPlayer) {
     session.audioPlayer.pause();

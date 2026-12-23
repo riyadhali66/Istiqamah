@@ -1,14 +1,15 @@
-import { recordRoute } from "../navigation.js?v=2.33.3";
-import { ramadanService } from "../ramadan.js?v=2.33.3";
-import { drawRamadanChart } from "./ramadan.js?v=2.33.3";
-import { $, esc, toast } from "../utils.js?v=2.33.3";
-import { t } from "../i18n.js?v=2.33.3";
-import { CITY } from "../config.js?v=2.33.3";
-import { session } from "../session.js?v=2.33.3";
-import { ui, ensureView } from "./views.js?v=2.33.3";
-import { drawCharts, ensureCharts } from "./charts.js?v=2.33.3";
-import { updateOfflineStatus } from "../offline.js?v=2.33.3";
-import { prayerService } from "../prayer.js?v=2.33.3";
+import { recordRoute } from "../navigation.js?v=2.34.0";
+import { ramadanService } from "../ramadan.js?v=2.34.0";
+import { drawRamadanChart } from "./ramadan.js?v=2.34.0";
+import { $, esc, toast } from "../utils.js?v=2.34.0";
+import { t } from "../i18n.js?v=2.34.0";
+import { CITY } from "../config.js?v=2.34.0";
+import { session } from "../session.js?v=2.34.0";
+import { ui, ensureView } from "./views.js?v=2.34.0";
+import { drawCharts, ensureCharts } from "./charts.js?v=2.34.0";
+import { updateOfflineStatus } from "../offline.js?v=2.34.0";
+import { prayerService } from "../prayer.js?v=2.34.0";
+import * as motion from "./motion.js?v=2.34.0";
 
 function options(values, selected, labels = values) {
   return values
@@ -56,7 +57,10 @@ function render() {
   // Stagger cards in only when the page changes, never on every re-render.
   const view = session.page === "tools" ? `tools/${session.tool}` : session.page;
   const entering = render.lastPage !== view;
-  render.lastPage = view;
+  const from = render.lastPage, sameDay = render.lastDay === session.selectedDate;
+  render.lastPage = view; render.lastDay = session.selectedDate;
+  rollFresh = entering;
+  const before = motion.capture($("#main"));
   document.documentElement.dataset.page = session.page;
   document.documentElement.dataset.ramadan = String(
     ramadanService.context().active,
@@ -78,14 +82,19 @@ function render() {
   // Mark only newly mounted sections. A quick second tap must not replay the entrance.
   if (entering) {
     const sections = $("#main").querySelectorAll(
-      ":scope > .dash > *, :scope > .card, :scope > .grid > .stack > .card, :scope > .grid > .card, .worship-bento > li, .category-grid > .category-tile, .settings-menu, .consistency-folder"
+      ":scope > .dash > *, :scope > .card, :scope > .grid > .stack > .card, :scope > .grid > .card, .worship-bento > li, .category-grid > .category-tile, .settings-menu, .progress-body > *"
     );
+    // Pages slide along the bottom bar's order; a first load or a jump just rises.
+    const way = motion.direction(from, view) * (document.documentElement.dir === "rtl" ? -1 : 1);
     sections.forEach((section, index) => {
+      if (way) { section.style.setProperty("--from-x", `${way * 22}px`); section.style.setProperty("--from-y", "0px"); }
       section.style.setProperty("--delay", `${Math.min(index, 6) * 35}ms`);
       section.classList.add("view-arrival");
     });
   }
   rollNumbers($("#main"));
+  rollFresh = false;
+  motion.play($("#main"), before, { entering, sameDay });
   if (session.page === "progress")
     ensureCharts()
       .then(() => {
@@ -106,12 +115,14 @@ const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").match
 
 // Rolling numbers: markup from rollMarkup() starts at the previous value and
 // slides each digit column to the new one, so the direction of change is visible.
+// 2.34.0: on a page just opened they roll up from zero.
 const rolled = new Map();
+let rollFresh = false;
 function rollMarkup(key, text) {
   const value = String(text), from = rolled.get(key) ?? value;
   const cols = [...value].map((ch, i) => {
     if (!/[0-9]/.test(ch)) return `<span class="roll-static">${ch}</span>`;
-    const start = /[0-9]/.test(from[i] ?? "") ? from[i] : ch;
+    const start = rollFresh ? 0 : /[0-9]/.test(from[i] ?? "") ? from[i] : ch;
     return `<span class="roll-col" data-to="${ch}"><span style="transform:translateY(-${start * 10}%)">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>`;
   }).join("");
   return `<span class="roll" data-roll="${key}" aria-label="${value}"><span aria-hidden="true" style="display:inline-flex">${cols}</span></span>`;
