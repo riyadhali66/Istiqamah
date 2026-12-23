@@ -1495,5 +1495,11 @@
   "Open Istiqamah to update prayer times": "নামাজের সময় হালনাগাদ করতে Istiqamah খুলুন",
   "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).": "আজানের রেকর্ডিং: Aaqib Azeez, এবং ফজরের জন্য Besim Azemi (Islamic Center Malmö)।",
   "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.": "নামাজ কার্ডে সূর্যের পথ ও পাঁচ ওয়াক্তের সময় দেখা যায়। অ্যান্ড্রয়েডে: পুরো আজান ও হোম স্ক্রিন উইজেট।",
-  "What's new in 2.32.0": "2.32.0-এ নতুন কী"
+  "What's new in 2.32.0": "2.32.0-এ নতুন কী",
+  "All topics": "সব বিষয়",
+  "Today's dhikr": "আজকের জিকির",
+  "{done} of {total}": "{total}টির মধ্যে {done}",
+  "Read again": "আবার পড়ুন",
+  "Duas: every topic on one page with its own picture. Dhikr: today's sets with progress.": "দুআ: সব বিষয় এক পাতায়, প্রতিটির নিজস্ব ছবি। জিকির: আজকের সেট ও অগ্রগতি।",
+  "What's new in 2.33.0": "2.33.0-এ নতুন কী"
 }

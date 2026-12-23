@@ -1,27 +1,22 @@
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.32.0";
-import { duaArtwork, duaTitle, TOPICS } from "../dua-topics.js?v=2.32.0";
-import { t } from "../i18n.js?v=2.32.0";
-import { playing, speakButton, stop } from "../read-aloud.js?v=2.32.0";
-import { session } from "../session.js?v=2.32.0";
-import { translationBlock } from "../translation-pref.js?v=2.32.0";
-import { esc, toast } from "../utils.js?v=2.32.0";
-import { render } from "./core.js?v=2.32.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.33.0";
+import { DHIKR_SETS, duaArtwork, duaTitle, topicLabel, TOPICS } from "../dua-topics.js?v=2.33.0";
+import { t } from "../i18n.js?v=2.33.0";
+import { playing, speakButton, stop } from "../read-aloud.js?v=2.33.0";
+import { session } from "../session.js?v=2.33.0";
+import { translationBlock } from "../translation-pref.js?v=2.33.0";
+import { esc, toast } from "../utils.js?v=2.33.0";
+import { dhikrPeriod } from "./daily-dhikr.js?v=2.33.0";
+import { render } from "./core.js?v=2.33.0";
 
 const number = (n) => new Intl.NumberFormat(session.lang).format(n);
 const title = (entry) => esc(duaTitle(entry, session.lang));
 const labelFor = (entry) => t(entry.categoryLabel || "");
 
-function artwork(name, className) {
-  if (["mosque", "travel-dua", "food-dua", "supplication"].includes(name)) {
-    return `<span class="${className} dua-art-sprite" data-art="${name}" aria-hidden="true"></span>`;
-  }
-  return `<img class="${className}" src="assets/guides-3d/${name}.webp" alt="" loading="lazy" decoding="async">`;
-}
+const artwork = (id, className) => `<img class="${className}" src="assets/topics/${id}.webp" alt="" width="320" height="320" loading="lazy" decoding="async">`;
 
-function subjectCard(action, id, label, art) {
-  return `<button type="button" class="dua-subject" data-library-nav="${action}" data-topic="${id}">
-    ${artwork(art, "dua-subject-art")}
-    <span class="dua-subject-label"><span>${esc(t(label))}</span><span class="dua-next" aria-hidden="true">›</span></span>
+function topicTile([id, label]) {
+  return `<button type="button" class="topic-tile" data-library-nav="topic" data-topic="${id}">
+    <span class="topic-art">${artwork(id, "topic-img")}</span><span class="topic-name">${esc(t(label))}</span><small>${number(library.list(id).length)}</small>
   </button>`;
 }
 
@@ -77,24 +72,55 @@ function duaCard(entry, scope) {
   </details>`;
 }
 
-export function libraryBrowse(scope) {
-  const path = session.duaLibraryPath?.[scope];
-  const category = TOPICS.find(({ id }) => id === path?.category);
-  const topic = category?.children.find(([id]) => id === path?.topic);
-  if (!category) {
-    return `<section class="dua-browse-level">
-      <h2>${t("Categories")}</h2>
-      <div class="dua-subjects">${TOPICS.map(({ id, label, art }) => subjectCard("category", id, label, art)).join("")}</div>
-    </section>`;
-  }
-  const label = topic?.[1] || category.label;
-  const back = topic ? category.label : "Categories";
+// How many readings of a set reached their count today (readings without a count need one).
+export function setProgress(id) {
+  const list = library.list(id), done = list.filter((e) => library.count(e) >= (library.target(e) || 1)).length;
+  return { list, done, total: list.length };
+}
+const progressText = ({ done, total }) => t("{done} of {total}").replace("{done}", number(done)).replace("{total}", number(total));
+function ring({ done, total }) {
+  const r = 17, c = 2 * Math.PI * r;
+  return `<svg class="set-ring ${total && done >= total ? "full" : ""}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}"/>${done ? `<circle class="bar" cx="20" cy="20" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - done / total)).toFixed(1)}"/>` : ""}${total && done >= total ? '<path d="m13.500 20.500 4.500 4.500 8.500-9.500"/>' : ""}</svg>`;
+}
+const startLabel = (p) => t(!p.done ? "Start" : p.done < p.total ? "Continue" : "Read again");
+
+// The set for this time of day, large, with one button that opens the next unfinished reading.
+function nowCard() {
+  const id = dhikrPeriod(), p = setProgress(id);
+  return `<section class="now-set" aria-labelledby="now-set-title"><div class="now-set-text"><span class="now-set-badge">${t("Now")}</span>
+    <h2 id="now-set-title">${esc(t(topicLabel(id)))}</h2><p>${progressText(p)}</p>
+    <button type="button" class="btn" data-set-start="${id}">${startLabel(p)}</button></div>${artwork(id, "now-set-art")}</section>`;
+}
+
+function topicView(id, back, scope) {
+  const p = setProgress(id);
   return `<section class="dua-browse-level">
     <button type="button" class="linkbtn dua-back" data-library-nav="back"><span aria-hidden="true">‹</span> ${esc(t(back))}</button>
-    ${topic ? `<div class="dua-topic-hero">${artwork(topic[2], "dua-topic-image")}<h2>${esc(t(label))}</h2></div>
-      ${duaCards(library.list(topic[0]), scope)}`
-    : `<h2>${esc(t(label))}</h2><div class="dua-subjects">${category.children.map(([id, child, art]) => subjectCard("topic", id, child, art)).join("")}</div>`}
+    <div class="dua-topic-hero"><span class="topic-art">${artwork(id, "topic-img")}</span><div><h2>${esc(t(topicLabel(id)))}</h2><p>${progressText(p)}</p></div>
+      ${p.total ? `<button type="button" class="btn" data-set-start="${id}">${startLabel(p)}</button>` : ""}</div>
+    ${duaCards(p.list, scope)}
   </section>`;
+}
+
+const openTopic = (scope) => { const id = session.duaLibraryPath?.[scope]?.topic; return id && topicLabel(id) ? id : null; };
+
+// 2.33.0: Duas shows every topic on one page.
+export function libraryBrowse(scope = "duas") {
+  const topic = openTopic(scope);
+  if (topic) return topicView(topic, scope === "duas" ? "All topics" : "Dhikr", scope);
+  return `<div class="dua-browse-level">${nowCard()}${TOPICS.map(({ id, label, children }) => `<section class="topic-group" aria-labelledby="topic-${id}">
+    <h2 id="topic-${id}">${t(label)}</h2><div class="topic-grid">${children.map(topicTile).join("")}</div></section>`).join("")}</div>`;
+}
+
+// 2.33.0: Dhikr is for daily counting: the sets of the day with their progress.
+export function dhikrBrowse(dailyCard = "") {
+  if (openTopic("dhikr")) return libraryBrowse("dhikr");
+  const now = dhikrPeriod(), sets = DHIKR_SETS.filter((id) => id !== now);
+  return `<div class="dua-browse-level">${nowCard()}
+    <section class="topic-group" aria-labelledby="dhikr-sets"><h2 id="dhikr-sets">${t("Today's dhikr")}</h2><div class="set-list">${sets.map((id) => { const p = setProgress(id); return `<button type="button" class="set-row" data-library-nav="topic" data-topic="${id}">
+      <span class="topic-art">${artwork(id, "topic-img")}</span><span class="set-name"><strong>${esc(t(topicLabel(id)))}</strong><small>${progressText(p)}</small></span>${ring(p)}</button>`; }).join("")}
+      <button type="button" class="set-row" data-dash="tool" data-id="tasbih"><span class="topic-art">${artwork("tasbih", "topic-img")}</span><span class="set-name"><strong>${t("Tasbih")}</strong><small>${t("Free counter")}</small></span><span class="dua-next" aria-hidden="true">›</span></button></div></section>
+    ${dailyCard}</div>`;
 }
 
 export function libraryKeywords(entry) {
@@ -107,13 +133,8 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest?.("[data-library-nav]");
   const scope = session.tool;
   if (!button || (scope !== "duas" && scope !== "dhikr")) return;
-  const paths = session.duaLibraryPath || {};
-  const path = paths[scope] || {};
   const { libraryNav: action, topic } = button.dataset;
-  let next = path.topic ? { category: path.category } : null;
-  if (action === "category") next = { category: topic };
-  if (action === "topic") next = { category: path.category, topic };
-  session.duaLibraryPath = { ...paths, [scope]: next };
+  session.duaLibraryPath = { ...session.duaLibraryPath, [scope]: action === "topic" ? { topic } : null };
   (session.duaOpen ??= {})[scope] = null;
   render();
   const primary = document.querySelector(".dua-browse-level h2");
@@ -133,6 +154,16 @@ document.addEventListener("toggle", (event) => {
     if (playing() === details.dataset.libraryEntry) stop();
   }
 }, true);
+
+// 2.33.0: Start / Continue opens the first unfinished reading of a set.
+document.addEventListener("click", (event) => {
+  const id = event.target.closest?.("[data-set-start]")?.dataset.setStart, scope = session.tool;
+  if (!id || (scope !== "duas" && scope !== "dhikr")) return;
+  const { list } = setProgress(id), first = list.find((e) => library.count(e) < (library.target(e) || 1)) || list[0];
+  session.duaLibraryPath = { ...session.duaLibraryPath, [scope]: { topic: id } };
+  (session.duaOpen ??= {})[scope] = first?.id || null;
+  render();
+});
 
 // 2.31.0: dua reader actions: tap to count, reset, share, previous / next.
 document.addEventListener("click", async (event) => {

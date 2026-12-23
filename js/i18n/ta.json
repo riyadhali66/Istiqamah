@@ -1495,5 +1495,11 @@
   "Open Istiqamah to update prayer times": "தொழுகை நேரங்களைப் புதுப்பிக்க Istiqamah-ஐத் திறக்கவும்",
   "Azan recordings: Aaqib Azeez and, for Fajr, Besim Azemi (Islamic Center Malmö).": "அதான் பதிவுகள்: Aaqib Azeez; ஃபஜ்ருக்கு Besim Azemi (Islamic Center Malmö).",
   "The prayer card shows the sun's path and all five times. On Android: full azan and a home screen prayer widget.": "தொழுகை அட்டையில் சூரியப் பாதையும் ஐந்து நேரங்களும் தெரியும். ஆண்ட்ராய்டில்: முழு அதான் மற்றும் முகப்புத் திரை விட்ஜெட்.",
-  "What's new in 2.32.0": "2.32.0 இல் புதியவை"
+  "What's new in 2.32.0": "2.32.0 இல் புதியவை",
+  "All topics": "அனைத்துத் தலைப்புகள்",
+  "Today's dhikr": "இன்றைய திக்ருகள்",
+  "{done} of {total}": "{total}-இல் {done}",
+  "Read again": "மீண்டும் படிக்க",
+  "Duas: every topic on one page with its own picture. Dhikr: today's sets with progress.": "துஆ: எல்லாத் தலைப்புகளும் ஒரே பக்கத்தில், ஒவ்வொன்றுக்கும் தனிப் படம். திக்ர்: இன்றைய தொகுப்புகள் முன்னேற்றத்துடன்.",
+  "What's new in 2.33.0": "2.33.0 இல் புதியவை"
 }

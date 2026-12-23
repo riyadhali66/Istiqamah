@@ -22,7 +22,7 @@ async function run() {
   try {
     const context = await browser.newContext({ viewport: { width: 360, height: 840 }, reducedMotion: "reduce" });
     await context.route((url) => url.origin !== origin, (route) => route.abort());
-    await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.32.0", "seen"));
+    await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.33.0", "seen"));
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -42,8 +42,8 @@ async function run() {
 
     const facts = await page.evaluate(async () => {
       const library = Istiqamah.adhkarLibrary;
-      const { recitedRefs } = await import("./js/read-aloud.js?v=2.32.0");
-      const { TOPICS } = await import("./js/dua-topics.js?v=2.32.0");
+      const { recitedRefs } = await import("./js/read-aloud.js?v=2.33.0");
+      const { TOPICS } = await import("./js/dua-topics.js?v=2.33.0");
       const topics = new Set(TOPICS.flatMap((topic) => topic.children.map(([id]) => id)));
       const prefs = Istiqamah.state.adhkarPrefs;
       const previous = prefs.category;
@@ -81,7 +81,6 @@ async function run() {
 
     await page.keyboard.press("Escape"); // 2.31.1: close the full-screen dua first
     await page.locator('[data-search-clear="duas"]').click();
-    await page.locator('[data-library-nav="category"][data-topic="daily"]').click();
     const morning = page.locator('[data-library-nav="topic"][data-topic="morning"]');
     assert.equal(await morning.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0), true);
     await morning.click();
@@ -120,14 +119,13 @@ async function run() {
     await page.locator('#dhikr-results [data-library-entry="seen-morning-9"]').waitFor();
     await page.locator('[data-search-clear="dhikr"]').click();
     await page.evaluate(async () => {
-      const { session } = await import("./js/session.js?v=2.32.0");
-      const { loadTranslations } = await import("./js/i18n.js?v=2.32.0");
+      const { session } = await import("./js/session.js?v=2.33.0");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.33.0");
       await loadTranslations("ar");
       session.lang = "ar";
       Istiqamah.render();
     });
-    await page.getByRole("button", { name: "عبادات يومية" }).click();
-    assert(await page.getByRole("button", { name: "أذكار الصباح" }).isVisible());
+    assert(await page.locator("#dhikr-view").getByText("أذكار الصباح", { exact: true }).first().isVisible());
     const overflow = await page.evaluate(() => {
       const main = document.querySelector("#dhikr-view");
       return [...main.querySelectorAll("*")].filter((el) => {
@@ -145,7 +143,7 @@ async function run() {
       const folder = process.env.DUA_SCREENSHOT_DIR;
       await page.screenshot({ path: `${folder}/morning-ar.png` });
       await page.evaluate(async () => {
-        const { session } = await import("./js/session.js?v=2.32.0");
+        const { session } = await import("./js/session.js?v=2.33.0");
         session.lang = "en";
         Istiqamah.render();
       });

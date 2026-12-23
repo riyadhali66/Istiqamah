@@ -59,7 +59,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Quran ${++n}: 
 
   await check('offline: cache v2-21-0 holds the reader and all four data files; hashes recorded; sources credited', async () => {
     const sw = fs.readFileSync('sw.js', 'utf8'), assets = fs.readFileSync('ASSET-SHA256.txt', 'utf8'), notes = fs.readFileSync('SOURCE-NOTICES.md', 'utf8');
-    assert.match(sw, /istiqamah-v2-32-0/);
+    assert.match(sw, /istiqamah-v2-33-0/);
     for (const f of ['surahs.json', 'juzs.json', 'quran-uthmani.json', 'quran-en.json']) {
       assert(sw.includes(`./data/quran/${f}`), f); assert(assets.includes(`${sha(`data/quran/${f}`)}  data/quran/${f}`), `hash ${f}`);
     }
@@ -78,7 +78,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Quran ${++n}: 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.32.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.33.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);

@@ -1,35 +1,39 @@
 // A reading can appear under multiple topics while keeping a single ID and counter.
 export const TOPICS = [
-  { id: "daily", label: "Daily worship", art: "morning-dua", children: [
-    ["morning", "Morning dua", "morning-dua"], ["evening", "Evening dua", "night"],
-    ["sleep", "Before sleep", "night"], ["waking", "Waking up", "morning-dua"],
-    ["remembrance", "General remembrance", "supplication"],
+  { id: "daily", label: "Daily worship", children: [
+    ["morning", "Morning dua"], ["evening", "Evening dua"],
+    ["sleep", "Before sleep"], ["waking", "Waking up"],
+    ["remembrance", "General remembrance"],
   ] },
-  { id: "salah", label: "Prayer and purification", art: "standing", children: [
-    ["purification", "Wudu and purification", "wash"], ["lavatory", "Using the lavatory", "wash"],
-    ["mosque", "Mosque and adhan", "mosque"], ["beginning-prayer", "Opening the prayer", "takbir"],
-    ["during-prayer", "During prayer", "prostration"], ["end-prayer", "Before taslim", "seated"],
-    ["after-prayer", "After salah", "supplication"], ["special-prayers", "Special prayers", "standing"],
+  { id: "salah", label: "Prayer and purification", children: [
+    ["purification", "Wudu and purification"], ["lavatory", "Using the lavatory"],
+    ["mosque", "Mosque and adhan"], ["beginning-prayer", "Opening the prayer"],
+    ["during-prayer", "During prayer"], ["end-prayer", "Before taslim"],
+    ["after-prayer", "After salah"], ["special-prayers", "Special prayers"],
   ] },
-  { id: "everyday", label: "Everyday life", art: "food-dua", children: [
-    ["home", "At home", "mosque"], ["food", "Food and drink", "food-dua"],
-    ["greetings", "Greetings and replies", "supplication"], ["family", "Marriage and family", "supplication"],
-    ["clothing", "Clothing", "travel-dua"], ["gatherings", "Gatherings and daily encounters", "supplication"],
+  { id: "everyday", label: "Everyday life", children: [
+    ["home", "At home"], ["food", "Food and drink"],
+    ["greetings", "Greetings and replies"], ["family", "Marriage and family"],
+    ["clothing", "Clothing"], ["gatherings", "Gatherings and daily encounters"],
   ] },
-  { id: "support", label: "Hardship and healing", art: "supplication", children: [
-    ["hardship", "Hardship and protection", "supplication"], ["illness", "Illness and healing", "supplication"],
-    ["bereavement", "Loss and bereavement", "supplication"], ["guidance", "Guidance and forgiveness", "book"],
+  { id: "support", label: "Hardship and healing", children: [
+    ["hardship", "Hardship and protection"], ["illness", "Illness and healing"],
+    ["bereavement", "Loss and bereavement"], ["guidance", "Guidance and forgiveness"],
   ] },
-  { id: "occasions", label: "Travel and occasions", art: "travel-dua", children: [
-    ["travel", "Travel", "travel-dua"], ["fasting", "Fasting", "food-dua"],
-    ["weather", "Weather and new moon", "night"],
+  { id: "occasions", label: "Travel and occasions", children: [
+    ["travel", "Travel"], ["fasting", "Fasting"],
+    ["weather", "Weather and new moon"],
   ] },
 ];
 
+const IDS = TOPICS.flatMap(({ children }) => children.map(([id]) => id));
+// 2.33.0: every topic has its own picture, assets/topics/<id>.webp (objects only, transparent).
 export function duaArtwork(entry) {
-  return TOPICS.flatMap(({ children }) => children)
-    .find(([id]) => id === entry.category)?.[2] || "supplication";
+  return IDS.includes(entry.category) ? entry.category : IDS.find((id) => (entry.contexts || []).includes(id)) || "remembrance";
 }
+export const topicLabel = (id) => TOPICS.flatMap(({ children }) => children).find(([x]) => x === id)?.[1] || "";
+// The sets people count every day; the Dhikr page shows their progress.
+export const DHIKR_SETS = ["morning", "evening", "after-prayer", "sleep", "remembrance"];
 
 const shortTitle = (text) => {
   const clean = text.replace(/^[\s﴿({]+/, "").trim().replace(/\s+/g, " ");
