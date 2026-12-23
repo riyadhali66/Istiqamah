@@ -22,7 +22,7 @@ async function run() {
   try {
     const context = await browser.newContext({ viewport: { width: 360, height: 840 }, reducedMotion: "reduce" });
     await context.route((url) => url.origin !== origin, (route) => route.abort());
-    await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.31.0", "seen"));
+    await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.31.1", "seen"));
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -42,8 +42,8 @@ async function run() {
 
     const facts = await page.evaluate(async () => {
       const library = Istiqamah.adhkarLibrary;
-      const { recitedRefs } = await import("./js/read-aloud.js?v=2.31.0");
-      const { TOPICS } = await import("./js/dua-topics.js?v=2.31.0");
+      const { recitedRefs } = await import("./js/read-aloud.js?v=2.31.1");
+      const { TOPICS } = await import("./js/dua-topics.js?v=2.31.1");
       const topics = new Set(TOPICS.flatMap((topic) => topic.children.map(([id]) => id)));
       const prefs = Istiqamah.state.adhkarPrefs;
       const previous = prefs.category;
@@ -79,6 +79,7 @@ async function run() {
     await master.getByRole("button", { name: "Bookmark", exact: true }).click();
     await page.waitForSelector('#duas-results [data-library-entry="seen-morning-11"][open] button[aria-pressed="true"]');
 
+    await page.keyboard.press("Escape"); // 2.31.1: close the full-screen dua first
     await page.locator('[data-search-clear="duas"]').click();
     await page.locator('[data-library-nav="category"][data-topic="daily"]').click();
     const morning = page.locator('[data-library-nav="topic"][data-topic="morning"]');
@@ -86,6 +87,8 @@ async function run() {
     await morning.click();
     const protection = page.locator('#duas-browse [data-library-entry="seen-morning-20"]');
     await protection.locator(":scope > summary").click();
+    // 2.31.1: an opened dua fills the screen.
+    assert.deepEqual(await protection.evaluate((d) => { const r = d.getBoundingClientRect(); return [getComputedStyle(d).position, r.top, Math.round(r.width) === innerWidth]; }), ["fixed", 0, true]);
     await protection.locator(".dua-more > summary").click(); // 2.31.0: Open counter lives in the ••• menu
     await protection.getByRole("button", { name: "Open counter" }).click();
     await page.locator('#dhikr [data-dhikr="tap"]').click();
@@ -95,6 +98,7 @@ async function run() {
       return library.count(library.resolve("seen-evening-20"));
     }), 0);
     await page.locator('#dhikr [data-dhikr="close"]').click();
+    for (let i = 0; i < 3 && await page.locator("details.dua-pick[open]").count(); i++) await page.keyboard.press("Escape"); // 2.31.1
     await page.getByRole("button", { name: "Bookmarks", exact: true }).click();
     await page.locator('#duas-browse [data-library-entry="seen-morning-11"]').waitFor();
 
@@ -103,8 +107,8 @@ async function run() {
     await page.locator('#dhikr-results [data-library-entry="seen-morning-9"]').waitFor();
     await page.locator('[data-search-clear="dhikr"]').click();
     await page.evaluate(async () => {
-      const { session } = await import("./js/session.js?v=2.31.0");
-      const { loadTranslations } = await import("./js/i18n.js?v=2.31.0");
+      const { session } = await import("./js/session.js?v=2.31.1");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.31.1");
       await loadTranslations("ar");
       session.lang = "ar";
       Istiqamah.render();
@@ -128,7 +132,7 @@ async function run() {
       const folder = process.env.DUA_SCREENSHOT_DIR;
       await page.screenshot({ path: `${folder}/morning-ar.png` });
       await page.evaluate(async () => {
-        const { session } = await import("./js/session.js?v=2.31.0");
+        const { session } = await import("./js/session.js?v=2.31.1");
         session.lang = "en";
         Istiqamah.render();
       });

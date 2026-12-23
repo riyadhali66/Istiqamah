@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.31.1 — Dua opens full screen
+
+- Tapping a dua opens it on its own full screen with a back arrow (the dock steps aside); the phone's Back button closes it first.
+
 ## 2.31.0 — Dua reader
 
 - Opening a dua shows it as one focused card (the other cards step aside): large Arabic, italic transliteration, serif translation and the source line; a Completed chip once the count is reached; bookmark icon; a ••• menu with Open counter, Count in Tasbih, Reset read counter and Share.
