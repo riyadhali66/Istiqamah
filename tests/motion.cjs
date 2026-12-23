@@ -75,8 +75,16 @@ const dock = (id) => `.dock [data-id="${id}"]`;
     await tap(page, dock('today'));
     assert.equal(await page.locator('.hero-scene').getAttribute('aria-hidden'), 'true');
     assert(await page.waitForFunction(() => [...document.querySelectorAll('.hero-scene img')].every((i) => i.complete && i.naturalWidth > 400)));
-    assert.equal(await page.locator('.sc-palm').evaluate((e) => getComputedStyle(e).animationName), 'sc-sway');
+    assert.equal(await page.locator('.sc-leaf').evaluate((e) => getComputedStyle(e).animationName), 'sc-fall');
     assert(await page.locator('.hero-scene').evaluate((e) => getComputedStyle(e).pointerEvents === 'none'));
+    // The breeze: the picture really changes, keeps one canvas through redraws, and rests off screen.
+    await page.waitForFunction(() => document.querySelector('.hero-scene.breeze canvas'));
+    const shot = () => page.locator('.sc-breeze').evaluate((c) => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(c.toDataURL().length + ':' + c.width)))));
+    const box = await page.locator('.hero-scene').boundingBox(), clip = { x: box.x + box.width * 0.55, y: box.y, width: box.width * 0.45, height: box.height * 0.3 };
+    const one = await page.screenshot({ clip }); await page.waitForTimeout(700); const two = await page.screenshot({ clip });
+    assert(!one.equals(two), 'leaves move'); assert.match(await shot(), /:\d{2,}$/);
+    await page.evaluate(() => { window.__c = document.querySelector('.sc-breeze'); Istiqamah.render(); });
+    assert(await page.waitForFunction(() => document.querySelector('.sc-breeze') === window.__c && document.querySelectorAll('canvas.sc-breeze').length === 1));
     await page.locator('.quick-jump-row').evaluate((e) => { e.scrollLeft = e.scrollWidth; });
     await page.waitForFunction(() => document.querySelector('.qj-dots i:last-child').classList.contains('on'));
   });
@@ -87,7 +95,8 @@ const dock = (id) => `.dock [data-id="${id}"]`;
   });
   await check('reduced motion: nothing is animated and the same values are shown', async () => {
     const r = await open({ reducedMotion: 'reduce' });
-    for (const sel of ['.sc-palm', '.sc-sun', '.bird.one']) assert.equal(await r.page.locator(sel).evaluate((e) => getComputedStyle(e).animationName), 'none', sel);
+    assert.equal(await r.page.locator('.sc-breeze').count(), 0); assert(await r.page.locator('.sc-palm').isVisible());
+    for (const sel of ['.sc-palm', '.sc-sun', '.bird.one', '.sc-leaf']) assert.equal(await r.page.locator(sel).evaluate((e) => getComputedStyle(e).animationName), 'none', sel);
     for (const id of ['progress', 'today', 'tools']) assert.equal((await tap(r.page, dock(id))).started.length, 0);
     await tap(r.page, '[data-action="tool"][data-id="prayers"]');
     assert.equal((await tap(r.page, '[data-id="prayer-Dhuhr"]')).started.length, 0);

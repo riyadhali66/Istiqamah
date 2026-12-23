@@ -92,6 +92,7 @@ const SHELL = [
   "./js/tree-model.js",
   "./js/ui/tree.js",
   "./js/ui/scene.js",
+  "./js/ui/breeze.js",
   "./assets/hero/mosque.webp",
   "./assets/hero/palm.webp",
   "./js/ui/routine.js",
