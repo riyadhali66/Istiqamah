@@ -1,4 +1,4 @@
-package com.riyadhali66.istiqamah;
+package app.istiqamah.companion;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -22,7 +22,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  */
 @CapacitorPlugin(name = "PrayerCard")
 public class PrayerCardPlugin extends Plugin {
-    static final String ACTION_TRACK = "com.riyadhali66.istiqamah.PRAYER_TRACK";
+    static final String ACTION_TRACK = "app.istiqamah.companion.PRAYER_TRACK";
 
     @Override
     public void load() {

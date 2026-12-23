@@ -1,11 +1,11 @@
-import { prayerService } from "../prayer.js?v=2.33.1";
-import { session } from "../session.js?v=2.33.1";
-import { ramadanService as service } from "../ramadan.js?v=2.33.1";
-import { t } from "../i18n.js?v=2.33.1";
-import { esc, $, download, toast } from "../utils.js?v=2.33.1";
-import { modal, render } from "./core.js?v=2.33.1";
-import { today } from "../dates.js?v=2.33.1";
-import { storage } from "../storage.js?v=2.33.1";
+import { prayerService } from "../prayer.js?v=2.33.2";
+import { session } from "../session.js?v=2.33.2";
+import { ramadanService as service } from "../ramadan.js?v=2.33.2";
+import { t } from "../i18n.js?v=2.33.2";
+import { esc, $, download, toast } from "../utils.js?v=2.33.2";
+import { modal, render } from "./core.js?v=2.33.2";
+import { today } from "../dates.js?v=2.33.2";
+import { storage } from "../storage.js?v=2.33.2";
 const notifiedPreparation = new Set();
 const fields = [
   ["fasted", "Fasted"],
@@ -236,7 +236,7 @@ export function printRamadan() {
       )
       .join(
         "",
-      )}</tbody></table><p dir="ltr">https://riyadhali66.github.io/Istiqamah/</p></article>`;
+      )}</tbody></table><p dir="ltr">Istiqamah</p></article>`;
   window.print();
 }
 export async function shareEid() {
@@ -257,7 +257,7 @@ export async function shareEid() {
   ctx.font = "bold 70px Amiri, sans-serif";
   ctx.fillText(t("Eid Mubarak"), 540, 520);
   ctx.font = "28px sans-serif";
-  ctx.fillText("https://riyadhali66.github.io/Istiqamah/", 540, 790);
+  ctx.fillText("Istiqamah", 540, 790);
   canvas.toBlob((blob) => {
     if (blob) download("istiqamah-eid.png", blob, "image/png");
     else toast("Image could not be saved.");

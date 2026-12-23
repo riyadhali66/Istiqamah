@@ -1,19 +1,19 @@
 // Phase 4 (2.3.0): next good deed, weekly review, share cards, invites,
 // accountability summary and feedback links. Nothing is sent anywhere unless
 // the person chooses to share it.
-import { session } from "./session.js?v=2.33.1";
-import { storage } from "./storage.js?v=2.33.1";
-import { getDay, dayHabits, isPaused, score, streak, maxStreak } from "./records.js?v=2.33.1";
-import { today, offsetDay, dateObj } from "./dates.js?v=2.33.1";
-import { prayerService } from "./prayer.js?v=2.33.1";
-import { quranService } from "./quran.js?v=2.33.1";
-import { ramadanService } from "./ramadan.js?v=2.33.1";
-import { jumuahFriday, jumuahRecord, KAHF_PAGES } from "./faith.js?v=2.33.1";
-import { effectiveStatus } from "./faith-model.js?v=2.33.1";
-import { isNative } from "./native-platform.js?v=2.33.1";
-import { t } from "./i18n.js?v=2.33.1";
-import { download, toast } from "./utils.js?v=2.33.1";
-import { APP_URL, REPO_URL, PERSONALIZE_STEPS, growthDefaults, summarizeWeek, wrapText } from "./growth-model.js?v=2.33.1";
+import { session } from "./session.js?v=2.33.2";
+import { storage } from "./storage.js?v=2.33.2";
+import { getDay, dayHabits, isPaused, score, streak, maxStreak } from "./records.js?v=2.33.2";
+import { today, offsetDay, dateObj } from "./dates.js?v=2.33.2";
+import { prayerService } from "./prayer.js?v=2.33.2";
+import { quranService } from "./quran.js?v=2.33.2";
+import { ramadanService } from "./ramadan.js?v=2.33.2";
+import { jumuahFriday, jumuahRecord, KAHF_PAGES } from "./faith.js?v=2.33.2";
+import { effectiveStatus } from "./faith-model.js?v=2.33.2";
+import { isNative } from "./native-platform.js?v=2.33.2";
+import { t } from "./i18n.js?v=2.33.2";
+import { download, toast } from "./utils.js?v=2.33.2";
+import { APP_URL, PERSONALIZE_STEPS, growthDefaults, summarizeWeek, wrapText } from "./growth-model.js?v=2.33.2";
 
 // Reading never changes stored records; only an action creates the settings.
 export const growth = () => session.state.settings.growth || growthDefaults();
@@ -134,13 +134,8 @@ export async function shareText(text, title = "Istiqamah") {
 }
 export const whatsappLink = (text) => "https://wa.me/?text=" + encodeURIComponent(text);
 export function inviteText() {
-  return `${t("I use Istiqamah to stay consistent with prayer, Quran and good habits. It is free, private and works offline.")}\n${APP_URL}`;
+  return `${t("I use Istiqamah to stay consistent with prayer, Quran and good habits. It is free, private and works offline.")}\n${APP_URL}`.trim();
 }
-export const feedbackLinks = {
-  idea: `${REPO_URL}/issues/new?template=feature_request.md`,
-  content: `${REPO_URL}/issues/new?template=religious_content.md`,
-  bug: `${REPO_URL}/issues/new?template=bug_report.md`,
-};
 
 // ---- Share images (no personal data unless the person chose the card) ----
 const W = 1080, H = 1350;
@@ -170,7 +165,7 @@ async function canvasFor(draw) {
   draw(c);
   c.fillStyle = "#efdaad";
   c.font = "30px Inter, sans-serif";
-  c.fillText(APP_URL.replace("https://", ""), W / 2, H - 110);
+  c.fillText("Istiqamah", W / 2, H - 110);
   return canvas;
 }
 export function lines(c, text, font, width, x, y, lineHeight, color = "#ffffff") {
@@ -234,7 +229,7 @@ export async function shareImage(kind) {
 export async function exportImage(name, blob) {
   if (isNative()) {
     try {
-      const { shareImageFile } = await import("./native-platform.js?v=2.33.1");
+      const { shareImageFile } = await import("./native-platform.js?v=2.33.2");
       await shareImageFile(name, blob);
       return "shared";
     } catch {
@@ -245,7 +240,7 @@ export async function exportImage(name, blob) {
   const file = typeof File === "function" ? new File([blob], name, { type: "image/png" }) : null;
   try {
     if (file && navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: "Istiqamah", text: APP_URL });
+      await navigator.share({ files: [file], title: "Istiqamah", text: APP_URL || "Istiqamah" });
       return "shared";
     }
   } catch (e) {

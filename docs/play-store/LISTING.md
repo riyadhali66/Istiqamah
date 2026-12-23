@@ -1,6 +1,6 @@
 # Google Play listing: copy and paste
 
-Package `com.riyadhali66.istiqamah`. Prepared for 2.33.1 (December 2026). Nothing here has been submitted. Check each answer against the current Play Console form before sending it.
+Package `app.istiqamah.companion`. Prepared for 2.33.1 (December 2026). Nothing here has been submitted. Check each answer against the current Play Console form before sending it.
 
 ## Store listing
 
@@ -10,7 +10,7 @@ Package `com.riyadhali66.istiqamah`. Prepared for 2.33.1 (December 2026). Nothin
 
 **Full description:**
 
-Istiqamah helps you keep your day around prayer and build small, steady habits. It is free, open source, and has no ads and no account.
+Istiqamah helps you keep your day around prayer and build small, steady habits. It is free, with no ads and no account.
 
 PRAYER
 • Prayer times for your location, with several calculation methods
@@ -46,8 +46,8 @@ Istiqamah shows the source of its religious content. It does not give religious 
 **Arabic short description:** أوقات الصلاة والأذان والأدعية والأذكار والقرآن. مجاني وبلا إعلانات أو حساب.
 
 **Category:** Lifestyle. **Contains ads:** No. **In-app purchases:** No.
-**Website:** https://riyadhali66.github.io/Istiqamah/welcome/
-**Privacy policy:** https://riyadhali66.github.io/Istiqamah/privacy.html
+**Website:** (the new address)/welcome/
+**Privacy policy:** (the new address)/privacy.html
 
 **Graphics (`docs/play-store/graphics`):** `icon-512.png`, `feature-graphic-1024x500.png`, and eight 1080×1920 phone screenshots. The screens are the real interface with sample data. The widget picture is drawn by the app's own Android code; replace it with a phone screenshot once you have one.
 

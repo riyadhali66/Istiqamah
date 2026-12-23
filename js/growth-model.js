@@ -1,6 +1,8 @@
 // Phase 4 (2.3.0): settings shape, validation and pure helpers. No app imports.
-export const APP_URL = "https://riyadhali66.github.io/Istiqamah/";
-export const REPO_URL = "https://github.com/riyadhali66/Istiqamah";
+// 2.33.2: no personal address in the code. Shared texts carry the address the app is open at;
+// the Android app has no public address of its own, so it shares the text alone.
+const here = globalThis.document?.baseURI ? new URL("./", document.baseURI) : null;
+export const APP_URL = here?.protocol === "https:" && here.hostname !== "localhost" ? here.href : "";
 // Steps of the setup wizard. Quick setup asks 0 (About you), 2 (Goals) and
 // 7 (Pace); the others are offered later as "Personalize more".
 export const QUICK_STEPS = [0, 2, 7];

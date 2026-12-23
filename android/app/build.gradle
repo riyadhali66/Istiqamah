@@ -4,10 +4,10 @@ def appVersion = new groovy.json.JsonSlurper().parse(file('../../package.json'))
 // CI run numbers increase; local previews use UTC minutes. Both fit Play's limit.
 def buildCode = System.getenv('ANDROID_VERSION_CODE') ? System.getenv('ANDROID_VERSION_CODE').toInteger() : (System.getenv('GITHUB_RUN_NUMBER') ? 210100000 + System.getenv('GITHUB_RUN_NUMBER').toInteger() : ((System.currentTimeMillis()/60000L) as int))
 android {
-    namespace = "com.riyadhali66.istiqamah"
+    namespace = "app.istiqamah.companion"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.riyadhali66.istiqamah"
+        applicationId "app.istiqamah.companion"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode buildCode

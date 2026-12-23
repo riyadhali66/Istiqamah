@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.33.2 — No personal details
+
+- Removed the maintainer's name, place and project links from the app, website, privacy page and licence.
+- Shared pictures say only "Istiqamah"; shared messages use the address the app is open at.
+- Android app ID is now `app.istiqamah.companion`. It installs as a separate app from earlier test builds, so export a backup first.
+- No saved-data changes.
+
 ## 2.33.1 — Website and offline fix
 
 - New website at `welcome/`: live prayer times and sun path for 12 cities, what the app does, install steps and questions.

@@ -6,7 +6,7 @@ const openPanel = async (page, id) => { const d = page.locator(`details[data-pan
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8769', server = spawn('python3', ['-m', 'http.server', '8769', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 const shots = path.resolve('docs/screenshots/release-2.21.1');
-const V = '?v=2.33.1';
+const V = '?v=2.33.2';
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Phase 4 ${++n}: ${name}`); };
 const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) });
@@ -16,7 +16,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', acceptDownloads: true });
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.33.1', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.33.2', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Sunday 13 December 2026, 16:00 Dubai: after Asr.
@@ -148,7 +148,7 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
       assert.equal(p.sig, '89504e470d0a1a0a'); assert.deepEqual([p.w, p.h], [1080, 1350]);
       fs.copyFileSync(await file.path(), path.join(shots, `share-${kind}.png`));
       const texts = await page.evaluate(() => window.__texts);
-      assert(texts.some(t => t.includes('riyadhali66.github.io/Istiqamah')));
+      assert(texts.includes('Istiqamah')); assert(!texts.some(t => /github|https?:/i.test(t)), 'no address on the picture');
       assert(!texts.some(t => t.includes('Phase Four')), 'no personal name');
       if (kind === 'verse') {
         const v = await page.evaluate(async V => (await import('./js/quran.js' + V)).quranService.daily(), V);
@@ -163,13 +163,13 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
     await nav('progress');
     await page.locator('[data-panel="accountability"] > summary').click();
     const wa = await page.locator('#share-hub a[href^="https://wa.me/"]').getAttribute('href');
-    assert(decodeURIComponent(wa.split('text=')[1]).includes('https://riyadhali66.github.io/Istiqamah/'));
+    assert(decodeURIComponent(wa.split('text=')[1]).includes('free, private and works offline'));
     await page.locator('[data-growth-action="invite"]').click();
     await page.waitForFunction(async () => (await navigator.clipboard.readText()).includes('Istiqamah'));
     await page.evaluate(() => { window.__shared = null; navigator.share = async d => { window.__shared = d; }; });
     await page.locator('[data-growth-action="invite"]').click();
     const shared = await page.evaluate(() => window.__shared);
-    assert(shared.text.includes('https://riyadhali66.github.io/Istiqamah/'));
+    assert(shared.text.includes('free, private and works offline'));
     await page.evaluate(() => { delete navigator.share; });
   });
 
@@ -191,15 +191,11 @@ const pngSize = (buf) => ({ sig: buf.subarray(0, 8).toString('hex'), w: buf.read
     await page.keyboard.press('Escape');
   });
 
-  await check('feedback buttons open the matching GitHub issue templates (Settings only)', async () => {
-    for (const where of ['settings', 'progress']) {
-      await nav(where);
-      const links = await page.locator('.feedback-links a').evaluateAll(a => a.map(x => x.href));
-      if (where === "progress") { assert.deepEqual(links, []); continue; }
-      assert.deepEqual(links, ['https://github.com/riyadhali66/Istiqamah/issues/new?template=feature_request.md', 'https://github.com/riyadhali66/Istiqamah/issues/new?template=religious_content.md', 'https://github.com/riyadhali66/Istiqamah/issues/new?template=bug_report.md']);
-    }
-    const templates = fs.readdirSync(path.resolve('.github/ISSUE_TEMPLATE'));
-    for (const t of ['feature_request.md', 'religious_content.md', 'bug_report.md']) assert(templates.includes(t));
+  await check('2.33.2: the app, website and privacy page carry no personal name, username or project link', async () => {
+    const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(dir, e.name)) : /\.(js|json|html|css|svg|webmanifest|java|xml|gradle)$/.test(e.name) ? [path.join(dir, e.name)] : []);
+    const files = ['index.html', 'privacy.html', 'sw.js', 'manifest.webmanifest', 'capacitor.config.json', 'LICENSE', 'android/app/build.gradle', ...['js', 'css', 'welcome', 'android/app/src/main/java', 'android/app/src/main/res'].flatMap((d) => walk(path.resolve(d)))];
+    assert.deepEqual(files.filter((f) => /riyadh?ali|riyad mohammed|66riyadh/i.test(fs.readFileSync(f, 'utf8'))), []);
+    await nav('settings'); assert.equal(await page.locator('.feedback-links').count(), 0);
   });
 
   await check('growth settings are validated; records without them stay valid; schema stays 4', async () => {

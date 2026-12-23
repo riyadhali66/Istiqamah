@@ -1,4 +1,4 @@
-package com.riyadhali66.istiqamah;
+package app.istiqamah.companion;
 
 import static org.junit.Assert.*;
 import static org.robolectric.Shadows.shadowOf;

@@ -1,12 +1,12 @@
-import { categoryScore, monthKeys, score } from "../records.js?v=2.33.1";
-import { today } from "../dates.js?v=2.33.1";
-import { session } from "../session.js?v=2.33.1";
-import { $ } from "../utils.js?v=2.33.1";
-import { t } from "../i18n.js?v=2.33.1";
-import { CATEGORIES } from "../config.js?v=2.33.1";
+import { categoryScore, monthKeys, score } from "../records.js?v=2.33.2";
+import { today } from "../dates.js?v=2.33.2";
+import { session } from "../session.js?v=2.33.2";
+import { $ } from "../utils.js?v=2.33.2";
+import { t } from "../i18n.js?v=2.33.2";
+import { CATEGORIES } from "../config.js?v=2.33.2";
 
 export async function ensureCharts() {
-  await import("../../vendor/chart.js?v=2.33.1");
+  await import("../../vendor/chart.js?v=2.33.2");
 }
 function drawCharts() {
   if (!window.Chart) return;
