@@ -1543,5 +1543,9 @@
   "A full circle is a day with every step done.": "முழு வட்டம் என்பது அனைத்தும் முடித்த நாள்.",
   "What changed in these 30 days?": "இந்த 30 நாட்களில் என்ன மாறியது?",
   "New: Full Muslim day. Every step from before Fajr until sleep on one page, with a 30-day challenge.": "புதியது: ஒரு முஸ்லிமின் முழு நாள். ஃபஜ்ருக்கு முன்பிருந்து உறங்கும் வரை அனைத்தும் ஒரே பக்கத்தில், 30 நாள் சவாலுடன்.",
-  "What's new in 2.35.0": "2.35.0 இல் புதியவை"
+  "What's new in 2.35.0": "2.35.0 இல் புதியவை",
+  "Current time": "தற்போதைய நேரம்",
+  "What's new in 2.35.1": "2.35.1 இல் புதியவை",
+  "{time} left until {prayer}": "{prayer} வரை {time} உள்ளது",
+  "New prayer card: the current and next prayer side by side, the clock, and the time left.": "புதிய தொழுகை அட்டை: தற்போதைய மற்றும் அடுத்த தொழுகை அருகருகே, கடிகாரம், மீதமுள்ள நேரம்."
 }

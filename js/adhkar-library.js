@@ -1,10 +1,10 @@
-import { entries as catalog, aliases, archive } from './adhkar-data.js?v=2.35.0';
-import { tarefeEntries } from './adhkar-tarefe.js?v=2.35.0';
-import { reviewedEntries } from "./reviewed-adhkar.js?v=2.35.0";
-import { session } from './session.js?v=2.35.0';
-import { getDay } from './records.js?v=2.35.0';
-import { storage } from './storage.js?v=2.35.0';
-import { today } from './dates.js?v=2.35.0';
+import { entries as catalog, aliases, archive } from './adhkar-data.js?v=2.35.1';
+import { tarefeEntries } from './adhkar-tarefe.js?v=2.35.1';
+import { reviewedEntries } from "./reviewed-adhkar.js?v=2.35.1";
+import { session } from './session.js?v=2.35.1';
+import { getDay } from './records.js?v=2.35.1';
+import { storage } from './storage.js?v=2.35.1';
+import { today } from './dates.js?v=2.35.1';
 // Legacy IDs remain resolvable for saved progress and dedicated guided sets.
 // 2.30.0: readings restored to the active library at the user's request, reusing their existing
 // catalog entries verbatim (Arabic, translation, count, reference); no new text.

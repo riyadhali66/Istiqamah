@@ -3613,14 +3613,6 @@ body:has(.dua-pick[open]) .dock, body:has(.dua-pick[open]) .sidebar { visibility
 .dua-tap bdi { white-space: nowrap; }
 
 /* 2.32.0: sun path and the day's five times on the Today prayer card; azan settings (Android) */
-.sun-path { display: block; width: 100%; height: auto; margin-top: 2px; }
-.sun-path .horizon { stroke: rgb(255 255 255 / 16%); stroke-width: 1; }
-.sun-path polyline { fill: none; stroke: rgb(169 201 184 / 55%); stroke-width: 2.2; stroke-linecap: round; }
-.sun-path .dot { fill: rgb(255 255 255 / 42%); }
-.sun-path .dot.past { fill: rgb(255 255 255 / 90%); }
-.sun-path .sun { fill: #D8C08A; }
-.sun-path .sun-ring { fill: none; stroke: #fff; stroke-width: 1.8; }
-[dir="rtl"] .sun-path { transform: scaleX(-1); }
 .hero-times { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
 .hero-time { display: grid; justify-items: center; gap: 1px; padding: 6px 0; border: 1px solid transparent; border-radius: 12px; font-size: 12px; color: var(--glass-muted); min-width: 0; }
 .hero-time span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3748,3 +3740,32 @@ details[data-panel] > section { --from-x: 0px; --from-y: 12px; }
 #routine-challenge input, #routine-challenge textarea { width: 100%; }
 .rt-head .progress-track { margin-block: 12px; }
 .rt-item .check:not(.done) { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
+
+/* 2.35.1: prayer card with Now and Next */
+.dash-hero .hero-card .hero-top { align-items: center; padding-block-end: 0; margin-block-end: 8px; }
+.now-clock { display: inline-flex; align-items: center; gap: 7px; font-size: 25px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--glass-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.now-clock .icon { width: 21px; height: 21px; }
+#main .dash-hero .hero-meta { gap: 0; }
+.sky.dash-hero .hero-meta .loc-capsule { background: none; border: 0; padding: 0; margin: 0; }
+.now-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nn-box { display: grid; gap: 1px; padding: 11px 14px 12px; border: 1px solid transparent; border-radius: 18px; background: rgb(255 255 255 / 7%); min-width: 0; }
+.nn-box.now { background: rgb(255 255 255 / 13%); border-color: rgb(216 192 138 / 60%); }
+.nn-label { font-size: 13px; color: var(--glass-muted); }
+.nn-box.now .nn-label { color: var(--glass-gold); }
+.nn-box.now .nn-label::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-end: 6px; border-radius: 50%; background: var(--glass-gold); }
+.nn-box strong { font-size: 17px; font-weight: 600; color: var(--glass-ink); overflow-wrap: anywhere; }
+.nn-box time { font-size: clamp(21px, 7vw, 28px); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; color: var(--glass-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#main .nn-bar { margin: 11px 0 6px; background: rgb(255 255 255 / 15%); }
+#main .nn-bar > div { background: var(--champagne, #D8C08A); }
+.dash-hero .hero-card #sky-left { font-size: 15px; color: var(--glass-ink); }
+#sky-left b { color: var(--glass-gold); font-weight: 600; }
+.hero-card .hero-times { margin: 9px 0 8px; }
+#main .sky .hero-card { padding-block-end: 0; }
+.dash-hero .hero-card .hero-all { display: flex; justify-content: space-between; width: calc(100% + 32px); min-height: 48px; margin: 10px -16px 0; padding: 0 16px; border-radius: 0 0 19px 19px; background: rgb(255 255 255 / 9%); color: var(--glass-ink); font-size: 15px; font-weight: 500; text-decoration: none; }
+.hero-card .hero-times + .hero-all { margin-top: 0; }
+@media (max-width: 345px) {
+  .nn-box { padding-inline: 11px; }
+  .nn-box time { font-size: 20px; }
+  .hero-time { font-size: 11px; }
+  .hero-time time { font-size: 10.5px; letter-spacing: -.04em; }
+}

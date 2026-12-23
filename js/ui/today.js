@@ -1,43 +1,37 @@
 // Today brings the prayer log, habits and worship shortcuts together.
-import { ramadanHome } from "./ramadan.js?v=2.35.0";
-import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.35.0";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.35.0";
-import { feelingCard } from "./feeling.js?v=2.35.0";
-import { skillNudgeCard } from "./skills.js?v=2.35.0";
-import { recoveryCard } from "./recovery.js?v=2.35.0";
-import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.35.0";
-import { session } from "../session.js?v=2.35.0";
-import { prayerService } from "../prayer.js?v=2.35.0";
-import { quranService } from "../quran.js?v=2.35.0";
-import { hadithService } from "../hadith.js?v=2.35.0";
-import { contentService } from "../content.js?v=2.35.0";
-import { engine } from "../engine.js?v=2.35.0";
-import { t } from "../i18n.js?v=2.35.0";
-import { esc, icon } from "../utils.js?v=2.35.0";
-import { today } from "../dates.js?v=2.35.0";
-import { hijriService } from "../hijri.js?v=2.35.0";
-import { cachedPlace, resolvePlace } from "../places.js?v=2.35.0";
-import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.35.0";
-import { currentSchedule } from "../schedule.js?v=2.35.0";
-import { rollMarkup } from "./core.js?v=2.35.0";
-import { speakButton } from "../read-aloud.js?v=2.35.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.35.0";
-import { rhythmCard } from "./rhythm.js?v=2.35.0";
-import { quickJumpRow } from "./toolkit.js?v=2.35.0";
-import "./inspiration.js?v=2.35.0";
-import { routineLink } from "./routine.js?v=2.35.0";
-import { sunPathSvg } from "../sun-path.js?v=2.35.0";
-import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.35.0";
+import { ramadanHome } from "./ramadan.js?v=2.35.1";
+import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.35.1";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.35.1";
+import { feelingCard } from "./feeling.js?v=2.35.1";
+import { skillNudgeCard } from "./skills.js?v=2.35.1";
+import { recoveryCard } from "./recovery.js?v=2.35.1";
+import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.35.1";
+import { session } from "../session.js?v=2.35.1";
+import { prayerService } from "../prayer.js?v=2.35.1";
+import { quranService } from "../quran.js?v=2.35.1";
+import { hadithService } from "../hadith.js?v=2.35.1";
+import { contentService } from "../content.js?v=2.35.1";
+import { engine } from "../engine.js?v=2.35.1";
+import { t } from "../i18n.js?v=2.35.1";
+import { esc, icon } from "../utils.js?v=2.35.1";
+import { today } from "../dates.js?v=2.35.1";
+import { hijriService } from "../hijri.js?v=2.35.1";
+import { cachedPlace, resolvePlace } from "../places.js?v=2.35.1";
+import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.35.1";
+import { currentSchedule } from "../schedule.js?v=2.35.1";
+import { rollMarkup } from "./core.js?v=2.35.1";
+import { speakButton } from "../read-aloud.js?v=2.35.1";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.35.1";
+import { rhythmCard } from "./rhythm.js?v=2.35.1";
+import { quickJumpRow } from "./toolkit.js?v=2.35.1";
+import "./inspiration.js?v=2.35.1";
+import { routineLink } from "./routine.js?v=2.35.1";
+import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.35.1";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 
-function countdown(next, now = Date.now()) {
-  const sec = next ? Math.max(0, Math.floor((next.date - now) / 1e3)) : 0;
-  return `${nf(Math.floor(sec / 3600))}<small>${t("h")}</small> ${nf(Math.floor((sec % 3600) / 60))}<small>${t("min")}</small>`;
-}
-
-// 2.21.1: one hero card. Top left: the current prayer and the countdown to the next one;
-// top right: location, Hijri date + weekday and the day picker; then the five prayers and
+// 2.35.1: one hero card. The live clock with the city and Hijri date; two boxes, the prayer
+// whose time it is now and the next one; a bar with the time left; then the five prayers and
 // "View all prayer times". The habit summary sits below it, still on the sky.
 function locationButton(p, next, isToday) {
   if (!isToday) return `<p class="loc-capsule loc-card static">${t("Editing a past day")}</p>`;
@@ -54,25 +48,26 @@ function namePlaceLater(p) {
     if (name && el) { el.textContent = name; document.querySelectorAll("[data-place-label]").forEach((n) => { n.textContent = name; }); }
   });
 }
-const nextLabel = (next) => t("{prayer} at {time}").replace("{prayer}", t(next.name)).replace("{time}", prayerService.format(next.date));
 
-// 2.28.1: the big number is the live clock; the line under it says when the current prayer began.
-export const sinceLabel = (phase) => t("{prayer} since {time}").replace("{prayer}", t(phase.name)).replace("{time}", prayerService.format(phase.date));
-
-function heroNow(phase, next, isToday, picker = "") {
-  if (!isToday) return `<div class="hero-now"><p class="now-past">${esc(new Intl.DateTimeFormat(session.lang, { weekday: "long", day: "numeric", month: "long" }).format(new Date(session.selectedDate + "T12:00:00")))}</p>${picker}</div>`;
-  return `<div class="hero-now"><span class="now-badge" id="sky-current">${t("Now")} · ${t(phase.name)}</span>
-<time class="now-time" id="sky-current-time">${esc(prayerService.format(new Date()))}</time>
-<p class="now-since" id="sky-since" ${phase.date ? "" : "hidden"}>${phase.date ? esc(sinceLabel(phase)) : ""}</p>
-${next ? `<p class="next-line">${t("Next")}: <span id="sky-next">${esc(nextLabel(next))}</span> <span aria-hidden="true">·</span> <span class="sky-count" id="sky-count" aria-live="off">${countdown(next)}</span> <span class="next-left">${t("left")}</span></p>` : `<p class="next-line subtle">${t("Set your location")} ${t("for prayer times")}</p>`}${picker}</div>`;
+function heroNow(isToday) {
+  if (!isToday) return `<div class="hero-now"><p class="now-past">${esc(new Intl.DateTimeFormat(session.lang, { weekday: "long", day: "numeric", month: "long" }).format(new Date(session.selectedDate + "T12:00:00")))}</p></div>`;
+  return `<div class="hero-now"><span class="now-clock">${icon("clock")}<span class="sr-only">${t("Current time")}</span><time id="sky-current-time">${esc(prayerService.format(new Date()))}</time></span></div>`;
 }
 
-// 2.32.0: the sun's path and the day's five times on the prayer card itself.
+function heroBoxes(phase, next, isToday) {
+  if (!isToday) return "";
+  const c = prayerService.card(phase, next);
+  if (!c.start) return `<p class="next-line subtle">${t("Set your location")} ${t("for prayer times")}</p>`;
+  return `<div class="now-next"><div class="nn-box now"><span class="nn-label">${t("Now")}</span><strong id="sky-current">${esc(c.now)}</strong><time id="sky-prayer-time">${esc(c.start)}</time></div>
+<div class="nn-box"><span class="nn-label">${t("Next")}</span><strong id="sky-next">${esc(c.next)}</strong><time id="sky-next-time">${esc(c.nextTime)}</time></div></div>
+<div class="progress-track nn-bar" aria-hidden="true"><div id="sky-bar" style="width:${c.share}"></div></div>
+<p class="next-line" id="sky-left" data-text="${esc(c.left)}">${c.leftHtml}</p>`;
+}
+
 function heroDay(prayers, next, phase, isToday) {
   if (!isToday || !next || prayers.length !== 5) return "";
-  const at = Object.fromEntries(prayers.map((x) => [x.name, +x.date])), rise = prayerService.sunrise(session.selectedDate);
-  return `${sunPathSvg([at.Fajr, +rise, at.Dhuhr, at.Asr, at.Maghrib, at.Isha], Date.now())}
-<ol class="hero-times" aria-label="${t("Prayer times")}">${PRAYERS.map((n) => `<li class="hero-time ${phase.name === n ? "now" : ""}" data-name="${n}"${phase.name === n ? ' aria-current="time"' : ""}><span>${t(n)}</span><time>${esc(prayerService.format(new Date(at[n])))}</time></li>`).join("")}</ol>`;
+  const at = Object.fromEntries(prayers.map((x) => [x.name, x.date]));
+  return `<ol class="hero-times" aria-label="${t("Prayer times")}">${PRAYERS.map((n) => `<li class="hero-time ${phase.name === n ? "now" : ""}" data-name="${n}"${phase.name === n ? ' aria-current="time"' : ""}><span>${t(n)}</span><time>${esc(prayerService.format(at[n]))}</time></li>`).join("")}</ol>`;
 }
 
 function hero(d, p, prayers, next, summary) {
@@ -82,10 +77,11 @@ function hero(d, p, prayers, next, summary) {
   queueMicrotask(() => { document.documentElement.dataset.sky = phase.name.toLowerCase(); });
   return `<section class="sky dash-hero" data-sky="${phase.name.toLowerCase()}" aria-label="${t("Today")}">
     <section class="card prayer-card hero-card" id="prayers-card">
-      <h1 class="dual greeting">${t("Assalamu Alaikum")}${p.name ? `, ${esc(p.name)}` : ""}</h1>
-      <div class="hero-top">${heroNow(phase, next, isToday)}
+      <h1 class="sr-only greeting">${t("Assalamu Alaikum")}${p.name ? `, ${esc(p.name)}` : ""}</h1>
+      <div class="hero-top">${heroNow(isToday)}
         <div class="hero-meta">${locationButton(p, next, isToday)}<span class="date-text"><b>${esc(hijriService.format(session.selectedDate))}</b></span></div>
       </div>
+      ${heroBoxes(phase, next, isToday)}
       ${heroDay(prayers, next, phase, isToday)}
       <button class="linkbtn hero-all" data-action="prayer-times">${t("View all prayer times")} <span aria-hidden="true" class="flip-rtl">→</span></button>
     </section>

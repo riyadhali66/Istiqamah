@@ -1543,5 +1543,9 @@
   "A full circle is a day with every step done.": "Lingkaran penuh berarti semua langkah selesai hari itu.",
   "What changed in these 30 days?": "Apa yang berubah dalam 30 hari ini?",
   "New: Full Muslim day. Every step from before Fajr until sleep on one page, with a 30-day challenge.": "Baru: Hari Muslim seutuhnya. Setiap langkah dari sebelum Subuh hingga tidur di satu halaman, dengan tantangan 30 hari.",
-  "What's new in 2.35.0": "Yang baru di 2.35.0"
+  "What's new in 2.35.0": "Yang baru di 2.35.0",
+  "Current time": "Waktu saat ini",
+  "What's new in 2.35.1": "Yang baru di 2.35.1",
+  "{time} left until {prayer}": "{time} lagi menuju {prayer}",
+  "New prayer card: the current and next prayer side by side, the clock, and the time left.": "Kartu salat baru: salat saat ini dan berikutnya berdampingan, jam, dan sisa waktu."
 }

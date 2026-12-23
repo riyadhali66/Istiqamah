@@ -44,15 +44,6 @@ export function glow(el) {
 // Dash settings are inherited, so they reach the path inside <use>.
 const drawTick = (svg) => svg && move(svg, [{ strokeDasharray: "30", strokeDashoffset: 30 }, { strokeDasharray: "30", strokeDashoffset: 0 }], 380, 60);
 
-function glide(svg) {
-  const suns = svg.querySelectorAll(".sun, .sun-ring"), sun = svg.querySelector(".sun");
-  const x = +sun.getAttribute("cx"), y = +sun.getAttribute("cy");
-  const way = svg.querySelector("polyline").getAttribute("points").split(" ").map((p) => p.split(",").map(Number)).filter((p) => p[0] < x);
-  if (way.length < 3) return;
-  const frames = [...way, [x, y]].map(([a, b]) => ({ transform: `translate(${(a - x).toFixed(1)}px, ${(b - y).toFixed(1)}px)` }));
-  suns.forEach((el) => move(el, frames, 1200, 120));
-}
-
 export function play(root, before, { entering, sameDay }) {
   if (!before || still()) return;
   // Next frame: the caller scrolls after drawing, and only what is on screen should move.
@@ -71,8 +62,6 @@ export function play(root, before, { entering, sameDay }) {
       root.querySelectorAll(".week-bars i > span").forEach((el, i) => {
         if (seen(el)) { el.style.transformOrigin = "bottom"; move(el, [{ transform: "scaleY(0)" }, { transform: "none" }], 620, 160 + i * 45); }
       });
-      const path = root.querySelector(".sun-path");
-      if (path && seen(path)) glide(path);
       return;
     }
     if (sameDay) {

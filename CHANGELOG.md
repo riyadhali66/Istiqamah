@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.35.1 — Prayer card
+
+- Today: the prayer card shows the live clock, the current and next prayer side by side with their times, and the time left with a bar that fills towards the next prayer.
+- "View all prayer times" is a full-width strip at the bottom of the card.
+- The greeting (still read by screen readers) and the sun's path are removed from the card. The Android widget keeps its sun path.
+- No saved-data changes.
+
 ## 2.35.0 — Full Muslim day
 
 - New page in Worship: the steps of a day grouped by prayer, from before Fajr until sleep. Add all of them or only the ones you want; each is an ordinary habit with its own streak and month map.

@@ -1,5 +1,5 @@
 'use strict';
-// 2.34.0: calm motion — direction of page slides, fills from the old value, the sun's glide,
+// 2.34.0: calm motion — direction of page slides, fills from the old value,
 // completion ticks and glows, nothing left behind, and none of it with reduced motion.
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8791', server = spawn('python3', ['-m', 'http.server', '8791', '--bind', '127.0.0.1'], { stdio: 'ignore' });
@@ -8,7 +8,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Motion ${++n}:
 async function open(options = {}, lang = 'en') {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', ...options });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.35.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.35.1', 'seen'));
   const page = await context.newPage(); page.errors = []; page.on('pageerror', (e) => page.errors.push(e.message));
   await page.clock.setFixedTime(new Date('2026-12-23T14:20:00+04:00'));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
@@ -47,12 +47,11 @@ const dock = (id) => `.dock [data-id="${id}"]`;
     assert.equal(await page.locator('.dock .icon-play').getAttribute('data-id'), 'today');
     await page.waitForFunction(() => !document.querySelector('.icon-play'));
   });
-  await check('Today: the sun glides from Fajr and stops exactly where the clock says', async () => {
+  await check('Today: the bar towards the next prayer fills once and stops at the right place', async () => {
     await tap(page, dock('settings'));
-    const { started } = await tap(page, dock('today')), sun = started.find((a) => a.el === 'sun');
-    assert.match(sun.first.transform, /^translate\(-\d/); assert(sun.ms <= 1400);
-    await page.waitForFunction(() => !document.querySelector('.sun-path .sun').getAnimations().length);
-    assert.equal(await page.locator('.sun-path .sun').evaluate((e) => getComputedStyle(e).transform), 'none');
+    const { started } = await tap(page, dock('today')), bar = started.find((a) => a.el?.includes?.('nn-bar'));
+    assert.equal(bar.first.width, '0%'); assert(bar.ms <= 1000);
+    const at = await page.locator('#sky-bar').evaluate((e) => e.style.width); assert(parseFloat(at) > 50 && parseFloat(at) < 80, at); // 2:20 pm, between 12:17 and 3:15
   });
   await check('marking a prayer saves first, draws the tick, glows once, and does not replay', async () => {
     await tap(page, dock('tools')); await tap(page, '[data-action="tool"][data-id="prayers"]');
