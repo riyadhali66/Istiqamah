@@ -1,9 +1,13 @@
 // Open the screen for a habit (2.15.0): used by "Focus next" and the Daily Rhythm.
-import { session } from "../session.js?v=2.34.0";
-import { render } from "./core.js?v=2.34.0";
-import { ensureView } from "./views.js?v=2.34.0";
+import { session } from "../session.js?v=2.35.0";
+import { render } from "./core.js?v=2.35.0";
+import { ensureView } from "./views.js?v=2.35.0";
+import { openStep } from "./routine.js?v=2.35.0";
+import { stepById } from "../routine-model.js?v=2.35.0";
 
 export async function goToHabit(id) {
+  const { surah, topic } = stepById(id)?.open || {};
+  if (surah || topic) { await ensureView("tools"); openStep(id); return; }
   let target = `[data-habit-card="${CSS.escape(id)}"]`;
   if (id === "adhkar-am" || id === "adhkar-pm") {
     session.page = "reflections"; session.adhkarTab = id === "adhkar-am" ? "morning" : "evening"; target = "#adhkar-heading";

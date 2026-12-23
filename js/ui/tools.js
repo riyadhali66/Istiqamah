@@ -1,10 +1,11 @@
-import { session } from "../session.js?v=2.34.0";
-import { t } from "../i18n.js?v=2.34.0";
-import { moreHub, toolkitTabs } from "./toolkit.js?v=2.34.0";
-import { view_manzil } from "./manzil.js?v=2.34.0";
-import { view_quran } from "./quran.js?v=2.34.0";
+import { session } from "../session.js?v=2.35.0";
+import { t } from "../i18n.js?v=2.35.0";
+import { moreHub, toolkitTabs } from "./toolkit.js?v=2.35.0";
+import { view_manzil } from "./manzil.js?v=2.35.0";
+import { view_quran } from "./quran.js?v=2.35.0";
 
-import { bookView } from "./book.js?v=2.34.0";
+import { bookView } from "./book.js?v=2.35.0";
+import { view_routine } from "./routine.js?v=2.35.0";
 
 function view_tools() {
   if (["wudu", "salah", "umrah", "hajj"].includes(session.tool)) return bookView();
@@ -20,6 +21,7 @@ function view_tools() {
     (
       {
         ramadan: () => this.ramadan(),
+        routine: () => view_routine(),
         manzil: () => view_manzil(),
         quran: () => view_quran(),
         tasbih: () => this.tasbih(),

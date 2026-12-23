@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.35.0 — Full Muslim day
+
+- New page in Worship: the steps of a day grouped by prayer, from before Fajr until sleep. Add all of them or only the ones you want; each is an ordinary habit with its own streak and month map.
+- New habits: waking before Fajr, dua after Tahajjud, Surah Al-Mulk, work or study with Bismillah, 100 salawat, 100 istighfar, charity or a good deed, parents, and sleeping early with the sleep duas. Ya-Sin and Al-Waqi'ah are optional.
+- Tahajjud, Duha, Witr and evening adhkar can now be added in the same place. The start of the last third of the night is shown, so the time follows Fajr.
+- Surahs, sleep and waking duas, and the morning and evening adhkar open directly from their step.
+- Optional 30-day challenge with a goal and a note. A missed day does not reset it.
+- When prayer is paused for the day, voluntary prayers are paused too.
+- Saved data: one optional setting is added for the challenge.
+
 ## 2.34.0 — Calm motion
 
 - Pages slide in the direction of the bottom bar, and into and out of tools. In Arabic and Urdu the direction is mirrored.
