@@ -1,13 +1,13 @@
-// 2.35.0: the Full Muslim day page: today's steps grouped by prayer, each one ticked here or
+// 2.35.0: the Small Steps page: today's steps grouped by prayer, each one ticked here or
 // opened in its own screen, and the optional 30-day challenge.
-import { session } from "../session.js?v=2.35.1";
-import { t } from "../i18n.js?v=2.35.1";
-import { esc, icon, toast } from "../utils.js?v=2.35.1";
-import { today, offsetDay } from "../dates.js?v=2.35.1";
-import { prayerService } from "../prayer.js?v=2.35.1";
-import { save, getDay, dayHabits, isPaused, logHabit, syncTodayHabits } from "../records.js?v=2.35.1";
-import { render } from "./core.js?v=2.35.1";
-import { ROUTINE, STEPS, stepById, toHabit, lastThird, routineDefaults, challengeDay, dayShare, CHALLENGE_DAYS } from "../routine-model.js?v=2.35.1";
+import { session } from "../session.js?v=2.36.0";
+import { t } from "../i18n.js?v=2.36.0";
+import { esc, icon, toast } from "../utils.js?v=2.36.0";
+import { today, offsetDay } from "../dates.js?v=2.36.0";
+import { prayerService } from "../prayer.js?v=2.36.0";
+import { save, getDay, dayHabits, isPaused, logHabit, syncTodayHabits } from "../records.js?v=2.36.0";
+import { render } from "./core.js?v=2.36.0";
+import { ROUTINE, STEPS, stepById, toHabit, lastThird, routineDefaults, challengeDay, dayShare, CHALLENGE_DAYS } from "../routine-model.js?v=2.36.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang).format(n);
 const routine = () => ({ ...routineDefaults(), ...session.state.settings.routine });
@@ -28,7 +28,7 @@ export function routineLink(where) {
   const c = challengeDay(routine().start, today()), running = c && !c.over;
   if (where === "today" && !running) return "";
   const note = running ? `${dayOf(c)} · ${stepsText(routineProgress())}` : t("From before Fajr until you sleep");
-  return `<button class="card routine-link" data-action="tool" data-id="routine"><span class="tool-icon">${icon("today")}</span><span class="rl-text"><strong>${t("Full Muslim day")}</strong><small>${note}</small></span><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron"/></svg></button>`;
+  return `<button class="card routine-link" data-action="tool" data-id="routine"><span class="tool-icon">${icon("today")}</span><span class="rl-text"><strong>${t("Small Steps")}</strong><small>${note}</small></span><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron"/></svg></button>`;
 }
 
 function groupTime(id, prayers) {
@@ -72,8 +72,8 @@ export function view_routine() {
   session.selectedDate = today(); // the steps below are always today's
   const d = getDay(today()), habits = dayHabits(today()), prayers = prayerService.calculate(today()), p = routineProgress(), left = missing();
   const added = STEPS.some((s) => !s.prayer && has(s.id));
-  return `<div class="stack routine-page"><section class="card rt-head"><div class="cardhead"><h1>${t("Full Muslim day")}</h1><span class="badge">${stepsText(p)}</span></div>
-<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.done}" aria-label="${t("Full Muslim day")}"><div style="width:${Math.round((100 * p.done) / Math.max(1, p.total))}%"></div></div>
+  return `<div class="stack routine-page"><section class="card rt-head"><div class="cardhead"><h1>${t("Small Steps")}</h1><span class="badge">${stepsText(p)}</span></div>
+<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.done}" aria-label="${t("Small Steps")}"><div style="width:${Math.round((100 * p.done) / Math.max(1, p.total))}%"></div></div>
 <p class="muted">${t("Add only what you can keep. Every step you add counts in your daily score.")}</p>
 <div class="row wrap">${left.length ? `<button class="btn" data-routine="add-all">${t("Add all steps")} · ${nf(left.length)}</button>` : ""}${added ? `<button class="linkbtn" data-routine="edit" aria-pressed="${!!session.routineEdit}">${t(session.routineEdit ? "Done" : "Remove steps")}</button>` : ""}</div></section>
 ${ROUTINE.map(([id, label, items]) => `<section class="card rt-group" data-group="${id}"><div class="rt-title"><h2>${t(label)}</h2>${groupTime(id, prayers)}</div><ul>${items.map((s) => row(s, d, habits)).join("")}</ul></section>`).join("")}

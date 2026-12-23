@@ -3769,3 +3769,36 @@ details[data-panel] > section { --from-x: 0px; --from-y: 12px; }
   .hero-time { font-size: 11px; }
   .hero-time time { font-size: 10.5px; letter-spacing: -.04em; }
 }
+
+/* 2.36.0: My tree */
+#main #my-tree.tree-card { padding: 0; overflow: hidden; border-radius: 24px; }
+.tree-photo { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: #C9B98F; cursor: pointer; overflow: hidden; }
+div.tree-photo { cursor: default; }
+.tree-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tree-tag { position: absolute; inset-block-end: 12px; inset-inline-start: 12px; padding: 6px 14px; border-radius: 99px; background: rgb(14 51 37 / 82%); color: #fff; font-size: 14px; font-weight: 600; }
+.tree-text { padding: 16px 18px 18px; }
+.tree-text h2 { margin: 0 0 4px; font-size: 20px; }
+.tree-text p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.tree-text .btn { margin-top: 14px; }
+.tree-bar { margin: 14px 0 8px; }
+#main .tree-bar > div { background: #5E9A5B; }
+.tree-text .tree-next { font-size: 14px; }
+.tree-sheet { display: grid; gap: 12px; }
+.tree-sheet h3, .tree-sheet p { margin: 0; }
+.tree-big { width: 100%; height: auto; border-radius: 20px; }
+.tree-stages { list-style: none; margin: 4px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tree-stages li { display: grid; gap: 4px; text-align: center; font-size: 12.5px; line-height: 1.3; align-content: start; }
+.tree-stages img { width: 100%; height: auto; border-radius: 12px; }
+.tree-stages [aria-current] img { outline: 2px solid var(--goldfill); outline-offset: 2px; }
+.tree-stages .later img { filter: grayscale(1); opacity: .38; }
+.tree-stages .later span { color: var(--muted); }
+.tree-card .before { z-index: 1; }
+.tree-card .before + .tree-img { z-index: 0; }
+.tree-card .tree-tag { z-index: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .tree-card.grown .before { animation: tree-fade 2.4s var(--ease) forwards; }
+  .tree-card.grown .before + .tree-img { animation: tree-rise 2.6s var(--ease); }
+  .tree-card.grown .tree-tag { animation: rise 600ms var(--ease) 900ms backwards; }
+}
+@keyframes tree-fade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes tree-rise { from { transform: scale(1.07); } to { transform: none; } }

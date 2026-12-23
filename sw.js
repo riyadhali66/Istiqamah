@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "istiqamah-v2-35-1";
+const CACHE = "istiqamah-v2-36-0";
 const SHELL = [
   "./",
   "./index.html",
@@ -18,7 +18,7 @@ const SHELL = [
   "./js/native-model.js",
   "./js/native.js",
   "./js/ui/native.js",
-  "./js/boot-2.35.1.js",
+  "./js/boot-2.36.0.js",
   "./js/release.js",
   "./js/migrations.js",
   "./js/adhkar-data.js",
@@ -89,6 +89,8 @@ const SHELL = [
   "./js/ui/core.js",
   "./js/ui/motion.js",
   "./js/routine-model.js",
+  "./js/tree-model.js",
+  "./js/ui/tree.js",
   "./js/ui/routine.js",
   "./js/ui/downloads.js",
   "./js/ui/faith.js",
@@ -137,6 +139,15 @@ const SHELL = [
   "./js/ui/book.js",
   "./assets/guides-3d/arafah.webp",
   "./assets/guides-3d/book.webp",
+  "./assets/tree/1.webp",
+  "./assets/tree/2.webp",
+  "./assets/tree/3.webp",
+  "./assets/tree/4.webp",
+  "./assets/tree/5.webp",
+  "./assets/tree/6.webp",
+  "./assets/tree/7.webp",
+  "./assets/tree/8.webp",
+  "./assets/tree/9.webp",
   "./assets/topics/after-prayer.webp",
   "./assets/topics/beginning-prayer.webp",
   "./assets/topics/bereavement.webp",
