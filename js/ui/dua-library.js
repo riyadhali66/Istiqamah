@@ -1,11 +1,11 @@
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.31.1";
-import { duaArtwork, duaTitle, TOPICS } from "../dua-topics.js?v=2.31.1";
-import { t } from "../i18n.js?v=2.31.1";
-import { playing, speakButton, stop } from "../read-aloud.js?v=2.31.1";
-import { session } from "../session.js?v=2.31.1";
-import { translationBlock } from "../translation-pref.js?v=2.31.1";
-import { esc, toast } from "../utils.js?v=2.31.1";
-import { render } from "./core.js?v=2.31.1";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.31.2";
+import { duaArtwork, duaTitle, TOPICS } from "../dua-topics.js?v=2.31.2";
+import { t } from "../i18n.js?v=2.31.2";
+import { playing, speakButton, stop } from "../read-aloud.js?v=2.31.2";
+import { session } from "../session.js?v=2.31.2";
+import { translationBlock } from "../translation-pref.js?v=2.31.2";
+import { esc, toast } from "../utils.js?v=2.31.2";
+import { render } from "./core.js?v=2.31.2";
 
 const number = (n) => new Intl.NumberFormat(session.lang).format(n);
 const title = (entry) => esc(duaTitle(entry, session.lang));

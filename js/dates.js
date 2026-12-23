@@ -1,5 +1,5 @@
-import { session } from "./session.js?v=2.31.1";
-import { timezone } from "./config.js?v=2.31.1";
+import { session } from "./session.js?v=2.31.2";
+import { timezone } from "./config.js?v=2.31.2";
 
 function keyInTZ(date) {
   const parts = new Intl.DateTimeFormat("en-CA", {

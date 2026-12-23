@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.31.2 — Fixes from the UI review
+
+- Counting or bookmarking an open dua keeps the reading position; Listen and the counter stay in reach at the bottom.
+- The selected tab is highlighted in Duas and Quran.
+- Dua translations follow the app language when the licensed source has it (a saved choice is kept).
+- Malayalam, Tamil and Bengali tab names are now 12px (they were 8.5px).
+- Settings: Personal Information shows your name or "Not set" instead of the theme.
+- No saved-data changes.
+
 ## 2.31.1 — Dua opens full screen
 
 - Tapping a dua opens it on its own full screen with a back arrow (the dock steps aside); the phone's Back button closes it first.

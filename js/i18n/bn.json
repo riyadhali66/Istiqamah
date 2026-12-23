@@ -1475,5 +1475,8 @@
   "What's new in 2.31.0": "2.31.0-এ নতুন কী",
   "A new dua reader: one dua at a time with large Arabic, transliteration and translation, Listen, a one-tap counter, and Previous / Next.": "নতুন দোয়া রিডার: একবারে একটি দোয়া — বড় আরবি, উচ্চারণ ও অনুবাদ, শুনুন, এক ট্যাপের কাউন্টার, আগের / পরের।",
   "What's new in 2.31.1": "2.31.1-এ নতুন কী",
-  "Tapping a dua now opens it on its own full screen; Back returns to the list.": "কোনো দোয়ায় ট্যাপ করলে এখন তা নিজের পূর্ণ স্ক্রিনে খোলে; ফিরে যাওয়া বোতাম তালিকায় নিয়ে যায়।"
+  "Tapping a dua now opens it on its own full screen; Back returns to the list.": "কোনো দোয়ায় ট্যাপ করলে এখন তা নিজের পূর্ণ স্ক্রিনে খোলে; ফিরে যাওয়া বোতাম তালিকায় নিয়ে যায়।",
+  "What's new in 2.31.2": "2.31.2-এ নতুন কী",
+  "Counting a dua keeps your place, selected tabs are clear, and duas follow your app language.": "দুআ গণনার সময় আপনার জায়গা ঠিক থাকে, নির্বাচিত ট্যাব স্পষ্ট, এবং দুআ অ্যাপের ভাষা অনুসরণ করে।",
+  "Not set": "সেট করা নেই"
 }
