@@ -3625,3 +3625,14 @@ details.progress-detail > summary {
 .dua-step-row .linkbtn { min-height: 44px; }
 .dua-more > summary { white-space: nowrap; font-size: 16px; line-height: 1; }
 .dua-more > summary::after, .dua-more > summary::before { content: none !important; display: none; }
+
+/* 2.31.1: an opened dua is its own full screen; the header row is the way back */
+.dua-pick[open] { position: fixed; inset: 0; z-index: 60; overflow-y: auto; border: 0; border-radius: 0; background: var(--bg, var(--surface)); padding-bottom: env(safe-area-inset-bottom); }
+.dua-pick[open] > summary { position: sticky; top: 0; z-index: 2; min-height: 60px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: var(--bg, var(--surface)); border-bottom: 1px solid var(--line); }
+.dua-pick[open] > summary::before { content: "←"; font-size: 24px; line-height: 1; color: var(--ink); margin-inline-end: 4px; }
+[dir="rtl"] .dua-pick[open] > summary::before { content: "→"; }
+.dua-pick[open] > summary .dua-pick-image, .dua-pick[open] > summary .dua-next, .dua-pick[open] > summary .dua-reps, .dua-pick[open] > summary small { display: none; }
+.dua-pick[open] > summary strong { font-size: 19px; }
+.dua-pick[open] > .dua-reader { max-width: 640px; margin: 14px max(14px, calc((100% - 640px) / 2)) 24px; border: 0; border-radius: 26px; background: color-mix(in srgb, var(--green) 7%, var(--surface)); }
+body:has(.dua-pick[open]) { overflow: hidden; }
+body:has(.dua-pick[open]) .dock, body:has(.dua-pick[open]) .sidebar { visibility: hidden; }

@@ -24,7 +24,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
     const page = await context.newPage();
     await context.addInitScript(() => {
-      localStorage.setItem('istiqamah.releaseSeen.2.31.0', 'seen');
+      localStorage.setItem('istiqamah.releaseSeen.2.31.1', 'seen');
     });
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !!window.Istiqamah);
@@ -137,7 +137,9 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     await debt.locator('[data-speak]').click();
     await debt.locator('.reading-highlight').waitFor();
     assert.match(await page.locator('#toast').innerText(), /Install an Arabic voice/);
-    await back();
+    await back(); // 2.31.1: Back closes the full-screen dua first…
+    assert.equal(await page.locator('details.dua-pick[open]').count(), 0);
+    await back(); // …then steps up from the topic
     await page.locator('[data-library-nav="topic"][data-topic="sleep"]').waitFor();
 
     // 5. Progress tab: Daily intentions, score + streak, Qada tracker
@@ -239,15 +241,15 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
       for (const lang of ['en','ar','ur','ml','hi','ta','bn','id','tr']) {
         for (const theme of ['dark','light']) {
           await page.evaluate(async ({lang,theme}) => {
-            const {session} = await import('./js/session.js?v=2.31.0');
-            const {loadTranslations} = await import('./js/i18n.js?v=2.31.0');
+            const {session} = await import('./js/session.js?v=2.31.1');
+            const {loadTranslations} = await import('./js/i18n.js?v=2.31.1');
             session.lang = session.state.profile.language = lang;
             session.state.settings.theme = theme;
             await loadTranslations(lang);
           }, {lang,theme});
           for (const name of ['today','tools','dhikr','duas','progress','settings']) {
             const errors = await page.evaluate(async name => {
-              const {session} = await import('./js/session.js?v=2.31.0');
+              const {session} = await import('./js/session.js?v=2.31.1');
               session.page = ['dhikr','duas'].includes(name) ? 'tools' : name;
               session.tool = name === 'tools' ? 'more' : name;
               Istiqamah.render();

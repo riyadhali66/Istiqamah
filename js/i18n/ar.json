@@ -1473,5 +1473,7 @@
   "time": "مرة",
   "times": "مرات",
   "What's new in 2.31.0": "ما الجديد في 2.31.0",
-  "A new dua reader: one dua at a time with large Arabic, transliteration and translation, Listen, a one-tap counter, and Previous / Next.": "قارئ أدعية جديد: دعاء واحد في كل مرة بخط عربي كبير مع النطق والترجمة، وزر الاستماع، وعدّاد بلمسة واحدة، والسابق / التالي."
+  "A new dua reader: one dua at a time with large Arabic, transliteration and translation, Listen, a one-tap counter, and Previous / Next.": "قارئ أدعية جديد: دعاء واحد في كل مرة بخط عربي كبير مع النطق والترجمة، وزر الاستماع، وعدّاد بلمسة واحدة، والسابق / التالي.",
+  "What's new in 2.31.1": "ما الجديد في 2.31.1",
+  "Tapping a dua now opens it on its own full screen; Back returns to the list.": "عند لمس دعاء يُفتح الآن في شاشة كاملة خاصة به، وزر الرجوع يعيدك إلى القائمة."
 }

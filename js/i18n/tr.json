@@ -1473,5 +1473,7 @@
   "time": "kez",
   "times": "kez",
   "What's new in 2.31.0": "2.31.0 sürümünde yenilikler",
-  "A new dua reader: one dua at a time with large Arabic, transliteration and translation, Listen, a one-tap counter, and Previous / Next.": "Yeni dua okuyucu: her seferinde bir dua; büyük Arapça metin, okunuş ve çeviri, Dinle, tek dokunuşla sayaç ve Önceki / Sonraki."
+  "A new dua reader: one dua at a time with large Arabic, transliteration and translation, Listen, a one-tap counter, and Previous / Next.": "Yeni dua okuyucu: her seferinde bir dua; büyük Arapça metin, okunuş ve çeviri, Dinle, tek dokunuşla sayaç ve Önceki / Sonraki.",
+  "What's new in 2.31.1": "2.31.1 sürümünde yenilikler",
+  "Tapping a dua now opens it on its own full screen; Back returns to the list.": "Bir duaya dokunmak artık onu kendi tam ekranında açar; Geri düğmesi listeye döner."
 }

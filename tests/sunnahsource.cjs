@@ -7,7 +7,7 @@ const openPanel = async (page, id) => { const d = page.locator(`details[data-pan
 const { chromium } = require('playwright'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const base = 'http://127.0.0.1:8771', server = spawn('python3', ['-m', 'http.server', '8771', '--bind', '127.0.0.1'], { stdio: 'ignore' });
 const shots = path.resolve('docs/screenshots/release-2.21.1');
-const V = '?v=2.31.0';
+const V = '?v=2.31.1';
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS SunnahSource ${++n}: ${name}`); };
 
@@ -119,7 +119,7 @@ function fixture(endpoint, q) {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.31.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.31.1', 'seen'));
   const calls = []; let mode = 'ok';
   await context.route(/\/api\/ss\//, async (route) => {
     const u = new URL(route.request().url()), ep = u.pathname.split('/api/ss/')[1];

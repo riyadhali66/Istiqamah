@@ -1,6 +1,6 @@
 // Keep route state in memory. No notes, searches or worship records go into browser history.
-import { session } from "./session.js?v=2.31.0";
-import { toast } from "./utils.js?v=2.31.0";
+import { session } from "./session.js?v=2.31.1";
+import { toast } from "./utils.js?v=2.31.1";
 
 let draw, current, armedUntil = 0, restoring = false;
 const stack = [];
@@ -56,6 +56,9 @@ export function recordRoute(render) {
 
 function dismiss() {
   const dialog = [...document.querySelectorAll("dialog[open]")].at(-1);
+  // 2.31.1: an opened dua is a full screen of its own; Back closes it first.
+  const dua = !dialog && document.querySelector("details.dua-pick[open]");
+  if (dua) { armedUntil = 0; dua.open = false; return true; }
   if (!dialog) return false;
   armedUntil = 0;
   if (dialog.dispatchEvent(new Event("cancel", { cancelable: true })) && dialog.open) dialog.close();

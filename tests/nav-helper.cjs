@@ -2,6 +2,8 @@
 // 2.22.0: 4-tab dock (Today, Worship/tools, Progress, Settings) — no floating FAB/quick-menu.
 // If a destination (e.g. reflections) lives inside Worship, open Worship first.
 module.exports.navClick = async (page, id) => {
+  // 2.31.1: an open dua fills the screen; close it first, as a user would with Back.
+  for (let i = 0; i < 3 && await page.locator('details.dua-pick[open]').count(); i++) await page.keyboard.press('Escape');
   const direct = page.locator(`[data-action="nav"][data-id="${id}"]:visible`);
   if (await direct.count()) await direct.first().click();
   else {
