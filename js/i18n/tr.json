@@ -1501,5 +1501,7 @@
   "{done} of {total}": "{done} / {total}",
   "Read again": "Tekrar oku",
   "Duas: every topic on one page with its own picture. Dhikr: today's sets with progress.": "Dualar: tüm konular tek sayfada, her birinin kendi resmi var. Zikir: bugünün setleri ve ilerleme.",
-  "What's new in 2.33.0": "2.33.0 sürümünde yenilikler"
+  "What's new in 2.33.0": "2.33.0 sürümünde yenilikler",
+  "Istiqamah has a website you can share, and the app now always opens correctly offline.": "Istiqamah'ın artık paylaşabileceğiniz bir web sitesi var ve uygulama çevrimdışıyken her zaman doğru açılıyor.",
+  "What's new in 2.33.1": "2.33.1 sürümünde yenilikler"
 }

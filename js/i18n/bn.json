@@ -1501,5 +1501,7 @@
   "{done} of {total}": "{total}টির মধ্যে {done}",
   "Read again": "আবার পড়ুন",
   "Duas: every topic on one page with its own picture. Dhikr: today's sets with progress.": "দুআ: সব বিষয় এক পাতায়, প্রতিটির নিজস্ব ছবি। জিকির: আজকের সেট ও অগ্রগতি।",
-  "What's new in 2.33.0": "2.33.0-এ নতুন কী"
+  "What's new in 2.33.0": "2.33.0-এ নতুন কী",
+  "Istiqamah has a website you can share, and the app now always opens correctly offline.": "Istiqamah-এর এখন একটি ওয়েবসাইট আছে যা শেয়ার করা যায়, আর অ্যাপটি অফলাইনেও সবসময় ঠিকভাবে খোলে।",
+  "What's new in 2.33.1": "2.33.1-এ নতুন কী"
 }
