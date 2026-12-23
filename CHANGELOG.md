@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.37.0 — Living prayer card
+
+- Today's prayer card has a mosque scene. The sky follows the prayer times: moon and stars at Isha, dawn at Fajr, sun by day, sunset at Maghrib.
+- The palm leaves wave in a breeze: each bends more towards its tip, with a ripple and slow gusts; the palms and bushes by the mosque sway too, and a leaf falls now and then. It pauses when the card is off screen.
+- Gentle movement: twinkling stars, a rare shooting star, glowing windows, birds by day, and a marker on the bar. All of it stops when the device asks for reduced motion.
+- City, clock and Hijri date sit on the left; Now and Next share one row; each prayer has its own icon.
+- The score strip has icons, and five Features fit the row with dots that follow it.
+- No saved-data changes. The two pictures add 58 KB and work offline.
+
 ## 2.36.0 — My tree
 
 - New at the bottom of Today: plant a seed and grow one realistic pomegranate tree through nine stages, from seed and sprout to a big tree, then birds, then fruit.

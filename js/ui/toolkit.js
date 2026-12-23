@@ -1,16 +1,16 @@
-import { pomodoro, timerText } from "../reminders.js?v=2.36.0";
+import { pomodoro, timerText } from "../reminders.js?v=2.37.0";
 // Toolkit (2.15.0): one list of tools with their line icons, used by the Daily Toolkit grid
 // on Today and the Toolkit page. Ramadan is seasonal on Today: shown during Ramadan and the
 // three days before it (Hijri calendar, with the user's moon-sighting adjustment).
-import { esc, featureIcon } from "../utils.js?v=2.36.0";
-import { session } from "../session.js?v=2.36.0";
-import { t } from "../i18n.js?v=2.36.0";
-import { today, offsetDay } from "../dates.js?v=2.36.0";
-import { hijri } from "../faith.js?v=2.36.0";
-import { routineLink } from "./routine.js?v=2.36.0";
-import { manzilCard } from "./manzil.js?v=2.36.0";
-import { ramadanHome } from "./ramadan.js?v=2.36.0";
-import { fridaySalawatCard, faithHome } from "./faith.js?v=2.36.0";
+import { esc, featureIcon } from "../utils.js?v=2.37.0";
+import { session } from "../session.js?v=2.37.0";
+import { t } from "../i18n.js?v=2.37.0";
+import { today, offsetDay } from "../dates.js?v=2.37.0";
+import { hijri } from "../faith.js?v=2.37.0";
+import { routineLink } from "./routine.js?v=2.37.0";
+import { manzilCard } from "./manzil.js?v=2.37.0";
+import { ramadanHome } from "./ramadan.js?v=2.37.0";
+import { fridaySalawatCard, faithHome } from "./faith.js?v=2.37.0";
 
 export const TOOLS = [
   ["quran", "Quran", "book", { group: "worship", feature: 1 }],
@@ -88,7 +88,7 @@ export function featuresRow() {
 
 export function quickJumpRow() {
   const ids = ["quran", "duas", "dhikr", "tasbih", "manzil", "prayers", "qibla", "wudu", "salah", "umrah", "hajj", "qada", "guide", "reminders", "sources"];
-  return `<section class="quick-jump-card" aria-label="${t("Features")}"><h2>${t("Features")}</h2>
+  return `<section class="quick-jump-card" aria-label="${t("Features")}"><div class="qj-head"><h2>${t("Features")}</h2><span class="qj-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div>
     <div class="quick-jump-row">${ids.map(id => {
       const [, name, ic, meta] = TOOLS.find(row => row[0] === id);
       const attrs = id === "qada" ? 'data-action="nav" data-id="progress" data-anchor="progress-qada"' :
@@ -176,7 +176,7 @@ function sheetHtml() {
 }
 function redraw(d, focusSel) { d.innerHTML = sheetHtml(); if (focusSel) d.querySelector(focusSel)?.focus(); }
 export async function openOrganiser() {
-  const { openDialog } = await import("./core.js?v=2.36.0");
+  const { openDialog } = await import("./core.js?v=2.37.0");
   draft = toolPrefs();
   let d = document.querySelector("#organise-sheet");
   if (!d) {
@@ -209,7 +209,7 @@ async function onSheetClick(e) {
   if (e.target.closest("[data-org-reset]")) { draft = { density: "3x3", order: ORGANISABLE.map(([x]) => x), pinned: ["manzil"], hidden: [] }; return redraw(d); }
   if (e.target.closest("[data-org-save]")) {
     saveToolPrefs(draft); d.close();
-    const { render } = await import("./core.js?v=2.36.0");
+    const { render } = await import("./core.js?v=2.37.0");
     render(); document.querySelector("#daily-toolkit")?.scrollIntoView({ block: "start" });
   }
 }
@@ -248,3 +248,11 @@ const cancelPress = (e) => { if (press && (e.type !== "pointermove" || Math.hypo
 for (const ev of ["pointerup", "pointercancel", "pointermove"]) document.addEventListener(ev, cancelPress);
 // After a long-press, swallow the click that would open the tool under the finger.
 window.addEventListener("click", (e) => { if (window.__toolkitLongPress) { window.__toolkitLongPress = false; if (e.target.closest?.("#daily-toolkit")) { e.preventDefault(); e.stopPropagation(); } } }, true);
+
+// 2.37.0: three dots show which part of the Features row is on screen.
+document.addEventListener("scroll", (event) => {
+  const row = event.target;
+  if (!row.classList?.contains("quick-jump-row")) return;
+  const max = row.scrollWidth - row.clientWidth, at = max > 0 ? Math.round((Math.abs(row.scrollLeft) / max) * 2) : 0;
+  row.closest(".quick-jump-card").querySelectorAll(".qj-dots i").forEach((dot, i) => dot.classList.toggle("on", i === at));
+}, { capture: true, passive: true });
