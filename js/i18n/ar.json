@@ -1467,5 +1467,11 @@
   "Search duas and dhikr": "ابحث في الأدعية والأذكار",
   "No matching duas or dhikr.": "لم يُعثر على أدعية أو أذكار مطابقة.",
   "What's new in 2.30.0": "ما الجديد في 2.30.0",
-  "Duas and Dhikr: a new searchable library of 217 readings by topic, with pictures, Arabic, translations, sources and counters.": "الأدعية والأذكار: مكتبة جديدة قابلة للبحث تضم 217 ذكرًا ودعاءً مرتبة حسب الموضوع، مع صور والنص العربي والترجمات والمصادر والعدّادات."
+  "Duas and Dhikr: a new searchable library of 217 readings by topic, with pictures, Arabic, translations, sources and counters.": "الأدعية والأذكار: مكتبة جديدة قابلة للبحث تضم 217 ذكرًا ودعاءً مرتبة حسب الموضوع، مع صور والنص العربي والترجمات والمصادر والعدّادات.",
+  "Reset read counter": "إعادة ضبط العداد",
+  "Listen": "استمع",
+  "time": "مرة",
+  "times": "مرات",
+  "What's new in 2.31.0": "ما الجديد في 2.31.0",
+  "A new dua reader: one dua at a time with large Arabic, transliteration and translation, Listen, a one-tap counter, and Previous / Next.": "قارئ أدعية جديد: دعاء واحد في كل مرة بخط عربي كبير مع النطق والترجمة، وزر الاستماع، وعدّاد بلمسة واحدة، والسابق / التالي."
 }

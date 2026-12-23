@@ -1467,5 +1467,11 @@
   "Search duas and dhikr": "দোয়া ও জিকির খুঁজুন",
   "No matching duas or dhikr.": "মিল আছে এমন কোনো দোয়া বা জিকির পাওয়া যায়নি।",
   "What's new in 2.30.0": "2.30.0-এ নতুন কী",
-  "Duas and Dhikr: a new searchable library of 217 readings by topic, with pictures, Arabic, translations, sources and counters.": "দোয়া ও জিকির: বিষয়ভিত্তিক ২১৭টি পাঠের নতুন খোঁজযোগ্য লাইব্রেরি, ছবি, আরবি, অনুবাদ, সূত্র ও কাউন্টারসহ।"
+  "Duas and Dhikr: a new searchable library of 217 readings by topic, with pictures, Arabic, translations, sources and counters.": "দোয়া ও জিকির: বিষয়ভিত্তিক ২১৭টি পাঠের নতুন খোঁজযোগ্য লাইব্রেরি, ছবি, আরবি, অনুবাদ, সূত্র ও কাউন্টারসহ।",
+  "Reset read counter": "গণনা রিসেট করুন",
+  "Listen": "শুনুন",
+  "time": "বার",
+  "times": "বার",
+  "What's new in 2.31.0": "2.31.0-এ নতুন কী",
+  "A new dua reader: one dua at a time with large Arabic, transliteration and translation, Listen, a one-tap counter, and Previous / Next.": "নতুন দোয়া রিডার: একবারে একটি দোয়া — বড় আরবি, উচ্চারণ ও অনুবাদ, শুনুন, এক ট্যাপের কাউন্টার, আগের / পরের।"
 }

@@ -1,10 +1,10 @@
-import { session } from "./session.js?v=2.30.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.30.0";
-import { timezone } from "./config.js?v=2.30.0";
-import { $, toast } from "./utils.js?v=2.30.0";
-import { t } from "./i18n.js?v=2.30.0";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.30.0";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.30.0";
+import { session } from "./session.js?v=2.31.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.31.0";
+import { timezone } from "./config.js?v=2.31.0";
+import { $, toast } from "./utils.js?v=2.31.0";
+import { t } from "./i18n.js?v=2.31.0";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.31.0";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.31.0";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 

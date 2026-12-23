@@ -67,7 +67,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   await context.addInitScript(() => {
     // These checks search the full Hisn al-Muslim list; the At-Tarefe default has its own suite (prayers.cjs).
     if (!localStorage.getItem('istiqamah.adhkarSet')) localStorage.setItem('istiqamah.adhkarSet', 'full');
-    localStorage.setItem('istiqamah.releaseSeen.2.30.0', 'seen');
+    localStorage.setItem('istiqamah.releaseSeen.2.31.0', 'seen');
     window.__tts = [];
     const fake = { getVoices: () => [{ lang: 'ar-SA', name: 'Test Arabic' }], speak(u) { window.__tts.push(['speak', u.text, u.lang]); fake.last = u; }, cancel() { window.__tts.push(['cancel']); }, addEventListener() {} };
     Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
@@ -199,9 +199,11 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
     await page.locator('#search-duas').fill('anxiety');
     // 2.30.0: reviewed library cards fold open before their play buttons show.
     const cards = page.locator('#duas-results details[data-library-entry]');
-    await cards.nth(0).locator(':scope > summary').click(); await cards.nth(1).locator(':scope > summary').click();
+    // 2.31.0: the reader shows one dua at a time; Next moves to the second.
+    await cards.nth(0).locator(':scope > summary').click();
     const a = cards.nth(0).locator('[data-speak]'), b = cards.nth(1).locator('[data-speak]');
     await a.click(); assert.equal(await a.getAttribute('aria-pressed'), 'true');
+    await cards.nth(0).locator('[data-dua-step="1"]').click();
     await b.click();
     const dbg = await page.evaluate(() => [...document.querySelectorAll('#duas-results [data-speak]')].slice(0, 3).map((x) => x.dataset.speak + ':' + x.getAttribute('aria-pressed')).join(' ') + ' tts=' + JSON.stringify(window.__tts.slice(-3).map((x) => x[0])));
     assert.equal(await a.getAttribute('aria-pressed'), 'false', dbg); assert.equal(await b.getAttribute('aria-pressed'), 'true');
@@ -261,7 +263,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Feeling ${++n}
   });
 
   await check('Arabic UI: right-to-left feeling sheet, English translation still shown', async () => {
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.30.0'), { loadTranslations } = await import('./js/i18n.js?v=2.30.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.31.0'), { loadTranslations } = await import('./js/i18n.js?v=2.31.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     await nav('progress');
     await page.locator('[data-feeling="open"]').click();
     await page.locator('[data-feeling="emotion"][data-id="hope"]').click();
