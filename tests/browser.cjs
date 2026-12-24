@@ -54,7 +54,7 @@ async function tool(page, id) {
     args: ["--no-sandbox"],
   });
   const createContext=browser.newContext.bind(browser);
-  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.42.0','seen'));return c;};
+  browser.newContext=async (...args)=>{const c=await createContext(...args);await c.addInitScript(()=>localStorage.setItem('istiqamah.releaseSeen.2.43.0','seen'));return c;};
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     acceptDownloads: true,
@@ -424,7 +424,7 @@ async function tool(page, id) {
       await page.evaluate(async () => {
         Istiqamah.adhkarLibrary.entries.splice(0,Infinity,...window.savedCounterEntries);
         SOURCE_DATA.adhkar = await (
-          await fetch("data/adhkar.json?v=2.42.0")
+          await fetch("data/adhkar.json?v=2.43.0")
         ).json();
         Istiqamah.state.adhkarPrefs.selected = "";
         Istiqamah.storage.save();
@@ -576,7 +576,7 @@ async function tool(page, id) {
       await nav(page, "settings");
       await page.locator('[data-panel="language"] > summary').click();
       await page.locator('[data-profile="language"]').selectOption("en");
-      await page.locator('[data-panel="personal"] > summary').click();
+      await page.locator('[data-panel="theme"] > summary').click();
       await page.locator("#theme-select").selectOption("dark");
       assert.equal(
         await page.locator("html").getAttribute("data-theme"),

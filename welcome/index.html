@@ -194,7 +194,7 @@ footer h2{color:#fff}footer .cta{margin-block:28px 64px}
  const TOPICS = {morning:"Morning",evening:"Evening",sleep:"Before sleep",waking:"Waking up",remembrance:"General remembrance",purification:"Wudu",lavatory:"Using the lavatory",mosque:"Mosque and adhan","beginning-prayer":"Opening the prayer","during-prayer":"During prayer","end-prayer":"Before taslim","after-prayer":"After salah","special-prayers":"Special prayers",home:"At home",food:"Food and drink",greetings:"Greetings",family:"Marriage and family",clothing:"Clothing",gatherings:"Gatherings",hardship:"Hardship",illness:"Illness and healing",bereavement:"Loss",guidance:"Guidance and forgiveness",travel:"Travel",fasting:"Fasting",weather:"Weather and new moon"};
  $("wall").innerHTML = Object.entries(TOPICS).map(([id, name]) => `<li><span data-art="${id}"></span>${name}</li>`).join("");
  // The same line art as in the app.
- import("../js/ui/art-topics.js?v=2.42.0").then(({ topicArt }) => document.querySelectorAll("[data-art]").forEach((el) => { el.innerHTML = topicArt(el.dataset.art); })).catch(() => {});
+ import("../js/ui/art-topics.js?v=2.43.0").then(({ topicArt }) => document.querySelectorAll("[data-art]").forEach((el) => { el.innerHTML = topicArt(el.dataset.art); })).catch(() => {});
 })();
 </script>
 </body>

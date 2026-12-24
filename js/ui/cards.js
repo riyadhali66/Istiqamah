@@ -1,11 +1,11 @@
 // 2.40.0: the Progress cards. A glass that fills with moving water, a sleep dial, and one card per
 // habit with a ring and a dot for each day of the month. They read and write the ordinary habits.
-import { session } from "../session.js?v=2.42.0";
-import { t } from "../i18n.js?v=2.42.0";
-import { esc, icon, featureIcon } from "../utils.js?v=2.42.0";
-import { today } from "../dates.js?v=2.42.0";
-import { dayHabits, getDay, isPaused, logHabit, monthKeys } from "../records.js?v=2.42.0";
-import { dayStatus } from "../tracking.js?v=2.42.0";
+import { session } from "../session.js?v=2.43.0";
+import { t } from "../i18n.js?v=2.43.0";
+import { esc, icon, featureIcon } from "../utils.js?v=2.43.0";
+import { today } from "../dates.js?v=2.43.0";
+import { dayHabits, getDay, isPaused, logHabit, monthKeys } from "../records.js?v=2.43.0";
+import { dayStatus } from "../tracking.js?v=2.43.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 
