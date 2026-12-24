@@ -219,7 +219,8 @@ const V = '?v=2.41.0';
     assert.match(await page.locator('#dhul-hijjah-card').innerText(), /Tomorrow is the Day of Arafah/);
     await page.locator('[data-faith="dhul-hijjah"][data-field="fasted"]').check();
     assert.deepEqual(await page.evaluate(() => Istiqamah.state.days['2027-05-14'].dhulHijjah), { fasted: true });
-    await page.locator('#dhul-hijjah-card').screenshot({ path: path.join(shots, 'dhul-hijjah-en-light.png') });
+    // The page may redraw the card while it is being pictured; take the new one then.
+    for (let i = 0; ; i++) { try { await page.locator('#dhul-hijjah-card').screenshot({ path: path.join(shots, 'dhul-hijjah-en-light.png') }); break; } catch (e) { if (i > 2) throw e; } }
     await at('2027-05-16T09:00:00+04:00'); await nav('progress'); await nav('tools');
     assert.equal(await page.locator('[data-faith="dhul-hijjah"][data-field="fasted"]').count(), 0, 'Eid: no fasting checkbox');
     assert.equal(await f('return m.setDhulHijjah("fasted",true)'), false);
