@@ -1,8 +1,8 @@
-import { session } from "../session.js?v=2.40.0";
-import { t } from "../i18n.js?v=2.40.0";
-import { esc, icon, toast } from "../utils.js?v=2.40.0";
-import { today } from "../dates.js?v=2.40.0";
-import { render } from "./core.js?v=2.40.0";
+import { session } from "../session.js?v=2.41.0";
+import { t } from "../i18n.js?v=2.41.0";
+import { esc, icon, toast } from "../utils.js?v=2.41.0";
+import { today } from "../dates.js?v=2.41.0";
+import { render } from "./core.js?v=2.41.0";
 
 const LAST_KEY = "istiqamah.quranLast";
 const BM_KEY = "istiqamah.quranBookmarks";
@@ -16,10 +16,10 @@ let loading = null;
 export function loadQuran() {
   if (cache) return Promise.resolve(cache);
   return (loading ??= Promise.all([
-    fetch("data/quran/surahs.json?v=2.40.0").then((r) => r.json()),
-    fetch("data/quran/juzs.json?v=2.40.0").then((r) => r.json()),
-    fetch("data/quran/quran-uthmani.json?v=2.40.0").then((r) => r.json()),
-    fetch("data/quran/quran-en.json?v=2.40.0").then((r) => r.json()),
+    fetch("data/quran/surahs.json?v=2.41.0").then((r) => r.json()),
+    fetch("data/quran/juzs.json?v=2.41.0").then((r) => r.json()),
+    fetch("data/quran/quran-uthmani.json?v=2.41.0").then((r) => r.json()),
+    fetch("data/quran/quran-en.json?v=2.41.0").then((r) => r.json()),
   ]).then(([s, j, u, e]) => {
     // Tanzil text and metadata, Pickthall English (see tools/build-quran-data.mjs and SOURCE-NOTICES.md).
     cache = { surahs: s.surahs, juzs: j.juzs, uthmani: u.text, basmala: u.basmala, en: e.text };
@@ -171,7 +171,7 @@ function renderReader(data) {
   return `<div class="quran-root" style="--quran-size:${size}px">
     <section class="card quran-reader-head">
       <div class="quran-reader-top">
-        <button class="btn secondary" data-quran="back">← ${t("Surahs")}</button>
+        <button class="btn secondary" data-quran="back"><span class="flip-rtl arrow" aria-hidden="true">←</span> ${t("Surahs")}</button>
         <div class="quran-reader-title">
           <h2>${surah.n}. ${esc(surah.tname)} <span lang="ar" dir="rtl">${esc(surah.name)}</span></h2>
           <p class="subtle">${t(surah.type)} · ${surah.ayas} ${t("Ayahs")}</p>
@@ -186,8 +186,8 @@ function renderReader(data) {
     </section>
     <section class="card quran-reader-body">${versesHtml}</section>
     <div class="quran-nav-bottom">
-      ${surah.n > 1 ? `<button class="btn secondary" data-quran="open" data-s="${surah.n - 1}" data-a="1">← ${t("Previous Surah")}</button>` : "<span></span>"}
-      ${surah.n < 114 ? `<button class="btn" data-quran="open" data-s="${surah.n + 1}" data-a="1">${t("Next Surah")} →</button>` : "<span></span>"}
+      ${surah.n > 1 ? `<button class="btn secondary" data-quran="open" data-s="${surah.n - 1}" data-a="1"><span class="flip-rtl arrow" aria-hidden="true">←</span> ${t("Previous Surah")}</button>` : "<span></span>"}
+      ${surah.n < 114 ? `<button class="btn" data-quran="open" data-s="${surah.n + 1}" data-a="1">${t("Next Surah")} <span class="flip-rtl arrow" aria-hidden="true">→</span></button>` : "<span></span>"}
     </div>
     ${credit()}
   </div>`;

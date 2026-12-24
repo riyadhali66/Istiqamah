@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.41.0 — Small Steps, one part of the day at a time
+
+- Small Steps opens on the part of the day it is now. Buttons on top switch to another part; a finished part shows a tick.
+- Each part has its own line-art scene, drawn for this project, with its real start and end times.
+- Only the steps you chose are listed. The others wait as small "add" buttons below.
+- The day's total, "Add all steps", "Remove steps" and the 30-day challenge are below.
+- Fixed: in Arabic and Urdu the Back, Previous and Next arrows pointed the wrong way.
+- No saved-data changes.
+
 ## 2.40.0 — Progress comes alive
 
 - Water: a glass that fills with moving water. A drop falls and the level rises with each glass. The same glass is used in the habit list.

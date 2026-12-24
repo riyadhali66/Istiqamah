@@ -3702,10 +3702,6 @@ details[data-panel] > section { --from-x: 0px; --from-y: 12px; }
 .rl-text strong { font-size: 16px; font-weight: 600; }
 .rl-text small { color: var(--muted); font-size: 13px; }
 .routine-link > .icon { width: 18px; height: 18px; color: var(--muted); }
-.rt-head h1 { font-size: 24px; }
-.rt-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.rt-title h2 { font-size: 18px; margin: 0; }
-.rt-title > time, .rt-title small { color: var(--muted); font-size: 13px; }
 .rt-group ul { list-style: none; margin: 6px 0 0; padding: 0; }
 .rt-item { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 4px; border-radius: 16px; }
 .rt-item + .rt-item { border-top: 1px solid var(--line); border-radius: 0; }
@@ -3715,8 +3711,6 @@ details[data-panel] > section { --from-x: 0px; --from-y: 12px; }
 .rt-name { flex: 1; min-width: 0; display: grid; gap: 1px; overflow-wrap: anywhere; }
 .rt-name span { font-size: 15px; font-weight: 550; }
 .rt-name small { color: var(--muted); font-size: 13px; }
-.rt-item.off .rt-name { padding-inline-start: 56px; }
-.rt-item.off .rt-name span { color: var(--muted); font-weight: 450; }
 .rt-item .pillbtn { flex: none; padding: 0 14px; }
 .rt-count { display: flex; gap: 6px; flex: none; }
 .rt-open .icon { width: 18px; height: 18px; }
@@ -3727,7 +3721,6 @@ details[data-panel] > section { --from-x: 0px; --from-y: 12px; }
 .rt-days .full .icon { width: 18px; height: 18px; }
 .rt-days .now { outline: 2px solid var(--goldfill); outline-offset: 2px; }
 #routine-challenge input, #routine-challenge textarea { width: 100%; }
-.rt-head .progress-track { margin-block: 12px; }
 .rt-item .check:not(.done) { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
 
 /* 2.35.1: prayer card with Now and Next */
@@ -4053,3 +4046,27 @@ div.tree-photo { cursor: default; }
 #main .wg-add { font-size: 14px; line-height: 1.2; } .wg-undo { width: 46px; height: 46px; }
 .week-bars time { white-space: nowrap; font-size: 11.5px; }
 [data-theme="dark"] #month-picker { color-scheme: dark; }
+
+/* 2.41.0: Small Steps, one part of the day at a time */
+.routine-page .lead { margin-bottom: 0; }
+.rt-parts { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding: 3px 18px; } .rt-parts::-webkit-scrollbar { display: none; }
+.rt-part { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 17px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; transition: transform var(--t-fast) var(--ease), background-color .2s, color .2s; }
+.rt-part:active { transform: scale(.96); }
+.rt-part[aria-pressed="true"] { background: #174D38; border-color: #174D38; color: #FFFFFF; } [data-theme="dark"] .rt-part[aria-pressed="true"] { background: #EFE9D6; border-color: #EFE9D6; color: #0E2B1F; }
+.rt-part .now { width: 8px; height: 8px; border-radius: 50%; background: #C79A45; } .rt-part .icon { width: 15px; height: 15px; color: #B1843A; } .rt-part[aria-pressed="true"] .icon { color: #E3BD6D; } [data-theme="dark"] .rt-part[aria-pressed="true"] .icon { color: #8A6420; }
+.rt-group { display: grid; gap: 12px; }
+.rt-scene { position: relative; overflow: hidden; height: 192px; border-radius: 26px; background: #174D38; color: #FFFFFF; } [data-theme="dark"] .rt-scene { background: #123528; border: 1px solid rgb(255 255 255 / 8%); }
+.rt-scene .rt-title { position: absolute; z-index: 1; inset-inline: 20px; bottom: 13px; }
+#main .rt-title h2 { margin: 0; font-size: 22px; font-weight: 400; line-height: 1.25; color: #FFFFFF; } .rt-title small { display: block; font-size: 14px; line-height: 1.5; color: #DCE8E0; }
+#main .rt-list { padding: 6px 14px; border-radius: 24px; } .rt-list ul { margin: 0; }
+#main .rt-more { padding: 14px 16px 16px; border-radius: 24px; } .rt-more p { margin: 0 0 10px; font-size: 14px; } .rt-more ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.rt-add { display: inline-flex; align-items: center; flex-wrap: wrap; column-gap: 6px; min-height: 46px; padding: 8px 16px; border: 1px dashed color-mix(in srgb, var(--green) 45%, var(--line)); border-radius: 23px; background: none; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.3; text-align: start; cursor: pointer; } .rt-add small { font-size: 12.5px; color: var(--muted); }
+#main .rt-head { border-radius: 24px; padding: 16px 18px; }
+.rt-sum { display: flex; align-items: center; gap: 14px; } .rt-sum svg { width: 60px; height: 60px; flex: none; transform: rotate(-90deg); fill: none; stroke: color-mix(in srgb, var(--green) 13%, var(--card)); stroke-width: 5; } .rt-sum .bar { stroke: #C79A45; stroke-linecap: round; }
+.rt-sum strong { display: block; font-size: 20px; font-weight: 500; } .rt-sum small { color: var(--muted); font-size: 13.500px; } .rt-head > p { margin: 10px 0 4px; }
+@media (min-width: 851px) { .rt-scene { height: 230px; } .rt-scene .tile-art { inset: 0 auto auto 50%; width: 472px; height: 230px; transform: translateX(-50%); overflow: visible; } .rt-parts { margin-inline: 0; padding-inline: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rt-scene .tile-art g > * { animation: line-glow 1.8s var(--ease) calc(var(--i, 0) * .12s) 1 backwards; }
+  .rt-sum .bar { animation: ring-draw .9s var(--ease) backwards; }
+}
+.arrow { display: inline-block; }
