@@ -1,35 +1,35 @@
 // Today brings the prayer log, habits and worship shortcuts together.
-import { ramadanHome } from "./ramadan.js?v=2.43.0";
-import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.43.0";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.43.0";
-import { feelingCard } from "./feeling.js?v=2.43.0";
-import { skillNudgeCard } from "./skills.js?v=2.43.0";
-import { recoveryCard } from "./recovery.js?v=2.43.0";
-import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.43.0";
-import { session } from "../session.js?v=2.43.0";
-import { prayerService } from "../prayer.js?v=2.43.0";
-import { quranService } from "../quran.js?v=2.43.0";
-import { hadithService } from "../hadith.js?v=2.43.0";
-import { contentService } from "../content.js?v=2.43.0";
-import { engine } from "../engine.js?v=2.43.0";
-import { t } from "../i18n.js?v=2.43.0";
-import { esc, icon } from "../utils.js?v=2.43.0";
-import { today } from "../dates.js?v=2.43.0";
-import { hijriService } from "../hijri.js?v=2.43.0";
-import { cachedPlace, resolvePlace } from "../places.js?v=2.43.0";
-import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.43.0";
-import { currentSchedule } from "../schedule.js?v=2.43.0";
-import { rollMarkup } from "./core.js?v=2.43.0";
-import { speakButton } from "../read-aloud.js?v=2.43.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.43.0";
-import { rhythmCard } from "./rhythm.js?v=2.43.0";
-import { waterBody } from "./cards.js?v=2.43.0";
-import { quickJumpRow } from "./toolkit.js?v=2.43.0";
-import "./inspiration.js?v=2.43.0";
-import { routineLink } from "./routine.js?v=2.43.0";
-import { scene } from "./scene.js?v=2.43.0";
-import { treeCard } from "./tree.js?v=2.43.0";
-import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.43.0";
+import { ramadanHome } from "./ramadan.js?v=2.44.0";
+import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.44.0";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.44.0";
+import { feelingCard } from "./feeling.js?v=2.44.0";
+import { skillNudgeCard } from "./skills.js?v=2.44.0";
+import { recoveryCard } from "./recovery.js?v=2.44.0";
+import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.44.0";
+import { session } from "../session.js?v=2.44.0";
+import { prayerService } from "../prayer.js?v=2.44.0";
+import { quranService } from "../quran.js?v=2.44.0";
+import { hadithService } from "../hadith.js?v=2.44.0";
+import { contentService } from "../content.js?v=2.44.0";
+import { engine } from "../engine.js?v=2.44.0";
+import { t } from "../i18n.js?v=2.44.0";
+import { esc, icon } from "../utils.js?v=2.44.0";
+import { today } from "../dates.js?v=2.44.0";
+import { hijriService } from "../hijri.js?v=2.44.0";
+import { cachedPlace, resolvePlace } from "../places.js?v=2.44.0";
+import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.44.0";
+import { currentSchedule } from "../schedule.js?v=2.44.0";
+import { rollMarkup } from "./core.js?v=2.44.0";
+import { speakButton } from "../read-aloud.js?v=2.44.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.44.0";
+import { rhythmCard } from "./rhythm.js?v=2.44.0";
+import { waterBody } from "./cards.js?v=2.44.0";
+import { quickJumpRow } from "./toolkit.js?v=2.44.0";
+import "./inspiration.js?v=2.44.0";
+import { routineLink } from "./routine.js?v=2.44.0";
+import { scene } from "./scene.js?v=2.44.0";
+import { treeCard } from "./tree.js?v=2.44.0";
+import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.44.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 
@@ -80,7 +80,7 @@ function hero(p, prayers, next) {
   if (next) queueMicrotask(() => namePlaceLater(p));
   queueMicrotask(() => { document.documentElement.dataset.sky = phase.name.toLowerCase(); });
   const day = new Intl.DateTimeFormat(session.lang, { weekday: "long", day: "numeric", month: "long" }).format(new Date(session.selectedDate + "T12:00:00"));
-  return `<section class="sky dash-hero" data-sky="${phase.name.toLowerCase()}" aria-label="${t("Today")}">
+  return `<section class="sky dash-hero" data-sky="${phase.name.toLowerCase()}" data-masjid="${isToday ? prayerService.masjid(prayers) : ""}" aria-label="${t("Today")}">
     <header class="lead"><p class="lead-top">${esc(day)}</p><h1 class="lead-line greeting">${t("Assalamu Alaikum")}${p.name ? `, ${esc(p.name)}` : ""}</h1><p class="lead-line second">${t("One prayer at a time.")}</p></header>
     <section class="card prayer-card hero-card" id="prayers-card">
       ${scene()}

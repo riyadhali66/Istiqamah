@@ -1,10 +1,10 @@
-import { session } from "./session.js?v=2.43.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.43.0";
-import { timezone } from "./config.js?v=2.43.0";
-import { $, toast } from "./utils.js?v=2.43.0";
-import { t } from "./i18n.js?v=2.43.0";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.43.0";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.43.0";
+import { session } from "./session.js?v=2.44.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.44.0";
+import { timezone } from "./config.js?v=2.44.0";
+import { $, toast } from "./utils.js?v=2.44.0";
+import { t } from "./i18n.js?v=2.44.0";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.44.0";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.44.0";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 
@@ -96,6 +96,18 @@ const prayerService = {
     return PRAYERS.filter((name, i) => Number.isFinite(+ends[i]) && ends[i] && now >= +ends[i] && !effectiveStatus(day, name) &&
       (day?.snapshot || session.state.habits).some((h) => h.id === "prayer-" + name));
   },
+  // 2.44.0: who is on the path of the Today card's masjid. "in" from shortly before the adhan until about
+  // the iqamah, "out" after the prayer, "" in between and for the rest of the day. A picture, not a timetable.
+  masjid(prayers, now = Date.now()) {
+    const friday = new Date(today() + "T12:00:00Z").getUTCDay() === 5;
+    for (const { name, date } of prayers) {
+      const min = (now - date) / 6e4;
+      const [from, until, leave, end] = name === "Dhuhr" && friday ? [-30, 12, 40, 60] : { Fajr: [-10, 22, 37, 52], Maghrib: [-5, 6, 18, 33] }[name] || [-10, 18, 32, 47];
+      if (min >= from && min < until) return "in";
+      if (min >= leave && min < end) return "out";
+    }
+    return "";
+  },
   // What the Today card shows: the current prayer and its time, the next one, and the wait.
   card(phase, next, now = Date.now()) {
     const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
@@ -134,6 +146,7 @@ const prayerService = {
     if (sky && session.selectedDate === today()) {
       const phase = this.phase();
       sky.dataset.sky = phase.name.toLowerCase();
+      sky.dataset.masjid = this.masjid(this.calculate(today()));
       document.documentElement.dataset.sky = sky.dataset.sky; // 2.21.2: header bar and status bar follow the sky
       // 2.35.1: Now and Next, the live clock, the time left and its bar.
       const c = this.card(phase, p);

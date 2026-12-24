@@ -1,4 +1,4 @@
-import { habitManager } from "./settings.js?v=2.43.0";
+import { habitManager } from "./settings.js?v=2.44.0";
 import {
   categoryScore,
   dayHabits,
@@ -9,28 +9,28 @@ import {
   monthlyHabits,
   score,
   streak,
-} from "../records.js?v=2.43.0";
-import { habitsSection, checkinCard } from "./today.js?v=2.43.0";
-import { faith, qadaTotals } from "../faith.js?v=2.43.0";
-import { ramadanService } from "../ramadan.js?v=2.43.0";
-import { render } from "./core.js?v=2.43.0";
-import { navigateBack } from "../navigation.js?v=2.43.0";
-import { fastQadaCard } from "./fasting.js?v=2.43.0";
-import { prayerQadaCard } from "./faith.js?v=2.43.0";
-import { feelingCard, feelingHistory } from "./feeling.js?v=2.43.0";
-import { recoveryCard } from "./recovery.js?v=2.43.0";
-import { skillNudgeCard } from "./skills.js?v=2.43.0";
-import { rhythmCard } from "./rhythm.js?v=2.43.0";
-import { bodyCards, monthCards } from "./cards.js?v=2.43.0";
-import { lead } from "./heading.js?v=2.43.0";
-import { session } from "../session.js?v=2.43.0";
-import { t } from "../i18n.js?v=2.43.0";
-import { rollMarkup } from "./core.js?v=2.43.0";
-import { offsetDay, today } from "../dates.js?v=2.43.0";
-import { esc, icon } from "../utils.js?v=2.43.0";
-import { CATEGORIES } from "../config.js?v=2.43.0";
-import { shareHub, reviewCard, deedCard } from "./growth.js?v=2.43.0";
-import { dayStatus } from "../tracking.js?v=2.43.0";
+} from "../records.js?v=2.44.0";
+import { habitsSection, checkinCard } from "./today.js?v=2.44.0";
+import { faith, qadaTotals } from "../faith.js?v=2.44.0";
+import { ramadanService } from "../ramadan.js?v=2.44.0";
+import { render } from "./core.js?v=2.44.0";
+import { navigateBack } from "../navigation.js?v=2.44.0";
+import { fastQadaCard } from "./fasting.js?v=2.44.0";
+import { prayerQadaCard } from "./faith.js?v=2.44.0";
+import { feelingCard, feelingHistory } from "./feeling.js?v=2.44.0";
+import { recoveryCard } from "./recovery.js?v=2.44.0";
+import { skillNudgeCard } from "./skills.js?v=2.44.0";
+import { rhythmCard } from "./rhythm.js?v=2.44.0";
+import { bodyCards, monthCards } from "./cards.js?v=2.44.0";
+import { lead } from "./heading.js?v=2.44.0";
+import { session } from "../session.js?v=2.44.0";
+import { t } from "../i18n.js?v=2.44.0";
+import { rollMarkup } from "./core.js?v=2.44.0";
+import { offsetDay, today } from "../dates.js?v=2.44.0";
+import { esc, icon } from "../utils.js?v=2.44.0";
+import { CATEGORIES } from "../config.js?v=2.44.0";
+import { shareHub, reviewCard, deedCard } from "./growth.js?v=2.44.0";
+import { dayStatus } from "../tracking.js?v=2.44.0";
 
 const dateLabel = (k) => new Intl.DateTimeFormat(session.lang === "ar" ? "ar-EG" : session.lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(k + "T12:00:00"));
 
