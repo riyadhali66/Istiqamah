@@ -1,20 +1,20 @@
-import { lead } from "./heading.js?v=2.43.0";
-import { scene } from "./art.js?v=2.43.0";
-import { currentPart } from "./routine.js?v=2.43.0";
-import { today } from "../dates.js?v=2.43.0";
-import { nativeControls } from "./native.js?v=2.43.0";
-import { ramadanSettings, ramadanPreviewControl } from "./ramadan.js?v=2.43.0";
-import { backupControls } from "./backups.js?v=2.43.0";
-import { optionalControls } from "./downloads.js?v=2.43.0";
-import { session } from "../session.js?v=2.43.0";
-import { personalizeCard } from "./growth.js?v=2.43.0";
-import { render } from "./core.js?v=2.43.0";
-import { t, LANGUAGES } from "../i18n.js?v=2.43.0";
-import { esc, icon } from "../utils.js?v=2.43.0";
-import { methodHint } from "./method.js?v=2.43.0";
-import { locationFields, options } from "./core.js?v=2.43.0";
-import { CATEGORIES, METHODS, METHOD_LABELS } from "../config.js?v=2.43.0";
-import { prayerService, timeFormat, setTimeFormat } from "../prayer.js?v=2.43.0";
+import { lead } from "./heading.js?v=2.44.0";
+import { scene } from "./art.js?v=2.44.0";
+import { currentPart } from "./routine.js?v=2.44.0";
+import { today } from "../dates.js?v=2.44.0";
+import { nativeControls } from "./native.js?v=2.44.0";
+import { ramadanSettings, ramadanPreviewControl } from "./ramadan.js?v=2.44.0";
+import { backupControls } from "./backups.js?v=2.44.0";
+import { optionalControls } from "./downloads.js?v=2.44.0";
+import { session } from "../session.js?v=2.44.0";
+import { personalizeCard } from "./growth.js?v=2.44.0";
+import { render } from "./core.js?v=2.44.0";
+import { t, LANGUAGES } from "../i18n.js?v=2.44.0";
+import { esc, icon } from "../utils.js?v=2.44.0";
+import { methodHint } from "./method.js?v=2.44.0";
+import { locationFields, options } from "./core.js?v=2.44.0";
+import { CATEGORIES, METHODS, METHOD_LABELS } from "../config.js?v=2.44.0";
+import { prayerService, timeFormat, setTimeFormat } from "../prayer.js?v=2.44.0";
 
 const LANG_VALUES = LANGUAGES.map(([code]) => code);
 const LANG_LABELS = LANGUAGES.map(([, label]) => label);
@@ -118,7 +118,7 @@ function view_settings() {
 
   const installBody = `<section class="card"><h2>${t("Install app")}</h2><p class="subtle section-gap">${t("Use your browser menu: Install app, or Share \u2192 Add to Home Screen.")}</p><button class="linkbtn" data-action="install">${t("Install app")} \u2192</button><p class="installed-label" id="offline-status"></p><button class="linkbtn" data-action="check-updates">${t("Check for updates")}</button></section>`;
 
-  const aboutBody = `<section class="card credits-list" id="sources"><h2>${t("About & Credits")}</h2>${ramadanPreviewControl()}<p>Istiqamah 2.43.0 \xB7 ${t("Steadfast habits. Prophetic rhythm. Lasting transformation.")}</p><details class="credits-fold"><summary class="btn secondary">${t("Credits")}</summary><div class="credits-body">${creditsHtml()}</div></details></section>`;
+  const aboutBody = `<section class="card credits-list" id="sources"><h2>${t("About & Credits")}</h2>${ramadanPreviewControl()}<p>Istiqamah 2.44.0 \xB7 ${t("Steadfast habits. Prophetic rhythm. Lasting transformation.")}</p><details class="credits-fold"><summary class="btn secondary">${t("Credits")}</summary><div class="credits-body">${creditsHtml()}</div></details></section>`;
 
   const you = [
     ["personal", "family", "Personal Information", p.name || t("Not set"), personalBody],
@@ -143,7 +143,7 @@ function view_settings() {
     ["library", "library", "Online library", t(session.state.settings.library?.enabled ? "On" : "Off"), libraryBody],
     ["downloads", "download", "Optional downloads", t("Offline"), optionalControls()],
     ["install", "download", "Install App & Updates", t("Offline"), installBody],
-    ["about", "book", "About & Credits", "2.43.0", aboutBody],
+    ["about", "book", "About & Credits", "2.44.0", aboutBody],
   ];
 
   return (

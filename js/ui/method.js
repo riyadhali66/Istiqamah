@@ -1,14 +1,14 @@
 // 2.38.0: suggests the calculation method used in the user's country. The country comes from the
 // offline place list, nothing is sent anywhere, and times change only after "Use these times".
-import { session } from "../session.js?v=2.43.0";
-import { t } from "../i18n.js?v=2.43.0";
-import { $, esc, toast } from "../utils.js?v=2.43.0";
-import { COUNTRY_METHOD, METHOD_LABELS } from "../config.js?v=2.43.0";
-import { cachedCountry, resolvePlace } from "../places.js?v=2.43.0";
-import { prayerService } from "../prayer.js?v=2.43.0";
-import { today } from "../dates.js?v=2.43.0";
-import { storage } from "../storage.js?v=2.43.0";
-import { modal, render } from "./core.js?v=2.43.0";
+import { session } from "../session.js?v=2.44.0";
+import { t } from "../i18n.js?v=2.44.0";
+import { $, esc, toast } from "../utils.js?v=2.44.0";
+import { COUNTRY_METHOD, METHOD_LABELS } from "../config.js?v=2.44.0";
+import { cachedCountry, resolvePlace } from "../places.js?v=2.44.0";
+import { prayerService } from "../prayer.js?v=2.44.0";
+import { today } from "../dates.js?v=2.44.0";
+import { storage } from "../storage.js?v=2.44.0";
+import { modal, render } from "./core.js?v=2.44.0";
 
 const KEPT = "istiqamah.methodKept"; // the suggestion the user said no to, e.g. "AE:MuslimWorldLeague"
 const kept = () => { try { return localStorage.getItem(KEPT); } catch { return null; } };

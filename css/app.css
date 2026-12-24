@@ -4101,3 +4101,24 @@ div.tree-photo { cursor: default; }
 @media (min-width: 851px) { .set-prayer { min-height: 220px; padding-top: 150px; } .set-prayer .tile-art { inset: 0 auto auto 50%; width: 453px; height: 220px; transform: translateX(-50%); overflow: visible; } .settings-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .settings-group:has(details[open]) { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: no-preference) { .set-prayer .tile-art g > * { animation: line-glow 1.8s var(--ease) calc(var(--i, 0) * .12s) 1 backwards; } }
 #main .edit-row { gap: 6px; } #main .edit-row input[type="number"] { flex: none; width: 52px; padding-inline: 4px; text-align: center; appearance: textfield; } #main .edit-row input::-webkit-inner-spin-button { display: none; } #main .edit-row input:not([type="number"]) { padding-inline: 11px; font-size: 15px; } #main .edit-row .reorder button { min-width: 36px; }
+
+/* 2.44.0: people walking to the masjid and home again */
+.sc-people { display: none; inset: 0; width: 100%; height: 100%; overflow: visible; } .dash-hero:is([data-masjid="in"], [data-masjid="out"]) .sc-people { display: block; }
+.dash-hero:is([data-sky="fajr"], [data-sky="isha"], [data-sky="maghrib"]) .sc-people { filter: brightness(.86) sepia(.12); }
+[data-masjid="out"] .wk-b { transform: scaleX(-1); }
+.wk.extra { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .dash-hero .wk { animation: walk-in 22s cubic-bezier(.35, .3, .65, .7) var(--d) infinite !important; } .dash-hero[data-masjid="out"] .wk { animation-direction: reverse !important; }
+  .dash-hero .wk-f { animation: wk-step .46s ease-in-out infinite alternate !important; } .dash-hero .wk-f.two { animation-delay: -.46s !important; }
+  .dash-hero .wk-a { animation: wk-arm .46s ease-in-out infinite alternate !important; } .dash-hero .wk-a.two { animation-delay: -.46s !important; }
+}
+@keyframes walk-in {
+  0% { opacity: 0; transform: translate(calc(318px + var(--x)), calc(543px + var(--y))) scale(1.2); }
+  5% { opacity: 1; }
+  32% { transform: translate(calc(452px + var(--x) * .6), calc(537px + var(--y) * .6)) scale(1.1); }
+  52% { opacity: 1; transform: translate(558px, 514px) scale(.84); }
+  57%, 100% { opacity: 0; transform: translate(565px, 509px) scale(.76); }
+}
+@keyframes wk-step { from { transform: translateY(1.200px); } to { transform: translateY(-3px); } }
+@keyframes wk-arm { from { transform: translateX(-1.400px); } to { transform: translateX(1.400px); } }
+.sc-glow { --g: linear-gradient(90deg, transparent, #000 16%); -webkit-mask-image: var(--g); mask-image: var(--g); }

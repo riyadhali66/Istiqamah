@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.44.0 — Walking to the masjid
+
+- Prayer card: small figures walk to the masjid from shortly before the adhan, and walk home after the prayer. Friday Dhuhr starts earlier and ends later.
+- The times are a picture only; they are not the iqamah times of any mosque.
+- With reduced motion the figures stand still. Screen readers skip them.
+- Removed a faint edge beside the small palm. No saved-data changes.
+
 ## 2.43.0 — Settings in the new look
 
 - A card on top shows the place, calculation method and Asr rule your prayer times use, with a Change button.
