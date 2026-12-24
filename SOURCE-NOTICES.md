@@ -50,7 +50,7 @@ Pinned optional source URLs and SHA-256 values live in `js/optional-content.js`.
 
 [Capacitor](https://github.com/ionic-team/capacitor) core/Android **8.6.0** and the [official plugins](https://github.com/ionic-team/capacitor-plugins) App **8.1.2**, Browser **8.0.5**, Filesystem **8.1.5**, Local Notifications **8.3.1**, Share **8.0.3**, Splash Screen **8.0.2**, Status Bar **8.0.4** use the **MIT license**. Exact notices for every distributed package are retained in `vendor/LICENSE-capacitor.txt`. `package-lock.json` pins their npm integrity hashes. The native-only JS bridge is bundled by esbuild from these packages; it is generated into `www/js/native-plugins.js`, not requested by the web app. Native Android dependencies retain their own licenses: AndroidX/Google Maven libraries, Kotlin and Apache Cordova Android are Apache-2.0; their pinned Maven dependencies are resolved by Gradle. Gradle's wrapper is Apache-2.0. No SDK, JDK or signing key is distributed in the repository.
 
-The Path app logo (2.37.1: two pointed doorways, a crescent and a straight road) in `icon.svg`, `icon-dark.svg`, `icon-192.png`, `icon-512.png`, `brand-mark.png`, the Android launcher icons and splash was drawn for this project. It replaces the Mihrab logo of 2.33.0 and is under the project's MIT licence. No religious text is introduced.
+The app logo (2.39.0: fine pointed doorways one inside another, a crescent and a straight road; it refines The Path logo of 2.37.1) in `icon.svg`, `icon-dark.svg`, `icon-192.png`, `icon-512.png`, `brand-mark.png`, the Android launcher icons and splash was drawn for this project. It replaces the Mihrab logo of 2.33.0 and is under the project's MIT licence. No religious text is introduced.
 
 Runtime transitive packages: Capacitor Synapse **1.0.4** (MIT) and [tslib **2.9.1**](https://github.com/microsoft/tslib) (BSD Zero Clause / 0BSD). Their exact notices are also retained in `vendor/LICENSE-capacitor.txt`.
 
@@ -84,3 +84,5 @@ stored data can still be read.
 R1 (`seen-morning-17` / `seen-evening-17`, حَسْبِيَ اللَّهُ ×7) is restored to the active library from the existing Seen Arabic catalog entry, unchanged.
 
 The 3D subject illustrations were generated for this interface using the app’s existing prayer-guide art as a visual reference.
+
+The line-art tool tiles in `js/ui/art.js` (2.39.0) were drawn for this project.
