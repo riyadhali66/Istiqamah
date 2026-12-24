@@ -2,7 +2,7 @@
 // pictures; sky, sun, moon, stars and birds are drawn here and follow .dash-hero[data-sky],
 // which the prayer clock keeps current. Decoration only: hidden from screen readers, and still
 // when the device asks for reduced motion.
-import { breeze } from "./breeze.js?v=2.37.1";
+import { breeze } from "./breeze.js?v=2.38.0";
 
 const STARS = [[12, 21, 1], [22, 20, 1], [50, 15, 1], [31, 6, 0], [38, 30, 0], [59, 34, 0], [70, 12, 0], [5, 33, 0], [44, 40, 0], [64, 24, 0], [17, 10, 0]];
 const star = ([x, y, big], i) => `<i class="${big ? "big" : ""}" style="left:${x}%;top:${y}%;--d:${(i * 0.7) % 4}s"></i>`;

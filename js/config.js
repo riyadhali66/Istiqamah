@@ -1,5 +1,5 @@
-import { ramadanDefaults } from "./ramadan-model.js?v=2.37.1";
-import { faithDefaults } from "./faith-model.js?v=2.37.1";
+import { ramadanDefaults } from "./ramadan-model.js?v=2.38.0";
+import { faithDefaults } from "./faith-model.js?v=2.38.0";
 const CATEGORIES = [
   "Faith",
   "Health & Fitness",
@@ -155,4 +155,10 @@ const METHOD_LABELS = {
   Turkey: "Turkey (Diyanet)",
   Tehran: "Institute of Geophysics, Tehran",
 };
-export { CATEGORIES, STRUGGLES, METHODS, METHOD_LABELS, CITY, timezone, defaults, fresh };
+// The usual method in each country (ISO code), for the suggestion after "Use my location".
+// Countries without a clear national method are left out, so nothing is suggested there.
+const COUNTRY_METHOD = {
+  AE: "Dubai", SA: "UmmAlQura", QA: "UmmAlQura", PK: "Karachi", BD: "Karachi", IN: "Karachi", EG: "Egyptian",
+  US: "NorthAmerica", CA: "NorthAmerica", TR: "Turkey", MY: "Singapore", SG: "Singapore", ID: "Singapore",
+};
+export { COUNTRY_METHOD, CATEGORIES, STRUGGLES, METHODS, METHOD_LABELS, CITY, timezone, defaults, fresh };

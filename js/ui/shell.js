@@ -1,6 +1,6 @@
-import { session } from "../session.js?v=2.37.1";
-import { $, esc, icon } from "../utils.js?v=2.37.1";
-import { t } from "../i18n.js?v=2.37.1";
+import { session } from "../session.js?v=2.38.0";
+import { $, esc, icon } from "../utils.js?v=2.38.0";
+import { t } from "../i18n.js?v=2.38.0";
 
 // 2.22.0: 4 equal bottom tabs (Today, Worship, Progress, Settings) — no floating gear/FAB.
 const PILL = [

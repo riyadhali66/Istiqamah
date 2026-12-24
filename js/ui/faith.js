@@ -1,14 +1,15 @@
-import { prayerChecks } from "./today.js?v=2.37.1";
+import { prayerChecks } from "./today.js?v=2.38.0";
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.37.1";
-import { t } from "../i18n.js?v=2.37.1";
-import { esc } from "../utils.js?v=2.37.1";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.37.1";
-import { ramadanService } from "../ramadan.js?v=2.37.1";
-import { fastQadaCard } from "./fasting.js?v=2.37.1";
-import { getDay } from "../records.js?v=2.37.1";
-import { modal, render } from "./core.js?v=2.37.1";
+import { session } from "../session.js?v=2.38.0";
+import { t } from "../i18n.js?v=2.38.0";
+import { esc } from "../utils.js?v=2.38.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.38.0";
+import { ramadanService } from "../ramadan.js?v=2.38.0";
+import { fastQadaCard } from "./fasting.js?v=2.38.0";
+import { getDay } from "../records.js?v=2.38.0";
+import { methodHint } from "./method.js?v=2.38.0";
+import { modal, render } from "./core.js?v=2.38.0";
 import {
   faith,
   quranMeta,
@@ -27,7 +28,7 @@ import {
   hasSunnah,
   hifzPlan,
   todayDua,
-} from "../faith.js?v=2.37.1";
+} from "../faith.js?v=2.38.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -40,15 +41,15 @@ import {
   juzOfPage,
   iqamaOffsets,
   faithReminder,
-} from "../faith-model.js?v=2.37.1";
-import { prayerService, timeFormat } from "../prayer.js?v=2.37.1";
-import { speakButton } from "../read-aloud.js?v=2.37.1";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.37.1";
-import { translationBlock } from "../translation-pref.js?v=2.37.1";
-import { getBookmarks, loadQuran } from "./quran.js?v=2.37.1";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.37.1";
-import { dhikrBrowse, duaCards, libraryBrowse, libraryKeywords } from "./dua-library.js?v=2.37.1";
-import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.37.1";
+} from "../faith-model.js?v=2.38.0";
+import { prayerService, timeFormat } from "../prayer.js?v=2.38.0";
+import { speakButton } from "../read-aloud.js?v=2.38.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.38.0";
+import { translationBlock } from "../translation-pref.js?v=2.38.0";
+import { getBookmarks, loadQuran } from "./quran.js?v=2.38.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.38.0";
+import { dhikrBrowse, duaCards, libraryBrowse, libraryKeywords } from "./dua-library.js?v=2.38.0";
+import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.38.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;
@@ -254,7 +255,7 @@ function prayerTimesCard(f) {
   const key = session.selectedDate, list = prayerService.calculate(key), offs = iqamaOffsets(f), sr = prayerService.sunrise(key), fmt = (d) => esc(prayerService.format(d));
   const rows = list.map((p) => `<tr><th scope="row">${t(p.name)}</th><td><time>${fmt(p.date)}</time></td><td><time>${fmt(new Date(+p.date + offs[p.name] * 60000))}</time></td><td><label class="sr-only" for="iqama-${p.name}">${t("Minutes after the adhan")} · ${t(p.name)}</label><input id="iqama-${p.name}" class="iqama-input" type="number" inputmode="numeric" min="0" max="90" value="${offs[p.name]}" data-faith="iqama" data-prayer="${p.name}"></td></tr>${p.name === "Fajr" && sr ? `<tr class="sunrise-row"><th scope="row">☀ ${t("Sunrise")}</th><td colspan="3"><time>${fmt(sr)}</time> <span class="subtle">· ${t("Fajr time ends")}</span></td></tr>` : ""}`).join("");
   const tf = timeFormat(), seg = (v, label) => `<button class="${tf === v ? "active" : ""}" data-faith-action="time-format" data-value="${v}" aria-pressed="${tf === v}">${label}</button>`;
-  return `<section class="card" id="prayer-times-card"><div class="cardhead"><h2>${t("Prayer times")}</h2><div class="segmented time-format" role="group" aria-label="${t("Time format")}">${seg("12h", "12h")}${seg("24h", "24h")}</div></div>${list.length ? `<div class="table-wrap"><table class="prayer-times"><thead><tr><th scope="col">${t("Prayer")}</th><th scope="col">${t("Adhan")}</th><th scope="col">${t("Iqama")}</th><th scope="col">${t("Minutes after the adhan")}</th></tr></thead><tbody>${rows}</tbody></table></div><small class="subtle">${t("Set the iqama to match your mosque.")}</small>` : `<p class="muted">${t("Add your city in Settings to see prayer times.")}</p>`}
+  return `<section class="card" id="prayer-times-card"><div class="cardhead"><h2>${t("Prayer times")}</h2><div class="segmented time-format" role="group" aria-label="${t("Time format")}">${seg("12h", "12h")}${seg("24h", "24h")}</div></div>${methodHint()}${list.length ? `<div class="table-wrap"><table class="prayer-times"><thead><tr><th scope="col">${t("Prayer")}</th><th scope="col">${t("Adhan")}</th><th scope="col">${t("Iqama")}</th><th scope="col">${t("Minutes after the adhan")}</th></tr></thead><tbody>${rows}</tbody></table></div><small class="subtle">${t("Set the iqama to match your mosque.")}</small>` : `<p class="muted">${t("Add your city in Settings to see prayer times.")}</p>`}
 <small class="subtle place-credit">${t("Place names")}: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0)</small><h3 class="section-gap">${t("Prayer reminders")}</h3>${check('data-faith="reminder" data-field="checkin"', faithReminder(f, "checkin"), "Ask if I prayed, 20 minutes after the iqama")}${check('data-faith="reminder" data-field="sunrise"', faithReminder(f, "sunrise"), "Warn me 15 minutes before sunrise")}${check('data-faith="reminder" data-field="salawat"', faithReminder(f, "salawat"), "Friday salawat reminder in the morning")}<small class="subtle">${t("Prayer check-ins work while the app is open in a browser.")} ${t("Turn on Android reminders in Settings for system delivery.")}</small></section>`;
 }
 

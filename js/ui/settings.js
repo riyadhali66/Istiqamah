@@ -1,15 +1,16 @@
-import { nativeControls } from "./native.js?v=2.37.1";
-import { ramadanSettings, ramadanPreviewControl } from "./ramadan.js?v=2.37.1";
-import { backupControls } from "./backups.js?v=2.37.1";
-import { optionalControls } from "./downloads.js?v=2.37.1";
-import { session } from "../session.js?v=2.37.1";
-import { personalizeCard } from "./growth.js?v=2.37.1";
-import { render } from "./core.js?v=2.37.1";
-import { t, LANGUAGES } from "../i18n.js?v=2.37.1";
-import { esc, icon } from "../utils.js?v=2.37.1";
-import { locationFields, options } from "./core.js?v=2.37.1";
-import { CATEGORIES, METHODS, METHOD_LABELS } from "../config.js?v=2.37.1";
-import { timeFormat, setTimeFormat } from "../prayer.js?v=2.37.1";
+import { nativeControls } from "./native.js?v=2.38.0";
+import { ramadanSettings, ramadanPreviewControl } from "./ramadan.js?v=2.38.0";
+import { backupControls } from "./backups.js?v=2.38.0";
+import { optionalControls } from "./downloads.js?v=2.38.0";
+import { session } from "../session.js?v=2.38.0";
+import { personalizeCard } from "./growth.js?v=2.38.0";
+import { render } from "./core.js?v=2.38.0";
+import { t, LANGUAGES } from "../i18n.js?v=2.38.0";
+import { esc, icon } from "../utils.js?v=2.38.0";
+import { methodHint } from "./method.js?v=2.38.0";
+import { locationFields, options } from "./core.js?v=2.38.0";
+import { CATEGORIES, METHODS, METHOD_LABELS } from "../config.js?v=2.38.0";
+import { timeFormat, setTimeFormat } from "../prayer.js?v=2.38.0";
 
 const LANG_VALUES = LANGUAGES.map(([code]) => code);
 const LANG_LABELS = LANGUAGES.map(([, label]) => label);
@@ -77,7 +78,7 @@ function view_settings() {
   const ramadanMode = t(({ on: "On", off: "Off", auto: "Auto" })[session.state.ramadanConfig.mode] || "Auto");
   const nativeHtml = nativeControls();
 
-  const prayerBody = `<section id="prayer-settings" class="card"><div class="cardhead"><h2>${t("Prayer times")}</h2><button class="linkbtn" data-action="settings-geolocate">${t("Use my location")}</button></div>${locationFields(p, "profile")}<div class="formgrid"><div><label>${t("Calculation method")}</label><select data-profile="method">${options(METHODS, p.method, METHODS.map((m) => METHOD_LABELS[m]))}</select></div><div><label>${t("Asr madhab")}</label><select data-profile="madhab">${options(["Shafi", "Hanafi"], p.madhab, ["Shafi'i, Maliki, Hanbali (standard Asr)", "Hanafi (later Asr)"])}</select></div></div><div class="notice">${t("Location is used only for local prayer calculations.")}</div></section>`;
+  const prayerBody = `<section id="prayer-settings" class="card"><div class="cardhead"><h2>${t("Prayer times")}</h2><button class="linkbtn" data-action="settings-geolocate">${t("Use my location")}</button></div>${methodHint()}${locationFields(p, "profile")}<div class="formgrid"><div><label>${t("Calculation method")}</label><select data-profile="method">${options(METHODS, p.method, METHODS.map((m) => METHOD_LABELS[m]))}</select></div><div><label>${t("Asr madhab")}</label><select data-profile="madhab">${options(["Shafi", "Hanafi"], p.madhab, ["Shafi'i, Maliki, Hanbali (standard Asr)", "Hanafi (later Asr)"])}</select></div></div><div class="notice">${t("Location is used only for local prayer calculations.")}</div></section>`;
 
   const timeFormatBody = `<section class="card" id="time-format-settings"><label for="time-format-select">${t("Time format")}</label><select id="time-format-select">${options(["12h", "24h"], timeFormat(), ["12h", "24h"])}</select></section>`;
 
@@ -95,7 +96,7 @@ function view_settings() {
 
   const installBody = `<section class="card"><h2>${t("Install app")}</h2><p class="subtle section-gap">${t("Use your browser menu: Install app, or Share \u2192 Add to Home Screen.")}</p><button class="linkbtn" data-action="install">${t("Install app")} \u2192</button><p class="installed-label" id="offline-status"></p><button class="linkbtn" data-action="check-updates">${t("Check for updates")}</button></section>`;
 
-  const aboutBody = `<section class="card credits-list" id="sources"><h2>${t("About & Credits")}</h2>${ramadanPreviewControl()}<p>Istiqamah 2.37.1 \xB7 ${t("Steadfast habits. Prophetic rhythm. Lasting transformation.")}</p><details class="credits-fold"><summary class="btn secondary">${t("Credits")}</summary><div class="credits-body">${creditsHtml()}</div></details></section>`;
+  const aboutBody = `<section class="card credits-list" id="sources"><h2>${t("About & Credits")}</h2>${ramadanPreviewControl()}<p>Istiqamah 2.38.0 \xB7 ${t("Steadfast habits. Prophetic rhythm. Lasting transformation.")}</p><details class="credits-fold"><summary class="btn secondary">${t("Credits")}</summary><div class="credits-body">${creditsHtml()}</div></details></section>`;
 
   const group1 = [
     ["prayer-times", "pin", "Prayer Times & Location", p.city || t(METHOD_LABELS[p.method] || p.method), prayerBody],
@@ -115,7 +116,7 @@ function view_settings() {
     ["privacy", "lock", "Data & Privacy / Backup", t("Local"), privacyBody],
     ["install", "download", "Install App & Updates", t("Offline"), installBody],
     ["downloads", "download", "Optional downloads", t("Offline"), optionalControls()],
-    ["about", "book", "About & Credits", "2.37.1", aboutBody],
+    ["about", "book", "About & Credits", "2.38.0", aboutBody],
   ];
 
   return (

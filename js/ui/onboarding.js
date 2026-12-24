@@ -1,19 +1,20 @@
-import { session } from "../session.js?v=2.37.1";
-import { t } from "../i18n.js?v=2.37.1";
-import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.37.1";
-import { linkLabels, locationFields, options, render } from "./core.js?v=2.37.1";
+import { session } from "../session.js?v=2.38.0";
+import { t } from "../i18n.js?v=2.38.0";
+import { $, $$, esc, icon, money, toast, uid } from "../utils.js?v=2.38.0";
+import { linkLabels, locationFields, options, render } from "./core.js?v=2.38.0";
 import {
   CATEGORIES,
   CITY,
   METHODS,
   STRUGGLES,
   timezone,
-} from "../config.js?v=2.37.1";
-import { today } from "../dates.js?v=2.37.1";
-import { engine } from "../engine.js?v=2.37.1";
-import { save, syncTodayHabits } from "../records.js?v=2.37.1";
-import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.37.1";
-import { createSkill } from "../skills.js?v=2.37.1";
+} from "../config.js?v=2.38.0";
+import { presetMethod, suggestMethod } from "./method.js?v=2.38.0";
+import { today } from "../dates.js?v=2.38.0";
+import { engine } from "../engine.js?v=2.38.0";
+import { save, syncTodayHabits } from "../records.js?v=2.38.0";
+import { growthDefaults, QUICK_STEPS, PERSONALIZE_STEPS } from "../growth-model.js?v=2.38.0";
+import { createSkill } from "../skills.js?v=2.38.0";
 
 const wizardTitles = [
   "About you",
@@ -226,15 +227,18 @@ async function geolocate(target) {
     return toast("Location is unavailable. Enter coordinates manually.");
   toast("Requesting your location\u2026");
   navigator.geolocation.getCurrentPosition(
-    (pos) => {
+    async (pos) => {
       let p = target === "draft" ? session.draft : session.state.profile;
       p.lat = +pos.coords.latitude.toFixed(5);
       p.lon = +pos.coords.longitude.toFixed(5);
       p.tz = timezone();
-      if (target === "draft") renderWizard();
-      else {
+      if (target === "draft") {
+        await presetMethod(p);
+        renderWizard();
+      } else {
         save();
         render();
+        suggestMethod();
       }
       toast("Saved");
     },

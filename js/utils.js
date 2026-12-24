@@ -1,6 +1,6 @@
-import { isNative,shareBackup } from "./native-platform.js?v=2.37.1";
-import { t } from "./i18n.js?v=2.37.1";
-import { session } from "./session.js?v=2.37.1";
+import { isNative,shareBackup } from "./native-platform.js?v=2.38.0";
+import { t } from "./i18n.js?v=2.38.0";
+import { session } from "./session.js?v=2.38.0";
 
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)],
