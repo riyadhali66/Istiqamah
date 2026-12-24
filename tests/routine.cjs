@@ -12,14 +12,14 @@ const DAY = '2026-12-23';
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.44.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.45.0', 'seen'));
   const page = await context.newPage(), errors = []; page.on('pageerror', (e) => errors.push(e.message));
   const at = (day, time = '14:20:00') => page.clock.setFixedTime(new Date(`${day}T${time}+04:00`));
   const load = async () => { await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah); };
   const openPage = async () => { await page.locator('.dock [data-id="tools"]').click(); await page.locator('.routine-link').click(); await page.locator('.routine-page').waitFor(); };
   // 2.41.0: one part of the day at a time; go() opens the part a step belongs to.
   const part = async (id) => { await page.locator(`.rt-part[data-id="${id}"]`).click(); await page.locator(`[data-group="${id}"]`).waitFor(); };
-  const go = async (id) => { await part(await page.evaluate(async (id) => (await import('./js/routine-model.js?v=2.44.0')).ROUTINE.find(([, , items]) => items.some((s) => s.id === id))[0], id)); return step(id); };
+  const go = async (id) => { await part(await page.evaluate(async (id) => (await import('./js/routine-model.js?v=2.45.0')).ROUTINE.find(([, , items]) => items.some((s) => s.id === id))[0], id)); return step(id); };
   const step = (id) => page.locator(`[data-step="${id}"]`), saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('istiqamah.v1')));
   await at(DAY); await load();
   await page.locator('[data-action="skip-wizard"]').click(); await page.locator('[data-action="finish-wizard"]').click();
@@ -27,7 +27,7 @@ const DAY = '2026-12-23';
 
   await check('model: anchors, last third of the night, challenge days and validation', async () => {
     const r = await page.evaluate(async () => {
-      const m = await import('./js/routine-model.js?v=2.44.0');
+      const m = await import('./js/routine-model.js?v=2.45.0');
       const d = (s) => new Date(`2026-12-${s}:00Z`);
       return { ids: m.STEPS.map((s) => s.id), third: m.lastThird(d('22T18:00'), d('23T03:00')).toISOString(), bad: m.lastThird(NaN, 1),
         days: ['2026-12-22', '2026-12-23', '2027-01-21', '2027-01-22'].map((k) => m.challengeDay('2026-12-23', k)),
@@ -111,7 +111,7 @@ const DAY = '2026-12-23';
   });
   await check('backup and restore keep the routine; a damaged one is refused', async () => {
     const r = await page.evaluate(async () => {
-      const { validate } = await import('./js/storage.js?v=2.44.0');
+      const { validate } = await import('./js/storage.js?v=2.45.0');
       const good = JSON.parse(JSON.stringify(Istiqamah.state)), bad = structuredClone(good); bad.settings.routine.start = '<b>';
       return [validate(good), validate(bad)];
     });
@@ -126,7 +126,7 @@ const DAY = '2026-12-23';
   });
   await check('when prayer is paused, voluntary prayers pause too and do not lower the day', async () => {
     const r = await page.evaluate(async () => {
-      const { isPaused } = await import('./js/records.js?v=2.44.0');
+      const { isPaused } = await import('./js/records.js?v=2.45.0');
       const f = (id) => isPaused(Istiqamah.state.habits.find((h) => h.id === id), { pauseFaith: true });
       return ['tahajjud', 'sunnah-witr', 'sunnah-duha', 'sunnah-rawatib', 'salawat-100', 'good-deed'].map((id) => !!f(id));
     });

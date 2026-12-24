@@ -10,7 +10,7 @@ const prayer = (name) => ({ id: "prayer-" + name, label: "Pray " + name, prayer:
 export const ROUTINE = [
   ["night", "Before Fajr", [
     step("wake-early", "Wake up before Fajr", { open: { topic: "waking" } }),
-    step("tahajjud", "Tahajjud", { sunnah: true }),
+    step("tahajjud", "Tahajjud", { sunnah: true, open: { tool: "tahajjud" } }),
     step("dua-tahajjud", "Dua after Tahajjud", { hint: "Thank Allah, then ask for what you need." }),
   ]],
   ["fajr", "Fajr", [

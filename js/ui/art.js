@@ -56,7 +56,7 @@ const stars = (list) => list.map(([x, y, s = 3], i) => line(`M${x - s} ${y}H${x 
 const bigMoon = (x, y, scale) => `<g transform="translate(${x - 85 * scale} ${y - 58 * scale}) scale(${scale})">${range(4, crescent)}</g>`;
 const water = (x, n) => range(n, (k) => line(`M${x - 46 + k * 9} ${HORIZON + 8 + k * 7}H${x + 46 - k * 9}`, k, true));
 const SCENES = {
-  night: bigMoon(177, 60, 1.05) + stars([[62, 34, 4], [104, 70], [34, 78], [250, 30], [292, 66, 4], [326, 38]]),
+  night: bigMoon(177, 60, 1.05) + stars([[108, 30, 4], [96, 74], [34, 78], [250, 30], [292, 66, 4], [326, 38]]),
   fajr: glow(177, HORIZON, 26, 7, 21) + circle(177, HORIZON, 13, 0, "au") + rays(177, HORIZON, 17, 6, 9) + stars([[48, 26], [306, 32]]),
   morning: glow(112, 78, 28, 7, 20) + circle(112, 78, 15, 0, "au") + spokes(112, 78, 19, 6, 14, 14),
   dhuhr: glow(177, 54, 30, 7, 20) + circle(177, 54, 16, 0, "au") + spokes(177, 54, 21, 8, 16, 16),
