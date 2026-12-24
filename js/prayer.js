@@ -1,10 +1,10 @@
-import { session } from "./session.js?v=2.37.1";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.37.1";
-import { timezone } from "./config.js?v=2.37.1";
-import { $, toast } from "./utils.js?v=2.37.1";
-import { t } from "./i18n.js?v=2.37.1";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.37.1";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.37.1";
+import { session } from "./session.js?v=2.38.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.38.0";
+import { timezone } from "./config.js?v=2.38.0";
+import { $, toast } from "./utils.js?v=2.38.0";
+import { t } from "./i18n.js?v=2.38.0";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.38.0";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.38.0";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 
@@ -25,12 +25,13 @@ export function setTimeFormat(v) { try { localStorage.setItem(TIME_FORMAT_KEY, v
 
 const prayerService = {
   // One adhan.js PrayerTimes per day: prayers, sunrise and (2.14.0) iqama come from it.
-  times(key) {
+  // `method` compares another calculation method without changing the profile (2.38.0).
+  times(key, method = session.state.profile.method) {
     const p = session.state.profile;
     if (p.lat === "" || p.lon === "" || !window.adhan) return null;
     try {
       const params = (
-        adhan.CalculationMethod[p.method] ||
+        adhan.CalculationMethod[method] ||
         adhan.CalculationMethod.MuslimWorldLeague
       )();
       params.madhab =
@@ -49,8 +50,8 @@ const prayerService = {
       return null;
     }
   },
-  calculate(key) {
-    const times = this.times(key);
+  calculate(key, method) {
+    const times = this.times(key, method);
     if (!times) return [];
     return PRAYERS
       .map((n) => ({ name: n, date: times[n.toLowerCase()] }))

@@ -1573,5 +1573,15 @@
   "A living prayer card: a mosque scene whose sky, sun, moon and stars follow the prayer times.": "உயிரோட்டமான தொழுகை அட்டை: தொழுகை நேரத்துடன் வானம், சூரியன், நிலா, நட்சத்திரங்கள் மாறும் பள்ளிவாசல் காட்சி.",
   "What's new in 2.37.0": "2.37.0 இல் புதியவை",
   "A new logo: one doorway inside another, with a straight path of light.": "புதிய சின்னம்: ஒரு வாசலுக்குள் மற்றொரு வாசல், ஒளியின் நேரான பாதையுடன்.",
-  "What's new in 2.37.1": "2.37.1 இல் புதியவை"
+  "What's new in 2.37.1": "2.37.1 இல் புதியவை",
+  "Prayer times for your country": "உங்கள் நாட்டின் தொழுகை நேரங்கள்",
+  "Some countries use their own calculation method. Check which times match your local mosque.": "சில நாடுகள் தங்களுக்கென ஒரு கணக்கீட்டு முறையைப் பயன்படுத்துகின்றன. எந்த நேரம் உங்கள் பள்ளிவாசலுடன் பொருந்துகிறது என்று பாருங்கள்.",
+  "Suggested": "பரிந்துரை",
+  "Use these times": "இந்த நேரங்களைப் பயன்படுத்து",
+  "Keep my times": "என் நேரங்களே போதும்",
+  "Your prayer times may not match your country.": "உங்கள் தொழுகை நேரங்கள் உங்கள் நாட்டுடன் பொருந்தாமல் இருக்கலாம்.",
+  "Compare times": "நேரங்களை ஒப்பிடு",
+  "Prayer times updated": "தொழுகை நேரங்கள் புதுப்பிக்கப்பட்டன",
+  "Prayer times that fit your country: the app can now suggest the right method and show both times first.": "உங்கள் நாட்டுக்கு ஏற்ற தொழுகை நேரங்கள்: செயலி இனி சரியான முறையைப் பரிந்துரைத்து, இரு நேரங்களையும் முதலில் காட்டும்.",
+  "What's new in 2.38.0": "2.38.0 இல் புதியவை"
 }

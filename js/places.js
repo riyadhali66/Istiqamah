@@ -12,6 +12,11 @@ export function cachedPlace(lat, lon) {
   const c = read();
   return c && c.at === coordKey(lat, lon) ? c.name : "";
 }
+/** The remembered country code ("AE"); undefined when these coordinates were not looked up yet. */
+export function cachedCountry(lat, lon) {
+  const c = read();
+  return c && c.at === coordKey(lat, lon) ? c.country : undefined;
+}
 
 function km(aLat, aLon, bLat, bLon) {
   const r = Math.PI / 180, x = (bLon - aLon) * r * Math.cos(((aLat + bLat) / 2) * r), y = (bLat - aLat) * r;
@@ -35,7 +40,8 @@ export async function resolvePlace(lat, lon, base = "./data/places/") {
   lat = +lat; lon = +lon;
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return "";
   const hit = cachedPlace(lat, lon);
-  if (hit) return hit;
+  // Names saved before 2.38.0 have no country, so those are looked up once more.
+  if (hit && cachedCountry(lat, lon)) return hit;
   // Look in this tile and the neighbours a point near a tile edge may need.
   const keys = new Set();
   for (const dLat of [-0.4, 0, 0.4]) for (const dLon of [-0.4, 0, 0.4]) keys.add(tileOf(lat + dLat, lon + dLon));
@@ -47,7 +53,7 @@ export async function resolvePlace(lat, lon, base = "./data/places/") {
     } catch { /* offline without this tile: try the others */ }
   }
   const found = nearest(rows, lat, lon);
-  if (!found) return "";
-  try { localStorage.setItem(KEY, JSON.stringify({ at: coordKey(lat, lon), name: found.name })); } catch { /* storage full: name still shown this time */ }
+  if (!found) return hit;
+  try { localStorage.setItem(KEY, JSON.stringify({ at: coordKey(lat, lon), name: found.name, country: found.country })); } catch { /* storage full: name still shown this time */ }
   return found.name;
 }

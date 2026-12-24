@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.38.0 — Prayer times that fit your country
+
+- "Use my location" now checks which calculation method your country usually uses. If yours is different, it shows today's times side by side and asks before changing anything.
+- The Prayer times page and Settings show a quiet line when your saved method differs from your country's. "Keep my times" hides it.
+- During first setup, "Use my location" fills in the usual method for your country.
+- The country comes from the offline place list. Nothing is sent online.
+- Covers the UAE, Saudi Arabia, Qatar, Pakistan, India, Bangladesh, Egypt, Türkiye, Malaysia, Singapore, Indonesia, the United States and Canada.
+- No saved-data changes.
+
 ## 2.37.1 — New logo
 
 - New logo, "The Path": one doorway inside another, a crescent and a straight road of light. Used in the header, app icon, Android launcher (with a themed one-colour version), splash screen and website.

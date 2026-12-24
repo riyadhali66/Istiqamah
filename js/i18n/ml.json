@@ -1573,5 +1573,15 @@
   "A living prayer card: a mosque scene whose sky, sun, moon and stars follow the prayer times.": "ജീവനുള്ള നമസ്കാര കാർഡ്: നമസ്കാര സമയത്തിനനുസരിച്ച് ആകാശവും സൂര്യനും ചന്ദ്രനും നക്ഷത്രങ്ങളും മാറുന്ന പള്ളിയുടെ ദൃശ്യം.",
   "What's new in 2.37.0": "2.37.0-ൽ പുതിയത്",
   "A new logo: one doorway inside another, with a straight path of light.": "പുതിയ ലോഗോ: ഒരു വാതിലിനുള്ളിൽ മറ്റൊരു വാതിൽ, വെളിച്ചത്തിന്റെ നേരായ പാതയും.",
-  "What's new in 2.37.1": "2.37.1-ൽ പുതിയത്"
+  "What's new in 2.37.1": "2.37.1-ൽ പുതിയത്",
+  "Prayer times for your country": "നിങ്ങളുടെ രാജ്യത്തെ നമസ്കാര സമയങ്ങൾ",
+  "Some countries use their own calculation method. Check which times match your local mosque.": "ചില രാജ്യങ്ങൾ സ്വന്തം കണക്കുകൂട്ടൽ രീതി ഉപയോഗിക്കുന്നു. ഏത് സമയമാണ് നിങ്ങളുടെ പള്ളിയുമായി യോജിക്കുന്നതെന്ന് നോക്കൂ.",
+  "Suggested": "നിർദ്ദേശം",
+  "Use these times": "ഈ സമയങ്ങൾ ഉപയോഗിക്കുക",
+  "Keep my times": "എന്റെ സമയങ്ങൾ മതി",
+  "Your prayer times may not match your country.": "നിങ്ങളുടെ നമസ്കാര സമയങ്ങൾ രാജ്യത്തെ സമയവുമായി യോജിക്കണമെന്നില്ല.",
+  "Compare times": "സമയങ്ങൾ താരതമ്യം ചെയ്യുക",
+  "Prayer times updated": "നമസ്കാര സമയങ്ങൾ പുതുക്കി",
+  "Prayer times that fit your country: the app can now suggest the right method and show both times first.": "നിങ്ങളുടെ രാജ്യത്തിന് യോജിച്ച നമസ്കാര സമയങ്ങൾ: ആപ്പ് ഇനി ശരിയായ രീതി നിർദ്ദേശിക്കും, രണ്ട് സമയങ്ങളും ആദ്യം കാണിക്കും.",
+  "What's new in 2.38.0": "2.38.0-ൽ പുതിയത്"
 }
