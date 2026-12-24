@@ -59,7 +59,8 @@ const V = '?v=2.41.0';
       // Read at once: headless Chromium may send an empty sensor event right after.
       return { text: document.querySelector('#qibla-status').textContent, heading: +document.querySelector('#qibla-rose').getAttribute('data-heading') };
     }, { heading, extra });
-    const facing = await fire(bearing);
+    // The app listens once the browser has allowed the sensor, a moment after the tap.
+    let facing; for (let i = 0; i < 50; i++) { facing = await fire(bearing); if (Number.isFinite(facing.heading) && facing.heading) break; await page.waitForTimeout(50); }
     assert.equal(facing.text, 'You are facing the Qibla.');
     assert(Math.abs(facing.heading - bearing) < 0.2);
     assert.match((await fire((bearing + 40) % 360)).text, /Turn left/);
