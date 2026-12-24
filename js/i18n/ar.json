@@ -1590,5 +1590,12 @@
   "Step by step": "خطوة بخطوة",
   "Habits": "العادات",
   "What's new in 2.39.0": "ما الجديد في 2.39.0",
-  "A new look: a warm greeting, your day in three rings, and every tool and the logo in the same fine line art.": "مظهر جديد: تحية دافئة، ويومك في ثلاث حلقات، وكل الأدوات والشعار بالرسم الخطي الدقيق نفسه."
+  "A new look: a warm greeting, your day in three rings, and every tool and the logo in the same fine line art.": "مظهر جديد: تحية دافئة، ويومك في ثلاث حلقات، وكل الأدوات والشعار بالرسم الخطي الدقيق نفسه.",
+  "Small deeds,": "أعمال صغيرة،",
+  "kept every day.": "نداوم عليها كل يوم.",
+  "I did it today": "فعلتها اليوم",
+  "{done} of {total} days": "{done} من {total} يومًا",
+  "Five prayers": "الصلوات الخمس",
+  "Progress has come alive: a glass that fills with water, a sleep dial, and a card for each habit with a dot for every day.": "صفحة التقدم أصبحت أكثر حيوية: كوب يمتلئ بالماء، ومقياس للنوم، وبطاقة لكل عادة بنقطة لكل يوم.",
+  "What's new in 2.40.0": "ما الجديد في 2.40.0"
 }

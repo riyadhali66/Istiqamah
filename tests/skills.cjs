@@ -100,7 +100,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.39.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.40.0', 'seen'));
   const bodies = []; let aiMode = 'ok';
   await context.route(/\/api\/coach/, async (route) => {
     const b = JSON.parse(route.request().postData() || '{}'); bodies.push(b);
@@ -146,7 +146,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     const card = await page.locator(`#skill-${sid}`).innerText();
     assert.match(card, /Coding & tech/); assert.match(card, /Learn the basics: variables, loops, functions/); assert.match(card, /Weeks to go/);
     await nav('progress');
-    assert.equal(await page.locator(`[data-action="check"][data-id="skill-${sid}"]`).count(), 1);
+    // 2.40.0: once on its month card and once in the habit list.
+    assert.equal(await page.locator(`.month-card [data-action="check"][data-id="skill-${sid}"]`).count(), 1);
+    assert.equal(await page.locator(`#intentions [data-action="check"][data-id="skill-${sid}"]`).count(), 1);
   });
 
   await check('track: +10 / +30 minutes, step Done morphs and advances, plan can be edited', async () => {

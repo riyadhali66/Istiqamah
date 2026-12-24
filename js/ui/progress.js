@@ -1,4 +1,4 @@
-import { habitManager } from "./settings.js?v=2.39.0";
+import { habitManager } from "./settings.js?v=2.40.0";
 import {
   categoryScore,
   dayHabits,
@@ -9,26 +9,28 @@ import {
   monthlyHabits,
   score,
   streak,
-} from "../records.js?v=2.39.0";
-import { habitsSection, checkinCard } from "./today.js?v=2.39.0";
-import { faith, qadaTotals } from "../faith.js?v=2.39.0";
-import { ramadanService } from "../ramadan.js?v=2.39.0";
-import { render } from "./core.js?v=2.39.0";
-import { navigateBack } from "../navigation.js?v=2.39.0";
-import { fastQadaCard } from "./fasting.js?v=2.39.0";
-import { prayerQadaCard } from "./faith.js?v=2.39.0";
-import { feelingCard, feelingHistory } from "./feeling.js?v=2.39.0";
-import { recoveryCard } from "./recovery.js?v=2.39.0";
-import { skillNudgeCard } from "./skills.js?v=2.39.0";
-import { rhythmCard } from "./rhythm.js?v=2.39.0";
-import { session } from "../session.js?v=2.39.0";
-import { t } from "../i18n.js?v=2.39.0";
-import { rollMarkup } from "./core.js?v=2.39.0";
-import { offsetDay, today } from "../dates.js?v=2.39.0";
-import { esc, icon } from "../utils.js?v=2.39.0";
-import { CATEGORIES } from "../config.js?v=2.39.0";
-import { shareHub, reviewCard, deedCard } from "./growth.js?v=2.39.0";
-import { dayStatus } from "../tracking.js?v=2.39.0";
+} from "../records.js?v=2.40.0";
+import { habitsSection, checkinCard } from "./today.js?v=2.40.0";
+import { faith, qadaTotals } from "../faith.js?v=2.40.0";
+import { ramadanService } from "../ramadan.js?v=2.40.0";
+import { render } from "./core.js?v=2.40.0";
+import { navigateBack } from "../navigation.js?v=2.40.0";
+import { fastQadaCard } from "./fasting.js?v=2.40.0";
+import { prayerQadaCard } from "./faith.js?v=2.40.0";
+import { feelingCard, feelingHistory } from "./feeling.js?v=2.40.0";
+import { recoveryCard } from "./recovery.js?v=2.40.0";
+import { skillNudgeCard } from "./skills.js?v=2.40.0";
+import { rhythmCard } from "./rhythm.js?v=2.40.0";
+import { bodyCards, monthCards } from "./cards.js?v=2.40.0";
+import { lead } from "./heading.js?v=2.40.0";
+import { session } from "../session.js?v=2.40.0";
+import { t } from "../i18n.js?v=2.40.0";
+import { rollMarkup } from "./core.js?v=2.40.0";
+import { offsetDay, today } from "../dates.js?v=2.40.0";
+import { esc, icon } from "../utils.js?v=2.40.0";
+import { CATEGORIES } from "../config.js?v=2.40.0";
+import { shareHub, reviewCard, deedCard } from "./growth.js?v=2.40.0";
+import { dayStatus } from "../tracking.js?v=2.40.0";
 
 const dateLabel = (k) => new Intl.DateTimeFormat(session.lang === "ar" ? "ar-EG" : session.lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(k + "T12:00:00"));
 
@@ -37,7 +39,7 @@ function weekOverview() {
   const bars = Array.from({ length: 7 }, (_, i) => {
     const key = offsetDay(session.selectedDate, i - 6);
     const value = score(key);
-    return `<div><small>${session.state.days[key] ? value + "%" : "—"}</small>
+    return `<div${key === today() ? ' class="now"' : ""}><small>${session.state.days[key] ? value + "%" : "—"}</small>
       <i><span style="height:${value}%"></span></i>
       <time datetime="${key}">${weekday.format(new Date(key + "T12:00:00"))}</time></div>`;
   });
@@ -98,13 +100,9 @@ function view_progress() {
   const restActive = activeHabits.filter((h) => !h.id.startsWith("prayer-"));
   const restDone = restActive.filter((h) => (d.values[h.id] || 0) >= h.target).length;
   return (
-    '<div class="progress-body">' + this.heading(
-      t("Monthly overview"),
-      "Your journey, at your pace.",
-      `<div><label class="sr-only" for="month-picker">${t("Month")}</label><input id="month-picker" type="month" value="${session.month}" max="${today().slice(0, 7)}"></div>`,
-    ) +
+    '<div class="progress-body">' + `<div class="progress-lead">${lead(t("Progress"), "Small deeds,", "kept every day.")}<div><label class="sr-only" for="month-picker">${t("Month")}</label><input id="month-picker" type="month" value="${session.month}" max="${today().slice(0, 7)}"></div></div>` +
     `<div class="statgrid"><section class="card"><span class="eyebrow">${t("Today's score")}</span><strong>${rollMarkup("p-score", score(session.selectedDate))}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Monthly average")}</span><strong>${rollMarkup("p-avg", avg)}<span style="font-size:15px">%</span></strong><small>${t("Daily score")}</small></section><section class="card"><span class="eyebrow">${t("Days with check-ins")}</span><strong>${rollMarkup("p-days", active.length)}<span style="font-size:15px"> / ${eligible.length}</span></strong><small>${t("One small step, a little closer.")}</small></section><section class="card"><span class="eyebrow">${t("Day streak")}</span><strong>${rollMarkup("p-streak", streak())}</strong><small>${t("Milestones")} ${[7, 21, 40].map((n) => `${maxStreak() >= n ? "\u2726" : "\u25C7"} ${n}`).join(" \xB7 ")}</small></section></div>` +
-    weekOverview() +
+    weekOverview() + bodyCards() + monthCards() +
     `<details class="consistency-folder" data-panel="consistency" ${session.panel === "consistency" ? "open" : ""}>
       <summary>${icon("trend")}${t("Consistency & Rhythm")}${icon("chevron")}</summary>
       ${rhythmCard()}<section class="card"><div class="cardhead"><h2>${t("Your consistency map")}</h2><small>\u25CB \u2192 \u25CF</small></div><div class="heat-wrap"><table class="heatmap"><thead><tr><th>${t("Daily intentions")}</th>${keys.map((k, i) => `<th scope="col">${i + 1}</th>`).join("")}</tr></thead><tbody>${allHabits

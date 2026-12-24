@@ -1590,5 +1590,12 @@
   "Step by step": "Adım adım",
   "Habits": "Alışkanlıklar",
   "What's new in 2.39.0": "2.39.0 sürümünde yenilikler",
-  "A new look: a warm greeting, your day in three rings, and every tool and the logo in the same fine line art.": "Yeni görünüm: sıcak bir selam, üç halkada gününüz, tüm araçlar ve logo aynı ince çizgi tarzında."
+  "A new look: a warm greeting, your day in three rings, and every tool and the logo in the same fine line art.": "Yeni görünüm: sıcak bir selam, üç halkada gününüz, tüm araçlar ve logo aynı ince çizgi tarzında.",
+  "Small deeds,": "Küçük ameller,",
+  "kept every day.": "her gün devam.",
+  "I did it today": "Bugün yaptım",
+  "{done} of {total} days": "{total} günün {done} günü",
+  "Five prayers": "Beş vakit namaz",
+  "Progress has come alive: a glass that fills with water, a sleep dial, and a card for each habit with a dot for every day.": "İlerleme sayfası canlandı: suyla dolan bir bardak, uyku göstergesi ve her gün için bir noktalı alışkanlık kartları.",
+  "What's new in 2.40.0": "2.40.0 sürümünde yenilikler"
 }

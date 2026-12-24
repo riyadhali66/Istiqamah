@@ -1,11 +1,11 @@
 // 2.36.0: My tree, the last card on Today. See tree-model.js.
-import { session } from "../session.js?v=2.39.0";
-import { t } from "../i18n.js?v=2.39.0";
-import { esc, icon } from "../utils.js?v=2.39.0";
-import { today } from "../dates.js?v=2.39.0";
-import { save } from "../records.js?v=2.39.0";
-import { modal, render, reducedMotion } from "./core.js?v=2.39.0";
-import { STAGES, picture, deedsSince, growth } from "../tree-model.js?v=2.39.0";
+import { session } from "../session.js?v=2.40.0";
+import { t } from "../i18n.js?v=2.40.0";
+import { esc, icon } from "../utils.js?v=2.40.0";
+import { today } from "../dates.js?v=2.40.0";
+import { save } from "../records.js?v=2.40.0";
+import { modal, render, reducedMotion } from "./core.js?v=2.40.0";
+import { STAGES, picture, deedsSince, growth } from "../tree-model.js?v=2.40.0";
 
 const SEEN = "istiqamah.treeSeen"; // the stage last shown on this device, so growing can be seen
 const seen = () => { const n = parseInt(localStorage.getItem(SEEN), 10); return n >= 0 && n < STAGES.length ? n : null; };

@@ -14,7 +14,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', permissions: ['geolocation'], geolocation: { latitude: 24.2075, longitude: 55.7447 } });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.39.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.40.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-09T09:30:00+04:00') });
@@ -126,18 +126,18 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     assert.equal(await page.locator('[data-habit-card="quran"] .habit-name > span').evaluate((el) => getComputedStyle(el).textDecorationLine), 'none');
   });
 
-  await check('water: + Tap pours one droplet; 8/8 tints the card sky and ripples', async () => {
-    const tap = () => page.locator('[data-habit-card="water"] .tap-btn').click();
+  await check('water: Add a glass pours and fills the glass; 8/8 tints the card sky and ripples', async () => {
+    const water = page.locator('[data-habit-card="water"]'), tap = () => water.locator('.wg-add').click();
     await tap();
-    assert.equal(await page.locator('[data-habit-card="water"] .drop.filled').count(), 1);
-    assert.equal(await page.locator('[data-habit-card="water"] .drop.pour').count(), 1);
-    for (let i = 1; i < 8; i++) await tap().catch(() => {});
+    assert.equal(await water.locator('.wg.pour .wg-glass[data-level="13"]').count(), 1);
+    assert.equal(await water.locator('.wg-cells .on').count(), 1);
+    for (let i = 1; i < 8; i++) await tap();
     await page.waitForFunction(() => document.querySelector('[data-habit-card="water"]').classList.contains('tint-sky'));
-    assert.match(await page.locator('[data-habit-card="water"] .habit-count').innerText(), /8 \/ 8/);
-    assert.match(await page.locator('[data-habit-card="water"]').getAttribute('class'), /ripple/);
-    assert.equal(await page.locator('[data-habit-card="water"]').evaluate((el) => getComputedStyle(el).backgroundColor), 'rgb(238, 246, 252)');
-    await page.locator('[data-habit-card="water"] .pillbtn.ghost').click();
-    assert.match(await page.locator('[data-habit-card="water"] .habit-count').innerText(), /7 \/ 8/);
+    assert.match(await water.locator('.wg-num').innerText(), /8 \/ 8/);
+    assert.match(await water.getAttribute('class'), /ripple/);
+    assert.equal(await water.evaluate((el) => getComputedStyle(el).backgroundColor), 'rgb(238, 246, 252)');
+    await water.locator('.wg-undo').click();
+    assert.match(await water.locator('.wg-num').innerText(), /7 \/ 8/);
   });
 
   await check('gratitude: Tap to reflect opens a sheet from the card, saves and marks done (sage tint)', async () => {
@@ -252,7 +252,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
     assert(contrast(color, background) >= 4.5, `${color} on ${background}`);
     await page.screenshot({ path: path.join(shots, 'today-dark-en.png') });
     await page.locator('[data-action="theme"]').click();
-    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.39.0'), { loadTranslations } = await import('./js/i18n.js?v=2.39.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
+    await page.evaluate(async () => { const { session } = await import('./js/session.js?v=2.40.0'), { loadTranslations } = await import('./js/i18n.js?v=2.40.0'); session.lang = 'ar'; session.state.profile.language = 'ar'; await loadTranslations('ar'); document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; Istiqamah.render(); });
     assert.match(await page.locator('.hero-meta .date-text b').innerText(), /جمادى الآخرة .* هـ/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); assert(!overflow, 'no sideways scroll');
     await page.screenshot({ path: path.join(shots, 'today-ar.png'), fullPage: false });
