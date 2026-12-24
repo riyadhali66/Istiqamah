@@ -37,7 +37,7 @@ module.exports = async ({ browser, base, check, seed }) => {
   async function setDate(page, date) {
     await page.clock.setFixedTime(new Date(date + "T08:00:00+04:00"));
     await page.evaluate(async () => {
-      const { session } = await import("./js/session.js?v=2.42.0");
+      const { session } = await import("./js/session.js?v=2.43.0");
       session.selectedDate = Istiqamah.today();
       Istiqamah.render();
     });
@@ -330,7 +330,7 @@ module.exports = async ({ browser, base, check, seed }) => {
             (l) => document.documentElement.lang === l,
             lang,
           );
-          await page.locator('[data-panel="personal"] > summary').click();
+          await page.locator('[data-panel="theme"] > summary').click();
           await page.locator("#theme-select").selectOption(theme);
           await page
             .locator('[data-action="nav"][data-id="today"]')
@@ -356,7 +356,7 @@ module.exports = async ({ browser, base, check, seed }) => {
     async () => {
       const { context, page } = await open("2026-11-08");
       const result = await page.evaluate(async () => {
-        const { migrate } = await import("./js/storage.js?v=2.42.0");
+        const { migrate } = await import("./js/storage.js?v=2.43.0");
         return {
           state: Istiqamah.state,
           original: localStorage.getItem("istiqamah.migration.v4"),

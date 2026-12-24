@@ -8,7 +8,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Motion ${++n}:
 async function open(options = {}, lang = 'en') {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', ...options });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.42.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.43.0', 'seen'));
   const page = await context.newPage(); page.errors = []; page.on('pageerror', (e) => page.errors.push(e.message));
   await page.clock.setFixedTime(new Date('2026-12-23T14:20:00+04:00'));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);

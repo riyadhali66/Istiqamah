@@ -10,7 +10,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Method ${++n}:
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce', permissions: ['geolocation'], geolocation: { latitude: 24.2075, longitude: 55.7447 } });
   const outside = [];
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => { outside.push(r.request().url()); r.abort(); });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.42.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.43.0', 'seen'));
   const page = await context.newPage(), errors = []; page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.setFixedTime(new Date('2026-12-24T09:00:00+04:00'));
   const load = async () => { await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah); };
@@ -21,7 +21,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Method ${++n}:
 
   await check('setup: "Use my location" fills in the UAE method', async () => {
     await page.locator('[data-action="geolocate"]').click();
-    await page.waitForFunction(async () => (await import('./js/session.js?v=2.42.0')).session.draft?.method === 'Dubai');
+    await page.waitForFunction(async () => (await import('./js/session.js?v=2.43.0')).session.draft?.method === 'Dubai');
     await page.locator('[data-action="skip-wizard"]').click(); await page.locator('[data-action="finish-wizard"]').click();
   });
   await check('an earlier location with another method gets a quiet line, not a pop-up', async () => {
@@ -58,7 +58,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Method ${++n}:
   await check('other countries: right method, border and unlisted places', async () => {
     for (const [lat, lon, code, want] of [[11.2588, 75.7804, 'IN', 'Karachi'], [21.4225, 39.8262, 'SA', 'UmmAlQura'], [43.6532, -79.3832, 'CA', 'NorthAmerica'], [23.588, 58.3829, 'OM', null], [51.5074, -0.1278, 'GB', null], [0, -30, undefined, null]]) {
       const r = await page.evaluate(async ([lat, lon]) => {
-        const places = await import('./js/places.js?v=2.42.0'), m = await import('./js/ui/method.js?v=2.42.0');
+        const places = await import('./js/places.js?v=2.43.0'), m = await import('./js/ui/method.js?v=2.43.0');
         await places.resolvePlace(lat, lon);
         return { code: places.cachedCountry(lat, lon), method: m.suggestion({ lat, lon, method: 'MuslimWorldLeague' })?.method || null };
       }, [lat, lon]);
@@ -75,6 +75,26 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Method ${++n}:
       assert.deepEqual(box, { over: 0, off: 0, small: 0 }, language);
       if (language === 'ml' && process.env.SHOT) { await page.setViewportSize({ width: 390, height: 844 }); await page.screenshot({ path: process.env.SHOT.replace('.png', '-ml.png') }); await page.setViewportSize({ width: 320, height: 640 }); }
     }
+  });
+  await check('Settings: the card on top names the place, method and Asr rule, and every row is still there', async () => {
+    const PANELS = ['personal', 'habits', 'prayer-times', 'reminders', 'ramadan', 'language', 'theme', 'time-format', 'privacy', 'calendar', 'library', 'downloads', 'install', 'about'];
+    for (const language of ['ar', 'ml', 'ta', 'en']) {
+      await setProfile({ lat: 24.2075, lon: 55.7447, city: 'Al Ain', method: 'Dubai', madhab: 'Hanafi', language });
+      await page.locator('.dock [data-id="settings"]').click(); await page.locator('#settings-prayer-card').waitFor();
+      assert.deepEqual(await page.locator('.settings-groups details[data-panel]').evaluateAll((d) => d.map((x) => x.dataset.panel)), PANELS, language);
+      const fit = await page.evaluate(() => { const c = document.querySelector('#settings-prayer-card').getBoundingClientRect(), box = document.querySelector('#settings-prayer-card .now-set-text').getBoundingClientRect();
+        return { wide: document.documentElement.scrollWidth - innerWidth, inside: box.top >= c.top + 120 && box.bottom <= c.bottom, cut: [...document.querySelectorAll('.settings-menu summary .sg-text *')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').length }; });
+      assert.deepEqual(fit, { wide: 0, inside: true, cut: 0 }, language);
+    }
+    assert.match(await page.locator('#settings-prayer-card').innerText(), /Al Ain[\s\S]*Dubai \(UAE\)[\s\S]*Asr: Hanafi/);
+    await page.locator('[data-settings-open="prayer-times"]').click();
+    assert.equal(await page.locator('#prayer-settings [data-profile="method"]').isVisible(), true);
+    await page.locator('[data-profile="madhab"]').selectOption('Shafi');
+    await page.waitForFunction(() => /Asr: Standard/.test(document.querySelector('#settings-prayer-card').innerText));
+    await page.locator('[data-panel="theme"] > summary').click(); await page.locator('#theme-select').selectOption('dark');
+    await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark' && /Dark/.test(document.querySelector('[data-panel="theme"] > summary').innerText));
+    await setProfile({ lat: '', lon: '', city: '' }); await page.locator('.dock [data-id="settings"]').click();
+    assert.match(await page.locator('#settings-prayer-card').innerText(), /Set your location/);
   });
   await check('nothing was sent online', async () => { assert.deepEqual(outside, []); });
   assert.deepEqual(errors, []);

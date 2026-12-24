@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.43.0 — Settings in the new look
+
+- A card on top shows the place, calculation method and Asr rule your prayer times use, with a Change button.
+- Five clear groups: You, Prayer, Look and language, Backup and privacy, App. All earlier settings are kept.
+- Theme has its own row; it was inside Personal Information.
+- Current values are written in full under each name; they were cut off in some languages.
+- Manage habits: the target numbers can be read on a phone again.
+- No saved-data changes.
+
 ## 2.42.0 — Duas and Dhikr in the new look
 
 - All 26 dua topics have a line-art tile drawn for this project. They replace the 27 pictures of 2.33.0 and make the app about 370 KB smaller.

@@ -1,16 +1,20 @@
-import { nativeControls } from "./native.js?v=2.42.0";
-import { ramadanSettings, ramadanPreviewControl } from "./ramadan.js?v=2.42.0";
-import { backupControls } from "./backups.js?v=2.42.0";
-import { optionalControls } from "./downloads.js?v=2.42.0";
-import { session } from "../session.js?v=2.42.0";
-import { personalizeCard } from "./growth.js?v=2.42.0";
-import { render } from "./core.js?v=2.42.0";
-import { t, LANGUAGES } from "../i18n.js?v=2.42.0";
-import { esc, icon } from "../utils.js?v=2.42.0";
-import { methodHint } from "./method.js?v=2.42.0";
-import { locationFields, options } from "./core.js?v=2.42.0";
-import { CATEGORIES, METHODS, METHOD_LABELS } from "../config.js?v=2.42.0";
-import { timeFormat, setTimeFormat } from "../prayer.js?v=2.42.0";
+import { lead } from "./heading.js?v=2.43.0";
+import { scene } from "./art.js?v=2.43.0";
+import { currentPart } from "./routine.js?v=2.43.0";
+import { today } from "../dates.js?v=2.43.0";
+import { nativeControls } from "./native.js?v=2.43.0";
+import { ramadanSettings, ramadanPreviewControl } from "./ramadan.js?v=2.43.0";
+import { backupControls } from "./backups.js?v=2.43.0";
+import { optionalControls } from "./downloads.js?v=2.43.0";
+import { session } from "../session.js?v=2.43.0";
+import { personalizeCard } from "./growth.js?v=2.43.0";
+import { render } from "./core.js?v=2.43.0";
+import { t, LANGUAGES } from "../i18n.js?v=2.43.0";
+import { esc, icon } from "../utils.js?v=2.43.0";
+import { methodHint } from "./method.js?v=2.43.0";
+import { locationFields, options } from "./core.js?v=2.43.0";
+import { CATEGORIES, METHODS, METHOD_LABELS } from "../config.js?v=2.43.0";
+import { prayerService, timeFormat, setTimeFormat } from "../prayer.js?v=2.43.0";
 
 const LANG_VALUES = LANGUAGES.map(([code]) => code);
 const LANG_LABELS = LANGUAGES.map(([, label]) => label);
@@ -65,12 +69,28 @@ function renderGroup(title, rows) {
     <h2 class="settings-group-title">${esc(t(title))}</h2>
     <div class="settings-menu">${rows.map(([id, symbol, label, preview, body]) =>
       `<details data-panel="${esc(id)}" ${session.panel === id ? "open" : ""}>
-        <summary>${icon(symbol)}<span>${t(label)}</span><small>${esc(String(preview))}</small>${icon("chevron")}</summary>
+        <summary><span class="tool-icon">${icon(symbol)}</span><span class="sg-text"><span>${t(label)}</span><small>${esc(String(preview))}</small></span>${icon("chevron")}</summary>
         ${body}
       </details>`
     ).join("")}</div>
   </section>`;
 }
+
+// 2.43.0: where the prayer times come from, in one look: place, method and Asr rule.
+function prayerCard(p) {
+  const placed = p.lat !== "" && p.lon !== "" && p.lat != null && p.lon != null;
+  const part = currentPart(placed ? prayerService.calculate(today()) : []);
+  return `<section class="set-prayer art-tile" id="settings-prayer-card" aria-label="${t("Prayer times")}">${scene(part)}<div class="now-set-text"><div><h2>${placed ? esc(p.city || t("Prayer times")) : t("Set your location")}</h2><p>${t(METHOD_LABELS[p.method] || p.method)}</p><p>${t("Asr")}: ${t(p.madhab === "Hanafi" ? "Hanafi" : "Standard")}</p></div><button type="button" class="btn" data-settings-open="prayer-times">${t("Change")}</button></div></section>`;
+}
+document.addEventListener("click", (e) => { // opens the panel below and brings it into view
+  const id = e.target.closest?.("[data-settings-open]")?.dataset.settingsOpen;
+  if (!id) return;
+  const panel = document.querySelector(`details[data-panel="${CSS.escape(id)}"]`);
+  if (!panel) return;
+  panel.open = true; session.panel = id;
+  panel.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  panel.querySelector("summary").focus({ preventScroll: true });
+});
 
 function view_settings() {
   const p = session.state.profile;
@@ -82,9 +102,11 @@ function view_settings() {
 
   const timeFormatBody = `<section class="card" id="time-format-settings"><label for="time-format-select">${t("Time format")}</label><select id="time-format-select">${options(["12h", "24h"], timeFormat(), ["12h", "24h"])}</select></section>`;
 
+  const themeBody = `<section class="card" id="theme-settings"><label for="theme-select">${t("Theme")}</label><select id="theme-select">${options(["light", "dark"], session.state.settings.theme, ["Light", "Dark"])}</select></section>`;
+
   const languageBody = `<section class="card" id="language-settings"><label>${t("Language")}</label><select data-profile="language">${options(LANG_VALUES, p.language, LANG_LABELS)}</select></section>`;
 
-  const personalBody = `<section class="card"><div class="cardhead"><h2>${t("Your personal information")}</h2><button class="linkbtn" data-action="onboarding">${t("Redo onboarding")}</button></div><div class="formgrid"><div><label>${t("Name")}</label><input data-profile="name" maxlength="80" value="${esc(p.name)}"></div><div><label>${t("Theme")}</label><select id="theme-select">${options(["light", "dark"], session.state.settings.theme, ["Light", "Dark"])}</select></div><div><label>${t("Gender")}</label><select data-profile="gender">${options(["", "Female", "Male"], p.gender, ["Prefer not to say", "Female", "Male"])}</select></div></div><h3 class="section-gap">${t("Your goals")}</h3>${p.goals.map((c, i) => `<div class="goals-rank"><strong>${i + 1}</strong><span>${t(c)}${p.goalText[c] ? '<small style="display:block">' + esc(p.goalText[c]) + "</small>" : ""}</span></div>`).join("")}${personalizeCard()}</section>`;
+  const personalBody = `<section class="card"><div class="cardhead"><h2>${t("Your personal information")}</h2><button class="linkbtn" data-action="onboarding">${t("Redo onboarding")}</button></div><div class="formgrid"><div><label>${t("Name")}</label><input data-profile="name" maxlength="80" value="${esc(p.name)}"></div><div><label>${t("Gender")}</label><select data-profile="gender">${options(["", "Female", "Male"], p.gender, ["Prefer not to say", "Female", "Male"])}</select></div></div><h3 class="section-gap">${t("Your goals")}</h3>${p.goals.map((c, i) => `<div class="goals-rank"><strong>${i + 1}</strong><span>${t(c)}${p.goalText[c] ? '<small style="display:block">' + esc(p.goalText[c]) + "</small>" : ""}</span></div>`).join("")}${personalizeCard()}</section>`;
 
   const remindersBody = `<section class="card" id="reminder-settings"><div class="cardhead"><h2>${t("Adhan sound")}</h2><button class="linkbtn" data-reminders-open>${t("Choose your reminders")}</button></div><label>${t("Adhan sound")}</label><select id="sound-select">${options(["silent", "makkah", "mishary"], session.state.settings.sound, ["Silent", "Makkah \xB7 Athan-MP3", "Mishary Alafasi \xB7 Athan-MP3"])}</select><div class="row wrap section-gap"><button class="btn secondary" data-action="test-sound">${t("Test sound")}</button><button class="linkbtn" data-action="notifications">${t("Enable reminders")}</button></div><p class="subtle section-gap">${t("Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.")}</p></section>`;
 
@@ -96,36 +118,43 @@ function view_settings() {
 
   const installBody = `<section class="card"><h2>${t("Install app")}</h2><p class="subtle section-gap">${t("Use your browser menu: Install app, or Share \u2192 Add to Home Screen.")}</p><button class="linkbtn" data-action="install">${t("Install app")} \u2192</button><p class="installed-label" id="offline-status"></p><button class="linkbtn" data-action="check-updates">${t("Check for updates")}</button></section>`;
 
-  const aboutBody = `<section class="card credits-list" id="sources"><h2>${t("About & Credits")}</h2>${ramadanPreviewControl()}<p>Istiqamah 2.42.0 \xB7 ${t("Steadfast habits. Prophetic rhythm. Lasting transformation.")}</p><details class="credits-fold"><summary class="btn secondary">${t("Credits")}</summary><div class="credits-body">${creditsHtml()}</div></details></section>`;
+  const aboutBody = `<section class="card credits-list" id="sources"><h2>${t("About & Credits")}</h2>${ramadanPreviewControl()}<p>Istiqamah 2.43.0 \xB7 ${t("Steadfast habits. Prophetic rhythm. Lasting transformation.")}</p><details class="credits-fold"><summary class="btn secondary">${t("Credits")}</summary><div class="credits-body">${creditsHtml()}</div></details></section>`;
 
-  const group1 = [
-    ["prayer-times", "pin", "Prayer Times & Location", p.city || t(METHOD_LABELS[p.method] || p.method), prayerBody],
-    ["time-format", "clock", "12h/24h Time Format", timeFormat(), timeFormatBody],
-    ["language", "words", "Language", langLabel(p.language), languageBody],
+  const you = [
     ["personal", "family", "Personal Information", p.name || t("Not set"), personalBody],
-  ];
-  const group2 = [
     ["habits", "trend", "Manage habits", session.state.habits.length, habitManager()],
-    ["ramadan", "lantern", "Ramadan & Qada", ramadanMode, ramadanSettings()],
-    ["reminders", "bell", "Adhan Sound & Reminders", soundNames[session.state.settings.sound] || t("Silent"), remindersBody],
-    ["library", "library", "Online library", t(session.state.settings.library?.enabled ? "On" : "Off"), libraryBody],
   ];
-  const group3 = [
-    ...(nativeHtml ? [["native", "settings", "Android", t("On"), nativeHtml]] : []),
+  const prayer = [
+    ["prayer-times", "pin", "Prayer Times & Location", p.city || t("Not set"), prayerBody],
+    ["reminders", "bell", "Adhan Sound & Reminders", soundNames[session.state.settings.sound] || t("Silent"), remindersBody],
+    ["ramadan", "lantern", "Ramadan & Qada", ramadanMode, ramadanSettings()],
+  ];
+  const look = [
+    ["language", "words", "Language", langLabel(p.language), languageBody],
+    ["theme", session.state.settings.theme === "dark" ? "moon" : "sun", "Theme", t(session.state.settings.theme === "dark" ? "Dark" : "Light"), themeBody],
+    ["time-format", "clock", "12h/24h Time Format", timeFormat(), timeFormatBody],
+  ];
+  const backup = [
+    ["privacy", "lock", "Data & Privacy / Backup", t("Saved on this device"), privacyBody],
     ["calendar", "calendar", "Export calendar", "ICS", calendarBody],
-    ["privacy", "lock", "Data & Privacy / Backup", t("Local"), privacyBody],
-    ["install", "download", "Install App & Updates", t("Offline"), installBody],
+  ];
+  const app = [
+    ...(nativeHtml ? [["native", "settings", "Android", t("On"), nativeHtml]] : []),
+    ["library", "library", "Online library", t(session.state.settings.library?.enabled ? "On" : "Off"), libraryBody],
     ["downloads", "download", "Optional downloads", t("Offline"), optionalControls()],
-    ["about", "book", "About & Credits", "2.42.0", aboutBody],
+    ["install", "download", "Install App & Updates", t("Offline"), installBody],
+    ["about", "book", "About & Credits", "2.43.0", aboutBody],
   ];
 
   return (
-    this.heading(t("Settings"), "Your journey, at your pace.") +
-    returnBanner() +
+    lead(t("Settings"), "Your journey,", "at your pace.") +
+    returnBanner() + prayerCard(p) +
     `<div class="settings-groups">` +
-    renderGroup("Prayer & Preferences", group1) +
-    renderGroup("Worship & Reminders", group2) +
-    renderGroup("Data & App", group3) +
+    renderGroup("You", you) +
+    renderGroup("Prayer", prayer) +
+    renderGroup("Look and language", look) +
+    renderGroup("Backup and privacy", backup) +
+    renderGroup("App", app) +
     `</div>`
   );
 }

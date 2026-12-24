@@ -1,15 +1,15 @@
 // 2.35.0: the Small Steps page: today's steps grouped by prayer, each one ticked here or
 // opened in its own screen, and the optional 30-day challenge.
-import { session } from "../session.js?v=2.42.0";
-import { t } from "../i18n.js?v=2.42.0";
-import { esc, icon, toast } from "../utils.js?v=2.42.0";
-import { today, offsetDay } from "../dates.js?v=2.42.0";
-import { prayerService } from "../prayer.js?v=2.42.0";
-import { save, getDay, dayHabits, isPaused, logHabit, syncTodayHabits } from "../records.js?v=2.42.0";
-import { render } from "./core.js?v=2.42.0";
-import { lead } from "./heading.js?v=2.42.0";
-import { scene } from "./art.js?v=2.42.0";
-import { ROUTINE, STEPS, stepById, toHabit, lastThird, routineDefaults, challengeDay, dayShare, CHALLENGE_DAYS } from "../routine-model.js?v=2.42.0";
+import { session } from "../session.js?v=2.43.0";
+import { t } from "../i18n.js?v=2.43.0";
+import { esc, icon, toast } from "../utils.js?v=2.43.0";
+import { today, offsetDay } from "../dates.js?v=2.43.0";
+import { prayerService } from "../prayer.js?v=2.43.0";
+import { save, getDay, dayHabits, isPaused, logHabit, syncTodayHabits } from "../records.js?v=2.43.0";
+import { render } from "./core.js?v=2.43.0";
+import { lead } from "./heading.js?v=2.43.0";
+import { scene } from "./art.js?v=2.43.0";
+import { ROUTINE, STEPS, stepById, toHabit, lastThird, routineDefaults, challengeDay, dayShare, CHALLENGE_DAYS } from "../routine-model.js?v=2.43.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang).format(n);
 const routine = () => ({ ...routineDefaults(), ...session.state.settings.routine });
@@ -42,7 +42,7 @@ function nightThird(prayers) {
   return before && fajr ? lastThird(before, fajr) : null;
 }
 // The part it is now; by the clock alone while no location is set.
-function currentPart(prayers) {
+export function currentPart(prayers) {
   if (!prayers.length) { const h = new Date().getHours(); return h < 4 ? "night" : h < 7 ? "fajr" : h < 12 ? "morning" : h < 15 ? "dhuhr" : h < 18 ? "asr" : h < 19 ? "maghrib" : "isha"; }
   const third = nightThird(prayers), fajr = byName(prayers, "Fajr");
   if (third && Date.now() >= +third && Date.now() < +fajr) return "night";
