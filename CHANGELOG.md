@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.37.1 — New logo
+
+- New logo, "The Path": one doorway inside another, a crescent and a straight road of light. Used in the header, app icon, Android launcher (with a themed one-colour version), splash screen and website.
+- The website's sharing picture and the Play Store icon and banner are remade. The eight Play Store screenshots still show the earlier design.
+- No saved-data changes.
+
 ## 2.37.0 — Living prayer card
 
 - Today's prayer card has a mosque scene. The sky follows the prayer times: moon and stars at Isha, dawn at Fajr, sun by day, sunset at Maghrib.
