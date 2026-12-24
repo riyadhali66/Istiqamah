@@ -10,7 +10,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Method ${++n}:
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce', permissions: ['geolocation'], geolocation: { latitude: 24.2075, longitude: 55.7447 } });
   const outside = [];
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => { outside.push(r.request().url()); r.abort(); });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.41.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.42.0', 'seen'));
   const page = await context.newPage(), errors = []; page.on('pageerror', (e) => errors.push(e.message));
   await page.clock.setFixedTime(new Date('2026-12-24T09:00:00+04:00'));
   const load = async () => { await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah); };
@@ -21,7 +21,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Method ${++n}:
 
   await check('setup: "Use my location" fills in the UAE method', async () => {
     await page.locator('[data-action="geolocate"]').click();
-    await page.waitForFunction(async () => (await import('./js/session.js?v=2.41.0')).session.draft?.method === 'Dubai');
+    await page.waitForFunction(async () => (await import('./js/session.js?v=2.42.0')).session.draft?.method === 'Dubai');
     await page.locator('[data-action="skip-wizard"]').click(); await page.locator('[data-action="finish-wizard"]').click();
   });
   await check('an earlier location with another method gets a quiet line, not a pop-up', async () => {
@@ -58,7 +58,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Method ${++n}:
   await check('other countries: right method, border and unlisted places', async () => {
     for (const [lat, lon, code, want] of [[11.2588, 75.7804, 'IN', 'Karachi'], [21.4225, 39.8262, 'SA', 'UmmAlQura'], [43.6532, -79.3832, 'CA', 'NorthAmerica'], [23.588, 58.3829, 'OM', null], [51.5074, -0.1278, 'GB', null], [0, -30, undefined, null]]) {
       const r = await page.evaluate(async ([lat, lon]) => {
-        const places = await import('./js/places.js?v=2.41.0'), m = await import('./js/ui/method.js?v=2.41.0');
+        const places = await import('./js/places.js?v=2.42.0'), m = await import('./js/ui/method.js?v=2.42.0');
         await places.resolvePlace(lat, lon);
         return { code: places.cachedCountry(lat, lon), method: m.suggestion({ lat, lon, method: 'MuslimWorldLeague' })?.method || null };
       }, [lat, lon]);

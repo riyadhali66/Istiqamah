@@ -14,13 +14,13 @@ const rgb = (hex) => `rgb(${hex.match(/\w\w/g).map((h) => parseInt(h, 16)).join(
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.41.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.42.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah);
 
   await check('wizard opens as a bottom sheet with a grab handle on phones', async () => {
-    await page.waitForTimeout(450);
+    await page.locator('#wizard').evaluate((e) => Promise.all(e.getAnimations().map((x) => x.finished))); // the slide up has ended
     const box = await page.locator('#wizard').boundingBox();
     assert(Math.round(box.x) === 0 && Math.round(box.width) === 390, JSON.stringify(box));
     assert(Math.abs(box.y + box.height - 844) <= 1, `sheet sits on the bottom edge (${box.y + box.height})`);

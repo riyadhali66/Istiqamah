@@ -3545,7 +3545,6 @@ details.progress-detail > summary {
 }
 @media (max-width: 360px) {
   .dua-pick > summary { padding-inline: 9px; gap: 8px; }
-  .dua-pick-image { flex-basis: 36px; width: 36px; height: 36px; }
 }
 :is(#duas-view, #dhikr-view) .searchrow .tr-pill,
 #dhikr .tr-pill { flex: 0 1 auto; min-width: 0; max-width: 100%; border-radius: 14px; }
@@ -3622,7 +3621,6 @@ body:has(.dua-pick[open]) .dock, body:has(.dua-pick[open]) .sidebar { visibility
 .topic-tile { position: relative; display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 8px; padding: 6px 6px 10px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: inherit; font: inherit; text-align: center; cursor: pointer; min-width: 0; }
 .topic-art { display: grid; place-items: center; border-radius: 15px; background: var(--topic-bg); }
 .topic-tile .topic-art { width: 100%; aspect-ratio: 1.12; }
-.topic-img { display: block; width: 78%; height: auto; }
 .topic-name { font-size: 13px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; align-self: center; }
 .topic-tile small { position: absolute; top: 11px; inset-inline-end: 11px; min-width: 22px; padding: 1px 6px; border-radius: 99px; background: var(--surface); color: var(--muted); font-size: 12px; line-height: 1.5; }
 .topic-tile:hover, .set-row:hover { border-color: var(--accent); }
@@ -3634,7 +3632,6 @@ body:has(.dua-pick[open]) .dock, body:has(.dua-pick[open]) .sidebar { visibility
 .now-set h2 { color: #fff; font-size: 24px; line-height: 1.25; }
 .now-set p { margin: 0; color: #D6E3DB; font-size: 14px; }
 .now-set .btn { margin-top: 8px; background: #fff; color: #174D38; }
-.now-set-art { width: 100%; height: auto; }
 .set-list { display: grid; gap: 10px; }
 .set-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 8px 14px 8px 8px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: inherit; font: inherit; text-align: start; cursor: pointer; }
 [dir="rtl"] .set-row { padding: 8px 8px 8px 14px; }
@@ -4070,3 +4067,28 @@ div.tree-photo { cursor: default; }
   .rt-sum .bar { animation: ring-draw .9s var(--ease) backwards; }
 }
 .arrow { display: inline-block; }
+
+/* 2.42.0: Duas and Dhikr in line art */
+.lead-bar { margin-block-end: 10px; }
+.topic-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+#main .topic-tile { position: relative; display: block; aspect-ratio: .9; min-height: 0; padding: 0; overflow: hidden; border: 1px solid transparent; border-radius: 20px; background: #174D38; color: #FFFFFF; } [data-theme="dark"] #main .topic-tile { background: #123528; border-color: rgb(255 255 255 / 8%); }
+.topic-tile .tile-art { stroke-width: 1.6; }
+#main .topic-tile::after { inset-block-start: 34%; background: linear-gradient(transparent, rgb(14 51 37 / 94%) 60%); }
+#main .topic-tile .topic-name { position: absolute; z-index: 1; inset-inline: 10px; bottom: 9px; font-size: 13.5px; font-weight: 400; line-height: 1.24; text-align: start; }
+#main .topic-tile small { z-index: 1; top: 8px; inset-inline-end: 8px; background: rgb(11 42 30 / 72%); color: #E7D9B4; }
+.topic-group h2 { font-weight: 500; }
+#main .now-set { display: block; position: relative; height: 212px; padding: 0; overflow: hidden; border-radius: 26px; background: #174D38; } [data-theme="dark"] #main .now-set { background: #123528; border: 1px solid rgb(255 255 255 / 8%); }
+.now-set-badge { position: absolute; z-index: 1; top: 16px; inset-inline-start: 18px; background: rgb(11 42 30 / 72%); color: #E7D3A1; padding: 4px 13px; }
+.now-set-text { position: absolute; z-index: 1; inset-inline: 18px 14px; bottom: 15px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+#main .now-set h2 { font-size: 20px; font-weight: 400; text-wrap: balance; } .now-set .btn { padding-inline: 18px; } .now-set .btn { flex: none; margin: 0; }
+.topic-art { position: relative; overflow: hidden; background: #174D38; } [data-theme="dark"] .topic-art { background: #123528; }
+.topic-art .tile-art { stroke-width: 2.4; inset: 8% 0 0; height: 124%; }
+.set-row { border-radius: 22px; } .set-row .topic-art { border-radius: 17px; } .set-ring .bar { stroke: #C79A45; } #main .set-name strong { font-weight: 500; }
+.dua-topic-hero { border-radius: 24px; } .dua-topic-hero .topic-art { border-radius: 19px; }
+.dua-no { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid color-mix(in srgb, var(--green) 26%, var(--line)); border-radius: 50%; color: var(--green); font-size: 15px; font-variant-numeric: tabular-nums; }
+.dua-no.done { background: var(--green); border-color: var(--green); color: var(--on-strong); } .dua-no .icon { width: 18px; height: 18px; }
+.dua-pick { border-radius: 20px; } .dua-pick[open] > summary .dua-no { display: none; }
+#main .dua-tap { background: #174D38; color: #FFFFFF; } [data-theme="dark"] #main .dua-tap { background: #EFE9D6; color: #0E2B1F; }
+#main .daily-dhikr { border-radius: 26px; background: #174D38; } [data-theme="dark"] #main .daily-dhikr { background: #123528; }
+@media (min-width: 851px) { .topic-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } #main .now-set { height: 240px; } .now-set .tile-art { inset: 0 auto auto 50%; width: 494px; height: 240px; transform: translateX(-50%); overflow: visible; } }
+@media (prefers-reduced-motion: no-preference) { .now-set .tile-art g > * { animation: line-glow 1.8s var(--ease) calc(var(--i, 0) * .12s) 1 backwards; } }

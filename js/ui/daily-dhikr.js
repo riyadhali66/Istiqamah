@@ -3,13 +3,13 @@
 // Only entries with a prescribed count and a translation in the source are eligible; the
 // text, translation and reference are the catalog's own. "Count" opens the full-screen
 // counter, which shares its count with Tasbih and the adhkar checklist.
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.41.0";
-import { session } from "../session.js?v=2.41.0";
-import { t } from "../i18n.js?v=2.41.0";
-import { esc } from "../utils.js?v=2.41.0";
-import { today } from "../dates.js?v=2.41.0";
-import { prayerService } from "../prayer.js?v=2.41.0";
-import { translationBlock, translationOf } from "../translation-pref.js?v=2.41.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.42.0";
+import { session } from "../session.js?v=2.42.0";
+import { t } from "../i18n.js?v=2.42.0";
+import { esc } from "../utils.js?v=2.42.0";
+import { today } from "../dates.js?v=2.42.0";
+import { prayerService } from "../prayer.js?v=2.42.0";
+import { translationBlock, translationOf } from "../translation-pref.js?v=2.42.0";
 
 const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 2166136261);
 // 2.15.0: time-aware. Morning adhkar from Fajr until Asr, evening adhkar from Asr through the
@@ -40,7 +40,7 @@ export function dailyDhikrCard(where = "today") {
 <div class="dd-head"><span class="dd-badge">${esc(t(e.categoryLabel || ""))}</span><h2 id="dd-title-${where}" class="dd-title">${t("Daily dhikr")}</h2></div>
 <p class="dd-ar" lang="ar" dir="rtl">${esc(e.text)}</p>${tr ? `<p class="dd-tr" lang="${tr.lang}" dir="${tr.lang === "ur" ? "rtl" : "ltr"}">${esc(tr.text)}</p>` : ""}
 ${e.reference ? `<p class="dd-source" lang="ar" dir="rtl">${esc(e.reference)}</p>` : ""}
-<div class="dd-bar"><svg class="dd-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="${R}" class="trk"/><circle cx="18" cy="18" r="${R}" class="val" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p)).toFixed(1)}"/></svg><div class="dd-count"><strong><bdi dir="ltr">${num(n)} / ${num(goal)}</bdi></strong><small>${t(done ? "Done for today" : "Today's target")}</small></div><button class="dd-go" data-dhikr-open="${esc(e.id)}" aria-label="${t("Count")}: ${n} / ${goal}">${t("Count")} →</button></div>
+<div class="dd-bar"><svg class="dd-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="${R}" class="trk"/><circle cx="18" cy="18" r="${R}" class="val" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p)).toFixed(1)}"/></svg><div class="dd-count"><strong><bdi dir="ltr">${num(n)} / ${num(goal)}</bdi></strong><small>${t(done ? "Done for today" : "Today's target")}</small></div><button class="dd-go" data-dhikr-open="${esc(e.id)}" aria-label="${t("Count")}: ${n} / ${goal}">${t("Count")} <span class="flip-rtl arrow" aria-hidden="true">→</span></button></div>
 <details class="dd-more"><summary><span class="dd-closed">${t("Show all")}</span><span class="dd-opened">${t("Show less")}</span></summary><div class="dd-bento"><article><span class="dd-label">${t("Arabic")}</span><p lang="ar" dir="rtl" class="dd-full-ar">${esc(e.text)}</p></article><article><span class="dd-label">${t("Meaning")}</span>${translationBlock(e)}</article>${e.reference || e.provenance ? `<article><span class="dd-label">${t("Source")}</span>${e.reference ? `<p lang="ar" dir="rtl">${esc(e.reference)}</p>` : ""}<p class="subtle">${esc(e.provenance?.dataset || "")}${e.provenance?.license ? " · " + esc(e.provenance.license) : ""}</p></article>` : ""}</div></details>
 </section>`;
 }

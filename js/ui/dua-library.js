@@ -1,30 +1,30 @@
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.41.0";
-import { DHIKR_SETS, duaArtwork, duaTitle, topicLabel, TOPICS } from "../dua-topics.js?v=2.41.0";
-import { t } from "../i18n.js?v=2.41.0";
-import { playing, speakButton, stop } from "../read-aloud.js?v=2.41.0";
-import { session } from "../session.js?v=2.41.0";
-import { translationBlock } from "../translation-pref.js?v=2.41.0";
-import { esc, toast } from "../utils.js?v=2.41.0";
-import { dhikrPeriod } from "./daily-dhikr.js?v=2.41.0";
-import { render } from "./core.js?v=2.41.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.42.0";
+import { DHIKR_SETS, duaTitle, topicLabel, TOPICS } from "../dua-topics.js?v=2.42.0";
+import { t } from "../i18n.js?v=2.42.0";
+import { playing, speakButton, stop } from "../read-aloud.js?v=2.42.0";
+import { session } from "../session.js?v=2.42.0";
+import { translationBlock } from "../translation-pref.js?v=2.42.0";
+import { esc, toast } from "../utils.js?v=2.42.0";
+import { dhikrPeriod } from "./daily-dhikr.js?v=2.42.0";
+import { render } from "./core.js?v=2.42.0";
+import { scene } from "./art.js?v=2.42.0";
+import { topicArt } from "./art-topics.js?v=2.42.0";
 
 const number = (n) => new Intl.NumberFormat(session.lang).format(n);
 const title = (entry) => esc(duaTitle(entry, session.lang));
 const labelFor = (entry) => t(entry.categoryLabel || "");
 
-const artwork = (id, className) => `<img class="${className}" src="assets/topics/${id}.webp" alt="" width="320" height="320" loading="lazy" decoding="async">`;
-
 function topicTile([id, label]) {
-  return `<button type="button" class="topic-tile" data-library-nav="topic" data-topic="${id}">
-    <span class="topic-art">${artwork(id, "topic-img")}</span><span class="topic-name">${esc(t(label))}</span><small>${number(library.list(id).length)}</small>
+  return `<button type="button" class="topic-tile art-tile" data-library-nav="topic" data-topic="${id}">
+    ${topicArt(id)}<span class="topic-name">${esc(t(label))}</span><small>${number(library.list(id).length)}</small>
   </button>`;
 }
 
 export function duaCards(entries, scope) {
-  return `<div class="dua-picks">${entries.map((entry) => duaCard(entry, scope)).join("")}</div>`;
+  return `<div class="dua-picks">${entries.map((entry, i) => duaCard(entry, scope, i)).join("")}</div>`;
 }
 
-function duaCard(entry, scope) {
+function duaCard(entry, scope, i) {
   const id = esc(entry.id);
   const saved = session.state.adhkarPrefs.favorites.includes(entry.id);
   const count = library.count(entry);
@@ -34,7 +34,7 @@ function duaCard(entry, scope) {
   const detail = session.lang === "ml" && entry.descriptionMl ? entry.descriptionMl : entry.description;
   const showRepetition = entry.reportedRepetition && !entry.count && !entry.needsSourceReview;
   return `<details class="dua-pick" data-library-entry="${id}" ${session.duaOpen?.[scope] === entry.id ? "open" : ""}>
-    <summary>${artwork(duaArtwork(entry), "dua-pick-image")}<span class="dua-pick-label">${location}<strong>${title(entry)}</strong></span>
+    <summary><span class="dua-no ${count >= (target || 1) ? "done" : ""}" aria-hidden="true">${count >= (target || 1) ? '<svg class="icon"><use href="#i-check"/></svg>' : number(i + 1)}</span><span class="dua-pick-label">${location}<strong>${title(entry)}</strong></span>
       ${target ? `<span class="dua-reps"><bdi>${scope === "dhikr" ? `${number(count)} / ` : ""}${number(target)}${scope === "dhikr" ? "" : "×"}</bdi></span>` : ""}
       <span class="dua-next" aria-hidden="true">›</span>
     </summary>
@@ -87,16 +87,16 @@ const startLabel = (p) => t(!p.done ? "Start" : p.done < p.total ? "Continue" : 
 // The set for this time of day, large, with one button that opens the next unfinished reading.
 function nowCard() {
   const id = dhikrPeriod(), p = setProgress(id);
-  return `<section class="now-set" aria-labelledby="now-set-title"><div class="now-set-text"><span class="now-set-badge">${t("Now")}</span>
-    <h2 id="now-set-title">${esc(t(topicLabel(id)))}</h2><p>${progressText(p)}</p>
-    <button type="button" class="btn" data-set-start="${id}">${startLabel(p)}</button></div>${artwork(id, "now-set-art")}</section>`;
+  return `<section class="now-set art-tile" aria-labelledby="now-set-title">${scene(id === "morning" ? "morning" : "maghrib")}<span class="now-set-badge">${t("Now")}</span>
+    <div class="now-set-text"><div><h2 id="now-set-title">${esc(t(topicLabel(id)))}</h2><p>${progressText(p)}</p></div>
+    <button type="button" class="btn" data-set-start="${id}">${startLabel(p)}</button></div></section>`;
 }
 
 function topicView(id, back, scope) {
   const p = setProgress(id);
   return `<section class="dua-browse-level">
     <button type="button" class="linkbtn dua-back" data-library-nav="back"><span aria-hidden="true">‹</span> ${esc(t(back))}</button>
-    <div class="dua-topic-hero"><span class="topic-art">${artwork(id, "topic-img")}</span><div><h2>${esc(t(topicLabel(id)))}</h2><p>${progressText(p)}</p></div>
+    <div class="dua-topic-hero"><span class="topic-art">${topicArt(id)}</span><div><h2>${esc(t(topicLabel(id)))}</h2><p>${progressText(p)}</p></div>
       ${p.total ? `<button type="button" class="btn" data-set-start="${id}">${startLabel(p)}</button>` : ""}</div>
     ${duaCards(p.list, scope)}
   </section>`;
@@ -104,11 +104,19 @@ function topicView(id, back, scope) {
 
 const openTopic = (scope) => { const id = session.duaLibraryPath?.[scope]?.topic; return id && topicLabel(id) ? id : null; };
 
-// 2.33.0: Duas shows every topic on one page.
+// 2.42.0: the round buttons on top of Duas: everything, the two collections, then one section each.
+export function duaSections(tab) {
+  const group = tab === "library" && !openTopic("duas") ? session.duaGroup || "all" : "";
+  const nav = (id, label) => `<button type="button" class="rt-part" data-library-nav="group" data-group="${id}" aria-pressed="${group === id}">${t(label)}</button>`;
+  const own = (id, label) => `<button type="button" class="rt-part" data-faith-action="dua-tab" data-id="${id}" aria-pressed="${tab === id}">${t(label)}</button>`;
+  queueMicrotask(() => { const row = document.querySelector("#duas-sections"), on = row?.querySelector('[aria-pressed="true"]'); if (on) row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - on.offsetWidth) / 2; });
+  return `<div class="rt-parts" id="duas-sections" role="group" aria-label="${t("Duas")}">${nav("all", "All topics")}${own("bookmarks", "Bookmarks")}${own("rabbana", "Rabbana duas")}${TOPICS.map(({ id, label }) => nav(id, label)).join("")}</div>`;
+}
+// 2.33.0: Duas shows every topic on one page; 2.42.0: or one section of them.
 export function libraryBrowse(scope = "duas") {
-  const topic = openTopic(scope);
+  const topic = openTopic(scope), only = TOPICS.find(({ id }) => id === session.duaGroup);
   if (topic) return topicView(topic, scope === "duas" ? "All topics" : "Dhikr", scope);
-  return `<div class="dua-browse-level">${nowCard()}${TOPICS.map(({ id, label, children }) => `<section class="topic-group" aria-labelledby="topic-${id}">
+  return `<div class="dua-browse-level">${only ? "" : nowCard()}${(only ? [only] : TOPICS).map(({ id, label, children }) => `<section class="topic-group" aria-labelledby="topic-${id}">
     <h2 id="topic-${id}">${t(label)}</h2><div class="topic-grid">${children.map(topicTile).join("")}</div></section>`).join("")}</div>`;
 }
 
@@ -118,8 +126,8 @@ export function dhikrBrowse(dailyCard = "") {
   const now = dhikrPeriod(), sets = DHIKR_SETS.filter((id) => id !== now);
   return `<div class="dua-browse-level">${nowCard()}
     <section class="topic-group" aria-labelledby="dhikr-sets"><h2 id="dhikr-sets">${t("Today's dhikr")}</h2><div class="set-list">${sets.map((id) => { const p = setProgress(id); return `<button type="button" class="set-row" data-library-nav="topic" data-topic="${id}">
-      <span class="topic-art">${artwork(id, "topic-img")}</span><span class="set-name"><strong>${esc(t(topicLabel(id)))}</strong><small>${progressText(p)}</small></span>${ring(p)}</button>`; }).join("")}
-      <button type="button" class="set-row" data-dash="tool" data-id="tasbih"><span class="topic-art">${artwork("tasbih", "topic-img")}</span><span class="set-name"><strong>${t("Tasbih")}</strong><small>${t("Free counter")}</small></span><span class="dua-next" aria-hidden="true">›</span></button></div></section>
+      <span class="topic-art">${topicArt(id)}</span><span class="set-name"><strong>${esc(t(topicLabel(id)))}</strong><small>${progressText(p)}</small></span>${ring(p)}</button>`; }).join("")}
+      <button type="button" class="set-row" data-dash="tool" data-id="tasbih"><span class="topic-art">${topicArt("tasbih")}</span><span class="set-name"><strong>${t("Tasbih")}</strong><small>${t("Free counter")}</small></span><span class="dua-next" aria-hidden="true">›</span></button></div></section>
     ${dailyCard}</div>`;
 }
 
@@ -133,7 +141,13 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest?.("[data-library-nav]");
   const scope = session.tool;
   if (!button || (scope !== "duas" && scope !== "dhikr")) return;
-  const { libraryNav: action, topic } = button.dataset;
+  const { libraryNav: action, topic, group } = button.dataset;
+  if (action === "group") {
+    session.duaGroup = group; session.duaTab = "library"; session.duaLibraryPath = { ...session.duaLibraryPath, duas: null };
+    (session.duaOpen ??= {}).duas = null;
+    render();
+    return document.querySelector(`#duas-sections [data-group="${CSS.escape(group)}"]`)?.focus({ preventScroll: true });
+  }
   session.duaLibraryPath = { ...session.duaLibraryPath, [scope]: action === "topic" ? { topic } : null };
   (session.duaOpen ??= {})[scope] = null;
   render();

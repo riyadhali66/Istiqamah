@@ -1,18 +1,18 @@
 // 2.39.0: fine line art for the large Worship tiles, drawn for this project. `--i` sets the order
 // in which the lines glow once when the page opens.
-const line = (d, i, gold) => `<path d="${d}" style="--i:${i}"${gold ? ' class="au"' : ""}/>`;
-const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
-const arch = (w, top) => `M${85 - w} 170V${top + w * 0.95}C${85 - w} ${top + w * 0.45} ${85 - w * 0.35} ${top + w * 0.3} 85 ${top}C${85 + w * 0.35} ${top + w * 0.3} ${85 + w} ${top + w * 0.45} ${85 + w} ${top + w * 0.95}V170`;
-const rays = (cx, cy, r, len, n) => range(n, (k) => { const a = Math.PI * (k + 1) / (n + 1), x = Math.cos(a), y = Math.sin(a); return line(`M${(cx - x * r).toFixed(1)} ${(cy - y * r).toFixed(1)}L${(cx - x * (r + len)).toFixed(1)} ${(cy - y * (r + len)).toFixed(1)}`, k, true); });
-const bead = (k) => { const a = 2 * Math.PI * k / 22 - Math.PI / 2; return `<circle cx="${(85 + Math.cos(a) * 44).toFixed(1)}" cy="${(64 + Math.sin(a) * 44).toFixed(1)}" r="5" style="--i:${k / 3}"${k < 9 ? ' class="au"' : ""}/>`; };
+export const line = (d, i, gold) => `<path d="${d}" style="--i:${i}"${gold ? ' class="au"' : ""}/>`;
+export const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+export const arch = (w, top) => `M${85 - w} 170V${top + w * 0.95}C${85 - w} ${top + w * 0.45} ${85 - w * 0.35} ${top + w * 0.3} 85 ${top}C${85 + w * 0.35} ${top + w * 0.3} ${85 + w} ${top + w * 0.45} ${85 + w} ${top + w * 0.95}V170`;
+export const rays = (cx, cy, r, len, n) => range(n, (k) => { const a = Math.PI * (k + 1) / (n + 1), x = Math.cos(a), y = Math.sin(a); return line(`M${(cx - x * r).toFixed(1)} ${(cy - y * r).toFixed(1)}L${(cx - x * (r + len)).toFixed(1)} ${(cy - y * (r + len)).toFixed(1)}`, k, true); });
+export const bead = (k) => { const a = 2 * Math.PI * k / 22 - Math.PI / 2; return `<circle cx="${(85 + Math.cos(a) * 44).toFixed(1)}" cy="${(64 + Math.sin(a) * 44).toFixed(1)}" r="5" style="--i:${k / 3}"${k < 9 ? ' class="au"' : ""}/>`; };
 
-const circle = (cx, cy, r, i, cls = "") => `<circle cx="${cx}" cy="${cy}" r="${r}" style="--i:${i}"${cls ? ` class="${cls}"` : ""}/>`;
-const spokes = (cx, cy, r, len, n, gold = 0) => range(n, (k) => { const a = 2 * Math.PI * k / n - Math.PI / 2, x = Math.cos(a), y = Math.sin(a); return line(`M${(cx + x * r).toFixed(1)} ${(cy + y * r).toFixed(1)}L${(cx + x * (r + len)).toFixed(1)} ${(cy + y * (r + len)).toFixed(1)}`, k / n * 3, k < gold); });
+export const circle = (cx, cy, r, i, cls = "") => `<circle cx="${cx}" cy="${cy}" r="${r}" style="--i:${i}"${cls ? ` class="${cls}"` : ""}/>`;
+export const spokes = (cx, cy, r, len, n, gold = 0) => range(n, (k) => { const a = 2 * Math.PI * k / n - Math.PI / 2, x = Math.cos(a), y = Math.sin(a); return line(`M${(cx + x * r).toFixed(1)} ${(cy + y * r).toFixed(1)}L${(cx + x * (r + len)).toFixed(1)} ${(cy + y * (r + len)).toFixed(1)}`, k / n * 3, k < gold); });
 const shield = (k) => { const w = 42 - k * 8, t = 12 + k * 7, b = 112 - k * 9; return line(`M85 ${t}C${85 + w * 0.4} ${t + 9} ${85 + w * 0.8} ${t + 11} ${85 + w} ${t + 11}V${t + 42 - k * 3}C${85 + w} ${b - 22} ${85 + w * 0.5} ${b - 7} 85 ${b}C${85 - w * 0.5} ${b - 7} ${85 - w} ${b - 22} ${85 - w} ${t + 42 - k * 3}V${t + 11}C${85 - w * 0.8} ${t + 11} ${85 - w * 0.4} ${t + 9} 85 ${t}Z`, k); };
-const drop = (k) => { const h = 74 - k * 13, w = 27 - k * 5, b = 92 - k * 3; return line(`M85 ${b - h}C${85 + w * 0.55} ${b - h * 0.62} ${85 + w} ${b - h * 0.42} ${85 + w} ${b - w}A${w} ${w} 0 01${85 - w} ${b - w}C${85 - w} ${b - h * 0.42} ${85 - w * 0.55} ${b - h * 0.62} 85 ${b - h}Z`, k); };
+export const drop = (k) => { const h = 74 - k * 13, w = 27 - k * 5, b = 92 - k * 3; return line(`M85 ${b - h}C${85 + w * 0.55} ${b - h * 0.62} ${85 + w} ${b - h * 0.42} ${85 + w} ${b - w}A${w} ${w} 0 01${85 - w} ${b - w}C${85 - w} ${b - h * 0.42} ${85 - w * 0.55} ${b - h * 0.62} 85 ${b - h}Z`, k); };
 const heart = (k) => { const q = 1 - k * 0.2, x = (v) => (85 + v * q).toFixed(1), y = (v) => (62 + v * q).toFixed(1); return line(`M85 ${y(46)}C${x(-22)} ${y(28)} ${x(-46)} ${y(10)} ${x(-46)} ${y(-14)}C${x(-46)} ${y(-44)} ${x(-10)} ${y(-48)} 85 ${y(-22)}C${x(10)} ${y(-48)} ${x(46)} ${y(-44)} ${x(46)} ${y(-14)}C${x(46)} ${y(10)} ${x(22)} ${y(28)} 85 ${y(46)}Z`, k, k === 4); };
 const bell = (k) => { const w = 30 - k * 7, t = 24 + k * 10; return line(`M${85 - w - 8 + k * 2} 90C${85 - w} 82 ${85 - w} 72 ${85 - w} 58C${85 - w} ${t + 10} ${85 - w * 0.5} ${t} 85 ${t}S${85 + w} ${t + 10} ${85 + w} 58C${85 + w} 72 ${85 + w} 82 ${85 + w + 8 - k * 2} 90Z`, k); };
-const crescent = (k) => { // where two circles cross: the outer edge, then the inner one back
+export const crescent = (k) => { // where two circles cross: the outer edge, then the inner one back
   const r = 46 - k * 8, q = r * 0.8, d = r * 0.42, a = (r * r - q * q + d * d) / (2 * d), h = Math.sqrt(r * r - a * a), x = (85 + a).toFixed(1);
   return `<path d="M${x} ${(58 - h).toFixed(1)}A${r} ${r} 0 10${x} ${(58 + h).toFixed(1)}A${q.toFixed(1)} ${q.toFixed(1)} 0 11${x} ${(58 - h).toFixed(1)}Z" transform="rotate(-28 85 58)" style="--i:${k}"${k === 3 ? ' class="au"' : ""}/>`;
 };
@@ -45,7 +45,8 @@ const ART = {
   sources: range(4, (k) => line(`M${44 + k * 8} ${100 - k * 4 + 8}V${26 - k * 5}H${100 + k * 8}L${116 + k * 8} ${42 - k * 5}V${108 - k * 4}Z`, 3 - k)) + range(4, (k) => line(`M80 ${46 + k * 11}H${128 - (k % 2) * 12}`, k)) + circle(124, 84, 8, 0, "au"),
 };
 export const hasArt = (id) => id in ART;
-export const art = (id) => `<svg class="tile-art" viewBox="0 0 170 170" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">${ART[id]}</svg>`;
+export const frame = (inner) => `<svg class="tile-art" viewBox="0 0 170 170" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">${inner}</svg>`;
+export const art = (id) => frame(ART[id]);
 
 // 2.41.0: wide scenes for the parts of the day on Small Steps. The sun or moon stands where it
 // would be; everything meets one horizon.

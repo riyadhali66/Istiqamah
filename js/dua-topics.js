@@ -26,11 +26,6 @@ export const TOPICS = [
   ] },
 ];
 
-const IDS = TOPICS.flatMap(({ children }) => children.map(([id]) => id));
-// 2.33.0: every topic has its own picture, assets/topics/<id>.webp (objects only, transparent).
-export function duaArtwork(entry) {
-  return IDS.includes(entry.category) ? entry.category : IDS.find((id) => (entry.contexts || []).includes(id)) || "remembrance";
-}
 export const topicLabel = (id) => TOPICS.flatMap(({ children }) => children).find(([x]) => x === id)?.[1] || "";
 // The sets people count every day; the Dhikr page shows their progress.
 export const DHIKR_SETS = ["morning", "evening", "after-prayer", "sleep", "remembrance"];

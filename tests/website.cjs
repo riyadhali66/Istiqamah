@@ -11,7 +11,7 @@ const base = 'http://127.0.0.1:8791', server = spawn('python3', ['-m', 'http.ser
   await page.evaluate(() => document.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; })); await page.waitForTimeout(500);
   assert.equal(await page.locator('#times li').count(), 6); assert.match(await page.locator('#next').innerText(), /^(Fajr|Sunrise|Dhuhr|Asr|Maghrib|Isha) in /);
   const alAin = await page.locator('#times').innerText(); await page.locator('#city').selectOption({ label: 'London' }); assert.notEqual(await page.locator('#times').innerText(), alAin);
-  assert.equal(await page.locator('#wall li').count(), 26); assert.equal(await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).length), 0);
+  assert.equal(await page.locator('#wall li').count(), 26); await page.waitForFunction(() => document.querySelectorAll('#wall svg.tile-art').length === 26); assert.equal(await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).length), 0);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false); assert.deepEqual(problems, []);
   // Install the app, visit the website and the privacy page, then go offline: the app must still open.
   await page.goto(base + '/'); await page.waitForFunction(() => !!window.Istiqamah); await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {});

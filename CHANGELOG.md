@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.42.0 — Duas and Dhikr in the new look
+
+- All 26 dua topics have a line-art tile drawn for this project. They replace the 27 pictures of 2.33.0 and make the app about 370 KB smaller.
+- Duas: round buttons for All topics, Bookmarks, Rabbana duas and each section.
+- The card for the present set shows the morning or evening scene.
+- Readings are numbered; the number becomes a tick when a reading is complete today.
+- The texts, translations, counts and sources are unchanged. No saved-data changes.
+
 ## 2.41.0 — Small Steps, one part of the day at a time
 
 - Small Steps opens on the part of the day it is now. Buttons on top switch to another part; a finished part shows a tick.

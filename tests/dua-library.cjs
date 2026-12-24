@@ -22,7 +22,7 @@ async function run() {
   try {
     const context = await browser.newContext({ viewport: { width: 360, height: 840 }, reducedMotion: "reduce" });
     await context.route((url) => url.origin !== origin, (route) => route.abort());
-    await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.41.0", "seen"));
+    await context.addInitScript(() => localStorage.setItem("istiqamah.releaseSeen.2.42.0", "seen"));
     const page = await context.newPage();
     // In the morning, Morning adhkar is the "Now" card and leaves the list, so the hour is fixed.
     await page.clock.setFixedTime(new Date("2026-12-24T20:00:00+04:00"));
@@ -44,8 +44,8 @@ async function run() {
 
     const facts = await page.evaluate(async () => {
       const library = Istiqamah.adhkarLibrary;
-      const { recitedRefs } = await import("./js/read-aloud.js?v=2.41.0");
-      const { TOPICS } = await import("./js/dua-topics.js?v=2.41.0");
+      const { recitedRefs } = await import("./js/read-aloud.js?v=2.42.0");
+      const { TOPICS } = await import("./js/dua-topics.js?v=2.42.0");
       const topics = new Set(TOPICS.flatMap((topic) => topic.children.map(([id]) => id)));
       const prefs = Istiqamah.state.adhkarPrefs;
       const previous = prefs.category;
@@ -84,7 +84,7 @@ async function run() {
     await page.keyboard.press("Escape"); // 2.31.1: close the full-screen dua first
     await page.locator('[data-search-clear="duas"]').click();
     const morning = page.locator('[data-library-nav="topic"][data-topic="morning"]');
-    assert.equal(await morning.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0), true);
+    assert.equal(await morning.locator("svg.tile-art").isVisible(), true);
     await morning.click();
     const protection = page.locator('#duas-browse [data-library-entry="seen-morning-20"]');
     await protection.locator(":scope > summary").click();
@@ -121,8 +121,8 @@ async function run() {
     await page.locator('#dhikr-results [data-library-entry="seen-morning-9"]').waitFor();
     await page.locator('[data-search-clear="dhikr"]').click();
     await page.evaluate(async () => {
-      const { session } = await import("./js/session.js?v=2.41.0");
-      const { loadTranslations } = await import("./js/i18n.js?v=2.41.0");
+      const { session } = await import("./js/session.js?v=2.42.0");
+      const { loadTranslations } = await import("./js/i18n.js?v=2.42.0");
       await loadTranslations("ar");
       session.lang = "ar";
       Istiqamah.render();
@@ -131,7 +131,7 @@ async function run() {
     const overflow = await page.evaluate(() => {
       const main = document.querySelector("#dhikr-view");
       return [...main.querySelectorAll("*")].filter((el) => {
-        if (el.closest(".dd-star")) return false;
+        if (el.closest(".dd-star, .tile-art")) return false; // drawings are clipped by their tile
         const rect = el.getBoundingClientRect();
         return rect.width && (rect.right > innerWidth + 1 || rect.left < -1);
       }).map((el) => [el.tagName, el.className, el.getBoundingClientRect().width]);
@@ -145,7 +145,7 @@ async function run() {
       const folder = process.env.DUA_SCREENSHOT_DIR;
       await page.screenshot({ path: `${folder}/morning-ar.png` });
       await page.evaluate(async () => {
-        const { session } = await import("./js/session.js?v=2.41.0");
+        const { session } = await import("./js/session.js?v=2.42.0");
         session.lang = "en";
         Istiqamah.render();
       });
