@@ -1,13 +1,13 @@
-import { session } from './session.js?v=2.40.0';
-import { t } from './i18n.js?v=2.40.0';
-import { esc } from './utils.js?v=2.40.0';
+import { session } from './session.js?v=2.41.0';
+import { t } from './i18n.js?v=2.41.0';
+import { esc } from './utils.js?v=2.41.0';
 let dismissed=false;
 export function releaseNotes(){
- if(dismissed || !session.state.onboarded || session.storageError || localStorage.getItem('istiqamah.releaseSeen.2.40.0'))return;
+ if(dismissed || !session.state.onboarded || session.storageError || localStorage.getItem('istiqamah.releaseSeen.2.41.0'))return;
  if(document.querySelector('dialog[open]') || document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return;
  let sheet=document.querySelector('#release-notes');
  if(!sheet){sheet=document.createElement('dialog');sheet.id='release-notes';sheet.setAttribute('aria-labelledby','release-title');document.body.append(sheet);}
- sheet.innerHTML=`<h2 id="release-title">${esc(t("What's new in 2.40.0"))}</h2><p>${esc(t("Progress has come alive: a glass that fills with water, a sleep dial, and a card for each habit with a dot for every day."))}</p><button class="btn" id="release-dismiss">${esc(t('Continue'))}</button>`;
- const dismiss=()=>{dismissed=true;try{localStorage.setItem('istiqamah.releaseSeen.2.40.0','seen');sheet.close();}catch{sheet.close();}};
+ sheet.innerHTML=`<h2 id="release-title">${esc(t("What's new in 2.41.0"))}</h2><p>${esc(t("Small Steps shows one part of the day at a time, with its own picture and only the steps you chose."))}</p><button class="btn" id="release-dismiss">${esc(t('Continue'))}</button>`;
+ const dismiss=()=>{dismissed=true;try{localStorage.setItem('istiqamah.releaseSeen.2.41.0','seen');sheet.close();}catch{sheet.close();}};
  sheet.querySelector('button').onclick=dismiss;sheet.oncancel=e=>{e.preventDefault();dismiss();};sheet.showModal();
 }

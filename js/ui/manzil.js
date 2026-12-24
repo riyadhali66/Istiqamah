@@ -3,13 +3,13 @@
 // King Fahd Quran Complex Uthmani Hafs Arabic and Marmaduke Pickthall's English (1930, public
 // domain). Nothing is written, translated or edited here; verses are only shown in order.
 // "Mark Manzil completed" ticks a Manzil intention for today, so it counts in the score and streak.
-import { session } from "../session.js?v=2.40.0";
-import { t } from "../i18n.js?v=2.40.0";
-import { esc, icon, featureIcon, toast } from "../utils.js?v=2.40.0";
-import { today } from "../dates.js?v=2.40.0";
-import { getDay, save, syncTodayHabits } from "../records.js?v=2.40.0";
-import { render, celebrate } from "./core.js?v=2.40.0";
-import { translationToggle, showTranslation } from "../translation-pref.js?v=2.40.0";
+import { session } from "../session.js?v=2.41.0";
+import { t } from "../i18n.js?v=2.41.0";
+import { esc, icon, featureIcon, toast } from "../utils.js?v=2.41.0";
+import { today } from "../dates.js?v=2.41.0";
+import { getDay, save, syncTodayHabits } from "../records.js?v=2.41.0";
+import { render, celebrate } from "./core.js?v=2.41.0";
+import { translationToggle, showTranslation } from "../translation-pref.js?v=2.41.0";
 
 export const HABIT = { id: "manzil", label: "Manzil", category: "Faith", target: 1, unit: "", weight: 1 };
 const SIZE_KEY = "istiqamah.manzilSize", MODE_KEY = "istiqamah.manzilMode";
@@ -21,7 +21,7 @@ const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : sessio
 let data = null, loading = null;
 export function loadManzil() {
   if (data) return Promise.resolve(data);
-  return (loading ??= fetch("data/manzil.json?v=2.40.0").then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then((d) => (data = d)).catch((e) => { loading = null; throw e; }));
+  return (loading ??= fetch("data/manzil.json?v=2.41.0").then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then((d) => (data = d)).catch((e) => { loading = null; throw e; }));
 }
 export const manzilDone = (key = today()) => (getDay(key).values?.manzil || 0) >= 1;
 const ui = () => (session.manzil ??= { i: 0 });
@@ -38,7 +38,7 @@ export function setManzilDone(done) {
 // ---- Toolkit feature card (Today) ----
 export function manzilCard() {
   const done = manzilDone();
-  return `<article class="manzil-feature ${done ? "done" : ""}" id="manzil-card"><span class="manzil-icon">${featureIcon("manzil")}</span><div class="mf-text"><h3>${t("Manzil")}</h3><p>${t("Verses of protection & ruqyah")}</p></div><span class="mf-badge ${done ? "on" : ""}">${done ? `${icon("check")} ${t("Done today")}` : t("Not yet today")}</span><button class="mf-go" data-manzil="open">${t("Recite")} →</button></article>`;
+  return `<article class="manzil-feature ${done ? "done" : ""}" id="manzil-card"><span class="manzil-icon">${featureIcon("manzil")}</span><div class="mf-text"><h3>${t("Manzil")}</h3><p>${t("Verses of protection & ruqyah")}</p></div><span class="mf-badge ${done ? "on" : ""}">${done ? `${icon("check")} ${t("Done today")}` : t("Not yet today")}</span><button class="mf-go" data-manzil="open">${t("Recite")} <span class="flip-rtl arrow" aria-hidden="true">→</span></button></article>`;
 }
 
 // ---- Reader ----
@@ -58,7 +58,7 @@ function body(d) {
   if (mode === "step") {
     const i = Math.min(ui().i, total - 1), v = d.verses[i], prev = d.verses[i - 1];
     const newPassage = !prev || prev.s !== v.s || prev.a !== v.a - 1;
-    return `<section class="card manzil-step" id="manzil-step" tabindex="0" aria-label="${t("Verse")} ${i + 1} / ${total}">${newPassage ? heading(d, v) : `<p class="subtle manzil-cont">${esc(d.surahs[v.s].en)}</p>`}${verse(v, i)}<div class="row between manzil-nav"><button class="btn secondary" data-manzil="step" data-value="-1" ${i === 0 ? "disabled" : ""}>← ${t("Previous")}</button>${i === total - 1 ? doneButton() : `<button class="btn" data-manzil="step" data-value="1">${t("Next")} →</button>`}</div></section>`;
+    return `<section class="card manzil-step" id="manzil-step" tabindex="0" aria-label="${t("Verse")} ${i + 1} / ${total}">${newPassage ? heading(d, v) : `<p class="subtle manzil-cont">${esc(d.surahs[v.s].en)}</p>`}${verse(v, i)}<div class="row between manzil-nav"><button class="btn secondary" data-manzil="step" data-value="-1" ${i === 0 ? "disabled" : ""}><span class="flip-rtl arrow" aria-hidden="true">←</span> ${t("Previous")}</button>${i === total - 1 ? doneButton() : `<button class="btn" data-manzil="step" data-value="1">${t("Next")} <span class="flip-rtl arrow" aria-hidden="true">→</span></button>`}</div></section>`;
   }
   let html = "", prev = null;
   d.verses.forEach((v, i) => {

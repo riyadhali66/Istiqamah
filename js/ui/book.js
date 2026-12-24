@@ -1,7 +1,7 @@
-import { session } from "../session.js?v=2.40.0";
-import { t } from "../i18n.js?v=2.40.0";
-import { esc, toast } from "../utils.js?v=2.40.0";
-import { render } from "./core.js?v=2.40.0";
+import { session } from "../session.js?v=2.41.0";
+import { t } from "../i18n.js?v=2.41.0";
+import { esc, toast } from "../utils.js?v=2.41.0";
+import { render } from "./core.js?v=2.41.0";
 
 const books = {
   wudu: {
@@ -37,7 +37,7 @@ async function load(lang) {
   if (pending.has(lang)) return;
   pending.add(lang);
   try {
-    const response = await fetch(new URL(`../../data/guides-v2/${lang}.json?v=2.40.0`, import.meta.url));
+    const response = await fetch(new URL(`../../data/guides-v2/${lang}.json?v=2.41.0`, import.meta.url));
     if (!response.ok) throw Error();
     const pack = await response.json();
     if (pack.language !== lang) throw Error();
@@ -118,8 +118,8 @@ export function bookView() {
     <h1>${esc(t(title))}</h1>
     <nav class="book-pills" data-noswipe aria-label="${esc(t(title))}">${numbered ? pill(-1, t("All")) : ""}${labels.map((_, i) => pill(i, label(i))).join("")}</nav>
     ${selected === -1 ? topics.map(topic).join("") : topic(topics[selected], selected)}
-    <footer>${selected > 0 ? pill(selected - 1, "← " + t("Previous")) : ""}
-    ${selected >= 0 && selected < topics.length - 1 ? pill(selected + 1, t("Next") + " →") : ""}</footer>
+    <footer>${selected > 0 ? pill(selected - 1, (document.documentElement.dir === "rtl" ? "→ " : "← ") + t("Previous")) : ""}
+    ${selected >= 0 && selected < topics.length - 1 ? pill(selected + 1, t("Next") + (document.documentElement.dir === "rtl" ? " ←" : " →")) : ""}</footer>
   </section>`;
 }
 

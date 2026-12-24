@@ -1597,5 +1597,11 @@
   "{done} of {total} days": "{total} günün {done} günü",
   "Five prayers": "Beş vakit namaz",
   "Progress has come alive: a glass that fills with water, a sleep dial, and a card for each habit with a dot for every day.": "İlerleme sayfası canlandı: suyla dolan bir bardak, uyku göstergesi ve her gün için bir noktalı alışkanlık kartları.",
-  "What's new in 2.40.0": "2.40.0 sürümünde yenilikler"
+  "What's new in 2.40.0": "2.40.0 sürümünde yenilikler",
+  "Begin small,": "Küçük başla,",
+  "stay steady.": "istikrarlı ol.",
+  "You can add, when you are ready": "Hazır olduğunda ekleyebilirsin",
+  "Parts of the day": "Günün bölümleri",
+  "Small Steps shows one part of the day at a time, with its own picture and only the steps you chose.": "Küçük Adımlar artık günün bir bölümünü gösterir: kendi resmi ve yalnızca seçtiğiniz adımlarla.",
+  "What's new in 2.41.0": "2.41.0 sürümünde yenilikler"
 }

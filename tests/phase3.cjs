@@ -8,13 +8,13 @@ const base = 'http://127.0.0.1:8768', server = spawn('python3', ['-m', 'http.ser
 const shots = path.resolve('docs/screenshots/release-2.21.1');
 let browser, n = 0;
 const check = async (name, fn) => { await fn(); console.log(`PASS Phase 3 ${++n}: ${name}`); };
-const V = '?v=2.40.0';
+const V = '?v=2.41.0';
 (async () => {
   for (let i = 0; i < 50; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise(r => setTimeout(r, 100)); }
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox'] });
   fs.mkdirSync(shots, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', acceptDownloads: true });
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.40.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.41.0', 'seen'));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Thursday 10 December 2026, morning (Dubai).
@@ -56,14 +56,15 @@ const V = '?v=2.40.0';
     const fire = (heading, extra = {}) => page.evaluate(({ heading, extra }) => {
       const type = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
       const e = new Event(type); Object.assign(e, { alpha: (360 - heading) % 360, absolute: true }, extra); window.dispatchEvent(e);
+      // Read at once: headless Chromium may send an empty sensor event right after.
+      return { text: document.querySelector('#qibla-status').textContent, heading: +document.querySelector('#qibla-rose').getAttribute('data-heading') };
     }, { heading, extra });
-    await fire(bearing);
-    assert.equal(await page.locator('#qibla-status').innerText(), 'You are facing the Qibla.');
-    assert(Math.abs(+(await page.locator('#qibla-rose').getAttribute('data-heading')) - bearing) < 0.2);
-    await fire((bearing + 40) % 360);
-    assert.match(await page.locator('#qibla-status').innerText(), /Turn left/);
-    await fire((bearing + 320) % 360);
-    assert.match(await page.locator('#qibla-status').innerText(), /Turn right/);
+    // The app listens once the browser has allowed the sensor, a moment after the tap.
+    let facing; for (let i = 0; i < 50; i++) { facing = await fire(bearing); if (Number.isFinite(facing.heading) && facing.heading) break; await page.waitForTimeout(50); }
+    assert.equal(facing.text, 'You are facing the Qibla.');
+    assert(Math.abs(facing.heading - bearing) < 0.2);
+    assert.match((await fire((bearing + 40) % 360)).text, /Turn left/);
+    assert.match((await fire((bearing + 320) % 360)).text, /Turn right/);
     // iPhone-style event: webkitCompassHeading wins over alpha.
     await fire(0, { webkitCompassHeading: bearing, absolute: false, alpha: 123 });
     assert.equal(await page.locator('#qibla-status').innerText(), 'You are facing the Qibla.');
@@ -219,7 +220,8 @@ const V = '?v=2.40.0';
     assert.match(await page.locator('#dhul-hijjah-card').innerText(), /Tomorrow is the Day of Arafah/);
     await page.locator('[data-faith="dhul-hijjah"][data-field="fasted"]').check();
     assert.deepEqual(await page.evaluate(() => Istiqamah.state.days['2027-05-14'].dhulHijjah), { fasted: true });
-    await page.locator('#dhul-hijjah-card').screenshot({ path: path.join(shots, 'dhul-hijjah-en-light.png') });
+    // The page may redraw the card while it is being pictured; take the new one then.
+    for (let i = 0; ; i++) { try { await page.locator('#dhul-hijjah-card').screenshot({ path: path.join(shots, 'dhul-hijjah-en-light.png') }); break; } catch (e) { if (i > 2) throw e; } }
     await at('2027-05-16T09:00:00+04:00'); await nav('progress'); await nav('tools');
     assert.equal(await page.locator('[data-faith="dhul-hijjah"][data-field="fasted"]').count(), 0, 'Eid: no fasting checkbox');
     assert.equal(await f('return m.setDhulHijjah("fasted",true)'), false);
@@ -300,7 +302,7 @@ const V = '?v=2.40.0';
     // A real stored schema 3 record upgrades on load with its exact bytes kept.
     const c2 = await browser.newContext({ timezoneId: 'Asia/Dubai' }), p2 = await c2.newPage();
     const v3 = await page.evaluate(() => { const s = structuredClone(Istiqamah.state); s.schemaVersion = 3; delete s.faith; for (const d of Object.values(s.days)) { delete d.prayerStatus; delete d.qadaAuto; delete d.qadaMade; delete d.jumuah; delete d.dhulHijjah; delete d.hifz; } return JSON.stringify(s); });
-    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.40.0', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
+    await c2.addInitScript(raw => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('istiqamah.v1', raw); localStorage.setItem('istiqamah.releaseSeen.2.41.0', 'seen'); sessionStorage.setItem('seeded', '1'); } }, v3);
     await p2.goto(base); await p2.waitForFunction(() => window.Istiqamah?.state.schemaVersion === 4);
     assert.equal(await p2.evaluate(() => localStorage.getItem('istiqamah.migration.v4')), v3);
     assert.equal(await p2.evaluate(() => JSON.parse(localStorage.getItem('istiqamah.v1')).schemaVersion), 4);

@@ -46,3 +46,22 @@ const ART = {
 };
 export const hasArt = (id) => id in ART;
 export const art = (id) => `<svg class="tile-art" viewBox="0 0 170 170" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">${ART[id]}</svg>`;
+
+// 2.41.0: wide scenes for the parts of the day on Small Steps. The sun or moon stands where it
+// would be; everything meets one horizon.
+const HORIZON = 112;
+const glow = (x, y, r, n, gap) => range(n, (k) => circle(x, y, r + k * gap, k));
+const stars = (list) => list.map(([x, y, s = 3], i) => line(`M${x - s} ${y}H${x + s}M${x} ${y - s}V${y + s}`, i / 2, true)).join("");
+const bigMoon = (x, y, scale) => `<g transform="translate(${x - 85 * scale} ${y - 58 * scale}) scale(${scale})">${range(4, crescent)}</g>`;
+const water = (x, n) => range(n, (k) => line(`M${x - 46 + k * 9} ${HORIZON + 8 + k * 7}H${x + 46 - k * 9}`, k, true));
+const SCENES = {
+  night: bigMoon(177, 60, 1.05) + stars([[62, 34, 4], [104, 70], [34, 78], [250, 30], [292, 66, 4], [326, 38]]),
+  fajr: glow(177, HORIZON, 26, 7, 21) + circle(177, HORIZON, 13, 0, "au") + rays(177, HORIZON, 17, 6, 9) + stars([[48, 26], [306, 32]]),
+  morning: glow(112, 78, 28, 7, 20) + circle(112, 78, 15, 0, "au") + spokes(112, 78, 19, 6, 14, 14),
+  dhuhr: glow(177, 54, 30, 7, 20) + circle(177, 54, 16, 0, "au") + spokes(177, 54, 21, 8, 16, 16),
+  asr: glow(244, 74, 28, 7, 20) + circle(244, 74, 16, 0, "au") + range(5, (k) => line(`M${206 - k * 14} ${HORIZON}V${88 + k * 3}`, k / 2, true)),
+  maghrib: glow(177, HORIZON, 44, 6, 21) + circle(177, HORIZON, 30, 0, "au") + circle(177, HORIZON, 22, 1, "au"),
+  isha: range(5, (k) => line(`M${177 - 62 + k * 10} ${HORIZON}V${78 + k * 4}C${177 - 62 + k * 10} ${52 + k * 6} ${177 - 18 + k * 3} ${46 + k * 7} 177 ${26 + k * 10}C${177 + 18 - k * 3} ${46 + k * 7} ${177 + 62 - k * 10} ${52 + k * 6} ${177 + 62 - k * 10} ${78 + k * 4}V${HORIZON}`, k)) + line(`M86 ${HORIZON}V44L91 32 96 44V${HORIZON}M258 ${HORIZON}V44L263 32 268 44V${HORIZON}M84 58H98M256 58H270`, 1) + line("M181 22a7 7 0 11-6-11 5.500 5.500 0 006 11z", 0, true) + stars([[42, 40], [312, 30, 4], [332, 74]]),
+  day: range(4, (k) => line(`M${36 + k * 16} ${HORIZON}A${141 - k * 16} ${96 - k * 13} 0 01${318 - k * 16} ${HORIZON}`, k)) + [0, 0.25, 0.5, 0.75, 1].map((f, i) => { const a = Math.PI * (1 - f); return circle((177 + Math.cos(a) * 141).toFixed(1), (HORIZON - Math.sin(a) * 96).toFixed(1), i === 2 ? 7 : 5, i, "au"); }).join(""),
+};
+export const scene = (id) => `<svg class="tile-art" viewBox="0 0 354 172" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><defs><clipPath id="sky-${id}"><rect x="-200" y="-60" width="760" height="${HORIZON + 60}"/></clipPath></defs><g clip-path="url(#sky-${id})">${SCENES[id]}</g>${line(`M-200 ${HORIZON}H560`, 0, true)}${["fajr", "maghrib"].includes(id) ? water(177, 4) : ""}</svg>`;

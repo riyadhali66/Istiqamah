@@ -1,13 +1,15 @@
 // 2.35.0: the Small Steps page: today's steps grouped by prayer, each one ticked here or
 // opened in its own screen, and the optional 30-day challenge.
-import { session } from "../session.js?v=2.40.0";
-import { t } from "../i18n.js?v=2.40.0";
-import { esc, icon, toast } from "../utils.js?v=2.40.0";
-import { today, offsetDay } from "../dates.js?v=2.40.0";
-import { prayerService } from "../prayer.js?v=2.40.0";
-import { save, getDay, dayHabits, isPaused, logHabit, syncTodayHabits } from "../records.js?v=2.40.0";
-import { render } from "./core.js?v=2.40.0";
-import { ROUTINE, STEPS, stepById, toHabit, lastThird, routineDefaults, challengeDay, dayShare, CHALLENGE_DAYS } from "../routine-model.js?v=2.40.0";
+import { session } from "../session.js?v=2.41.0";
+import { t } from "../i18n.js?v=2.41.0";
+import { esc, icon, toast } from "../utils.js?v=2.41.0";
+import { today, offsetDay } from "../dates.js?v=2.41.0";
+import { prayerService } from "../prayer.js?v=2.41.0";
+import { save, getDay, dayHabits, isPaused, logHabit, syncTodayHabits } from "../records.js?v=2.41.0";
+import { render } from "./core.js?v=2.41.0";
+import { lead } from "./heading.js?v=2.41.0";
+import { scene } from "./art.js?v=2.41.0";
+import { ROUTINE, STEPS, stepById, toHabit, lastThird, routineDefaults, challengeDay, dayShare, CHALLENGE_DAYS } from "../routine-model.js?v=2.41.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang).format(n);
 const routine = () => ({ ...routineDefaults(), ...session.state.settings.routine });
@@ -31,20 +33,34 @@ export function routineLink(where) {
   return `<button class="card routine-link" data-action="tool" data-id="routine"><span class="tool-icon">${icon("today")}</span><span class="rl-text"><strong>${t("Small Steps")}</strong><small>${note}</small></span><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron"/></svg></button>`;
 }
 
-function groupTime(id, prayers) {
-  const at = (name) => prayers.find((p) => p.name === name)?.date;
-  if (id === "night") {
-    const before = prayerService.calculate(offsetDay(today(), -1)).find((p) => p.name === "Maghrib")?.date;
-    const third = before && at("Fajr") && lastThird(before, at("Fajr"));
-    return third ? `<small>${t("Last third of the night from {time}").replace("{time}", `<time>${esc(prayerService.format(third))}</time>`)}</small>` : "";
-  }
-  const date = at(id[0].toUpperCase() + id.slice(1));
-  return date ? `<time>${esc(prayerService.format(date))}</time>` : "";
+// ---- The parts of the day ----
+const PHASE = { Fajr: "fajr", Sunrise: "morning", Dhuhr: "dhuhr", Asr: "asr", Maghrib: "maghrib", Isha: "isha" };
+const AFTER = { fajr: "sunrise", morning: "Dhuhr", dhuhr: "Asr", asr: "Maghrib", maghrib: "Isha" };
+const byName = (prayers, name) => prayers.find((p) => p.name === name)?.date;
+function nightThird(prayers) {
+  const before = byName(prayerService.calculate(offsetDay(today(), -1)), "Maghrib"), fajr = byName(prayers, "Fajr");
+  return before && fajr ? lastThird(before, fajr) : null;
 }
+// The part it is now; by the clock alone while no location is set.
+function currentPart(prayers) {
+  if (!prayers.length) { const h = new Date().getHours(); return h < 4 ? "night" : h < 7 ? "fajr" : h < 12 ? "morning" : h < 15 ? "dhuhr" : h < 18 ? "asr" : h < 19 ? "maghrib" : "isha"; }
+  const third = nightThird(prayers), fajr = byName(prayers, "Fajr");
+  if (third && Date.now() >= +third && Date.now() < +fajr) return "night";
+  return PHASE[prayerService.phase()?.name] || "fajr";
+}
+function partTime(id, prayers) {
+  const f = (d) => `<time>${esc(prayerService.format(d))}</time>`;
+  const from = id === "night" ? nightThird(prayers) : id === "morning" ? prayerService.sunrise(today()) : byName(prayers, id[0].toUpperCase() + id.slice(1));
+  if (!from) return "";
+  if (id === "night") return t("Last third of the night from {time}").replace("{time}", f(from));
+  const to = AFTER[id] === "sunrise" ? prayerService.sunrise(today()) : byName(prayers, AFTER[id]);
+  return `<bdi>${f(from)}</bdi>${to ? ` – <bdi>${f(to)}</bdi>` : ""}`;
+}
+const isDone = (s, d, habits) => { const h = habits.find((x) => x.id === s.id); return !!h && (d.values[s.id] || 0) >= h.target; };
 
 function row(s, d, habits) {
   const h = habits.find((x) => x.id === s.id), name = esc(t(h?.label || s.label));
-  if (!h) return `<li class="rt-item off" data-step="${s.id}"><div class="rt-name"><span>${name}</span>${s.optional ? `<small>${t("Optional")}</small>` : ""}</div><button class="pillbtn" data-routine="add" data-id="${s.id}" aria-label="${t("Add")}: ${name}">＋ ${t("Add")}</button></li>`;
+  if (!h) return "";
   const val = d.values[s.id] || 0, done = val >= h.target, paused = isPaused(h, d), counted = h.unit === "times" && h.target > 1;
   const sub = paused ? t("Paused — streak protected") : counted ? `<bdi dir="ltr">${nf(val)} / ${nf(h.target)}</bdi>` : h.target > 1 ? `${nf(h.target)} ${esc(t(h.unit))}` : s.hint ? t(s.hint) : "";
   const end = session.routineEdit && !s.prayer ? `<button class="pillbtn ghost" data-routine="remove" data-id="${s.id}" aria-label="${t("Remove")}: ${name}">${t("Remove")}</button>`
@@ -52,6 +68,8 @@ function row(s, d, habits) {
     : s.open ? `<button class="iconbtn rt-open" data-routine="open" data-id="${s.id}" aria-label="${t("Open")}: ${name}"><svg class="icon flip-rtl" aria-hidden="true"><use href="#i-chevron"/></svg></button>` : "";
   return `<li class="rt-item ${done ? "done" : ""}" data-step="${s.id}"><button class="check ${done ? "done" : ""}" data-action="check" data-id="${s.id}" aria-label="${name}" aria-pressed="${done}" ${paused ? "disabled" : ""}>${icon("check")}</button><div class="rt-name"><span>${name}</span>${sub ? `<small>${sub}</small>` : ""}</div>${end}</li>`;
 }
+
+const addPill = (s) => { const name = esc(t(s.label)); return `<li data-step="${s.id}"><button class="rt-add" data-routine="add" data-id="${s.id}" aria-label="${t("Add")}: ${name}"><span aria-hidden="true">＋</span> <span class="rt-add-name">${name}</span>${s.optional ? ` <small>${t("Optional")}</small>` : ""}</button></li>`; };
 
 function challenge() {
   const r = routine(), c = challengeDay(r.start, today());
@@ -68,15 +86,25 @@ function challenge() {
 <div class="row section-gap">${c.over ? `<button class="btn" data-routine="start">${t("Start again")}</button>` : ""}<button class="linkbtn" data-routine="stop">${t("End challenge")}</button></div></section>`;
 }
 
+const RING = 2 * Math.PI * 26;
 export function view_routine() {
   session.selectedDate = today(); // the steps below are always today's
   const d = getDay(today()), habits = dayHabits(today()), prayers = prayerService.calculate(today()), p = routineProgress(), left = missing();
-  const added = STEPS.some((s) => !s.prayer && has(s.id));
-  return `<div class="stack routine-page"><section class="card rt-head"><div class="cardhead"><h1>${t("Small Steps")}</h1><span class="badge">${stepsText(p)}</span></div>
-<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.done}" aria-label="${t("Small Steps")}"><div style="width:${Math.round((100 * p.done) / Math.max(1, p.total))}%"></div></div>
+  const added = STEPS.some((s) => !s.prayer && has(s.id)), now = currentPart(prayers);
+  const part = ROUTINE.some(([id]) => id === session.routinePart) ? session.routinePart : now;
+  const [, label, items] = ROUTINE.find(([id]) => id === part);
+  const mine = items.filter((s) => habits.some((h) => h.id === s.id)), others = items.filter((s) => !mine.includes(s));
+  const share = p.total ? p.done / p.total : 0;
+  // The chosen part stays in sight in its row; the page itself does not move.
+  queueMicrotask(() => { const row = document.querySelector(".rt-parts"), on = row?.querySelector('[aria-pressed="true"]'); if (on) row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - on.offsetWidth) / 2; });
+  return `<div class="stack routine-page">${lead(t("Small Steps"), "Begin small,", "stay steady.")}
+<div class="rt-parts" role="group" aria-label="${t("Parts of the day")}">${ROUTINE.map(([id, name, list]) => { const own = list.filter((s) => habits.some((h) => h.id === s.id)), full = own.length > 0 && own.every((s) => isDone(s, d, habits)); return `<button class="rt-part ${full ? "full" : ""}" data-routine="part" data-id="${id}" aria-pressed="${id === part}">${full ? `${icon("check")}<span class="sr-only">${t("Done")}:</span>` : id === now ? '<i class="now" aria-hidden="true"></i>' : ""}${t(name)}</button>`; }).join("")}</div>
+<section class="rt-group" data-group="${part}"><div class="art-tile rt-scene">${scene(part)}<div class="rt-title"><h2>${t(label)}</h2><small>${partTime(part, prayers)}</small></div></div>
+${mine.length ? `<div class="card rt-list"><ul>${mine.map((s) => row(s, d, habits)).join("")}</ul></div>` : ""}
+${others.length ? `<div class="card rt-more"><p class="muted">${t("You can add, when you are ready")}</p><ul>${others.map(addPill).join("")}</ul></div>` : ""}</section>
+<section class="card rt-head"><div class="rt-sum"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/>${share ? `<circle class="bar" cx="30" cy="30" r="26" stroke-dasharray="${RING.toFixed(1)}" stroke-dashoffset="${(RING * (1 - share)).toFixed(1)}"/>` : ""}</svg><div role="progressbar" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.done}" aria-label="${t("Small Steps")}"><strong>${stepsText(p)}</strong><small>${t("Today")}</small></div></div>
 <p class="muted">${t("Add only what you can keep. Every step you add counts in your daily score.")}</p>
-<div class="row wrap">${left.length ? `<button class="btn" data-routine="add-all">${t("Add all steps")} · ${nf(left.length)}</button>` : ""}${added ? `<button class="linkbtn" data-routine="edit" aria-pressed="${!!session.routineEdit}">${t(session.routineEdit ? "Done" : "Remove steps")}</button>` : ""}</div></section>
-${ROUTINE.map(([id, label, items]) => `<section class="card rt-group" data-group="${id}"><div class="rt-title"><h2>${t(label)}</h2>${groupTime(id, prayers)}</div><ul>${items.map((s) => row(s, d, habits)).join("")}</ul></section>`).join("")}
+<div class="row wrap">${left.length ? `<button class="linkbtn" data-routine="add-all">${t("Add all steps")} · ${nf(left.length)}</button>` : ""}${added ? `<button class="linkbtn" data-routine="edit" aria-pressed="${!!session.routineEdit}">${t(session.routineEdit ? "Done" : "Remove steps")}</button>` : ""}</div></section>
 ${challenge()}</div>`;
 }
 
@@ -95,6 +123,7 @@ export function openStep(id) {
 }
 
 document.addEventListener("click", (event) => {
+  if (event.target.closest?.(".routine-link")) session.routinePart = null; // a fresh visit opens on the part it is now
   const el = event.target.closest?.("[data-routine]");
   if (!el || el.disabled) return;
   const { routine: action, id, value } = el.dataset;
@@ -102,6 +131,7 @@ document.addEventListener("click", (event) => {
     if (session.state.habits.length + steps.length > 100) return toast("A maximum of 100 habits is supported.");
     session.state.habits.push(...steps.map(toHabit)); syncTodayHabits(); render();
   };
+  if (action === "part") { session.routinePart = id; return render(); }
   if (action === "open") return openStep(id);
   if (action === "add") return has(id) || add([stepById(id)]);
   if (action === "add-all") return add(missing());
