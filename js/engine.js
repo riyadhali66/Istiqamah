@@ -1,4 +1,4 @@
-import { session } from "./session.js?v=2.37.0";
+import { session } from "./session.js?v=2.37.1";
 
 const engine = {
   generate(p) {
