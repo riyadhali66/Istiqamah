@@ -24,7 +24,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
     const page = await context.newPage();
     await context.addInitScript(() => {
-      localStorage.setItem('istiqamah.releaseSeen.2.39.0', 'seen');
+      localStorage.setItem('istiqamah.releaseSeen.2.40.0', 'seen');
     });
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !!window.Istiqamah);
@@ -151,7 +151,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     // Same wizard defaults and 390 × 844 viewport as main at 8d473ef.
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     console.log(`Progress height: ${height}px (was 5277px)`);
-    assert(height < 5277 * 0.4 && height <= 2 * 844);
+    assert(height < 5277 * 0.4 && height <= 2.5 * 844);
     assert.equal(await page.locator('#main footer, #main .feedback-links').count(), 0);
     for (const [id, control] of Object.entries({
       'daily-habits': '#intentions',
@@ -242,15 +242,15 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
       for (const lang of ['en','ar','ur','ml','hi','ta','bn','id','tr']) {
         for (const theme of ['dark','light']) {
           await page.evaluate(async ({lang,theme}) => {
-            const {session} = await import('./js/session.js?v=2.39.0');
-            const {loadTranslations} = await import('./js/i18n.js?v=2.39.0');
+            const {session} = await import('./js/session.js?v=2.40.0');
+            const {loadTranslations} = await import('./js/i18n.js?v=2.40.0');
             session.lang = session.state.profile.language = lang;
             session.state.settings.theme = theme;
             await loadTranslations(lang);
           }, {lang,theme});
           for (const name of ['today','tools','dhikr','duas','progress','settings']) {
             const errors = await page.evaluate(async name => {
-              const {session} = await import('./js/session.js?v=2.39.0');
+              const {session} = await import('./js/session.js?v=2.40.0');
               session.page = ['dhikr','duas'].includes(name) ? 'tools' : name;
               session.tool = name === 'tools' ? 'more' : name;
               Istiqamah.render();

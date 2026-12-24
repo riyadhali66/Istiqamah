@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.40.0 — Progress comes alive
+
+- Water: a glass that fills with moving water. A drop falls and the level rises with each glass. The same glass is used in the habit list.
+- Sleep: a dial from 0 to 12 hours. Drag it, use the keyboard, or tap −30 / +30 minutes.
+- Five prayers and up to four habits each have a card with a ring, a dot for every day of the month and one button for today.
+- Larger numbers, a wider week chart with today in gold, and a two-line heading.
+- On phones, water and sleep share one swipe row and the habit cards share another.
+- Fixed: in Arabic and Urdu the large Progress numbers showed their digits in reverse order (38 as 83).
+- With reduced motion on, the water is still and changes level at once.
+- No saved-data changes: these cards use the habits you already have.
+
 ## 2.39.0 — One look: line art, day rings and logo
 
 - Today opens with the date, the salam and one short line. The prayer card is unchanged.

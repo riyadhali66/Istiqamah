@@ -1,34 +1,35 @@
 // Today brings the prayer log, habits and worship shortcuts together.
-import { ramadanHome } from "./ramadan.js?v=2.39.0";
-import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.39.0";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.39.0";
-import { feelingCard } from "./feeling.js?v=2.39.0";
-import { skillNudgeCard } from "./skills.js?v=2.39.0";
-import { recoveryCard } from "./recovery.js?v=2.39.0";
-import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.39.0";
-import { session } from "../session.js?v=2.39.0";
-import { prayerService } from "../prayer.js?v=2.39.0";
-import { quranService } from "../quran.js?v=2.39.0";
-import { hadithService } from "../hadith.js?v=2.39.0";
-import { contentService } from "../content.js?v=2.39.0";
-import { engine } from "../engine.js?v=2.39.0";
-import { t } from "../i18n.js?v=2.39.0";
-import { esc, icon } from "../utils.js?v=2.39.0";
-import { today } from "../dates.js?v=2.39.0";
-import { hijriService } from "../hijri.js?v=2.39.0";
-import { cachedPlace, resolvePlace } from "../places.js?v=2.39.0";
-import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.39.0";
-import { currentSchedule } from "../schedule.js?v=2.39.0";
-import { rollMarkup } from "./core.js?v=2.39.0";
-import { speakButton } from "../read-aloud.js?v=2.39.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.39.0";
-import { rhythmCard } from "./rhythm.js?v=2.39.0";
-import { quickJumpRow } from "./toolkit.js?v=2.39.0";
-import "./inspiration.js?v=2.39.0";
-import { routineLink } from "./routine.js?v=2.39.0";
-import { scene } from "./scene.js?v=2.39.0";
-import { treeCard } from "./tree.js?v=2.39.0";
-import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.39.0";
+import { ramadanHome } from "./ramadan.js?v=2.40.0";
+import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.40.0";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.40.0";
+import { feelingCard } from "./feeling.js?v=2.40.0";
+import { skillNudgeCard } from "./skills.js?v=2.40.0";
+import { recoveryCard } from "./recovery.js?v=2.40.0";
+import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.40.0";
+import { session } from "../session.js?v=2.40.0";
+import { prayerService } from "../prayer.js?v=2.40.0";
+import { quranService } from "../quran.js?v=2.40.0";
+import { hadithService } from "../hadith.js?v=2.40.0";
+import { contentService } from "../content.js?v=2.40.0";
+import { engine } from "../engine.js?v=2.40.0";
+import { t } from "../i18n.js?v=2.40.0";
+import { esc, icon } from "../utils.js?v=2.40.0";
+import { today } from "../dates.js?v=2.40.0";
+import { hijriService } from "../hijri.js?v=2.40.0";
+import { cachedPlace, resolvePlace } from "../places.js?v=2.40.0";
+import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.40.0";
+import { currentSchedule } from "../schedule.js?v=2.40.0";
+import { rollMarkup } from "./core.js?v=2.40.0";
+import { speakButton } from "../read-aloud.js?v=2.40.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.40.0";
+import { rhythmCard } from "./rhythm.js?v=2.40.0";
+import { waterBody } from "./cards.js?v=2.40.0";
+import { quickJumpRow } from "./toolkit.js?v=2.40.0";
+import "./inspiration.js?v=2.40.0";
+import { routineLink } from "./routine.js?v=2.40.0";
+import { scene } from "./scene.js?v=2.40.0";
+import { treeCard } from "./tree.js?v=2.40.0";
+import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.40.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 
@@ -138,19 +139,15 @@ ${prayers.length ? `<small class="subtle">${esc([session.state.profile.lat != nu
 }
 
 // ---- Habit cards ----
-const DROPS_MAX = 12;
 function habitCard(h, d) {
   const val = d.values[h.id] || 0, done = val >= h.target, paused = isPaused(h, d), st = habitStreak(h);
   const tint = done ? (h.id === "water" ? "tint-sky" : h.category === "Mental Wellbeing" ? "tint-sage" : "tint-emerald") : "";
   const check = `<button class="check ${done ? "done" : ""}" data-action="check" data-id="${esc(h.id)}" aria-label="${esc(t(h.label))}" aria-pressed="${done}" ${paused ? "disabled" : ""}>${icon("check")}</button>`;
   const streakPill = st > 0 ? `<span class="streak-pill" aria-label="${t("Day streak")}: ${st}">🔥 ${nf(st)}</span>` : "";
   const name = `<div class="habit-name"><span>${esc(t(h.label))}</span>${paused ? `<small>${t("Paused — streak protected")}</small>` : ""}</div>`;
-  if (h.id === "water" && h.target <= DROPS_MAX) {
-    const prev = session.waterPrev?.id === h.id ? session.waterPrev.val : null;
-    session.waterPrev = null;
-    const ripple = prev != null && prev < h.target && val >= h.target ? "ripple" : "";
-    const drops = Array.from({ length: h.target }, (_, i) => `<span class="drop ${i < val ? "filled" : ""} ${prev != null && i >= prev && i < val ? "pour" : ""}">${icon("water")}</span>`).join("");
-    return `<article class="habit habit-card wide water-card ${done ? "done" : ""} ${tint} ${ripple}" data-habit-card="${esc(h.id)}"><div class="habit-top">${check}${name}<span class="habit-count"><bdi dir="ltr">${nf(val)} / ${nf(h.target)}</bdi> ${t("glasses")}</span></div><div class="water drops" aria-hidden="true">${drops}</div><div class="habit-foot"><div class="row"><button class="pillbtn tap-btn" data-action="water" data-id="${esc(h.id)}" data-value="${Math.min(h.target, val + 1)}" aria-label="${t("Add a glass")}" ${done || paused ? "disabled" : ""}>＋ ${t("Tap")}</button>${val > 0 && !paused ? `<button class="pillbtn ghost" data-action="water" data-id="${esc(h.id)}" data-value="${val}" aria-label="${t("Remove a glass")}">−</button>` : ""}</div>${streakPill}</div></article>`;
+  if (h.id === "water" && h.unit === "glasses") {
+    const full = session.waterPrev?.id === h.id && session.waterPrev.val < h.target && done;
+    return `<article class="habit habit-card wide water-card ${done ? "done" : ""} ${tint} ${full ? "ripple" : ""}" data-habit-card="${esc(h.id)}"><div class="habit-top">${check}${name}${streakPill}</div>${waterBody(h, d)}</article>`;
   }
   if (h.id === "quran") {
     const steps = `<div class="reading-steps">${[[-1,"−"],[1,"+"],[1,"+1 Page"],[5,"+5 Pages"],[10,"+10 Pages"],[20,"+1 Juz"]].map(([n,label]) =>

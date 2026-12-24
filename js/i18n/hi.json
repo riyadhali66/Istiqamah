@@ -1590,5 +1590,12 @@
   "Step by step": "क़दम दर क़दम",
   "Habits": "आदतें",
   "What's new in 2.39.0": "2.39.0 में नया क्या है",
-  "A new look: a warm greeting, your day in three rings, and every tool and the logo in the same fine line art.": "नया रूप: अपनापन भरा सलाम, तीन छल्लों में आपका दिन, और हर टूल व लोगो एक ही बारीक रेखा शैली में।"
+  "A new look: a warm greeting, your day in three rings, and every tool and the logo in the same fine line art.": "नया रूप: अपनापन भरा सलाम, तीन छल्लों में आपका दिन, और हर टूल व लोगो एक ही बारीक रेखा शैली में।",
+  "Small deeds,": "छोटे नेक काम,",
+  "kept every day.": "हर दिन जारी।",
+  "I did it today": "मैंने आज किया",
+  "{done} of {total} days": "{total} में से {done} दिन",
+  "Five prayers": "पाँच नमाज़ें",
+  "Progress has come alive: a glass that fills with water, a sleep dial, and a card for each habit with a dot for every day.": "प्रगति अब और जीवंत: पानी से भरता गिलास, नींद का डायल, और हर आदत का कार्ड जिसमें हर दिन का एक बिंदु है।",
+  "What's new in 2.40.0": "2.40.0 में नया क्या है"
 }
