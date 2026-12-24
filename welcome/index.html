@@ -68,7 +68,8 @@ section{padding-block:clamp(72px,10vw,140px)}
 .topics p{max-width:38em;margin-top:18px;color:#5c5a4b}
 .wall{list-style:none;padding:0;margin:54px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:34px 18px}
 .wall li{text-align:center;font-size:15px;line-height:1.35;font-weight:500}
-.wall img{width:104px;height:104px;margin:0 auto 10px}
+.wall span{position:relative;display:block;width:112px;height:112px;margin:0 auto 12px;border-radius:26px;overflow:hidden;background:#174D38}
+.wall svg{position:absolute;inset:9% 0 0;width:100%;height:122%;fill:none;stroke:#CFE0D6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wall svg *{opacity:calc(1 - var(--i,0)*.09)}.wall svg .au{stroke:#E3BD6D}.wall svg .far{opacity:.35}.wall svg .solid{fill:#123F2E;stroke:none;opacity:1}
 /* android */
 .android{background:var(--deep);color:#fff}.android p{color:#c9d8cf}
 .android .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -99,7 +100,7 @@ footer h2{color:#fff}footer .cta{margin-block:28px 64px}
  .hero-main,.split,.split.flip,.android .split,.facts,.ways,.faq{grid-template-columns:minmax(0,1fr)}
  .hero-main .word{order:-1;font-size:96px}.hero-main{gap:18px;padding-top:12px}
  .split .phone,.pair{margin-inline:auto}.pair{gap:14px}.pair .phone{width:42vw;border-width:5px;border-radius:24px}.pair .phone img{border-radius:18px}
- .split.flip>:first-child{order:2}.wall{grid-template-columns:repeat(3,1fr);gap:26px 10px}.wall img{width:84px;height:84px}.wall li{font-size:14px}
+ .split.flip>:first-child{order:2}.wall{grid-template-columns:repeat(3,1fr);gap:26px 10px}.wall span{width:92px;height:92px}.wall li{font-size:14px}
  .times{grid-template-columns:repeat(3,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -191,7 +192,9 @@ footer h2{color:#fff}footer .cta{margin-block:28px 64px}
  }
  $("city").onchange = draw; draw(); setInterval(draw, 30000);
  const TOPICS = {morning:"Morning",evening:"Evening",sleep:"Before sleep",waking:"Waking up",remembrance:"General remembrance",purification:"Wudu",lavatory:"Using the lavatory",mosque:"Mosque and adhan","beginning-prayer":"Opening the prayer","during-prayer":"During prayer","end-prayer":"Before taslim","after-prayer":"After salah","special-prayers":"Special prayers",home:"At home",food:"Food and drink",greetings:"Greetings",family:"Marriage and family",clothing:"Clothing",gatherings:"Gatherings",hardship:"Hardship",illness:"Illness and healing",bereavement:"Loss",guidance:"Guidance and forgiveness",travel:"Travel",fasting:"Fasting",weather:"Weather and new moon"};
- $("wall").innerHTML = Object.entries(TOPICS).map(([id, name]) => `<li><img src="../assets/topics/${id}.webp" alt="" width="104" height="104" loading="lazy">${name}</li>`).join("");
+ $("wall").innerHTML = Object.entries(TOPICS).map(([id, name]) => `<li><span data-art="${id}"></span>${name}</li>`).join("");
+ // The same line art as in the app.
+ import("../js/ui/art-topics.js?v=2.42.0").then(({ topicArt }) => document.querySelectorAll("[data-art]").forEach((el) => { el.innerHTML = topicArt(el.dataset.art); })).catch(() => {});
 })();
 </script>
 </body>

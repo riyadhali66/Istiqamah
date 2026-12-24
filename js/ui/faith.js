@@ -1,15 +1,15 @@
-import { prayerChecks } from "./today.js?v=2.41.0";
+import { prayerChecks } from "./today.js?v=2.42.0";
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.41.0";
-import { t } from "../i18n.js?v=2.41.0";
-import { esc } from "../utils.js?v=2.41.0";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.41.0";
-import { ramadanService } from "../ramadan.js?v=2.41.0";
-import { fastQadaCard } from "./fasting.js?v=2.41.0";
-import { getDay } from "../records.js?v=2.41.0";
-import { methodHint } from "./method.js?v=2.41.0";
-import { modal, render } from "./core.js?v=2.41.0";
+import { session } from "../session.js?v=2.42.0";
+import { t } from "../i18n.js?v=2.42.0";
+import { esc } from "../utils.js?v=2.42.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.42.0";
+import { ramadanService } from "../ramadan.js?v=2.42.0";
+import { fastQadaCard } from "./fasting.js?v=2.42.0";
+import { getDay } from "../records.js?v=2.42.0";
+import { methodHint } from "./method.js?v=2.42.0";
+import { modal, render } from "./core.js?v=2.42.0";
 import {
   faith,
   quranMeta,
@@ -28,7 +28,7 @@ import {
   hasSunnah,
   hifzPlan,
   todayDua,
-} from "../faith.js?v=2.41.0";
+} from "../faith.js?v=2.42.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -41,15 +41,15 @@ import {
   juzOfPage,
   iqamaOffsets,
   faithReminder,
-} from "../faith-model.js?v=2.41.0";
-import { prayerService, timeFormat } from "../prayer.js?v=2.41.0";
-import { speakButton } from "../read-aloud.js?v=2.41.0";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.41.0";
-import { translationBlock } from "../translation-pref.js?v=2.41.0";
-import { getBookmarks, loadQuran } from "./quran.js?v=2.41.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.41.0";
-import { dhikrBrowse, duaCards, libraryBrowse, libraryKeywords } from "./dua-library.js?v=2.41.0";
-import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.41.0";
+} from "../faith-model.js?v=2.42.0";
+import { prayerService, timeFormat } from "../prayer.js?v=2.42.0";
+import { speakButton } from "../read-aloud.js?v=2.42.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.42.0";
+import { translationBlock } from "../translation-pref.js?v=2.42.0";
+import { getBookmarks, loadQuran } from "./quran.js?v=2.42.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.42.0";
+import { dhikrBrowse, duaCards, duaSections, libraryBrowse, libraryKeywords } from "./dua-library.js?v=2.42.0";
+import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.42.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;
@@ -316,7 +316,6 @@ function loadRabbana() {
 function duas() {
   const tab = session.duaTab === "situations" ? "library" : session.duaTab || "library";
   loadRabbana();
-  const tabs = [["library", "Categories"], ["rabbana", "Rabbana duas"], ["bookmarks", "Bookmarks"]];
   let browse = libraryBrowse("duas");
   if (tab === "bookmarks") {
     const saved = session.state.adhkarPrefs.favorites.map((id) => adhkarLibrary.resolve(id)).filter(Boolean);
@@ -328,7 +327,7 @@ function duas() {
   return `<div class="stack" id="duas-view">${searchBox("duas")}
     <div id="duas-results" hidden></div>
     <div class="stack" id="duas-browse">
-      <div class="seg" role="group" aria-label="${t("Duas")}">${tabs.map(([id, label]) => `<button class="seg-btn" data-faith-action="dua-tab" data-id="${id}" aria-pressed="${id === tab}">${t(label)}</button>`).join("")}</div>
+      ${duaSections(tab)}
       ${browse}
     </div>
   </div>`;
