@@ -146,7 +146,9 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Skills ${++n}:
     const card = await page.locator(`#skill-${sid}`).innerText();
     assert.match(card, /Coding & tech/); assert.match(card, /Learn the basics: variables, loops, functions/); assert.match(card, /Weeks to go/);
     await nav('progress');
-    assert.equal(await page.locator(`[data-action="check"][data-id="skill-${sid}"]`).count(), 1);
+    // 2.40.0: once on its month card and once in the habit list.
+    assert.equal(await page.locator(`.month-card [data-action="check"][data-id="skill-${sid}"]`).count(), 1);
+    assert.equal(await page.locator(`#intentions [data-action="check"][data-id="skill-${sid}"]`).count(), 1);
   });
 
   await check('track: +10 / +30 minutes, step Done morphs and advances, plan can be edited', async () => {
