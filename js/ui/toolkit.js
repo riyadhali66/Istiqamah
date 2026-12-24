@@ -1,19 +1,20 @@
-import { pomodoro, timerText } from "../reminders.js?v=2.44.0";
+import { pomodoro, timerText } from "../reminders.js?v=2.45.0";
 // Toolkit (2.15.0): one list of tools with their line icons, used by the Daily Toolkit grid
 // on Today and the Toolkit page. Ramadan is seasonal on Today: shown during Ramadan and the
 // three days before it (Hijri calendar, with the user's moon-sighting adjustment).
-import { esc, featureIcon } from "../utils.js?v=2.44.0";
-import { session } from "../session.js?v=2.44.0";
-import { t } from "../i18n.js?v=2.44.0";
-import { today, offsetDay } from "../dates.js?v=2.44.0";
-import { hijri } from "../faith.js?v=2.44.0";
-import { art, hasArt } from "./art.js?v=2.44.0";
-import { lead } from "./heading.js?v=2.44.0";
-import { prayerService } from "../prayer.js?v=2.44.0";
-import { routineLink } from "./routine.js?v=2.44.0";
-import { manzilCard } from "./manzil.js?v=2.44.0";
-import { ramadanHome } from "./ramadan.js?v=2.44.0";
-import { fridaySalawatCard, faithHome } from "./faith.js?v=2.44.0";
+import { esc, featureIcon } from "../utils.js?v=2.45.0";
+import { session } from "../session.js?v=2.45.0";
+import { t } from "../i18n.js?v=2.45.0";
+import { today, offsetDay } from "../dates.js?v=2.45.0";
+import { hijri } from "../faith.js?v=2.45.0";
+import { art, hasArt } from "./art.js?v=2.45.0";
+import { lead } from "./heading.js?v=2.45.0";
+import { prayerService } from "../prayer.js?v=2.45.0";
+import { routineLink } from "./routine.js?v=2.45.0";
+import { tahajjudCard } from "./tahajjud-card.js?v=2.45.0";
+import { manzilCard } from "./manzil.js?v=2.45.0";
+import { ramadanHome } from "./ramadan.js?v=2.45.0";
+import { fridaySalawatCard, faithHome } from "./faith.js?v=2.45.0";
 
 export const TOOLS = [
   ["quran", "Quran", "book", { group: "worship", feature: 1 }],
@@ -138,6 +139,7 @@ export function moreHub() {
   return `<section id="more-hub" class="stack worship-hub">${lead(t("Worship"), "Come closer,", "one good deed at a time.")}
 <label for="more-search" class="sr-only">${t("Search features")}</label><input type="search" id="more-search" placeholder="${t("Search features")}" autocomplete="off">
 <section class="more-group"><ul class="worship-bento">${primary.map(item => tile(item)).join("")}</ul></section>
+<section class="more-group"><div data-feature-names="tahajjud qiyam night prayer ${esc(t("Tahajjud"))}">${tahajjudCard()}</div></section>
 <section class="more-group"><div data-feature-names="routine habits ${esc(t("Small Steps"))}">${routineLink("worship")}</div></section>
 <section class="more-group"><ul class="utility-shelf">${["guide", "reminders", "sources"].map(id => tile(byId[id])).join("")}</ul></section>
 <section class="card more-group toolkit-card" id="daily-toolkit"><div class="cardhead"><h2>${t("More tools")}</h2><button class="linkbtn" data-toolkit="edit" aria-haspopup="dialog">${t("Edit")}</button></div>${feature ? manzilCard() : ""}${body}</section>
@@ -189,7 +191,7 @@ function sheetHtml() {
 }
 function redraw(d, focusSel) { d.innerHTML = sheetHtml(); if (focusSel) d.querySelector(focusSel)?.focus(); }
 export async function openOrganiser() {
-  const { openDialog } = await import("./core.js?v=2.44.0");
+  const { openDialog } = await import("./core.js?v=2.45.0");
   draft = toolPrefs();
   let d = document.querySelector("#organise-sheet");
   if (!d) {
@@ -222,7 +224,7 @@ async function onSheetClick(e) {
   if (e.target.closest("[data-org-reset]")) { draft = { density: "3x3", order: ORGANISABLE.map(([x]) => x), pinned: ["manzil"], hidden: [] }; return redraw(d); }
   if (e.target.closest("[data-org-save]")) {
     saveToolPrefs(draft); d.close();
-    const { render } = await import("./core.js?v=2.44.0");
+    const { render } = await import("./core.js?v=2.45.0");
     render(); document.querySelector("#daily-toolkit")?.scrollIntoView({ block: "start" });
   }
 }

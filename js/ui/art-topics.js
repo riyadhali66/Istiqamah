@@ -1,5 +1,5 @@
 // 2.42.0: line art for the dua topics, drawn for this project in the same hand as art.js.
-import { line, range, circle, spokes, rays, arch, bead, crescent, frame, art } from "./art.js?v=2.44.0";
+import { line, range, circle, spokes, rays, arch, bead, crescent, frame, art } from "./art.js?v=2.45.0";
 
 const G = true, H = 100;
 const ground = line(`M0 ${H}H170`, 0, G);

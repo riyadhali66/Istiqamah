@@ -1,9 +1,9 @@
-import { dateObj, offsetDay, today } from "../dates.js?v=2.44.0";
-import { hijriService } from "../hijri.js?v=2.44.0";
-import { ramadanService } from "../ramadan.js?v=2.44.0";
-import { monthKeys } from "../records.js?v=2.44.0";
-import { session } from "../session.js?v=2.44.0";
-import { t } from "../i18n.js?v=2.44.0";
+import { dateObj, offsetDay, today } from "../dates.js?v=2.45.0";
+import { hijriService } from "../hijri.js?v=2.45.0";
+import { ramadanService } from "../ramadan.js?v=2.45.0";
+import { monthKeys } from "../records.js?v=2.45.0";
+import { session } from "../session.js?v=2.45.0";
+import { t } from "../i18n.js?v=2.45.0";
 
 function view_fasting() {
   let tomorrow = offsetDay(today(), 1),

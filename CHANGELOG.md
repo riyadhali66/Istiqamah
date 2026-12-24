@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.45.0 — Tahajjud
+
+- New Tahajjud page from Worship, and a card on Today from Isha until Fajr.
+- Tonight's last third and Fajr for your place; a rak'ah counter; one tick that also counts in Small Steps.
+- Eight short steps in our own words, each with its hadith number linking to sunnah.com. No hadith text is copied.
+- The opening dua (Muslim 770), the dua in sujud (Muslim 771) and the Witr qunut (Abu Dawud 1425) come unchanged from the bundled reviewed book.
+- Optional Android reminder at the start of the last third; off by default.
+- Saved data: one optional field per day (`tahajjudRakahs`) and one reminder switch. Older data and backups stay valid.
+
 ## 2.44.0 — Walking to the masjid
 
 - Prayer card: small figures walk to the masjid from shortly before the adhan, and walk home after the prayer. Friday Dhuhr starts earlier and ends later.

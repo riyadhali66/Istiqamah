@@ -1,6 +1,6 @@
 {
   "name": "istiqamah",
-  "version": "2.44.0",
+  "version": "2.45.0",
   "private": true,
   "description": "A local-first Muslim life companion",
   "scripts": {
@@ -35,6 +35,7 @@
     "test:motion": "node tests/motion.cjs",
     "test:routine": "node tests/routine.cjs",
     "test:method": "node tests/method.cjs",
+    "test:tahajjud": "node tests/tahajjud.cjs",
     "test:cards": "node tests/cards.cjs",
     "test:tree": "node tests/tree.cjs",
     "test:refined": "node tests/refined.cjs",

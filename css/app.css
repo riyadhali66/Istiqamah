@@ -4122,3 +4122,14 @@ div.tree-photo { cursor: default; }
 @keyframes wk-step { from { transform: translateY(1.200px); } to { transform: translateY(-3px); } }
 @keyframes wk-arm { from { transform: translateX(-1.400px); } to { transform: translateX(1.400px); } }
 .sc-glow { --g: linear-gradient(90deg, transparent, #000 16%); -webkit-mask-image: var(--g); mask-image: var(--g); }
+
+/* 2.45.0: Tahajjud */
+.tj-times { display: flex; gap: 26px; } .tj-times time { font-size: 25px; line-height: 1.2; color: #FFFFFF; white-space: nowrap; }
+.tj-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .tj-row output { font-size: 46px; font-weight: 300; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tj-add { display: flex; gap: 10px; } .tj-add .pillbtn { min-width: 64px; min-height: 48px; font-size: 18px; } .tj-done { width: 100%; margin-top: 12px; }
+.tj-steps ol { list-style: none; margin: 10px 0 0; padding: 0; } .tj-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 0; } .tj-steps li + li { border-top: 1px solid var(--line); }
+.tj-steps li strong { display: block; font-size: 16px; font-weight: 500; line-height: 1.4; } .tj-ref { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; font-size: 13px; color: var(--muted); }
+.tj-note { margin: 12px 0; padding: 14px; border-radius: 16px; background: color-mix(in srgb, var(--green) 7%, var(--card)); } .tj-note p { margin: 4px 0 0; } .tj-refs { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.tj-duas h2 { margin: 6px 0 10px 4px; } .tj-remind { display: flex; align-items: center; gap: 12px; min-height: 44px; } .tj-remind input { flex: none; width: 22px; height: 22px; }
+.tahajjud-card .now-set-text > div { min-width: 0; }
+.tj-count .cardhead { flex-wrap: nowrap; } .tj-duas details.dua-pick { scroll-margin-top: 80px; }
