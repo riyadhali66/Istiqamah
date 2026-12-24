@@ -4079,8 +4079,8 @@ div.tree-photo { cursor: default; }
 .topic-group h2 { font-weight: 500; }
 #main .now-set { display: block; position: relative; height: 212px; padding: 0; overflow: hidden; border-radius: 26px; background: #174D38; } [data-theme="dark"] #main .now-set { background: #123528; border: 1px solid rgb(255 255 255 / 8%); }
 .now-set-badge { position: absolute; z-index: 1; top: 16px; inset-inline-start: 18px; background: rgb(11 42 30 / 72%); color: #E7D3A1; padding: 4px 13px; }
-.now-set-text { position: absolute; z-index: 1; inset-inline: 20px 16px; bottom: 15px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-#main .now-set h2 { font-size: 22px; font-weight: 400; } .now-set .btn { flex: none; margin: 0; }
+.now-set-text { position: absolute; z-index: 1; inset-inline: 18px 14px; bottom: 15px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+#main .now-set h2 { font-size: 20px; font-weight: 400; text-wrap: balance; } .now-set .btn { padding-inline: 18px; } .now-set .btn { flex: none; margin: 0; }
 .topic-art { position: relative; overflow: hidden; background: #174D38; } [data-theme="dark"] .topic-art { background: #123528; }
 .topic-art .tile-art { stroke-width: 2.4; inset: 8% 0 0; height: 124%; }
 .set-row { border-radius: 22px; } .set-row .topic-art { border-radius: 17px; } .set-ring .bar { stroke: #C79A45; } #main .set-name strong { font-weight: 500; }
