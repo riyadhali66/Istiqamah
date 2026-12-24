@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.39.0 — One look: line art, day rings and logo
+
+- Today opens with the date, the salam and one short line. The prayer card is unchanged.
+- The Score / Streak / Done strip is now "day rings": prayers, Quran and other habits, with the day's score and streak on top. It sits below Features.
+- Worship: every tool is a tile in fine line art drawn for this project (25 drawings). The Prayers tile names the prayer whose time it is. The compact list layout keeps small icons.
+- All small tool icons use the same green, cream and gold.
+- The app logo is redrawn in the same line art: doorways one inside another, a crescent and the straight path. Used in the header, app icon, Android launcher, splash screen, website and store pictures.
+- Fixed: on the Prayers page, a ticked prayer that was also the next one showed white text on a pale tile.
+- No saved-data changes.
+
 ## 2.38.0 — Prayer times that fit your country
 
 - "Use my location" now checks which calculation method your country usually uses. If yours is different, it shows today's times side by side and asks before changing anything.

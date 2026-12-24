@@ -24,7 +24,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
     const page = await context.newPage();
     await context.addInitScript(() => {
-      localStorage.setItem('istiqamah.releaseSeen.2.38.0', 'seen');
+      localStorage.setItem('istiqamah.releaseSeen.2.39.0', 'seen');
     });
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !!window.Istiqamah);
@@ -46,9 +46,9 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     assert(boxes.every((h) => h >= 44), 'all tabs >=44px');
 
     // 2. Today has exactly the 4 blocks + 0d streak
-    assert.strictEqual(await page.locator('.dash > *').count(), 4, 'dash has hero (containing sky+stats), quick-jump, contextual, my tree');
-    assert.strictEqual(await page.locator('.dash-hero > .sky-stats').count(), 1, 'slim habit strip inside hero');
-    const skyStatsText = await page.locator('.dash-hero > .sky-stats').textContent();
+    assert.strictEqual(await page.locator('.dash > *').count(), 5, 'dash has hero, quick-jump, day rings, contextual, my tree');
+    assert.strictEqual(await page.locator('.dash > .day-rings').count(), 1, 'day rings');
+    const skyStatsText = await page.locator('.day-rings').textContent();
     assert(/0.*d/.test(skyStatsText), `streak shows 0d (got: ${skyStatsText})`);
     assert.strictEqual(await page.locator('.quick-jump-btn').count(), 15, 'fifteen feature tiles (Qibla added in 2.27.1)');
     const rail = page.locator('.quick-jump-row');
@@ -56,7 +56,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     for (const icon of await rail.locator('svg').all()) {
       const size = await icon.boundingBox();
       assert(size.width >= 60 && size.width <= 64 && size.width === size.height);
-      assert(await icon.evaluate(el => getComputedStyle(el).backgroundColor === 'rgb(233, 239, 234)' && getComputedStyle(el).borderRadius === '16px' && getComputedStyle(el).borderColor === 'rgb(197, 209, 200)'));
+      assert(await icon.evaluate(el => getComputedStyle(el).backgroundImage.includes('rgb(29, 90, 67)') && getComputedStyle(el).borderRadius === '16px' && getComputedStyle(el).borderColor === 'rgb(18, 63, 46)'));
     }
     await page.screenshot({ animations:'disabled', path: 'docs/screenshots/release-2.24.0/tab-today.png' });
 
@@ -66,7 +66,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     const habit = await first.getAttribute("data-id");
     await first.click();
     assert(await page.evaluate(id => Istiqamah.getDay().values[id] > 0, habit));
-    await page.locator('.sky-stats').click();
+    await page.locator('.day-rings').click();
     await page.locator('[data-panel="prayer-qada"] > summary').click();
     await page.locator('#owed-Fajr').fill('2');
     await page.locator('#owed-Fajr').dispatchEvent('change');
@@ -85,6 +85,9 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
     await page.locator('.dock-pill [data-action="nav"][data-id="tools"]').click();
     await page.locator('.worship-bento').waitFor();
     assert.strictEqual(await page.locator('.worship-bento li').count(), 10, '10 primary Bento items');
+    // 2.39.0: line-art tiles, readable text over the art.
+    assert.deepEqual(await page.locator('.art-tile').evaluateAll(els => els.map(e => e.dataset.id).slice(0, 10)), ['quran', 'prayers', 'duas', 'dhikr', 'umrah', 'hajj', 'tasbih', 'manzil', 'wudu', 'salah']);
+    assert(await page.locator('.art-tile').evaluateAll(els => els.every(e => e.offsetHeight >= 96 && e.querySelector('svg').getAttribute('aria-hidden') === 'true')));
     const motion = () => page.locator('.worship-bento > li').evaluateAll(items => items.map(item => {
       const style = getComputedStyle(item);
       return [style.animationName, style.animationDuration, style.animationDelay];
@@ -239,15 +242,15 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
       for (const lang of ['en','ar','ur','ml','hi','ta','bn','id','tr']) {
         for (const theme of ['dark','light']) {
           await page.evaluate(async ({lang,theme}) => {
-            const {session} = await import('./js/session.js?v=2.38.0');
-            const {loadTranslations} = await import('./js/i18n.js?v=2.38.0');
+            const {session} = await import('./js/session.js?v=2.39.0');
+            const {loadTranslations} = await import('./js/i18n.js?v=2.39.0');
             session.lang = session.state.profile.language = lang;
             session.state.settings.theme = theme;
             await loadTranslations(lang);
           }, {lang,theme});
           for (const name of ['today','tools','dhikr','duas','progress','settings']) {
             const errors = await page.evaluate(async name => {
-              const {session} = await import('./js/session.js?v=2.38.0');
+              const {session} = await import('./js/session.js?v=2.39.0');
               session.page = ['dhikr','duas'].includes(name) ? 'tools' : name;
               session.tool = name === 'tools' ? 'more' : name;
               Istiqamah.render();
@@ -255,7 +258,7 @@ const server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m',
               await document.fonts.ready;
               const errors = [];
               if (document.documentElement.scrollWidth > innerWidth) errors.push('page width');
-              for (const el of document.querySelectorAll('.dock .navbtn span, .prayer-chip time, .category-tile, .week-bars, .sky-stats, .hero-meta, .cardhead, .hero-top')) {
+              for (const el of document.querySelectorAll('.dock .navbtn span, .prayer-chip time, .category-tile, .week-bars, .day-rings, .hero-meta, .cardhead, .hero-top')) {
                 const r = el.getBoundingClientRect();
                 if (r.width && (r.left < -1 || r.right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 2 || (el.matches('.navbtn span') && (r.width < 5 || r.width > el.parentElement.clientWidth)))) errors.push(el.className || el.parentElement.className);
               }

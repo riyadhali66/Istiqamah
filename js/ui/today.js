@@ -1,34 +1,34 @@
 // Today brings the prayer log, habits and worship shortcuts together.
-import { ramadanHome } from "./ramadan.js?v=2.38.0";
-import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.38.0";
-import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.38.0";
-import { feelingCard } from "./feeling.js?v=2.38.0";
-import { skillNudgeCard } from "./skills.js?v=2.38.0";
-import { recoveryCard } from "./recovery.js?v=2.38.0";
-import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.38.0";
-import { session } from "../session.js?v=2.38.0";
-import { prayerService } from "../prayer.js?v=2.38.0";
-import { quranService } from "../quran.js?v=2.38.0";
-import { hadithService } from "../hadith.js?v=2.38.0";
-import { contentService } from "../content.js?v=2.38.0";
-import { engine } from "../engine.js?v=2.38.0";
-import { t } from "../i18n.js?v=2.38.0";
-import { esc, icon } from "../utils.js?v=2.38.0";
-import { today } from "../dates.js?v=2.38.0";
-import { hijriService } from "../hijri.js?v=2.38.0";
-import { cachedPlace, resolvePlace } from "../places.js?v=2.38.0";
-import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.38.0";
-import { currentSchedule } from "../schedule.js?v=2.38.0";
-import { rollMarkup } from "./core.js?v=2.38.0";
-import { speakButton } from "../read-aloud.js?v=2.38.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.38.0";
-import { rhythmCard } from "./rhythm.js?v=2.38.0";
-import { quickJumpRow } from "./toolkit.js?v=2.38.0";
-import "./inspiration.js?v=2.38.0";
-import { routineLink } from "./routine.js?v=2.38.0";
-import { scene } from "./scene.js?v=2.38.0";
-import { treeCard } from "./tree.js?v=2.38.0";
-import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.38.0";
+import { ramadanHome } from "./ramadan.js?v=2.39.0";
+import { situationCard, qadaReminder, prayerCheckIn } from "./faith.js?v=2.39.0";
+import { deedCard, reviewCard, personalizeCard } from "./growth.js?v=2.39.0";
+import { feelingCard } from "./feeling.js?v=2.39.0";
+import { skillNudgeCard } from "./skills.js?v=2.39.0";
+import { recoveryCard } from "./recovery.js?v=2.39.0";
+import { dayHabits, getDay, habitStreak, isPaused, score, streak } from "../records.js?v=2.39.0";
+import { session } from "../session.js?v=2.39.0";
+import { prayerService } from "../prayer.js?v=2.39.0";
+import { quranService } from "../quran.js?v=2.39.0";
+import { hadithService } from "../hadith.js?v=2.39.0";
+import { contentService } from "../content.js?v=2.39.0";
+import { engine } from "../engine.js?v=2.39.0";
+import { t } from "../i18n.js?v=2.39.0";
+import { esc, icon } from "../utils.js?v=2.39.0";
+import { today } from "../dates.js?v=2.39.0";
+import { hijriService } from "../hijri.js?v=2.39.0";
+import { cachedPlace, resolvePlace } from "../places.js?v=2.39.0";
+import { CATEGORIES, METHOD_LABELS } from "../config.js?v=2.39.0";
+import { currentSchedule } from "../schedule.js?v=2.39.0";
+import { rollMarkup } from "./core.js?v=2.39.0";
+import { speakButton } from "../read-aloud.js?v=2.39.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.39.0";
+import { rhythmCard } from "./rhythm.js?v=2.39.0";
+import { quickJumpRow } from "./toolkit.js?v=2.39.0";
+import "./inspiration.js?v=2.39.0";
+import { routineLink } from "./routine.js?v=2.39.0";
+import { scene } from "./scene.js?v=2.39.0";
+import { treeCard } from "./tree.js?v=2.39.0";
+import { PRAYERS, iqamaOffsets } from "../faith-model.js?v=2.39.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang, { useGrouping: false }).format(n);
 
@@ -73,14 +73,15 @@ function heroDay(prayers, next, phase, isToday) {
   return `<ol class="hero-times" aria-label="${t("Prayer times")}">${PRAYERS.map((n) => `<li class="hero-time ${phase.name === n ? "now" : ""}" data-name="${n}"${phase.name === n ? ' aria-current="time"' : ""}>${icon(PRAYER_ICON[n])}<span>${t(n)}</span><time>${esc(prayerService.format(at[n]))}</time></li>`).join("")}</ol>`;
 }
 
-function hero(d, p, prayers, next, summary) {
+function hero(p, prayers, next) {
   const isToday = session.selectedDate === today();
   const phase = prayerService.phase(session.selectedDate, Date.now(), prayers);
   if (next) queueMicrotask(() => namePlaceLater(p));
   queueMicrotask(() => { document.documentElement.dataset.sky = phase.name.toLowerCase(); });
+  const day = new Intl.DateTimeFormat(session.lang, { weekday: "long", day: "numeric", month: "long" }).format(new Date(session.selectedDate + "T12:00:00"));
   return `<section class="sky dash-hero" data-sky="${phase.name.toLowerCase()}" aria-label="${t("Today")}">
+    <header class="lead"><p class="lead-top">${esc(day)}</p><h1 class="lead-line greeting">${t("Assalamu Alaikum")}${p.name ? `, ${esc(p.name)}` : ""}</h1><p class="lead-line second">${t("One prayer at a time.")}</p></header>
     <section class="card prayer-card hero-card" id="prayers-card">
-      <h1 class="sr-only greeting">${t("Assalamu Alaikum")}${p.name ? `, ${esc(p.name)}` : ""}</h1>
       ${scene()}
       <div class="hero-top">${heroNow(isToday)}
         <div class="hero-meta">${locationButton(p, next, isToday)}<span class="date-text">${icon("calendar")}<b>${esc(hijriService.format(session.selectedDate))}</b></span></div>
@@ -89,20 +90,28 @@ function hero(d, p, prayers, next, summary) {
       ${heroDay(prayers, next, phase, isToday)}
       <button class="linkbtn hero-all" data-action="prayer-times">${icon("calendar")}<span class="ha-text">${t("View all prayer times")}</span> <span aria-hidden="true" class="flip-rtl">→</span></button>
     </section>
-    ${summary}
     ${prayerCheckIn()}
   </section>`;
 }
 
-function habitSummary({ s, total, completed, encouragement }) {
-  const ring = 2 * Math.PI * 17, prev = session.lastScore;
-  const rose = prev != null && s > prev && session.lastScoreDate === session.selectedDate;
+// 2.39.0: the day in up to three rings: prayers, Quran and the other habits.
+const RINGS = [["prayers", 54], ["quran", 40], ["habits", 26]];
+function dayRings({ s, active, d, encouragement }) {
+  const isPrayer = (h) => h.id.startsWith("prayer-"), has = (h) => (d.values[h.id] || 0) >= h.target;
+  const of = (list) => [list.filter(has).length, list.length];
+  const quran = active.find((h) => h.id === "quran");
+  const parts = { prayers: ["Prayers", ...of(active.filter(isPrayer)), ""],
+    quran: quran ? ["Quran", d.values.quran || 0, quran.target, t(quran.unit || "pages")] : null,
+    habits: ["Habits", ...of(active.filter((h) => !isPrayer(h) && h !== quran)), ""] };
+  const rows = RINGS.map(([id, r]) => [id, r, parts[id]]).filter(([, , x]) => x && x[2] > 0).map(([id, r, [label, got, goal, unit]]) => ({ id, r, label, got, goal, unit, share: Math.min(1, got / goal) }));
+  const prev = session.lastScore, rose = prev != null && s > prev && session.lastScoreDate === session.selectedDate;
   session.lastScore = s; session.lastScoreDate = session.selectedDate;
-  return `<button type="button" data-action="nav" data-id="progress" class="card sky-stats ${rose ? "rose" : ""}"><span class="sr-only">${t("Progress")}:</span>
-<div class="stat-score"><div class="score-line"><svg class="score-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="bar" cx="20" cy="20" r="17" stroke-dasharray="${ring.toFixed(1)}" stroke-dashoffset="${(ring * (1 - s / 100)).toFixed(1)}"/></svg><b><bdi dir="ltr">${rollMarkup("score", nf(s))}%</bdi></b></div><span aria-hidden="true">${t("Score")}</span><span class="sr-only">${t("Today's score")}</span></div>
-<div>${icon("flame")}<b><bdi dir="ltr">${rollMarkup("streak", nf(streak()))}${t("d")}</bdi></b><span aria-hidden="true">${t("Streak")}</span><span class="sr-only">${t("Day streak")}</span></div>
-<div>${icon("done")}<b><bdi dir="ltr">${rollMarkup("done", nf(completed))}/${nf(total)}</bdi></b><span aria-hidden="true">${t("Done")}</span><span class="sr-only">${t("Intentions done")}</span></div>
-<p class="sky-note sr-only">${t(encouragement)}</p></button>`;
+  const circles = rows.map(({ id, r, share }) => { const c = 2 * Math.PI * r; return `<g class="ring-${id}"><circle cx="62" cy="62" r="${r}"/>${share ? `<circle class="bar" cx="62" cy="62" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - share)).toFixed(1)}"/>` : ""}</g>`; }).join("");
+  return `<button type="button" data-action="nav" data-id="progress" class="card day-rings ${rose ? "rose" : ""}"><span class="sr-only">${t("Progress")}:</span>
+<span class="dr-head"><strong>${t("Today")} <bdi dir="ltr">${rollMarkup("score", nf(s))}%</bdi></strong><span class="dr-streak">${icon("flame")}<span class="sr-only">${t("Day streak")}</span><bdi dir="ltr">${rollMarkup("streak", nf(streak()))}${t("d")}</bdi></span></span>
+<span class="dr-body"><svg class="dr-rings" viewBox="0 0 124 124" aria-hidden="true">${circles}</svg>
+<span class="dr-list">${rows.map(({ id, label, got, goal, unit }) => `<span class="dr-row ring-${id}"><i aria-hidden="true"></i><span>${t(label)}</span><b><bdi dir="ltr">${nf(got)}/${nf(goal)}</bdi>${unit ? ` <small>${unit}</small>` : ""}</b></span>`).join("")}</span></span>
+<span class="sr-only">${t(encouragement)}</span></button>`;
 }
 
 // ---- Daily prayers: one card, five chips ----
@@ -206,7 +215,6 @@ function view_today() {
   const d = getDay(), s = score(session.selectedDate), p = session.state.profile;
   const prayers = prayerService.calculate(session.selectedDate), next = prayerService.next();
   const hs = dayHabits(session.selectedDate), active = hs.filter((h) => !isPaused(h, d));
-  const completed = active.filter((h) => (d.values[h.id] || 0) >= h.target).length;
   const encouragement = s === 0 ? "Nothing to catch up on. Just begin where you are." : s < 40 ? "A lovely start. Keep your next step small." : s < 80 ? "You made room for what matters today." : "A day of intention and care.";
   const choices = active.filter(h => !h.prayer && !h.id.startsWith("prayer-"));
   const nextHabit = choices.find(h => (d.values[h.id] || 0) < h.target);
@@ -214,8 +222,9 @@ function view_today() {
     <span>${esc(t(nextHabit.label))}</span><strong>${t("Mark done")} ✓</strong></button>`
     : `<span>${t("Daily intentions")} ${choices.length ? "✓" : ""}</span>`;
   return `<div class="dash">
-    ${hero(d, p, prayers, next, habitSummary({ s, total: active.length, completed, encouragement }))}
+    ${hero(p, prayers, next)}
     ${quickJumpRow()}
+    ${dayRings({ s, active, d, encouragement })}
     <div class="daily-actions">
       ${routineLink("today")}
       <section class="card quick-intentions" aria-label="${t("Daily intentions")}">

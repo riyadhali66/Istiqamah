@@ -1,13 +1,13 @@
 // 2.35.0: the Small Steps page: today's steps grouped by prayer, each one ticked here or
 // opened in its own screen, and the optional 30-day challenge.
-import { session } from "../session.js?v=2.38.0";
-import { t } from "../i18n.js?v=2.38.0";
-import { esc, icon, toast } from "../utils.js?v=2.38.0";
-import { today, offsetDay } from "../dates.js?v=2.38.0";
-import { prayerService } from "../prayer.js?v=2.38.0";
-import { save, getDay, dayHabits, isPaused, logHabit, syncTodayHabits } from "../records.js?v=2.38.0";
-import { render } from "./core.js?v=2.38.0";
-import { ROUTINE, STEPS, stepById, toHabit, lastThird, routineDefaults, challengeDay, dayShare, CHALLENGE_DAYS } from "../routine-model.js?v=2.38.0";
+import { session } from "../session.js?v=2.39.0";
+import { t } from "../i18n.js?v=2.39.0";
+import { esc, icon, toast } from "../utils.js?v=2.39.0";
+import { today, offsetDay } from "../dates.js?v=2.39.0";
+import { prayerService } from "../prayer.js?v=2.39.0";
+import { save, getDay, dayHabits, isPaused, logHabit, syncTodayHabits } from "../records.js?v=2.39.0";
+import { render } from "./core.js?v=2.39.0";
+import { ROUTINE, STEPS, stepById, toHabit, lastThird, routineDefaults, challengeDay, dayShare, CHALLENGE_DAYS } from "../routine-model.js?v=2.39.0";
 
 const nf = (n) => new Intl.NumberFormat(session.lang === "ar" ? "ar-EG" : session.lang).format(n);
 const routine = () => ({ ...routineDefaults(), ...session.state.settings.routine });

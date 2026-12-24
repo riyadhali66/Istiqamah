@@ -50,7 +50,7 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
     const p = await context.newPage();
     const errors = [];
     p.on('pageerror', e => errors.push(e.message));
-    await p.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.38.0','seen'));
+    await p.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.39.0','seen'));
     await p.goto('http://127.0.0.1:8816');
     await p.locator('[data-action="skip-wizard"]').click();
     await p.locator('[data-action="finish-wizard"]').click();
@@ -59,14 +59,14 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
     await p.waitForSelector('.quick-jump-row');
     await context.setOffline(true);
     assert(await p.evaluate(async () => {
-      const cache = await caches.open('istiqamah-v2-38-0');
+      const cache = await caches.open('istiqamah-v2-39-0');
       return (await cache.match('./assets/guides-3d/itidal.webp'))?.ok &&
         (await cache.match('./assets/guides-3d/standing.webp'))?.ok;
     }), 'Both Salah poses are precached');
     const shot = name => p.screenshot({path:output+'/'+name+'.png',animations:'disabled'});
     for (const key of Object.keys(guides)) {
       const tile = p.locator('.quick-jump-btn[data-feature="'+key+'"]');
-      assert(await tile.locator('svg').evaluate(el=>getComputedStyle(el).backgroundColor === 'rgb(233, 239, 234)' && getComputedStyle(el).borderRadius === '16px' && getComputedStyle(el).borderColor === 'rgb(197, 209, 200)'));
+      assert(await tile.locator('svg').evaluate(el=>getComputedStyle(el).backgroundImage.includes('rgb(29, 90, 67)') && getComputedStyle(el).borderRadius === '16px' && getComputedStyle(el).borderColor === 'rgb(18, 63, 46)'));
       await tile.click();
       await p.waitForSelector('.book-reader [data-chapter="0"]');
       await p.goBack();
@@ -78,7 +78,7 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
     await shot('worship');
     for (const [key,i] of Object.entries({wudu:1,salah:9,umrah:4,hajj:4})) {
       const tile = p.locator('.worship-bento [data-id="'+key+'"]');
-      assert(await tile.locator('.tool-icon').evaluate(el=>getComputedStyle(el).backgroundColor === 'rgb(233, 239, 234)' && getComputedStyle(el).borderRadius === '16px' && getComputedStyle(el).borderColor === 'rgb(197, 209, 200)'));
+      assert(await tile.locator('.tile-art').isVisible()); // 2.39.0
       await tile.click();
       const pill = n => p.locator('.book-pills [data-topic="'+n+'"]');
       await pill(i).click();
@@ -98,7 +98,7 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
       assert((await p.locator('.book-pills').boundingBox()).y < 100);
       await pill(i+1).click();
       await p.waitForSelector('[data-chapter="'+(i+1)+'"]');
-      await p.evaluate(async () => (await import('./js/navigation.js?v=2.38.0')).navigateBack());
+      await p.evaluate(async () => (await import('./js/navigation.js?v=2.39.0')).navigateBack());
       await p.waitForSelector('[data-chapter="'+i+'"]');
       assert(await p.locator('article header [data-book-check]').isChecked());
       if (key === 'wudu') assert(await p.locator('.wash-step input').first().isChecked());
@@ -109,8 +109,8 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
     }
     for (const lang of langs) {
       await p.evaluate(async lang=>{
-        const {session}=await import('./js/session.js?v=2.38.0');
-        const {loadTranslations}=await import('./js/i18n.js?v=2.38.0');
+        const {session}=await import('./js/session.js?v=2.39.0');
+        const {loadTranslations}=await import('./js/i18n.js?v=2.39.0');
         await loadTranslations(lang);
         session.lang=lang;
         session.state.profile.language=lang;

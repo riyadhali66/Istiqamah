@@ -1845,12 +1845,11 @@ dialog { border-radius: var(--r-card); border: 1px solid var(--hair); background
 .sky-label { margin-top: 18px; font-size: 13px; font-weight: 500; color: var(--sky-sub); }
 .sky-count { font-size: clamp(52px, 15vw, 72px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.02; font-variant-numeric: tabular-nums; }
 .sky-count small { font-size: 0.42em; color: var(--sky-sub); margin-inline: 2px 8px; }
-.sky-stats { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 24px;
-  background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.5); max-width: 560px; }
-.sky-stats > div { padding: 14px 16px; min-width: 0; }
-.sky-stats > div + div { border-inline-start: 1px solid rgba(127, 127, 127, 0.18); }
-.sky-stats b { display: block; font-size: 28px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.15; }
-.sky-stats > div > span { display: block; font-size: 12px; font-weight: 500; color: var(--sky-sub); }
+
+
+
+
+
 .sky-count.small { font-size: clamp(30px, 8vw, 40px); }
 .sky-label .linkbtn { color: inherit; text-decoration: underline; }
 .sky-note { margin-top: 12px; font-size: 13px; color: var(--sky-sub); }
@@ -2143,8 +2142,8 @@ details[open]:not(.fold-card):not(.fold-inline):not(.credits-fold) > summary::af
 .score-ring { width: 26px; height: 26px; flex: none; transform: rotate(-90deg); }
 .score-ring circle { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 4; }
 .score-ring .bar { stroke: var(--goldfill); stroke-linecap: round; transition: stroke-dashoffset var(--t-spring) var(--spring); }
-.sky-stats.rose .score-ring { animation: ring-pulse 0.4s var(--ease); }
-.sky-stats > div > span { display: block; font-size: 12px; font-weight: 500; }
+
+
 .sky-note { grid-column: 1 / -1; margin: 0; padding: 10px 14px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 @keyframes ring-pulse { 0% { transform: rotate(-90deg) scale(1); } 45% { transform: rotate(-90deg) scale(1.14); filter: drop-shadow(0 0 6px rgba(217, 164, 59, 0.7)); } 100% { transform: rotate(-90deg) scale(1); } }
 @keyframes soft-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
@@ -3007,11 +3006,11 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
 .dash-hero .date-text small, .dash-hero .loc-capsule small, .dash-hero .loc-next #sky-next { color: #fff; opacity: 1; }
 .dash-hero .prayer-card .badge { min-width: max-content; }
 .dash-hero .prayer-card h2 { font-size: clamp(17px, 5vw, 22px); }
-.dash > .sky-stats { margin-top: 0; padding: 0; color: var(--ink); background: var(--card); }
-.dash .sky-stats > div { padding: 12px; }
-.dash .sky-stats > div > span { color: var(--muted); }
-.dash .sky-stats .score-ring circle { stroke: var(--line); }
-.dash .sky-stats .score-ring .bar { stroke: var(--primary); }
+
+
+
+
+
 .home-feature-grid { display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 6px; }
 .home-feature-grid .tool-tile { min-width: 0; padding: 6px 2px; min-height: 68px; gap: 4px; }
 .home-feature-grid .tool-icon { width: 32px; height: 32px; }
@@ -3035,7 +3034,7 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
   .dash-hero .prayer-card .cardhead { flex-wrap: wrap; }
   .dash-hero .prayer-chips { gap: 3px; }
   .dash-hero .date-pill input[type="date"] { padding-inline: 8px; }
-  .dash .sky-stats > div { padding-inline: 7px; }
+
 }
 
 /* ==== 2.21.1: one hero card (current prayer + location/date + prayers), gold on the current prayer ==== */
@@ -3064,17 +3063,16 @@ button, .navbtn, .check { -webkit-user-select: none; user-select: none; }
 .dash-hero .hero-top .date-pill { padding: 0; border: 0; background: none; }
 .dash-hero .hero-top .date-pill input { min-height: 44px; padding: 4px 10px; border-radius: var(--pill); border: 1px solid var(--line);
   background: var(--soft); color: var(--ink); font: inherit; font-size: 13px; }
-.prayer-chip.next { border-color: var(--line); background: var(--soft); }
+.prayer-chip.next:not(.done,.pending) { border-color: var(--line); background: var(--soft); }
 .prayer-chip.now { border-color: var(--accent); background: var(--goldsoft); box-shadow: inset 0 0 0 1px var(--accent); }
 .prayer-chip.now .chip-name, .prayer-chip.now time { color: var(--accent); font-weight: 700; }
 .hero-all { font-weight: 600; }
 [dir="rtl"] .flip-rtl { display: inline-block; transform: scaleX(-1); }
-.dash-hero > .sky-stats { margin-top: 12px; color: var(--ink); background: color-mix(in srgb, var(--card) 92%, transparent);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid color-mix(in srgb, #fff 30%, transparent); }
-.dash-hero > .sky-stats > div { padding: 12px; }
-.dash-hero > .sky-stats > div > span { color: var(--muted); }
-.dash-hero > .sky-stats .score-ring circle { stroke: var(--line); }
-.dash-hero > .sky-stats .score-ring .bar { stroke: var(--primary); }
+
+
+
+
+
 .tool-head-actions { gap: 8px; align-items: center; }
 .guide-pill { min-height: var(--tap); border-radius: var(--pill); display: inline-flex; align-items: center; gap: 6px; padding-inline: 14px; }
 .guide-pill .icon { width: 18px; height: 18px; stroke-width: 1.5px; }
@@ -3094,7 +3092,7 @@ html[data-sky] { --sky-top: var(--bg); }
 [data-page="today"] .topbar.scrolled, [data-page="today"] .topbar { background: transparent; border-bottom-color: transparent; }
 [data-page="today"] .topbar.scrolled { background: color-mix(in srgb, var(--sky-top, var(--chrome)) 82%, transparent); border-bottom-color: rgba(255, 255, 255, .08); }
 .dash-hero { --glass: rgba(255, 255, 255, .09); --glass-line: rgba(255, 255, 255, .16); --glass-ink: #FFFFFF; --glass-muted: rgba(255, 255, 255, .72); --glass-gold: #C9A961; }
-.dash-hero .hero-card, .dash-hero > .sky-stats { background: var(--glass); border: 1px solid var(--glass-line); color: var(--glass-ink);
+.dash-hero .hero-card { background: var(--glass); border: 1px solid var(--glass-line); color: var(--glass-ink);
   -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); box-shadow: none; }
 .dash-hero .hero-card h2, .dash-hero .hero-card h2 span, .dash-hero .hero-card .now-time, .dash-hero .hero-card .now-past,
 .dash-hero .hero-card .next-line #sky-next, .dash-hero .next-line .sky-count, .dash-hero .hero-meta .date-text b { color: var(--glass-ink); }
@@ -3128,15 +3126,15 @@ html[data-sky] { --sky-top: var(--bg); }
 .dash-hero .prayer-chip time { font-size: 12px; white-space: nowrap; }
 .dash-hero .hero-all { color: var(--glass-gold); min-height: var(--tap); }
 /* Slim habit strip: one row, numbers 18px, one-word labels. */
-.dash-hero > .sky-stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 14px; margin-top: 10px; gap: 0; border-radius: 18px; }
-.dash-hero > .sky-stats > div { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; border: 0; min-height: 0; }
-.dash-hero > .sky-stats > div + div { border-inline-start: 1px solid var(--glass-line); }
-.dash-hero > .sky-stats b, .dash-hero > .sky-stats b * { font-size: 18px; font-weight: 600; letter-spacing: 0; line-height: 1.2; color: var(--glass-ink); }
-.dash-hero > .sky-stats > div > span { font-size: 12px; color: var(--glass-muted); white-space: nowrap; }
-.dash-hero > .sky-stats .score-line { display: flex; align-items: center; gap: 4px; }
-.dash-hero > .sky-stats .score-ring { width: 18px; height: 18px; }
-.dash-hero > .sky-stats .score-ring circle { stroke: rgba(255, 255, 255, .25); }
-.dash-hero > .sky-stats .score-ring .bar { stroke: var(--glass-gold); }
+
+
+
+
+
+
+
+
+
 .time-format { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--pill); background: var(--soft); border: 1px solid var(--line); }
 .time-format button { min-height: 36px; min-width: 48px; padding: 0 12px; border: 0; border-radius: var(--pill); background: none; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
 .time-format button.active { background: var(--strong); color: var(--on-strong); }
@@ -3177,9 +3175,9 @@ html[data-sky] { --sky-top: var(--bg); }
 .dash-hero .hero-meta { max-width: 49%; justify-items: end; text-align: end; gap: 0; }
 .dash-hero .hero-meta .date-pill { justify-self: end; max-width: 100%; margin: 0; }
 .dash-hero .hero-meta .date-pill input { width: 100%; padding-inline: 5px; font-size: 12px; }
-.dash-hero > .sky-stats { width: 100%; cursor: pointer; padding: 6px 4px; font-family: inherit; min-height: 52px; grid-template-columns: repeat(3,minmax(0,1fr)); }
-.dash-hero > .sky-stats > div { flex-direction: column; gap: 0; padding: 0; }
-.dash-hero > .sky-stats > div > span { line-height: 1.4; white-space: normal; }
+
+
+
 .quick-jump-card .cardhead { margin-bottom: 4px; }
 .quick-jump-card .pillbtn { min-height: 44px; gap: 6px; }
 .quick-jump-btn { border: 0; padding: 0; background: transparent; justify-content: start; overflow-wrap: anywhere; }
@@ -3229,7 +3227,7 @@ html[data-sky] { --sky-top: var(--bg); }
 :root { --emerald:#174D38; --forest:#0E3325; --warm-gold:#926B28; --radius:18px; }
 html[data-theme=light] body { background-color:#F6F5EE; }
 html[data-theme=dark] body { background-color:#0B1612; }
-#main .card:not(.hero-card,.sky-stats), #main .habit-card, #main .daily-dhikr { border-radius:18px; padding:12px 14px; box-shadow:none; }
+#main .card:not(.hero-card), #main .habit-card, #main .daily-dhikr { border-radius:18px; padding:12px 14px; box-shadow:none; }
 #main .icon { stroke-width:1.5; }
 #main h2 { font-size:17px; font-weight:500; line-height:1.35; }
 #main .cardhead { gap:8px; margin-block-end:10px; flex-wrap:wrap; }
@@ -3437,11 +3435,8 @@ html[data-page=today] .topbar .today-label { color:var(--muted); }
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23C9A961' stroke-width='1.15'%3E%3Cpath d='M48 0 62 14H82V34L96 48 82 62V82H62L48 96 34 82H14V62L0 48 14 34V14H34ZM48 0 82 34V62L48 96 14 62V34ZM0 48 34 14H62L96 48 62 82H34ZM48 17 57 26H70V39L79 48 70 57V70H57L48 79 39 70H26V57L17 48 26 39V26H39ZM0 0 14 14M82 14 96 0M0 96 14 82M82 82 96 96'/%3E%3C/svg%3E") right center;
 }
 .dash-hero .now-badge { background:rgb(201 169 97 / 13%); }
-.dash-hero > .sky-stats {
-  --glass-ink:var(--ink); --glass-muted:var(--muted); --glass-line:var(--line);
-  background:var(--soft);
-}
-.dash-hero > .sky-stats .score-ring circle { stroke:color-mix(in srgb,var(--champagne) 40%,transparent); }
+
+
 #main .score-ring .bar { stroke:var(--champagne); }
 .dash-hero .check-strip { color:var(--ink); }
 .dash-hero .check-strip .pillbtn { background:var(--card); border-color:var(--line); color:var(--green); }
@@ -3691,8 +3686,8 @@ details[data-panel] > section { --from-x: 0px; --from-y: 12px; }
   .icon-play[data-id="tools"] .icon { animation: icon-settle 420ms var(--ease); transform-origin: 50% 85%; }
   .icon-play[data-id="progress"] .icon { animation: icon-grow 460ms var(--ease); transform-origin: 50% 84%; }
   .icon-play[data-id="settings"] .icon { animation: icon-turn 560ms var(--ease); }
-  .habit-card, .sky-stats, .settings-menu summary, .now-set, .card.report-card { transition: transform var(--t-fast) var(--ease); }
-  .habit-card:active:not(:has(button:active, input:active)), .sky-stats:active, .settings-menu summary:active { transform: scale(.985); }
+  .habit-card, .settings-menu summary, .now-set, .card.report-card { transition: transform var(--t-fast) var(--ease); }
+  .habit-card:active:not(:has(button:active, input:active)), .settings-menu summary:active { transform: scale(.985); }
 }
 @keyframes icon-sun { from { --sun-y: 4; --ray: 0; } 55% { --ray: 0; } to { --sun-y: 0; --ray: 1; } }
 @keyframes icon-settle { from { transform: scale(.82); } to { transform: none; } }
@@ -3869,14 +3864,14 @@ div.tree-photo { cursor: default; }
 #prayers-card .hero-all .icon { width: 20px; height: 20px; }
 .ha-text { flex: 1; text-align: start; }
 /* score strip and Features */
-#main .dash-hero > .sky-stats { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 6px 18px rgb(14 51 37 / 6%); }
-.dash-hero > .sky-stats > div { display: grid !important; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 9px; text-align: start; }
-.dash-hero > .sky-stats .score-line { display: contents; }
-.dash-hero > .sky-stats > div > .icon, .dash-hero > .sky-stats .score-ring { grid-row: 1 / 3; grid-column: 1; width: 27px !important; height: 27px !important; }
-.dash-hero > .sky-stats > div > .icon { color: #B98A2F; --tick: #B98A2F; }
-.dash-hero > .sky-stats > div > .icon:has(use[href="#i-done"]) { color: var(--green); }
-.dash-hero > .sky-stats b { grid-column: 2; line-height: 1.15; }
-.dash-hero > .sky-stats > div > span:not(.sr-only) { grid-column: 2; line-height: 1.2 !important; }
+
+
+
+
+
+
+
+
 .qj-head { display: flex; align-items: center; justify-content: space-between; }
 .qj-dots { display: flex; gap: 6px; }
 .qj-dots i { width: 7px; height: 5px; border-radius: 9px; background: var(--line); transition: width var(--t-mid) var(--ease), background-color var(--t-mid) var(--ease); }
@@ -3921,3 +3916,73 @@ div.tree-photo { cursor: default; }
 .mc-table thead th { color: var(--muted); font-size: 13px; }
 .mc-table .mc-new { color: var(--gold); font-weight: 600; }
 .mc-actions { display: grid; gap: 10px; margin-top: 18px; }
+
+/* 2.39.0: two-tone page lines, Worship line-art tiles and the day rings */
+.lead { margin: 2px 2px 14px; }
+#main .lead .lead-top { margin: 0 0 4px; font-size: 14px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--muted); }
+#main .lead .lead-line { margin: 0; font-size: clamp(23px, 7.2vw, 29px); font-weight: 400; line-height: 1.18; color: var(--ink); text-wrap: balance; }
+#main .lead .lead-line:lang(en) { letter-spacing: -.035em; }
+#main .lead .lead-line span, #main .lead .lead-line.second { color: var(--muted); }
+#main .lead p.lead-line span { display: block; }
+.dash-hero > .lead { margin-bottom: 12px; }
+#main .dash-hero > .lead .lead-line { font-size: clamp(21px, 6.4vw, 26px); }
+
+.worship-hub li .art-tile.tool-tile { position: relative; display: block; min-height: 0; height: auto; aspect-ratio: 1.06; padding: 0; overflow: hidden; border: 1px solid transparent; border-radius: 24px; background: #174D38; color: #FFFFFF; }
+[data-theme="dark"] .worship-hub li .art-tile.tool-tile { background: #123528; border-color: rgb(255 255 255 / 8%); }
+.tile-art { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #CFE0D6; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.tile-art * { opacity: calc(1 - var(--i, 0) * .09); }
+.tile-art .au { stroke: #E3BD6D; }
+.tile-art .far { opacity: .35; }
+.tile-art .solid { fill: #123F2E; stroke: none; opacity: 1; }
+.art-tile::after { content: ""; position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, rgb(14 51 37 / 92%) 62%); }
+.worship-hub li .art-tile.tool-tile .tool-name { position: absolute; z-index: 1; inset-inline: 15px; bottom: 12px; font-size: 17px; font-weight: 400; line-height: 1.3; text-align: start; }
+.worship-hub li .art-tile.tool-tile small { margin: 0; font-size: 12.5px; font-weight: 400; color: #CFE0D6; }
+@media (prefers-reduced-motion: no-preference) {
+  .tile-art > :not(.solid) { animation: line-glow 2.4s var(--ease) calc(var(--i, 0) * .14s + .2s) 1 backwards; }
+}
+@keyframes line-glow { from { opacity: 0; } }
+
+#main .day-rings { display: block; width: 100%; padding: 16px 18px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.day-rings { --ring-1: #174D38; --ring-2: #C79A45; --ring-3: #8FB8A2; --ring-track: #EBEFE8; }
+[data-theme="dark"] .day-rings { --ring-1: #E3BD6D; --ring-2: #8FD3B0; --ring-3: #F3F1E6; --ring-track: rgb(255 255 255 / 10%); }
+.dr-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dr-head strong { font-size: 17px; font-weight: 500; }
+.dr-streak { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 500; }
+.dr-streak .icon { width: 20px; height: 20px; color: var(--gold); }
+.dr-body { display: flex; align-items: center; gap: 20px; margin-top: 12px; }
+.dr-rings { width: 116px; height: 116px; flex: none; transform: rotate(-90deg); }
+.dr-rings circle { fill: none; stroke: var(--ring-track); stroke-width: 10; }
+.dr-rings .bar { stroke: var(--c); stroke-linecap: round; }
+.ring-prayers { --c: var(--ring-1); } .ring-quran { --c: var(--ring-2); } .ring-habits { --c: var(--ring-3); }
+.dr-list { flex: 1; min-width: 0; display: grid; gap: 11px; }
+.dr-row { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; align-items: baseline; gap: 9px; font-size: 15px; }
+.dr-row i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.dr-row b { font-weight: 500; font-variant-numeric: tabular-nums; } .dr-row small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+@media (max-width: 345px) { .dr-body { gap: 14px; } .dr-rings { width: 92px; height: 92px; } .dr-row { font-size: 14px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .dr-rings .bar { animation: ring-draw .9s var(--ease) backwards; }
+  .day-rings { transition: transform var(--t-fast) var(--ease); } .day-rings:active { transform: scale(.985); }
+}
+@keyframes ring-draw { from { stroke-dashoffset: 340; } }
+@media (prefers-reduced-motion: no-preference) { .day-rings.rose .dr-rings { animation: ring-pulse .4s var(--ease); } }
+.day-rings bdi { display: inline-flex; align-items: center; line-height: 1.15; vertical-align: baseline; }
+.day-rings .dr-head strong { display: inline-flex; align-items: center; gap: 6px; line-height: 1.15; }
+@media (max-width: 345px) { .dr-row small { display: none; } }
+@media (min-width: 851px) {
+  .worship-hub .worship-bento { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .worship-hub .utility-shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .worship-hub .more-grid.density-3x3 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* Every tool in the same line art: smaller tiles for the utility shelf and More tools */
+.worship-hub :is(.utility-shelf, .more-grid) .art-tile.tool-tile { aspect-ratio: .94; border-radius: 20px; }
+.worship-hub :is(.utility-shelf, .density-3x3) .art-tile.tool-tile .tool-name { inset-inline: 10px; bottom: 9px; font-size: 13.5px; line-height: 1.22; overflow-wrap: anywhere; }
+.worship-hub :is(.utility-shelf, .density-3x3) .tile-art { stroke-width: 1.7; }
+/* and the small icons in the same colours */
+#main .quick-jump-btn .feature-art, .worship-hub .tool-tile .tool-icon, .tool-icon, .manzil-icon, .srch-icon, .rem-icon { background: linear-gradient(150deg, #1D5A43, #123F2E); border-color: #123F2E; color: #EFE9D6; background-origin: border-box; }
+:is(.manzil-icon, .srch-icon, .rem-icon, .tool-icon, .worship-hub .tool-icon) .feature-art { color: inherit; }
+.manzil-card .manzil-icon { border-color: rgb(255 255 255 / 18%); }
+[data-theme="dark"] :is(#main .quick-jump-btn .feature-art, .worship-hub .tool-tile .tool-icon, .tool-icon, .manzil-icon, .srch-icon, .rem-icon) { border-color: rgb(255 255 255 / 12%); }
+#main .sky.dash-hero { padding-block-end: 8px; }
+.dash-hero > .lead { margin-block: -12px 9px; }
+.worship-hub :is(.utility-shelf, .density-3x3) .art-tile::after { inset-block-start: 34%; background: linear-gradient(transparent, rgb(14 51 37 / 94%) 58%); }

@@ -1,10 +1,10 @@
-import { session } from "./session.js?v=2.38.0";
-import { dateObj, offsetDay, today } from "./dates.js?v=2.38.0";
-import { timezone } from "./config.js?v=2.38.0";
-import { $, toast } from "./utils.js?v=2.38.0";
-import { t } from "./i18n.js?v=2.38.0";
-import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.38.0";
-import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.38.0";
+import { session } from "./session.js?v=2.39.0";
+import { dateObj, offsetDay, today } from "./dates.js?v=2.39.0";
+import { timezone } from "./config.js?v=2.39.0";
+import { $, toast } from "./utils.js?v=2.39.0";
+import { t } from "./i18n.js?v=2.39.0";
+import { PRAYERS, effectiveStatus, faithReminder, iqamaOffsets } from "./faith-model.js?v=2.39.0";
+import { playAdhan, showPrayerNotification } from "./reminders.js?v=2.39.0";
 
 const PHASE_HOURS = [[5, "Fajr"], [6, "Sunrise"], [12, "Dhuhr"], [15, "Asr"], [17, "Maghrib"], [19, "Isha"]];
 
@@ -150,6 +150,8 @@ const prayerService = {
         if (now) el.setAttribute("aria-current", "time"); else el.removeAttribute("aria-current");
       });
     }
+    const tile = $("#worship-prayer");
+    if (tile && p) { const c = this.card(this.phase(), p), text = `${c.now} · ${c.start}`; if (c.start && tile.textContent !== text) tile.textContent = text; }
     if ($("#prayer-checks") && session.selectedDate === today()) {
       const phase = this.phase();
       // 2.21.1: gold marks the prayer whose time it is now; "next" stays for screen readers' context only.

@@ -1,4 +1,4 @@
-import { contentService } from "./content.js?v=2.38.0";
+import { contentService } from "./content.js?v=2.39.0";
 
 const hadithService = {
   providers: {

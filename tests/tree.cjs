@@ -9,7 +9,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tree ${++n}: $
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true, args: ['--no-sandbox'] });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai' });
   await context.route((u) => !u.href.startsWith('http://127.0.0.1'), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.38.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.39.0', 'seen'));
   const page = await context.newPage(), errors = []; page.on('pageerror', (e) => errors.push(e.message));
   const at = (day) => page.clock.setFixedTime(new Date(`${day}T14:20:00+04:00`)), card = page.locator('#my-tree');
   const load = async () => { await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah); };
@@ -18,7 +18,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tree ${++n}: $
   await page.locator('[data-action="skip-wizard"]').click(); await page.locator('[data-action="finish-wizard"]').click();
   await check('model: stages in order, growth never negative, only finished habits from the planting day count, bad data refused', async () => {
     const r = await page.evaluate(async () => {
-      const m = await import('./js/tree-model.js?v=2.38.0'), h = [{ id: 'a', target: 1 }, { id: 'b', target: 8 }];
+      const m = await import('./js/tree-model.js?v=2.39.0'), h = [{ id: 'a', target: 1 }, { id: 'b', target: 8 }];
       const days = { '2026-12-01': { snapshot: h, values: { a: 1, b: 8 } }, '2026-12-05': { snapshot: h, values: { a: 1, b: 7 } }, '2026-12-06': { snapshot: h, values: { a: 1, b: 9 } }, '2026-12-07': { values: { a: 1 } } };
       return { up: m.STAGES.every(([v], i) => !i || v > m.STAGES[i - 1][0]), n: m.STAGES.length, stages: [-5, 0, 2, 3, 12, 30, 70, 140, 230, 330, 449, 450, 9999].map((x) => m.growth(x).stage), deeds: m.deedsSince(days, '2026-12-05'),
         valid: [m.validTree({ start: '2026-12-05', base: 0, grown: 0 }), m.validTree({ start: 'x', base: 0, grown: 0 }), m.validTree({ start: '2026-12-05', base: -1, grown: 0 }), m.validTree({ start: '2026-12-05', base: 0, grown: 0, x: 1 }), m.validTree([])] };
@@ -60,7 +60,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tree ${++n}: $
     await card.locator('.tree-photo').click(); assert.match(await page.locator('#modal').innerText(), /Trees you have grown: 1/); await page.locator('#modal [data-action="close-modal"]').click();
   });
   await check('backup check accepts a tree and refuses a damaged one; pictures are stored for offline use and small', async () => {
-    assert.deepEqual(await page.evaluate(async () => { const { validate } = await import('./js/storage.js?v=2.38.0'); const a = JSON.parse(JSON.stringify(Istiqamah.state)), b = structuredClone(a); b.settings.tree.base = 'many'; return [validate(a), validate(b)]; }), [true, false]);
+    assert.deepEqual(await page.evaluate(async () => { const { validate } = await import('./js/storage.js?v=2.39.0'); const a = JSON.parse(JSON.stringify(Istiqamah.state)), b = structuredClone(a); b.settings.tree.base = 'many'; return [validate(a), validate(b)]; }), [true, false]);
     const sw = fs.readFileSync('sw.js', 'utf8'); let size = 0;
     for (let i = 1; i <= 9; i++) { assert(sw.includes(`./assets/tree/${i}.webp`)); size += fs.statSync(`assets/tree/${i}.webp`).size; }
     assert(size < 900e3, String(size)); assert(sw.includes('./js/ui/tree.js') && sw.includes('./js/tree-model.js'));
