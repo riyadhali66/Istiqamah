@@ -1693,5 +1693,22 @@
   "Delete": "Sil",
   "Istighfar": "İstiğfar",
   "Salawat": "Salavat",
-  "Ayat al-Kursi": "Âyetü'l-Kürsî"
+  "Ayat al-Kursi": "Âyetü'l-Kürsî",
+  "Past records keep their original habits. Changes apply to today and future days.": "Eski kayıtlar kendi alışkanlıklarıyla kalır. Değişiklikler bugün ve sonraki günler için geçerlidir.",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "Hatırlatıcılar uygulama açıkken çalışır. Sistem hatırlatıcıları için takvim dışa aktarımını kullanın. Ses için önce bir dokunuş gerekebilir; varsayılan sessizdir.",
+  "A maximum of 100 habits is supported.": "En fazla 100 alışkanlık eklenebilir.",
+  "Saved data could not be read. Import a backup before making changes.": "Kayıtlı veriler okunamadı. Değişiklik yapmadan önce bir yedek içe aktarın.",
+  "Offline cache could not be installed. The app can still save entries.": "Çevrimdışı kullanım hazırlanamadı. Uygulama kayıtları yine de saklayabilir.",
+  "Open the Book,": "Kur'an'ı açın,",
+  "one ayah at a time.": "ayet ayet.",
+  "Five times a day,": "Günde beş kez,",
+  "return to Allah.": "Allah'a dönün.",
+  "Guard your day": "Gününüzü koruyun",
+  "with the words of Allah.": "Allah'ın sözleriyle.",
+  "Start clean,": "Temiz başlayın,",
+  "stand ready.": "hazır durun.",
+  "Pray as he prayed ﷺ,": "Onun ﷺ kıldığı gibi kılın,",
+  "step by step.": "adım adım.",
+  "Answer the call,": "Çağrıya cevap verin,",
+  "one step at a time.": "adım adım ilerleyin."
 }

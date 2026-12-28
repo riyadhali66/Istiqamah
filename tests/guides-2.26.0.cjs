@@ -41,6 +41,8 @@ try {
 for (const name of fs.readdirSync('assets/guides-3d')) assert(sw.includes('./assets/guides-3d/' + name));
 
 const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],{stdio:'ignore'});
+// 2.46.0: only the typed rules are left out on the page; every word stays.
+const shown = (x) => x.trimEnd().split('\n').filter(l => !/^\s*[=#*_-]{4,}\s*$/.test(l)).map(l => l.replace(/^={3,}\s*|\s*={3,}$/g, '')).join('\n');
 (async () => {
   let browser;
   try {
@@ -82,7 +84,7 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
       await tile.click();
       const pill = n => p.locator('.book-pills [data-topic="'+n+'"]');
       await pill(i).click();
-      await p.locator('.book-art').evaluate(el=>el.decode());
+      if (key === 'salah') await p.locator('.book-art').evaluate(el=>el.decode()); else assert(await p.locator('.book-scene .tile-art').isVisible()); // 2.46.0
       assert.equal(await p.locator('[data-chapter]').count(),1);
       assert(await p.locator('[data-chapter="'+i+'"]').evaluate(el=>el.getBoundingClientRect().top < 260 && scrollY === 0));
       await shot(key);
@@ -147,7 +149,7 @@ const server = spawn('python3',['-m','http.server','8816','--bind','127.0.0.1'],
           }
           return all;
         });
-        assert.deepEqual(content,packs[lang][key].map(t=>t.paragraphs.map(x=>x.trimEnd())));
+        assert.deepEqual(content,packs[lang][key].map(t=>t.paragraphs.map(shown).filter(x=>x.trim())));
         await p.locator('.dock-pill [data-id="tools"]').click();
       }
       console.log('PASS offline rendered text and topic isolation',lang);

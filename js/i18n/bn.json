@@ -1693,5 +1693,22 @@
   "Delete": "মুছুন",
   "Istighfar": "ইস্তিগফার",
   "Salawat": "দরুদ",
-  "Ayat al-Kursi": "আয়াতুল কুরসি"
+  "Ayat al-Kursi": "আয়াতুল কুরসি",
+  "Past records keep their original habits. Changes apply to today and future days.": "পুরোনো রেকর্ডে আগের অভ্যাসই থাকে। পরিবর্তন আজ ও সামনের দিনে প্রযোজ্য।",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "অ্যাপ খোলা থাকলে রিমাইন্ডার কাজ করে। সিস্টেম রিমাইন্ডারের জন্য ক্যালেন্ডার এক্সপোর্ট ব্যবহার করুন। শব্দের জন্য প্রথমে একবার চাপতে হতে পারে; শুরুতে নীরব থাকে।",
+  "A maximum of 100 habits is supported.": "সর্বোচ্চ ১০০টি অভ্যাস রাখা যায়।",
+  "Saved data could not be read. Import a backup before making changes.": "সংরক্ষিত তথ্য পড়া যায়নি। পরিবর্তনের আগে ব্যাকআপ ইমপোর্ট করুন।",
+  "Offline cache could not be installed. The app can still save entries.": "অফলাইন সুবিধা তৈরি করা যায়নি। তবু অ্যাপ তথ্য সংরক্ষণ করতে পারে।",
+  "Open the Book,": "কুরআন খুলুন,",
+  "one ayah at a time.": "একটি একটি আয়াত করে।",
+  "Five times a day,": "দিনে পাঁচবার,",
+  "return to Allah.": "আল্লাহর দিকে ফিরে আসুন।",
+  "Guard your day": "আপনার দিন সুরক্ষিত করুন",
+  "with the words of Allah.": "আল্লাহর বাণী দিয়ে।",
+  "Start clean,": "পবিত্র হয়ে শুরু করুন,",
+  "stand ready.": "প্রস্তুত হয়ে দাঁড়ান।",
+  "Pray as he prayed ﷺ,": "নবী ﷺ যেভাবে নামাজ পড়েছেন,",
+  "step by step.": "ধাপে ধাপে।",
+  "Answer the call,": "ডাকে সাড়া দিন,",
+  "one step at a time.": "এক এক ধাপে।"
 }

@@ -1693,5 +1693,22 @@
   "Delete": "நீக்கு",
   "Istighfar": "இஸ்திஃபார்",
   "Salawat": "ஸலவாத்",
-  "Ayat al-Kursi": "ஆயத்துல் குர்ஸி"
+  "Ayat al-Kursi": "ஆயத்துல் குர்ஸி",
+  "Past records keep their original habits. Changes apply to today and future days.": "பழைய பதிவுகள் அவற்றின் அசல் பழக்கங்களுடன் இருக்கும். மாற்றங்கள் இன்று முதல் பொருந்தும்.",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "செயலி திறந்திருக்கும்போது நினைவூட்டல்கள் செயல்படும். கணினி நினைவூட்டல்களுக்கு நாட்காட்டி ஏற்றுமதியைப் பயன்படுத்தவும். ஒலிக்கு முதலில் ஒரு தொடுதல் தேவைப்படலாம்; தொடக்கத்தில் ஒலி இல்லை.",
+  "A maximum of 100 habits is supported.": "அதிகபட்சம் 100 பழக்கங்கள் வரை சேர்க்கலாம்.",
+  "Saved data could not be read. Import a backup before making changes.": "சேமித்த தரவைப் படிக்க முடியவில்லை. மாற்றம் செய்யும் முன் காப்புப்பிரதியை இறக்குமதி செய்யவும்.",
+  "Offline cache could not be installed. The app can still save entries.": "ஆஃப்லைன் வசதியை அமைக்க முடியவில்லை. ஆனாலும் செயலி பதிவுகளைச் சேமிக்கும்.",
+  "Open the Book,": "குர்ஆனைத் திறங்கள்,",
+  "one ayah at a time.": "ஒவ்வோர் ஆயத்தாக.",
+  "Five times a day,": "நாளுக்கு ஐந்து முறை,",
+  "return to Allah.": "அல்லாஹ்விடம் திரும்புங்கள்.",
+  "Guard your day": "உங்கள் நாளைக் காத்திடுங்கள்",
+  "with the words of Allah.": "அல்லாஹ்வின் வார்த்தைகளால்.",
+  "Start clean,": "தூய்மையுடன் தொடங்குங்கள்,",
+  "stand ready.": "ஆயத்தமாக நில்லுங்கள்.",
+  "Pray as he prayed ﷺ,": "நபி ﷺ தொழுததுபோல் தொழுங்கள்,",
+  "step by step.": "படிப்படியாக.",
+  "Answer the call,": "அழைப்புக்குப் பதிலளியுங்கள்,",
+  "one step at a time.": "ஒவ்வொரு படியாக."
 }

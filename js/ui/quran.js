@@ -1,3 +1,5 @@
+import { lead } from "./heading.js?v=2.46.0";
+import { scene } from "./art.js?v=2.46.0";
 import { session } from "../session.js?v=2.46.0";
 import { t } from "../i18n.js?v=2.46.0";
 import { esc, icon, toast } from "../utils.js?v=2.46.0";
@@ -116,15 +118,10 @@ function renderIndex(data) {
   }
 
   return `<div class="quran-root">
-    <section class="card quran-banner">
-      <div class="cardhead">
-        <div>
-          <span class="eyebrow">${t("Continue Reading")}</span>
-          <h2>${esc(lastSurah.tname)} <span lang="ar" dir="rtl">${esc(lastSurah.name)}</span></h2>
-          <p class="subtle">${t("Ayah")} ${last.a} · ${t(lastSurah.type)} · ${lastSurah.ayas} ${t("Ayahs")}</p>
-        </div>
-        <button class="btn" data-quran="open" data-s="${last.s}" data-a="${last.a}">${t("Continue Reading")}</button>
-      </div>
+    ${lead(t("Quran"), "Open the Book,", "one ayah at a time.")}
+    <section class="now-set art-tile quran-banner" aria-labelledby="quran-last">${scene("quran")}<span class="now-set-badge">${t("Continue Reading")}</span>
+      <div class="now-set-text"><div><h2 id="quran-last">${esc(lastSurah.tname)} <span lang="ar" dir="rtl">${esc(lastSurah.name)}</span></h2><p>${t("Ayah")} ${last.a} · ${t(lastSurah.type)} · ${lastSurah.ayas} ${t("Ayahs")}</p></div>
+        <button class="btn" data-quran="open" data-s="${last.s}" data-a="${last.a}" aria-label="${t("Continue Reading")}">${t("Open")}</button></div>
     </section>
     <div class="quran-toolbar">
       <input type="search" class="quran-search" id="quran-search" value="${esc(st.q)}" placeholder="${t("Search Surah by name or number")}" aria-label="${t("Search Surah by name or number")}" />

@@ -65,4 +65,30 @@ const SCENES = {
   isha: range(5, (k) => line(`M${177 - 62 + k * 10} ${HORIZON}V${78 + k * 4}C${177 - 62 + k * 10} ${52 + k * 6} ${177 - 18 + k * 3} ${46 + k * 7} 177 ${26 + k * 10}C${177 + 18 - k * 3} ${46 + k * 7} ${177 + 62 - k * 10} ${52 + k * 6} ${177 + 62 - k * 10} ${78 + k * 4}V${HORIZON}`, k)) + line(`M86 ${HORIZON}V44L91 32 96 44V${HORIZON}M258 ${HORIZON}V44L263 32 268 44V${HORIZON}M84 58H98M256 58H270`, 1) + line("M181 22a7 7 0 11-6-11 5.500 5.500 0 006 11z", 0, true) + stars([[42, 40], [312, 30, 4], [332, 74]]),
   day: range(4, (k) => line(`M${36 + k * 16} ${HORIZON}A${141 - k * 16} ${96 - k * 13} 0 01${318 - k * 16} ${HORIZON}`, k)) + [0, 0.25, 0.5, 0.75, 1].map((f, i) => { const a = Math.PI * (1 - f); return circle((177 + Math.cos(a) * 141).toFixed(1), (HORIZON - Math.sin(a) * 96).toFixed(1), i === 2 ? 7 : 5, i, "au"); }).join(""),
 };
+// 2.46.0: scenes for the guides, the Quran and Manzil pages. mid() places a tile's drawing in the middle.
+const mid = (id, y = 0) => `<g transform="translate(92 ${y})">${ART[id]}</g>`;
+const tents = (list, i = 0) => list.map(([x, w, h], k) => line(`M${x - w} ${HORIZON}L${x} ${HORIZON - h} ${x + w} ${HORIZON}M${x} ${HORIZON - h}V${HORIZON}M${x} ${HORIZON - h}L${x - w * 0.5} ${HORIZON}M${x} ${HORIZON - h}L${x + w * 0.5} ${HORIZON}`, i + k / 2)).join("");
+const flag = (x, y) => line(`M${x} ${y}v-10l9 3.500-9 3.500`, 1, true);
+const hill = (x, w, h, n) => range(n, (k) => line(`M${x - w + k * 7} ${HORIZON}C${x - w * 0.5 + k * 4} ${HORIZON} ${x - w * 0.35 + k * 2} ${HORIZON - h + k * 9} ${x} ${HORIZON - h + k * 9}S${x + w * 0.5 - k * 4} ${HORIZON} ${x + w - k * 7} ${HORIZON}`, k));
+Object.assign(SCENES, {
+  quran: mid("quran", 2), manzil: `<g transform="translate(109 2) scale(.8)">${ART.manzil}</g>`, wash: mid("wudu", 6), kaaba: mid("umrah", 4), qiblah: mid("qibla", -4), dua: mid("duas"), book: mid("quran", 2),
+  // rows: straight rows behind one mihrab
+  rows: range(3, (k) => line(`M${163 - k * 6} 52V${34 - k * 5}C${163 - k * 6} ${22 - k * 6} 177 ${18 - k * 6} 177 ${12 - k * 5}C177 ${18 - k * 6} ${191 + k * 6} ${22 - k * 6} ${191 + k * 6} ${34 - k * 5}V52`, k, k === 0)) + range(3, (r) => line(`M${96 - r * 22} ${68 + r * 18}H${258 + r * 22}`, r, true) + range(9, (c) => { const s = 162 + r * 44, x = 96 - r * 22 + (s / 9) * (c + 0.5), w = 7 + r * 1.5; return `<rect x="${(x - w / 2).toFixed(1)}" y="${59 + r * 18 - r}" width="${w}" height="${9 + r}" rx="2" style="--i:${r + c / 6}"/>`; })),
+  // sutrah: a barrier in front of the prayer mat
+  sutrah: range(3, (k) => line(`M${206 - k * 5} ${40 + k * 3}H${214 + k * 5}V${HORIZON}H${206 - k * 5}Z`, k, k === 0)) + range(4, (k) => line(`M${70 + k * 6} ${HORIZON - k * 4}L${92 + k * 5} ${84 + k * 3}H${184 - k * 5}L${178 - k * 6} ${HORIZON - k * 4}`, k)) + range(5, (k) => line(`M${232 + k * 14} ${HORIZON}V${86 + k * 5}`, k)),
+  // miqat: the gateway where ihram begins, and the road on
+  miqat: range(5, (k) => line(`M${133 + k * 8} ${HORIZON}V${60 + k * 7}C${133 + k * 8} ${40 + k * 7} ${164 + k * 2} ${36 + k * 7} 177 ${18 + k * 9}C${190 - k * 2} ${36 + k * 7} ${221 - k * 8} ${40 + k * 7} ${221 - k * 8} ${60 + k * 7}V${HORIZON}`, k)) + line("M120 112V34H126V112M228 112V34H234V112M117 34H129M225 34H237", 1, true) + stars([[70, 36], [286, 44, 4]]),
+  // ihram: two plain white sheets
+  ihram: range(6, (k) => line(`M${116 + k * 3} ${26 + k * 13}C${136 + k} ${18 + k * 13} ${152} ${36 + k * 13} ${166 - k} ${26 + k * 13}`, k)) + line("M112 20H170V104H112Z", 0) + range(6, (k) => line(`M${188 + k * 3} ${40 + k * 11}C${208 + k} ${32 + k * 11} ${222} ${50 + k * 11} ${238 - k} ${40 + k * 11}`, k)) + line("M184 34H242V104H184Z", 0) + line("M108 14H246", 1, true),
+  // talbiyah: the call going out from Makkah
+  talbiyah: range(7, (k) => line(`M${151 - k * 19} ${HORIZON}A${26 + k * 19} ${26 + k * 15} 0 01${203 + k * 19} ${HORIZON}`, k)) + '<path class="solid" d="M163 86H191V112H163Z"/>' + line("M163 86H191V112H163ZM163 93H191", 0, true),
+  // maqam: the small glass dome of Maqam Ibrahim
+  maqam: range(4, (k) => line(`M${151 + k * 6} 92V${64 + k * 4}C${151 + k * 6} ${40 + k * 7} ${203 - k * 6} ${40 + k * 7} ${203 - k * 6} ${64 + k * 4}V92`, k)) + line("M144 92H210V112H144ZM150 98H204", 1) + line("M177 46V30M177 30a5 5 0 11-4-8 4 4 0 004 8z", 0, true) + range(4, (k) => line(`M${92 - k * 12} ${HORIZON}V${74 + k * 6}M${262 + k * 12} ${HORIZON}V${74 + k * 6}`, k)),
+  // sai: between Safa and Marwah, with Zamzam
+  sai: hill(80, 62, 62, 5) + hill(274, 62, 54, 5) + line("M112 98H242M232 92l10 6-10 6M122 92l-10 6 10 6", 1, true) + `<g transform="translate(134.500 14) scale(.5)">${range(3, drop)}</g>`,
+  mina: tents([[70, 34, 40], [132, 30, 34], [196, 36, 46], [262, 32, 38], [318, 28, 32]]) + flag(70, 72) + flag(196, 66) + flag(262, 74) + `<circle class="au" cx="150" cy="38" r="10" style="--i:1"/>`,
+  // arafah: the plain, the small mount and its white pillar, at noon
+  arafah: hill(177, 110, 58, 6) + line("M173 54V40H181V54", 1) + glow(290, 34, 20, 4, 14) + circle(290, 34, 10, 0, "au") + spokes(290, 34, 14, 5, 12, 12),
+  muzdalifah: bigMoon(256, 48, 0.7) + stars([[60, 34, 4], [118, 22], [176, 40], [320, 70], [146, 66]]) + hill(110, 90, 34, 4) + range(7, (k) => circle(204 + k * 11, 106 - (k % 2) * 3, 3, k / 2, "au")),
+});
 export const scene = (id) => `<svg class="tile-art" viewBox="0 0 354 172" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><defs><clipPath id="sky-${id}"><rect x="-200" y="-60" width="760" height="${HORIZON + 60}"/></clipPath></defs><g clip-path="url(#sky-${id})">${SCENES[id]}</g>${line(`M-200 ${HORIZON}H560`, 0, true)}${["fajr", "maghrib"].includes(id) ? water(177, 4) : ""}</svg>`;

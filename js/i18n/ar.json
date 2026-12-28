@@ -1693,5 +1693,22 @@
   "Delete": "حذف",
   "Istighfar": "الاستغفار",
   "Salawat": "الصلاة على النبي ﷺ",
-  "Ayat al-Kursi": "آية الكرسي"
+  "Ayat al-Kursi": "آية الكرسي",
+  "Past records keep their original habits. Changes apply to today and future days.": "تبقى السجلات السابقة بعاداتها الأصلية. تسري التغييرات من اليوم فصاعدًا.",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "تعمل التذكيرات عندما يكون التطبيق مفتوحًا. استخدم تصدير التقويم لتذكيرات النظام. قد يحتاج الصوت إلى لمسة أولى، والوضع الافتراضي صامت.",
+  "A maximum of 100 habits is supported.": "الحد الأقصى 100 عادة.",
+  "Saved data could not be read. Import a backup before making changes.": "تعذّرت قراءة البيانات المحفوظة. استورد نسخة احتياطية قبل إجراء أي تغيير.",
+  "Offline cache could not be installed. The app can still save entries.": "تعذّر تجهيز العمل دون اتصال. ما زال التطبيق يحفظ إدخالاتك.",
+  "Open the Book,": "افتح المصحف،",
+  "one ayah at a time.": "آية بعد آية.",
+  "Five times a day,": "خمس مرات في اليوم،",
+  "return to Allah.": "عُد إلى الله.",
+  "Guard your day": "حصّن يومك",
+  "with the words of Allah.": "بكلام الله.",
+  "Start clean,": "ابدأ طاهرًا،",
+  "stand ready.": "وقف مستعدًا.",
+  "Pray as he prayed ﷺ,": "صلِّ كما صلّى ﷺ،",
+  "step by step.": "خطوة بخطوة.",
+  "Answer the call,": "لبِّ النداء،",
+  "one step at a time.": "خطوة بعد خطوة."
 }

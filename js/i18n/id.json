@@ -1693,5 +1693,22 @@
   "Delete": "Hapus",
   "Istighfar": "Istigfar",
   "Salawat": "Selawat",
-  "Ayat al-Kursi": "Ayat Kursi"
+  "Ayat al-Kursi": "Ayat Kursi",
+  "Past records keep their original habits. Changes apply to today and future days.": "Catatan lama tetap dengan kebiasaan aslinya. Perubahan berlaku untuk hari ini dan seterusnya.",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "Pengingat bekerja saat aplikasi terbuka. Gunakan ekspor kalender untuk pengingat sistem. Suara mungkin perlu satu ketukan awal; bawaannya senyap.",
+  "A maximum of 100 habits is supported.": "Maksimal 100 kebiasaan.",
+  "Saved data could not be read. Import a backup before making changes.": "Data tersimpan tidak bisa dibaca. Impor cadangan sebelum membuat perubahan.",
+  "Offline cache could not be installed. The app can still save entries.": "Mode luring tidak bisa disiapkan. Aplikasi tetap bisa menyimpan catatan.",
+  "Open the Book,": "Bukalah Al-Quran,",
+  "one ayah at a time.": "ayat demi ayat.",
+  "Five times a day,": "Lima kali sehari,",
+  "return to Allah.": "kembalilah kepada Allah.",
+  "Guard your day": "Jaga hari Anda",
+  "with the words of Allah.": "dengan firman Allah.",
+  "Start clean,": "Mulai dengan suci,",
+  "stand ready.": "berdiri dengan siap.",
+  "Pray as he prayed ﷺ,": "Salat seperti beliau ﷺ salat,",
+  "step by step.": "langkah demi langkah.",
+  "Answer the call,": "Jawablah panggilan-Nya,",
+  "one step at a time.": "selangkah demi selangkah."
 }

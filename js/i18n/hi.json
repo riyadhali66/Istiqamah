@@ -1693,5 +1693,22 @@
   "Delete": "हटाएँ",
   "Istighfar": "इस्तिग़फ़ार",
   "Salawat": "दुरूद",
-  "Ayat al-Kursi": "आयतुल कुर्सी"
+  "Ayat al-Kursi": "आयतुल कुर्सी",
+  "Past records keep their original habits. Changes apply to today and future days.": "पुराने रिकॉर्ड अपनी मूल आदतें रखते हैं। बदलाव आज और आगे के दिनों पर लागू होते हैं।",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "याद दिलाना ऐप खुला होने पर काम करता है। सिस्टम रिमाइंडर के लिए कैलेंडर एक्सपोर्ट करें। आवाज़ के लिए पहले एक बार छूना पड़ सकता है; शुरू में यह बंद है।",
+  "A maximum of 100 habits is supported.": "ज़्यादा से ज़्यादा 100 आदतें रखी जा सकती हैं।",
+  "Saved data could not be read. Import a backup before making changes.": "सहेजा डेटा पढ़ा नहीं जा सका। बदलाव से पहले बैकअप इम्पोर्ट करें।",
+  "Offline cache could not be installed. The app can still save entries.": "ऑफ़लाइन सुविधा तैयार नहीं हो सकी। ऐप फिर भी एंट्री सहेज सकता है।",
+  "Open the Book,": "क़ुरआन खोलें,",
+  "one ayah at a time.": "एक-एक आयत करके।",
+  "Five times a day,": "दिन में पाँच बार,",
+  "return to Allah.": "अल्लाह की ओर लौटें।",
+  "Guard your day": "अपने दिन की हिफ़ाज़त करें",
+  "with the words of Allah.": "अल्लाह के कलाम से।",
+  "Start clean,": "पाकी से शुरू करें,",
+  "stand ready.": "तैयार खड़े हों।",
+  "Pray as he prayed ﷺ,": "वैसे नमाज़ पढ़ें जैसे आप ﷺ ने पढ़ी,",
+  "step by step.": "क़दम-दर-क़दम।",
+  "Answer the call,": "पुकार का जवाब दें,",
+  "one step at a time.": "एक-एक क़दम।"
 }

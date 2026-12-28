@@ -1693,5 +1693,22 @@
   "Delete": "ഇല്ലാതാക്കുക",
   "Istighfar": "ഇസ്തിഗ്ഫാർ",
   "Salawat": "സ്വലാത്ത്",
-  "Ayat al-Kursi": "ആയത്തുൽ കുർസി"
+  "Ayat al-Kursi": "ആയത്തുൽ കുർസി",
+  "Past records keep their original habits. Changes apply to today and future days.": "പഴയ രേഖകൾ അവയുടെ യഥാർത്ഥ ശീലങ്ങളോടെ തന്നെ നിലനിൽക്കും. മാറ്റങ്ങൾ ഇന്നു മുതലുള്ള ദിവസങ്ങൾക്ക് ബാധകമാകും.",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "ആപ്പ് തുറന്നിരിക്കുമ്പോഴാണ് ഓർമ്മപ്പെടുത്തലുകൾ പ്രവർത്തിക്കുക. സിസ്റ്റം ഓർമ്മപ്പെടുത്തലുകൾക്ക് കലണ്ടർ എക്സ്പോർട്ട് ഉപയോഗിക്കുക. ശബ്ദത്തിന് ആദ്യം ഒരു തവണ തൊടേണ്ടി വന്നേക്കാം; തുടക്കത്തിൽ നിശബ്ദമാണ്.",
+  "A maximum of 100 habits is supported.": "പരമാവധി 100 ശീലങ്ങൾ ചേർക്കാം.",
+  "Saved data could not be read. Import a backup before making changes.": "സൂക്ഷിച്ച വിവരങ്ങൾ വായിക്കാനായില്ല. മാറ്റം വരുത്തുന്നതിന് മുമ്പ് ബാക്കപ്പ് ഇംപോർട്ട് ചെയ്യുക.",
+  "Offline cache could not be installed. The app can still save entries.": "ഓഫ്‌ലൈൻ സൗകര്യം ഒരുക്കാനായില്ല. എങ്കിലും ആപ്പിന് വിവരങ്ങൾ സൂക്ഷിക്കാനാകും.",
+  "Open the Book,": "ഖുർആൻ തുറക്കാം,",
+  "one ayah at a time.": "ഓരോ ആയത്തായി.",
+  "Five times a day,": "ദിവസം അഞ്ചു നേരം,",
+  "return to Allah.": "അല്ലാഹുവിലേക്ക് മടങ്ങാം.",
+  "Guard your day": "നിങ്ങളുടെ ദിനം കാക്കുക",
+  "with the words of Allah.": "അല്ലാഹുവിന്റെ വചനങ്ങളാൽ.",
+  "Start clean,": "ശുദ്ധിയോടെ തുടങ്ങാം,",
+  "stand ready.": "ഒരുങ്ങി നിൽക്കാം.",
+  "Pray as he prayed ﷺ,": "നബി ﷺ നമസ്കരിച്ചതുപോലെ,",
+  "step by step.": "ഓരോ ഘട്ടമായി.",
+  "Answer the call,": "വിളിക്ക് ഉത്തരം നൽകാം,",
+  "one step at a time.": "ഓരോ ചുവടായി."
 }

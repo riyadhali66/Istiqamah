@@ -8,6 +8,9 @@
 - Each count says where its number comes from: the hadith, the source book, your own goal, or no number in the source.
 - Duas: My collections groups duas under your own names.
 - Android app: Send test notification, a tap-to-count widget for your own counter, and counting with the volume buttons (off until switched on, only while a counter is on the screen).
+- Manzil and the verse of the day: the bundled Amiri font is updated, so the open tanween marks are drawn on every phone. The Quran text itself is unchanged.
+- Quran, Prayer times, Manzil and the guides open in the new look; Wudu, Umrah and Hajj have line drawings. Salah keeps its position pictures.
+- Fixes: ruled "=====" lines in Umrah and Hajj, the cut "Done" label, broken times in the prayer table, the narrow Manzil card, words broken by one letter, and leftover English in Settings.
 - Saved data: new optional fields only (`days[].afterSalah`, `days[].tally`, `tasbih.counters`, `tasbih.active`, `tasbih.mode`, `adhkarPrefs.collections`). Older data and backups stay valid.
 
 ## 2.45.0 — Tahajjud

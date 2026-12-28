@@ -16,7 +16,7 @@ const DAY = '2026-12-23';
   const page = await context.newPage(), errors = []; page.on('pageerror', (e) => errors.push(e.message));
   const at = (day, time = '14:20:00') => page.clock.setFixedTime(new Date(`${day}T${time}+04:00`));
   const load = async () => { await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah); };
-  const openPage = async () => { await page.locator('.dock [data-id="tools"]').click(); await page.locator('.routine-link').click(); await page.locator('.routine-page').waitFor(); };
+  const openPage = async () => { await page.locator('.dock [data-id="tools"]').click(); await page.locator('[data-feature-names^="routine"] .routine-link').click(); await page.locator('.routine-page').waitFor(); };
   // 2.41.0: one part of the day at a time; go() opens the part a step belongs to.
   const part = async (id) => { await page.locator(`.rt-part[data-id="${id}"]`).click(); await page.locator(`[data-group="${id}"]`).waitFor(); };
   const go = async (id) => { await part(await page.evaluate(async (id) => (await import('./js/routine-model.js?v=2.46.0')).ROUTINE.find(([, , items]) => items.some((s) => s.id === id))[0], id)); return step(id); };

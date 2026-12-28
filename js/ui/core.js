@@ -1,3 +1,4 @@
+import { fitWords } from "./fit.js?v=2.46.0";
 import { recordRoute } from "../navigation.js?v=2.46.0";
 import { ramadanService } from "../ramadan.js?v=2.46.0";
 import { drawRamadanChart } from "./ramadan.js?v=2.46.0";
@@ -76,6 +77,7 @@ function render() {
       : "") +
     ui[session.page]() +
     (session.page === "progress" ? "" : ui.footer());
+  fitWords($("#main"));
   const redrawn = reading && $("details.dua-pick[open]");
   if (redrawn && redrawn.dataset.libraryEntry === reading.id) redrawn.scrollTop = reading.top;
   linkLabels($("#main"));

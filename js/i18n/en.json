@@ -1693,5 +1693,22 @@
   "Delete": "Delete",
   "Istighfar": "Istighfar",
   "Salawat": "Salawat",
-  "Ayat al-Kursi": "Ayat al-Kursi"
+  "Ayat al-Kursi": "Ayat al-Kursi",
+  "Past records keep their original habits. Changes apply to today and future days.": "Past records keep their original habits. Changes apply to today and future days.",
+  "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.": "Reminders work while the app is open. Use calendar export for system reminders. Audio may require an initial tap; silent is the default.",
+  "A maximum of 100 habits is supported.": "A maximum of 100 habits is supported.",
+  "Saved data could not be read. Import a backup before making changes.": "Saved data could not be read. Import a backup before making changes.",
+  "Offline cache could not be installed. The app can still save entries.": "Offline cache could not be installed. The app can still save entries.",
+  "Open the Book,": "Open the Book,",
+  "one ayah at a time.": "one ayah at a time.",
+  "Five times a day,": "Five times a day,",
+  "return to Allah.": "return to Allah.",
+  "Guard your day": "Guard your day",
+  "with the words of Allah.": "with the words of Allah.",
+  "Start clean,": "Start clean,",
+  "stand ready.": "stand ready.",
+  "Pray as he prayed ﷺ,": "Pray as he prayed ﷺ,",
+  "step by step.": "step by step.",
+  "Answer the call,": "Answer the call,",
+  "one step at a time.": "one step at a time."
 }

@@ -1,28 +1,34 @@
 import { session } from "../session.js?v=2.46.0";
 import { t } from "../i18n.js?v=2.46.0";
 import { esc, toast } from "../utils.js?v=2.46.0";
+import { lead } from "./heading.js?v=2.46.0";
+import { scene } from "./art.js?v=2.46.0";
 import { render } from "./core.js?v=2.46.0";
 
 const books = {
   wudu: {
     title: "Wudu & Before Prayer",
     labels: ["Complete Purity", "9 Wudu Steps", "Post-Wudu Dua", "Qiblah & Niyyah", "Perfecting Rows (Sufuf)", "Barrier (Sutrah)"],
-    images: "wash wash wash kaaba standing standing"
+    lead: ["Start clean,", "stand ready."],
+    scenes: "wash wash dua qiblah rows sutrah"
   },
   salah: {
     title: "Salah — Form & Duas",
     labels: ["Takbir", "Hand Folding", "Opening Duas (1–3)", "Fatihah & Quran", "Ruku'", "Rising & I'tidal", "Sujud (7 Limbs)", "Between Sujuds", "Jilsat al-Istiraha", "First Tashahhud", "Final Tashahhud", "Salam (Taslim)", "Important Notes"],
+    lead: ["Pray as he prayed ﷺ,", "step by step."],
     images: "takbir standing standing book bow itidal prostration seated seated seated seated seated book"
   },
   umrah: {
     title: "Umrah — Sunnah Form & Duas",
     labels: ["Summary & Pillars", "Part 1: Miqat", "Part 2: Ihram & Ghusl", "Part 3: Talbiyah", "Part 4: Masjid & Tawaf", "Part 5: Maqam Ibrahim", "Part 6: Zamzam, Sa'i & Hair"],
-    images: "kaaba ihram ihram kaaba kaaba kaaba kaaba"
+    lead: ["Answer the call,", "one step at a time."],
+    scenes: "kaaba miqat ihram talbiyah kaaba maqam sai"
   },
   hajj: {
     title: "Hajj & Selected Supplications",
     labels: ["Virtues & Conditions", "Types & Miqat", "Ihram, Tawaf & Sa'i", "8th Mina", "9th Arafah", "Muzdalifah", "10th Eid / Nahr", "11–13th Tashriq", "Tawaf al-Wada'", "Arkan & Fidyah", "Quran Duas (25)", "Sayyidul Istighfar", "Hadith Duas", "Before Sleep", "Special Occasions", "Janazah & Graves"],
-    images: "kaaba ihram kaaba mina arafah night mina mina kaaba book book book book night book book"
+    lead: ["Answer the call,", "one step at a time."],
+    scenes: "kaaba miqat ihram mina arafah muzdalifah mina mina kaaba book book dua dua night dua dua"
   }
 };
 
@@ -64,7 +70,9 @@ function formBadge(topic, paragraph) {
 }
 const arabic = /^[\s“«(]*[\u0600-\u06ff]/u;
 function paragraph(text, badge, steps) {
-  const lines = text.trimEnd().split("\n");
+  // 2.46.0: ruled lines of the typed source ("=====") and "===" around titles are not shown; the words are untouched.
+  const lines = text.trimEnd().split("\n").filter((line) => !/^\s*[=#*_-]{4,}\s*$/.test(line)).map((line) => line.replace(/^={3,}\s*|\s*={3,}$/g, ""));
+  if (!lines.join("").trim()) return "";
   const format = (line, index) => {
     if (steps && /^[1-9১-৯]\./.test(line)) {
       const key = "book.wudu.step." + "123456789১২৩৪৫৬৭৮৯".indexOf(line[0]) % 9;
@@ -87,7 +95,7 @@ function paragraph(text, badge, steps) {
 
 export function bookView() {
   const { lang, tool, bookTopic: selected = 0 } = session;
-  const { title, labels, images } = books[tool];
+  const { title, labels, images, scenes, lead: words } = books[tool];
   const pack = packs.get(lang);
   if (!pack) {
     if (failed.has(lang)) return `<button class="btn" data-book-retry>${t("Try again")}</button>`;
@@ -102,7 +110,7 @@ export function bookView() {
     const key = "book." + tool + "." + i;
     return `<article data-chapter="${i}">
       <header><h2>${esc(label(i))}</h2><label><input type="checkbox" data-book-check="${key}" ${saved[key] ? "checked" : ""}>${t("Done")}</label></header>
-      <img class="book-art" src="assets/guides-3d/${images.split(" ")[i]}.webp" alt="${esc(label(i))}" loading="lazy">
+      ${scenes ? `<div class="book-scene art-tile">${scene(scenes.split(" ")[i])}</div>` : `<img class="book-art" src="assets/guides-3d/${images.split(" ")[i]}.webp" alt="${esc(label(i))}" loading="lazy">`}
       ${paragraphs.map((text, pos) => paragraph(text, tool === "salah" ? formBadge(i, pos) : "", tool === "wudu" && i === 1 ? saved : null)).join("")}
     </article>`;
   };
@@ -115,7 +123,7 @@ export function bookView() {
     }
   });
   return `<section class="book-reader">
-    <h1>${esc(t(title))}</h1>
+    ${lead(esc(t(title)), ...words)}
     <nav class="book-pills" data-noswipe aria-label="${esc(t(title))}">${numbered ? pill(-1, t("All")) : ""}${labels.map((_, i) => pill(i, label(i))).join("")}</nav>
     ${selected === -1 ? topics.map(topic).join("") : topic(topics[selected], selected)}
     <footer>${selected > 0 ? pill(selected - 1, (document.documentElement.dir === "rtl" ? "→ " : "← ") + t("Previous")) : ""}
