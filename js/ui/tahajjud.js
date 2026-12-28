@@ -1,21 +1,21 @@
 // 2.45.0: the Tahajjud page. Tonight's time, the order of the night prayer, the three bundled duas,
 // a rak'ah counter and the day's tick. The steps are short labels in our own words with the number
 // of the hadith they come from; the hadith itself is never copied here, it opens on sunnah.com.
-import { session } from "../session.js?v=2.45.0";
-import { t } from "../i18n.js?v=2.45.0";
-import { esc, icon, toast } from "../utils.js?v=2.45.0";
-import { today } from "../dates.js?v=2.45.0";
-import { prayerService } from "../prayer.js?v=2.45.0";
-import { save, getDay, isPaused, syncTodayHabits } from "../records.js?v=2.45.0";
-import { stepById, toHabit } from "../routine-model.js?v=2.45.0";
-import { faith } from "../faith.js?v=2.45.0";
-import { faithReminder } from "../faith-model.js?v=2.45.0";
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.45.0";
-import { render, celebrate } from "./core.js?v=2.45.0";
-import { lead } from "./heading.js?v=2.45.0";
-import { scene } from "./art.js?v=2.45.0";
-import { duaCards } from "./dua-library.js?v=2.45.0";
-import { tonight, fromLine } from "./tahajjud-card.js?v=2.45.0";
+import { session } from "../session.js?v=2.46.0";
+import { t } from "../i18n.js?v=2.46.0";
+import { esc, icon, toast } from "../utils.js?v=2.46.0";
+import { today } from "../dates.js?v=2.46.0";
+import { prayerService } from "../prayer.js?v=2.46.0";
+import { save, getDay, isPaused, syncTodayHabits } from "../records.js?v=2.46.0";
+import { stepById, toHabit } from "../routine-model.js?v=2.46.0";
+import { faith } from "../faith.js?v=2.46.0";
+import { faithReminder } from "../faith-model.js?v=2.46.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.46.0";
+import { render, celebrate } from "./core.js?v=2.46.0";
+import { lead } from "./heading.js?v=2.46.0";
+import { scene } from "./art.js?v=2.46.0";
+import { duaCards } from "./dua-library.js?v=2.46.0";
+import { tonight, fromLine } from "./tahajjud-card.js?v=2.46.0";
 
 const REFS = {
   b183: ["Sahih al-Bukhari 183", "bukhari:183"], b1123: ["Sahih al-Bukhari 1123", "bukhari:1123"], b1139: ["Sahih al-Bukhari 1139", "bukhari:1139"],

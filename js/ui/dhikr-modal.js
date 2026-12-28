@@ -1,18 +1,19 @@
 // Full-screen dhikr counter (2.7.0). Opens from any control with data-dhikr-open="<catalog id>".
 // Counts are the same daily adhkar counts the rest of the app uses (adhkarLibrary), saved
 // before any sound, vibration or animation runs.
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.45.0";
-import { session } from "../session.js?v=2.45.0";
-import { t } from "../i18n.js?v=2.45.0";
-import { esc } from "../utils.js?v=2.45.0";
-import { today } from "../dates.js?v=2.45.0";
-import { render, celebrate, openDialog, reducedMotion } from "./core.js?v=2.45.0";
-import { dhikrItem, progressFor, ambientFor } from "../dhikr-model.js?v=2.45.0";
-import { drawScene } from "./dhikr-scenes.js?v=2.45.0";
-import { soundOn, setSound, pop, haptic } from "../dhikr-feedback.js?v=2.45.0";
-import { speakButton } from "../read-aloud.js?v=2.45.0";
-import { duaTitle } from "../dua-topics.js?v=2.45.0";
-import { translationBlock, translationToggle } from "../translation-pref.js?v=2.45.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.46.0";
+import { session } from "../session.js?v=2.46.0";
+import { t } from "../i18n.js?v=2.46.0";
+import { esc } from "../utils.js?v=2.46.0";
+import { today } from "../dates.js?v=2.46.0";
+import { render, celebrate, openDialog, reducedMotion } from "./core.js?v=2.46.0";
+import { dhikrItem, progressFor, ambientFor } from "../dhikr-model.js?v=2.46.0";
+import { drawScene } from "./dhikr-scenes.js?v=2.46.0";
+import { soundOn, setSound, pop, haptic } from "../dhikr-feedback.js?v=2.46.0";
+import { speakButton } from "../read-aloud.js?v=2.46.0";
+import { countNote, noteKind } from "../count-note.js?v=2.46.0";
+import { duaTitle } from "../dua-topics.js?v=2.46.0";
+import { translationBlock, translationToggle } from "../translation-pref.js?v=2.46.0";
 
 const RING = 2 * Math.PI * 52; // circumference of the progress ring (r = 52)
 let state = null; // { entry, item, key, shown, raf, ripples, video, ctx, w, h }
@@ -30,7 +31,7 @@ function markup(item, n, sequence, index) {
 <button class="dhikr-tap" data-dhikr="tap" aria-label="${t("Count")}: ${n} / ${pr.goal}" ${pr.done ? "aria-disabled=\"true\"" : ""}>
 <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="bar" cx="60" cy="60" r="52" stroke-dasharray="${RING.toFixed(2)}" stroke-dashoffset="${ringOffset(pr.ring)}"/></svg>
 <span class="dhikr-n"><bdi dir="ltr"><b>${n}</b><small>/ ${pr.goal}</small></bdi></span></button>
-<div class="dhikr-text"><p class="dhikr-ar" lang="ar" dir="rtl">${esc(item.arabic)}</p>${item.transliteration ? `<p class="dhikr-tl">${esc(item.transliteration)}</p>` : ""}${item.translationMarkup}${item.reference ? `<small class="source" dir="auto">${esc(item.reference)}</small>` : ""}</div>
+<div class="dhikr-text"><p class="dhikr-ar" lang="ar" dir="rtl">${esc(item.arabic)}</p>${item.transliteration ? `<p class="dhikr-tl">${esc(item.transliteration)}</p>` : ""}${item.translationMarkup}${item.reference ? `<small class="source" dir="auto">${esc(item.reference)}</small>` : ""}${item.noteMarkup}</div>
 <div class="dhikr-foot"><span class="row dhikr-tools">${speakButton(item.id, "dhikr-play")}${translationToggle()}</span><span class="dhikr-status" aria-live="polite">${pr.done ? t("Target reached") : item.targetCount ? "" : t("No prescribed repetition count supplied by source.")}</span><button class="linkbtn" data-dhikr="reset">${t("Reset counter")}</button></div>
 ${sequence ? `<div class="row between dhikr-steps"><button class="btn secondary" data-dhikr="previous" ${index === 0 ? "disabled" : ""}>${t("Previous dhikr")}</button><span><bdi dir="ltr">${index + 1} / ${sequence.length}</bdi></span><button class="btn secondary" data-dhikr="next" ${index === sequence.length - 1 ? "disabled" : ""}>${t("Next dhikr")}</button></div>` : ""}
 </div>`;
@@ -98,6 +99,7 @@ export function openDhikr(id, key = today(), sequence = null) {
   const dialog = document.querySelector("#dhikr");
   const item = dhikrItem(entry, { lang: session.lang, target: goalOf(entry) });
   item.title = entry.titles ? duaTitle(entry, session.lang) : "";
+  item.noteMarkup = noteKind(entry) === "none" ? "" : countNote(entry);
   item.translationMarkup = translationBlock(entry, "dhikr-tr");
   const n = library.count(entry, key), pr = progressFor(n, item.targetCount);
   const index = sequence?.findIndex((e) => e.id === entry.id) ?? -1;

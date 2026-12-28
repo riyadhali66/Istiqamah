@@ -9,7 +9,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tahajjud ${++n
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox'] });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Dubai', reducedMotion: 'reduce' });
   await context.route((u) => !u.href.startsWith(base), (r) => r.abort());
-  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.45.0', 'seen'));
+  await context.addInitScript(() => localStorage.setItem('istiqamah.releaseSeen.2.46.0', 'seen'));
   const page = await context.newPage(), errors = []; page.on('pageerror', (e) => errors.push(e.message));
   const load = async () => { await page.goto(base); await page.waitForFunction(() => !!window.Istiqamah); };
   const at = async (day, time) => { await page.clock.setFixedTime(new Date(`${day}T${time}:00+04:00`)); await load(); };
@@ -25,7 +25,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tahajjud ${++n
   });
   await profile({ lat: 24.2075, lon: 55.7447, city: 'Al Ain', tz: 'Asia/Dubai', method: 'Dubai' });
   await check('the last third belongs to the right night, by day and after midnight', async () => {
-    const third = () => page.evaluate(async () => { const n = (await import('./js/ui/tahajjud-card.js?v=2.45.0')).tonight(); return [new Date(n.third).toISOString().slice(0, 13), n.now, n.night]; });
+    const third = () => page.evaluate(async () => { const n = (await import('./js/ui/tahajjud-card.js?v=2.46.0')).tonight(); return [new Date(n.third).toISOString().slice(0, 13), n.now, n.night]; });
     await at('2026-12-24', '14:30'); assert.deepEqual(await third(), ['2026-12-24T21', false, false]);
     await at('2026-12-24', '23:00'); assert.deepEqual(await third(), ['2026-12-24T21', false, true]);
     await at('2026-12-25', '00:30'); assert.deepEqual(await third(), ['2026-12-24T21', false, true]);
@@ -44,7 +44,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tahajjud ${++n
     assert.equal(links.filter((x) => x[2]).length, 8);
   });
   await check('the three duas are the bundled entries, unchanged', async () => {
-    const r = await page.evaluate(async () => { const { reviewedEntries } = await import('./js/reviewed-adhkar.js?v=2.45.0');
+    const r = await page.evaluate(async () => { const { reviewedEntries } = await import('./js/reviewed-adhkar.js?v=2.46.0');
       return [...document.querySelectorAll('.tj-duas details[data-library-entry]')].map((d) => { const e = reviewedEntries.find((x) => x.id === d.dataset.libraryEntry); return [e.reference.split(' |')[0], d.querySelector('.dua-arabic').textContent === e.text]; }); });
     assert.deepEqual(r, [['Muslim (no. 770)', true], ['Muslim (no. 771)', true], ["Abu Dawoud (no. 1425) and an-Nasâ'î (no. 1745)", true]]);
     await page.locator('.tj-duas details.dua-pick > summary').nth(1).click(); await page.locator('.tj-duas .dua-reader:visible').waitFor();
@@ -67,7 +67,7 @@ const check = async (name, fn) => { await fn(); console.log(`PASS Tahajjud ${++n
     await page.locator('[data-tahajjud="open"][data-id="wudu"]').click(); await page.waitForFunction(() => !document.querySelector('#tahajjud-root'));
   });
   await check('the reminder is off at first; when on, Android gets one at the start of each last third', async () => {
-    const slots = () => page.evaluate(async () => { const { faithProviders } = await import('./js/faith.js?v=2.45.0'); return faithProviders({ timeOnDate: () => null })[0]('2026-12-26').filter((x) => x.slot === 46).map((x) => +x.date); });
+    const slots = () => page.evaluate(async () => { const { faithProviders } = await import('./js/faith.js?v=2.46.0'); return faithProviders({ timeOnDate: () => null })[0]('2026-12-26').filter((x) => x.slot === 46).map((x) => +x.date); });
     assert.deepEqual(await slots(), []);
     await page.locator('.dock [data-id="tools"]').click(); await page.locator('.tahajjud-card .btn').click();
     await page.locator('[data-field="tahajjud"]').check();

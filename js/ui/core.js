@@ -1,15 +1,16 @@
-import { recordRoute } from "../navigation.js?v=2.45.0";
-import { ramadanService } from "../ramadan.js?v=2.45.0";
-import { drawRamadanChart } from "./ramadan.js?v=2.45.0";
-import { $, esc, toast } from "../utils.js?v=2.45.0";
-import { t } from "../i18n.js?v=2.45.0";
-import { CITY } from "../config.js?v=2.45.0";
-import { session } from "../session.js?v=2.45.0";
-import { ui, ensureView } from "./views.js?v=2.45.0";
-import { drawCharts, ensureCharts } from "./charts.js?v=2.45.0";
-import { updateOfflineStatus } from "../offline.js?v=2.45.0";
-import { prayerService } from "../prayer.js?v=2.45.0";
-import * as motion from "./motion.js?v=2.45.0";
+import { fitWords } from "./fit.js?v=2.46.0";
+import { recordRoute } from "../navigation.js?v=2.46.0";
+import { ramadanService } from "../ramadan.js?v=2.46.0";
+import { drawRamadanChart } from "./ramadan.js?v=2.46.0";
+import { $, esc, toast } from "../utils.js?v=2.46.0";
+import { t } from "../i18n.js?v=2.46.0";
+import { CITY } from "../config.js?v=2.46.0";
+import { session } from "../session.js?v=2.46.0";
+import { ui, ensureView } from "./views.js?v=2.46.0";
+import { drawCharts, ensureCharts } from "./charts.js?v=2.46.0";
+import { updateOfflineStatus } from "../offline.js?v=2.46.0";
+import { prayerService } from "../prayer.js?v=2.46.0";
+import * as motion from "./motion.js?v=2.46.0";
 
 function options(values, selected, labels = values) {
   return values
@@ -76,6 +77,7 @@ function render() {
       : "") +
     ui[session.page]() +
     (session.page === "progress" ? "" : ui.footer());
+  fitWords($("#main"));
   const redrawn = reading && $("details.dua-pick[open]");
   if (redrawn && redrawn.dataset.libraryEntry === reading.id) redrawn.scrollTop = reading.top;
   linkLabels($("#main"));

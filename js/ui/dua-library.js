@@ -1,14 +1,16 @@
-import { adhkarLibrary as library } from "../adhkar-library.js?v=2.45.0";
-import { DHIKR_SETS, duaTitle, topicLabel, TOPICS } from "../dua-topics.js?v=2.45.0";
-import { t } from "../i18n.js?v=2.45.0";
-import { playing, speakButton, stop } from "../read-aloud.js?v=2.45.0";
-import { session } from "../session.js?v=2.45.0";
-import { translationBlock } from "../translation-pref.js?v=2.45.0";
-import { esc, toast } from "../utils.js?v=2.45.0";
-import { dhikrPeriod } from "./daily-dhikr.js?v=2.45.0";
-import { render } from "./core.js?v=2.45.0";
-import { scene } from "./art.js?v=2.45.0";
-import { topicArt } from "./art-topics.js?v=2.45.0";
+import { adhkarLibrary as library } from "../adhkar-library.js?v=2.46.0";
+import { DHIKR_SETS, duaTitle, topicLabel, TOPICS } from "../dua-topics.js?v=2.46.0";
+import { t } from "../i18n.js?v=2.46.0";
+import { playing, speakButton, stop } from "../read-aloud.js?v=2.46.0";
+import { session } from "../session.js?v=2.46.0";
+import { translationBlock } from "../translation-pref.js?v=2.46.0";
+import { esc, toast } from "../utils.js?v=2.46.0";
+import { dhikrPeriod } from "./daily-dhikr.js?v=2.46.0";
+import { countNote } from "../count-note.js?v=2.46.0";
+import { dhikrLink } from "./after-salah.js?v=2.46.0";
+import { render } from "./core.js?v=2.46.0";
+import { scene } from "./art.js?v=2.46.0";
+import { topicArt } from "./art-topics.js?v=2.46.0";
 
 const number = (n) => new Intl.NumberFormat(session.lang).format(n);
 const title = (entry) => esc(duaTitle(entry, session.lang));
@@ -46,6 +48,7 @@ function duaCard(entry, scope, i) {
           <div class="dua-more-menu">
             <button class="linkbtn" data-dhikr-open="${id}">${t("Open counter")}</button>
             ${scope === "duas" ? `<button class="linkbtn" data-faith-action="dua-tasbih" data-id="${id}">${t("Count in Tasbih")}</button>` : ""}
+            <button class="linkbtn" data-col-add="${id}">${t("Add to collection")}</button>
             <button class="linkbtn" data-dua-reset="${id}">${t("Reset read counter")}</button>
             <button class="linkbtn" data-dua-share="${id}">${t("Share")}</button>
           </div>
@@ -64,6 +67,7 @@ function duaCard(entry, scope, i) {
         ${speakButton(entry.id, "dua-listen").replace("<button ", `<button data-label="${esc(t("Listen"))}" `)}
         <button type="button" class="btn dua-tap" data-dua-count="${id}"><span aria-hidden="true">✓</span> <bdi>${number(count)}${target ? ` / ${number(target)}` : ""}</bdi> ${t((target || count) === 1 ? "time" : "times")}</button>
       </div>
+      ${countNote(entry)}
       <div class="dua-step-row">
         <button type="button" class="linkbtn" data-dua-step="-1">‹ ${t("Previous")}</button>
         <button type="button" class="linkbtn" data-dua-step="1">${t("Next")} ›</button>
@@ -124,7 +128,7 @@ export function libraryBrowse(scope = "duas") {
 export function dhikrBrowse(dailyCard = "") {
   if (openTopic("dhikr")) return libraryBrowse("dhikr");
   const now = dhikrPeriod(), sets = DHIKR_SETS.filter((id) => id !== now);
-  return `<div class="dua-browse-level">${nowCard()}
+  return `<div class="dua-browse-level">${nowCard()}${dhikrLink()}
     <section class="topic-group" aria-labelledby="dhikr-sets"><h2 id="dhikr-sets">${t("Today's dhikr")}</h2><div class="set-list">${sets.map((id) => { const p = setProgress(id); return `<button type="button" class="set-row" data-library-nav="topic" data-topic="${id}">
       <span class="topic-art">${topicArt(id)}</span><span class="set-name"><strong>${esc(t(topicLabel(id)))}</strong><small>${progressText(p)}</small></span>${ring(p)}</button>`; }).join("")}
       <button type="button" class="set-row" data-dash="tool" data-id="tasbih"><span class="topic-art">${topicArt("tasbih")}</span><span class="set-name"><strong>${t("Tasbih")}</strong><small>${t("Free counter")}</small></span><span class="dua-next" aria-hidden="true">›</span></button></div></section>

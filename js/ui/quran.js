@@ -1,8 +1,10 @@
-import { session } from "../session.js?v=2.45.0";
-import { t } from "../i18n.js?v=2.45.0";
-import { esc, icon, toast } from "../utils.js?v=2.45.0";
-import { today } from "../dates.js?v=2.45.0";
-import { render } from "./core.js?v=2.45.0";
+import { lead } from "./heading.js?v=2.46.0";
+import { scene } from "./art.js?v=2.46.0";
+import { session } from "../session.js?v=2.46.0";
+import { t } from "../i18n.js?v=2.46.0";
+import { esc, icon, toast } from "../utils.js?v=2.46.0";
+import { today } from "../dates.js?v=2.46.0";
+import { render } from "./core.js?v=2.46.0";
 
 const LAST_KEY = "istiqamah.quranLast";
 const BM_KEY = "istiqamah.quranBookmarks";
@@ -16,10 +18,10 @@ let loading = null;
 export function loadQuran() {
   if (cache) return Promise.resolve(cache);
   return (loading ??= Promise.all([
-    fetch("data/quran/surahs.json?v=2.45.0").then((r) => r.json()),
-    fetch("data/quran/juzs.json?v=2.45.0").then((r) => r.json()),
-    fetch("data/quran/quran-uthmani.json?v=2.45.0").then((r) => r.json()),
-    fetch("data/quran/quran-en.json?v=2.45.0").then((r) => r.json()),
+    fetch("data/quran/surahs.json?v=2.46.0").then((r) => r.json()),
+    fetch("data/quran/juzs.json?v=2.46.0").then((r) => r.json()),
+    fetch("data/quran/quran-uthmani.json?v=2.46.0").then((r) => r.json()),
+    fetch("data/quran/quran-en.json?v=2.46.0").then((r) => r.json()),
   ]).then(([s, j, u, e]) => {
     // Tanzil text and metadata, Pickthall English (see tools/build-quran-data.mjs and SOURCE-NOTICES.md).
     cache = { surahs: s.surahs, juzs: j.juzs, uthmani: u.text, basmala: u.basmala, en: e.text };
@@ -116,15 +118,10 @@ function renderIndex(data) {
   }
 
   return `<div class="quran-root">
-    <section class="card quran-banner">
-      <div class="cardhead">
-        <div>
-          <span class="eyebrow">${t("Continue Reading")}</span>
-          <h2>${esc(lastSurah.tname)} <span lang="ar" dir="rtl">${esc(lastSurah.name)}</span></h2>
-          <p class="subtle">${t("Ayah")} ${last.a} · ${t(lastSurah.type)} · ${lastSurah.ayas} ${t("Ayahs")}</p>
-        </div>
-        <button class="btn" data-quran="open" data-s="${last.s}" data-a="${last.a}">${t("Continue Reading")}</button>
-      </div>
+    ${lead(t("Quran"), "Open the Book,", "one ayah at a time.")}
+    <section class="now-set art-tile quran-banner" aria-labelledby="quran-last">${scene("quran")}<span class="now-set-badge">${t("Continue Reading")}</span>
+      <div class="now-set-text"><div><h2 id="quran-last">${esc(lastSurah.tname)} <span lang="ar" dir="rtl">${esc(lastSurah.name)}</span></h2><p>${t("Ayah")} ${last.a} · ${t(lastSurah.type)} · ${lastSurah.ayas} ${t("Ayahs")}</p></div>
+        <button class="btn" data-quran="open" data-s="${last.s}" data-a="${last.a}" aria-label="${t("Continue Reading")}">${t("Open")}</button></div>
     </section>
     <div class="quran-toolbar">
       <input type="search" class="quran-search" id="quran-search" value="${esc(st.q)}" placeholder="${t("Search Surah by name or number")}" aria-label="${t("Search Surah by name or number")}" />

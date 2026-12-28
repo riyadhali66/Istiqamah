@@ -1,11 +1,11 @@
 // 2.45.0: tonight's Tahajjud time, and the card that opens the page (Worship; on Today at night).
-import { session } from "../session.js?v=2.45.0";
-import { t } from "../i18n.js?v=2.45.0";
-import { esc } from "../utils.js?v=2.45.0";
-import { today, offsetDay } from "../dates.js?v=2.45.0";
-import { prayerService } from "../prayer.js?v=2.45.0";
-import { lastThird } from "../routine-model.js?v=2.45.0";
-import { scene } from "./art.js?v=2.45.0";
+import { session } from "../session.js?v=2.46.0";
+import { t } from "../i18n.js?v=2.46.0";
+import { esc } from "../utils.js?v=2.46.0";
+import { today, offsetDay } from "../dates.js?v=2.46.0";
+import { prayerService } from "../prayer.js?v=2.46.0";
+import { lastThird } from "../routine-model.js?v=2.46.0";
+import { scene } from "./art.js?v=2.46.0";
 
 const at = (key, name) => prayerService.calculate(key).find((p) => p.name === name)?.date;
 // The night we are in or, by day, the coming one: Maghrib to Fajr. null without a location.

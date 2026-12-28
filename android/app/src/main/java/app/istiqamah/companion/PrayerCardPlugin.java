@@ -87,14 +87,61 @@ public class PrayerCardPlugin extends Plugin {
     @PluginMethod
     public void pinWidget(PluginCall call) {
         JSObject out = new JSObject();
-        boolean ok = false;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            AppWidgetManager manager = AppWidgetManager.getInstance(getContext());
-            ok = manager != null && manager.isRequestPinAppWidgetSupported()
-                    && manager.requestPinAppWidget(new ComponentName(getContext(), PrayerWidgetProvider.class), null, null);
-        }
-        out.put("supported", ok);
+        out.put("supported", pin(PrayerWidgetProvider.class));
         call.resolve(out);
+    }
+
+    /** 2.46.0: the counter shown on the home screen widget. */
+    @PluginMethod
+    public void updateCounterWidget(PluginCall call) {
+        try {
+            CounterWidgetProvider.save(getContext(), call.getData().toString());
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("The counter widget could not be updated", e);
+        }
+    }
+
+    /** 2.46.0: taps made on the widget since the app last asked; they are removed here. */
+    @PluginMethod
+    public void takeCounterTaps(PluginCall call) {
+        JSObject out = new JSObject();
+        out.put("taps", CounterWidgetProvider.take(getContext()));
+        call.resolve(out);
+    }
+
+    /** 2.46.0: asks the launcher to place the counter widget; {supported:false} when it cannot. */
+    @PluginMethod
+    public void pinCounterWidget(PluginCall call) {
+        JSObject out = new JSObject();
+        out.put("supported", pin(CounterWidgetProvider.class));
+        call.resolve(out);
+    }
+
+    /** 2.46.0: while on, the volume buttons send "volumeTap" instead of changing the volume. */
+    @PluginMethod
+    public void setVolumeCount(PluginCall call) {
+        MainActivity.volumeTap = Boolean.TRUE.equals(call.getBoolean("on", false)) ? () -> notifyListeners("volumeTap", new JSObject()) : null;
+        call.resolve();
+    }
+
+    @Override
+    protected void handleOnPause() {
+        super.handleOnPause();
+        CounterWidgetProvider.refresh(getContext());
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        MainActivity.volumeTap = null;
+        super.handleOnDestroy();
+    }
+
+    private boolean pin(Class<?> provider) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false;
+        AppWidgetManager manager = AppWidgetManager.getInstance(getContext());
+        return manager != null && manager.isRequestPinAppWidgetSupported()
+                && manager.requestPinAppWidget(new ComponentName(getContext(), provider), null, null);
     }
 
     /** 2.32.0: plays the azan now from Settings; {playing:false} when the phone is on silent. */

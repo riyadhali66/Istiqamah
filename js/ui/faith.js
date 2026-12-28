@@ -1,15 +1,19 @@
-import { prayerChecks } from "./today.js?v=2.45.0";
+import { prayerChecks } from "./today.js?v=2.46.0";
 // Phase 3 (2.2.0) screens. Quran/hadith/adhkar text shown here comes only from
 // bundled licensed data; Jumu'ah items show verified Sunnah.com references.
-import { session } from "../session.js?v=2.45.0";
-import { t } from "../i18n.js?v=2.45.0";
-import { esc } from "../utils.js?v=2.45.0";
-import { today, offsetDay, dateObj } from "../dates.js?v=2.45.0";
-import { ramadanService } from "../ramadan.js?v=2.45.0";
-import { fastQadaCard } from "./fasting.js?v=2.45.0";
-import { getDay } from "../records.js?v=2.45.0";
-import { methodHint } from "./method.js?v=2.45.0";
-import { modal, render } from "./core.js?v=2.45.0";
+import { lead } from "./heading.js?v=2.46.0";
+import { scene } from "./art.js?v=2.46.0";
+import { currentPart } from "./routine.js?v=2.46.0";
+import { collectionTiles, collectionView } from "./collections.js?v=2.46.0";
+import { session } from "../session.js?v=2.46.0";
+import { t } from "../i18n.js?v=2.46.0";
+import { esc } from "../utils.js?v=2.46.0";
+import { today, offsetDay, dateObj } from "../dates.js?v=2.46.0";
+import { ramadanService } from "../ramadan.js?v=2.46.0";
+import { fastQadaCard } from "./fasting.js?v=2.46.0";
+import { getDay } from "../records.js?v=2.46.0";
+import { methodHint } from "./method.js?v=2.46.0";
+import { modal, render } from "./core.js?v=2.46.0";
 import {
   faith,
   quranMeta,
@@ -28,7 +32,7 @@ import {
   hasSunnah,
   hifzPlan,
   todayDua,
-} from "../faith.js?v=2.45.0";
+} from "../faith.js?v=2.46.0";
 import {
   PRAYERS,
   SUNNAH_HABITS,
@@ -41,15 +45,15 @@ import {
   juzOfPage,
   iqamaOffsets,
   faithReminder,
-} from "../faith-model.js?v=2.45.0";
-import { prayerService, timeFormat } from "../prayer.js?v=2.45.0";
-import { speakButton } from "../read-aloud.js?v=2.45.0";
-import { adhkarLibrary } from "../adhkar-library.js?v=2.45.0";
-import { translationBlock } from "../translation-pref.js?v=2.45.0";
-import { getBookmarks, loadQuran } from "./quran.js?v=2.45.0";
-import { dailyDhikrCard } from "./daily-dhikr.js?v=2.45.0";
-import { dhikrBrowse, duaCards, duaSections, libraryBrowse, libraryKeywords } from "./dua-library.js?v=2.45.0";
-import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.45.0";
+} from "../faith-model.js?v=2.46.0";
+import { prayerService, timeFormat } from "../prayer.js?v=2.46.0";
+import { speakButton } from "../read-aloud.js?v=2.46.0";
+import { adhkarLibrary } from "../adhkar-library.js?v=2.46.0";
+import { translationBlock } from "../translation-pref.js?v=2.46.0";
+import { getBookmarks, loadQuran } from "./quran.js?v=2.46.0";
+import { dailyDhikrCard } from "./daily-dhikr.js?v=2.46.0";
+import { dhikrBrowse, duaCards, duaSections, libraryBrowse, libraryKeywords } from "./dua-library.js?v=2.46.0";
+import { searchBox, registerResults, apply } from "./dua-search-ui.js?v=2.46.0";
 
 const check = (attrs, checked, label) =>
   `<label class="inline-check"><input type="checkbox" ${attrs} ${checked ? "checked" : ""}>${t(label)}</label>`;
@@ -259,11 +263,17 @@ function prayerTimesCard(f) {
 <small class="subtle place-credit">${t("Place names")}: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0)</small><h3 class="section-gap">${t("Prayer reminders")}</h3>${check('data-faith="reminder" data-field="checkin"', faithReminder(f, "checkin"), "Ask if I prayed, 20 minutes after the iqama")}${check('data-faith="reminder" data-field="sunrise"', faithReminder(f, "sunrise"), "Warn me 15 minutes before sunrise")}${check('data-faith="reminder" data-field="salawat"', faithReminder(f, "salawat"), "Friday salawat reminder in the morning")}<small class="subtle">${t("Prayer check-ins work while the app is open in a browser.")} ${t("Turn on Android reminders in Settings for system delivery.")}</small></section>`;
 }
 
+// 2.46.0: the page opens with the next prayer, in the look of the other pages.
+function prayerTop() {
+  const list = prayerService.calculate(today()), now = Date.now(), tomorrow = list.length ? prayerService.calculate(offsetDay(today(), 1))[0] : null;
+  const next = list.find((p) => +p.date > now) || tomorrow, p = session.state.profile;
+  return `${lead(t("Prayer times"), "Five times a day,", "return to Allah.")}${next ? `<section class="now-set art-tile prayer-next" aria-labelledby="prayer-next-title">${scene(currentPart(list))}<span class="now-set-badge">${t("Next")}</span><div class="now-set-text"><div><h2 id="prayer-next-title">${t(next.name)}</h2><p>${esc(p.city || "")}</p></div><time class="pn-time">${esc(prayerService.format(next.date))}</time></div></section>` : ""}`;
+}
 function prayers() {
   const f = faith();
   const week = Array.from({ length: 7 }, (_, i) => offsetDay(today(), i - 6));
   const mark = { "on-time": "●", late: "◐", missed: "○", prayed: "●" };
-  return `<div class="row wrap"><button class="pillbtn" data-action="tool" data-id="qibla">${t("Qibla")}</button><button class="pillbtn" data-action="nav" data-id="settings" data-anchor="prayer-settings">${t("Calculation method")}</button></div>
+  return `${prayerTop()}<div class="row wrap prayer-pills"><button class="pillbtn" data-action="tool" data-id="qibla">${t("Qibla")}</button><button class="pillbtn" data-action="nav" data-id="settings" data-anchor="prayer-settings">${t("Calculation method")}</button></div>
   <div class="grid"><div class="stack">${prayerChecks()}${prayerTimesCard(f)}${prayerLog() ? `<section class="card prayer-log-card">${prayerLog()}</section>` : ""}<section class="card"><div class="cardhead"><h2>${t("On-time streaks")}</h2></div><div class="heat-wrap"><table class="heatmap prayer-week"><thead><tr><th>${t("Prayer")}</th>${week.map((k) => `<th scope="col">${dateObj(k).getDate()}</th>`).join("")}<th>${t("Streak")}</th></tr></thead><tbody>${PRAYERS.map((p) => `<tr><th scope="row">${t(p)}</th>${week.map((k) => { const s = effectiveStatus(session.state.days[k], p); return `<td class="pl ${s || ""}" title="${esc(t(STATUS_LABEL[s] || (s ? "Prayed" : "Not logged")))}">${s ? mark[s] : "·"}</td>`; }).join("")}<td><b>${onTimeStreak(session.state.days, p, today(), offsetDay)}</b></td></tr>`).join("")}</tbody></table></div><small class="subtle">● ${t("On time")} · ◐ ${t("Late")} · ○ ${t("Missed")}</small></section><section class="card"><h2>${t("Sunnah prayers")}</h2><p class="muted">${t("Add optional sunnah prayers to your daily intentions.")}</p>${SUNNAH_HABITS.map(([id, label]) => check(`data-faith-action="sunnah" data-id="${id}"`, hasSunnah(id), label)).join("")}</section><section class="card"><h2>${t("High-latitude rule")}</h2><p class="muted">${t("Far north or south, Fajr and Isha may not occur at their usual angle in summer. Choose how they are estimated.")}</p><select data-faith="option" data-field="highLatitude" aria-label="${t("High-latitude rule")}">${HIGH_LATITUDE_RULES.map((r) => `<option value="${r}" ${f.highLatitude === r ? "selected" : ""}>${t({ MiddleOfTheNight: "Middle of the night (default)", SeventhOfTheNight: "Seventh of the night", TwilightAngle: "Twilight angle" }[r])}</option>`).join("")}</select><small class="subtle">${t("Android reminders use the same rule.")}</small></section></div>${prayerQadaCard()}</div>`;
 }
 
@@ -320,7 +330,7 @@ function duas() {
   if (tab === "bookmarks") {
     const saved = session.state.adhkarPrefs.favorites.map((id) => adhkarLibrary.resolve(id)).filter(Boolean);
     const empty = !saved.length && !rabbanaEntries?.some((e) => getBookmarks().includes(e.id));
-    browse = `${duaCards(saved, "duas")}<div id="rabbana-panel">${rabbanaPanel(tab)}</div>${empty ? `<p class="muted">${t("No bookmarks yet.")}</p>` : ""}`;
+    browse = session.collection && collectionView(duaCards) || `${collectionTiles()}<h2 class="col-marks">${t("Bookmarks")}</h2>${duaCards(saved, "duas")}<div id="rabbana-panel">${rabbanaPanel(tab)}</div>${empty ? `<p class="muted">${t("No bookmarks yet.")}</p>` : ""}`;
   } else if (tab === "rabbana") {
     browse = `<section class="card" id="rabbana-panel">${rabbanaPanel(tab)}</section>`;
   }
