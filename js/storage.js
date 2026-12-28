@@ -1,24 +1,25 @@
-import { validTree } from "./tree-model.js?v=2.45.0";
-import { validRoutine } from "./routine-model.js?v=2.45.0";
-import { validFeeling } from "./feeling-model.js?v=2.45.0";
-import { validNativePrefs } from "./native-model.js?v=2.45.0";
-import { faithDefaults, validFaith, validFaithDay } from "./faith-model.js?v=2.45.0";
-import { validGrowth } from "./growth-model.js?v=2.45.0";
-import { validSkills } from "./skills-model.js?v=2.45.0";
-import { validRecovery } from "./recovery-model.js?v=2.45.0";
-import { upgradeRecords } from "./migrations.js?v=2.45.0";
-import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.45.0";
-import { session } from "./session.js?v=2.45.0";
+import { validAfterSalah, validCounters, validTally, validCollections } from "./extras-model.js?v=2.46.0";
+import { validTree } from "./tree-model.js?v=2.46.0";
+import { validRoutine } from "./routine-model.js?v=2.46.0";
+import { validFeeling } from "./feeling-model.js?v=2.46.0";
+import { validNativePrefs } from "./native-model.js?v=2.46.0";
+import { faithDefaults, validFaith, validFaithDay } from "./faith-model.js?v=2.46.0";
+import { validGrowth } from "./growth-model.js?v=2.46.0";
+import { validSkills } from "./skills-model.js?v=2.46.0";
+import { validRecovery } from "./recovery-model.js?v=2.46.0";
+import { upgradeRecords } from "./migrations.js?v=2.46.0";
+import { ramadanDefaults, validRamadan } from "./ramadan-model.js?v=2.46.0";
+import { session } from "./session.js?v=2.46.0";
 import {
   fresh,
   defaults,
   CATEGORIES,
   STRUGGLES,
   METHODS,
-} from "./config.js?v=2.45.0";
-import { toast, download } from "./utils.js?v=2.45.0";
-import { today } from "./dates.js?v=2.45.0";
-import { snapshots } from "./snapshots.js?v=2.45.0";
+} from "./config.js?v=2.46.0";
+import { toast, download } from "./utils.js?v=2.46.0";
+import { today } from "./dates.js?v=2.46.0";
+import { snapshots } from "./snapshots.js?v=2.46.0";
 
 export const SCHEMA_VERSION = 4;
 export function hasUnsafeKeys(value) {
@@ -285,6 +286,8 @@ function validate(s) {
         record(d.journal || {}, 3, (v) => text(v, 1e5)) &&
         record(d.adhkar || {}, 200, (v) => num(v, 0, 1e4)) &&
         (d.feeling == null || validFeeling(d.feeling)) &&
+        (d.afterSalah == null || validAfterSalah(d.afterSalah)) &&
+        (d.tally == null || validTally(d.tally)) &&
         record(d.kids || {}, 15, (v) =>
           record(v, 5, (x) => typeof x === "boolean"),
         ),
@@ -305,6 +308,7 @@ function validate(s) {
         )
       )) ||
     ![33, 100].includes(s.tasbih.goal) ||
+    !validCounters(s.tasbih) ||
     !record(s.reviews, 1e3, (r) => record(r, 10, (v) => text(v, 1e5))) ||
     !record(s.savings, 1e3, (v) => num(v)) ||
     !record(s.zakat, 8, (v) => num(v))
@@ -321,7 +325,7 @@ function validate(s) {
   if (s.schemaVersion >= 3 && (!validRamadan(s.ramadanConfig) ||
       !obj(s.adhkarPrefs) || !list(s.adhkarPrefs.favorites, 500, id) ||
       !text(s.adhkarPrefs.selected,80) || !text(s.adhkarPrefs.search,1000) ||
-      !text(s.adhkarPrefs.category,80) ||
+      !text(s.adhkarPrefs.category,80) || !validCollections(s.adhkarPrefs.collections) ||
       !record(s.adhkarPrefs.personalTargets,500,v=>num(v,1,1e4)) ||
       Object.values(s.days).some(d =>
         !record(d.adhkarCounts || {},500,v=>num(v,0,1e4)) ||
